@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--lav:#8a2438;--lav-deep:#1a2a52;--mint:#e9bcc2;--mint-deep:#8a2438;--cream:#fdf6ec;--card:#ffffff;--card2:#f6e9eb;--line:#dccfd4;--txt:#1c2747;--mut:#626a82;--green:#25d366}
+:root{--lav:#8a2438;--lav-deep:#1a2a52;--mint:#e9bcc2;--mint-deep:#8a2438;--cream:#fdf6ec;--card:#ffffff;--card2:#f6e9eb;--line:#dccfd4;--txt:#1c2747;--mut:#626a82;--green:#25d366;--navsafe:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(165deg,#edf0f8,var(--cream) 48%,#f8e9eb);color:var(--txt);font-family:Fredoka,system-ui,sans-serif;font-weight:600}
 #doodle{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
 #doodleEnter{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -39,7 +39,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(165deg
 @keyframes heartbeat{50%{box-shadow:0 14px 48px rgba(26,42,82,.85)}}
 #pager{position:relative;z-index:2;display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;perspective:1300px;overscroll-behavior-x:contain}
 #pager::-webkit-scrollbar{display:none}
-.panel{flex:0 0 100vw;width:100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding:18px 16px calc(228px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));scrollbar-width:none}
+.panel{flex:0 0 100vw;width:100vw;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;padding:18px 16px calc(153px + var(--navsafe));scrollbar-width:none}
 .panel::-webkit-scrollbar{display:none}
 .wrap{max-width:760px;margin:0 auto;transform-origin:50% 40%;will-change:transform,opacity}
 h1,h2{font-family:Fredoka,system-ui,sans-serif;font-weight:600;letter-spacing:.2px;margin:0}
@@ -160,7 +160,7 @@ details.manual summary{font-family:Fredoka,system-ui,sans-serif;font-weight:600;
 .struk .foot{text-align:center;font-size:12px;line-height:1.7;margin-top:6px}
 .mbtns{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px;width:min(94vw,400px)}
 .mwrap{display:flex;flex-direction:column;align-items:center}
-#music{position:fixed;z-index:40;left:14px;bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;align-items:center;gap:7px;background:rgba(255,250,245,.94);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px 7px 7px;backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(26,42,82,.18);max-width:72vw}
+#music{position:fixed;z-index:40;left:14px;bottom:calc(97px + var(--navsafe));display:flex;align-items:center;gap:7px;background:rgba(255,250,245,.94);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px 7px 7px;backdrop-filter:blur(8px);box-shadow:0 12px 30px rgba(26,42,82,.18);max-width:72vw}
 #music button{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(135deg,#c94f6d,var(--lav) 60%,#24365f);color:#fff;font-size:17px;font-weight:700;flex:0 0 auto}
 #music .next{background:var(--card2);color:var(--lav-deep);border:1.5px solid var(--line);font-size:14px}
 #trackname{font-size:12px;font-weight:700;color:var(--lav-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -169,7 +169,7 @@ details.manual summary{font-family:Fredoka,system-ui,sans-serif;font-weight:600;
 .eq.play i{animation:eq .7s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:.18s}.eq i:nth-child(3){animation-delay:.36s}.eq i:nth-child(4){animation-delay:.1s}
 @keyframes eq{to{height:16px}}
-#tabs{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;width:min(96vw,580px);background:linear-gradient(180deg,#fffaf5,#edf0f8);border:1.5px solid rgba(138,36,56,.55);border-radius:32px;padding:8px;box-shadow:0 18px 44px rgba(26,42,82,.22),0 10px 34px rgba(217,123,140,.30),inset 0 1px 0 #fff}
+#tabs{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(3px + var(--navsafe));display:flex;width:min(96vw,580px);background:linear-gradient(180deg,#fffaf5,#edf0f8);border:1.5px solid rgba(138,36,56,.55);border-radius:32px;padding:8px;box-shadow:0 18px 44px rgba(26,42,82,.22),0 10px 34px rgba(217,123,140,.30),inset 0 1px 0 #fff}
 #tabPill{position:absolute;top:8px;bottom:8px;left:8px;width:calc((100% - 16px)/5);border-radius:24px;background:linear-gradient(145deg,#2b4176,var(--lav-deep) 38%,var(--lav) 78%,#5f1830);box-shadow:0 8px 22px rgba(26,42,82,.38),inset 0 1px 0 rgba(255,255,255,.9);transition:transform .14s ease-out;will-change:transform}
 .tab{flex:1 1 0;min-width:0;border:0;background:transparent;color:#626a82;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:12.5px;line-height:1.15;padding:9px 2px 8px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:62px;position:relative;z-index:1;transition:color .4s ease,transform .35s cubic-bezier(.34,1.4,.4,1)}
 .tab:active{transform:scale(.95)}
@@ -185,7 +185,7 @@ details.manual summary{font-family:Fredoka,system-ui,sans-serif;font-weight:600;
 @media(max-width:480px){.tab{font-size:11px;padding:8px 1px 7px;min-height:58px}.tab svg{width:24px;height:24px}#tabs{border-radius:28px}#tabPill{border-radius:21px}}
 .pawpop{position:fixed;z-index:42;pointer-events:none;color:var(--lav);opacity:0;filter:drop-shadow(0 6px 12px rgba(26,42,82,.20)) drop-shadow(0 0 10px currentColor);will-change:transform,opacity}
 .pawpop svg{width:100%;height:100%;display:block;fill:currentColor;stroke:rgba(255,255,255,.65);stroke-width:.9;stroke-linejoin:round}
-#toast{position:fixed;z-index:72;left:50%;bottom:calc(232px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:var(--lav-deep);color:#ffffff;font-weight:700;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 14px 34px rgba(26,42,82,.20);max-width:92vw;text-align:center}
+#toast{position:fixed;z-index:72;left:50%;bottom:calc(157px + var(--navsafe));transform:translate(-50%,20px);background:var(--lav-deep);color:#ffffff;font-weight:700;padding:13px 22px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 14px 34px rgba(26,42,82,.20);max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .home-sec{margin-top:26px;text-align:left}
 .home-sec .sec-title{font-family:Fredoka,system-ui,sans-serif;font-size:clamp(22px,6vw,28px);color:var(--lav-deep);display:flex;align-items:center;gap:9px;margin-bottom:6px}
@@ -503,9 +503,123 @@ details.manual summary{color:var(--title)}
 .theme-preview .pv-btn{display:block;width:100%}
 .theme-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .theme-actions .btn{flex:1 1 180px}
+
+/* ===== Ikon custom CSS/SVG satu gaya (saran DEEAPS): digambar sendiri,
+   dibungkus chip gradient + bayangan lembut, warna ikut variabel tema aktif
+   (termasuk preset Ubah Warna). Bukan emoji bawaan HP. ===== */
+.gs1{stop-color:var(--accent-lt)}.gs2{stop-color:var(--accent)}.gs3{stop-color:var(--deep-surface)}
+.icx{--ics:1.65em;width:var(--ics);height:var(--ics);flex:0 0 auto;display:inline-grid;place-items:center;border-radius:32%;color:var(--accent-ink);background:linear-gradient(145deg,rgba(var(--accent-rgb),.20),var(--soft) 55%,rgba(var(--deep-rgb),.10));border:1px solid rgba(var(--accent-rgb),.30);box-shadow:0 6px 14px rgba(var(--deep-rgb),.15),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 8px rgba(var(--accent-rgb),.14);vertical-align:-.55em}
+.icx svg{width:calc(var(--ics)*.63);height:calc(var(--ics)*.63);flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.icx.fill svg{fill:currentColor;stroke:none}
+.icx.sm{--ics:1.4em}.icx.lg{--ics:2.1em}
+.icx.plain{--ics:1.3em;background:none;border:0;box-shadow:none;width:var(--ics);height:var(--ics);vertical-align:-.3em}
+.icx.plain svg{width:var(--ics);height:var(--ics);stroke:url(#iconGrad)}
+.icx.plain.fill svg{fill:url(#iconGrad);stroke:none}
+.icx.onbtn{background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.13));border-color:rgba(255,255,255,.5);color:#fff;box-shadow:0 5px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.green .icx,.addbtn.added .icx{color:#065f2c;background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.25));border-color:rgba(255,255,255,.6)}
+.chip.on .icx,.achip.on .icx{background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.13));border-color:rgba(255,255,255,.5);color:#fff}
+.btn,.smbtn,.addbtn,.bigbtn,.achip,.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.badge{display:inline-flex;align-items:center;gap:7px}
+.feat b{display:flex;align-items:center;gap:8px}
+.faq summary,details.manual summary{display:flex;align-items:center;gap:9px}
+.faq summary:after{float:none;margin-left:auto}
+.box h2,.pv-title{display:flex;align-items:center;gap:9px}
+.pv-title{justify-content:center}
+.pick label{display:flex;align-items:center;gap:8px}
+.admbar .who{display:flex;align-items:center;gap:8px}
+.rules div{display:flex;gap:10px;align-items:flex-start}
+.faq .warn{display:flex;gap:9px;align-items:flex-start}
+.theme-status{display:flex;gap:10px;align-items:flex-start}
+.theme-status .icx{margin-top:1px}
+.enter-welcome{display:flex;align-items:center;justify-content:center;gap:9px}
+.enter-welcome .icx{color:var(--enter-accent);background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.06));border-color:rgba(255,255,255,.35)}
+.brand-rule .icx{--ics:1.7em}
+.hero p .icx{vertical-align:-.32em}
+.swipehint .icx{vertical-align:-.32em}
+.pt-ic{width:1.28em;height:1.28em;flex:0 0 auto;display:grid;place-items:center;border-radius:32%;color:#fff;background:linear-gradient(145deg,var(--accent-lt),var(--accent) 55%,var(--deep-surface));border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 26px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -6px 12px rgba(0,0,0,.20);filter:none}
+.pt-ic svg{width:.8em;height:.8em;flex:0 0 auto;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pt-ic.fill svg{fill:#fff;stroke:none}
+.pt-ic.heart{animation:heartPulse 1.7s ease-in-out infinite}
+.sec-title .icx{--ics:1.45em}
+.box h2 .icx,.pv-title .icx{--ics:1.5em}
+.enter-welcome .icx{--ics:1.45em}
+.bigbtn .icx{--ics:1.4em}
+.searchwrap{position:relative}
+.searchwrap .icx{position:absolute;left:9px;top:50%;transform:translateY(-50%);--ics:1.9em;pointer-events:none;z-index:1}
+.searchwrap .search{padding-left:52px}
+.payopt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.payopt .icx{--ics:2.1em;animation:paySlide .65s var(--spring) both}
+.payopt:nth-child(2) .icx{animation-delay:.09s}
+.payopt:nth-child(3) .icx{animation-delay:.18s}
+.payopt.on .icx{color:#fff;background:linear-gradient(145deg,var(--accent-lt),var(--accent) 60%,var(--deep-surface));border-color:rgba(255,255,255,.5);box-shadow:0 8px 18px rgba(var(--accent-rgb),.42),inset 0 1px 0 rgba(255,255,255,.55)}
+.payopt .icx.slide{animation:paySlide .55s var(--spring) both}
+@keyframes paySlide{0%{opacity:0;transform:translateX(-18px) rotate(-10deg) scale(.75)}60%{opacity:1;transform:translateX(3px) rotate(4deg) scale(1.08)}100%{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+#music button{display:grid;place-items:center;position:relative}
+#playBtn svg,#nextBtn svg{width:19px;height:19px;fill:currentColor;stroke:none;overflow:visible}
+#nextBtn svg{width:17px;height:17px}
+#playBtn:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(var(--accent-rgb),0);pointer-events:none}
+#music.playing #playBtn{animation:playPulse 1.7s ease-in-out infinite}
+#music.playing #playBtn:after{border-color:rgba(var(--accent-rgb),.6);animation:spinRing 5.5s linear infinite}
+@keyframes spinRing{to{transform:rotate(360deg)}}
+@keyframes playPulse{50%{transform:scale(1.07);box-shadow:0 0 0 7px rgba(var(--accent-rgb),.16),0 10px 24px rgba(var(--accent-rgb),.45)}}
+.tab .ti{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;color:var(--accent-ink);background:linear-gradient(145deg,rgba(var(--accent-rgb),.18),var(--soft) 60%,rgba(var(--deep-rgb),.08));border:1px solid rgba(var(--accent-rgb),.26);box-shadow:0 6px 14px rgba(var(--deep-rgb),.13),inset 0 1px 0 rgba(255,255,255,.65)}
+.tab svg{width:23px;height:23px}
+.tab.on .ti{color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.12));border-color:rgba(255,255,255,.45);box-shadow:0 7px 16px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.55)}
+@media(max-width:480px){.tab .ti{width:36px;height:36px;border-radius:12px}.tab svg{width:21px;height:21px}}
+.tab[data-i="3"] .ti svg{animation:heartPulse 1.7s ease-in-out infinite;transform-origin:center}
+@keyframes heartPulse{0%,100%{transform:scale(1)}18%{transform:scale(1.24)}36%{transform:scale(.95)}54%{transform:scale(1.15)}72%{transform:scale(1)}}
+.tab .ti.wiggle{animation:cartWiggle .65s var(--spring)}
+@keyframes cartWiggle{0%{transform:rotate(0)}18%{transform:rotate(-11deg) translateY(-3px) scale(1.12)}38%{transform:rotate(9deg) translateY(0) scale(1.08)}58%{transform:rotate(-6deg) translateY(-2px)}78%{transform:rotate(4deg)}100%{transform:rotate(0)}}
+.tab .bdg.popb{animation:badgePop .5s var(--spring)}
+@keyframes badgePop{40%{transform:scale(1.45)}}
+.icx.spin svg{animation:spinOnce .7s var(--spring)}
+@keyframes spinOnce{0%{transform:rotate(0) scale(.8)}55%{transform:rotate(230deg) scale(1.18)}100%{transform:rotate(360deg) scale(1)}}
+.icx.hourglass svg{animation:hourFlip 1s ease-in-out infinite}
+@keyframes hourFlip{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(180deg)}}
+.bigbtn .icx{animation:pawBounce 1.8s ease-in-out infinite}
+@keyframes pawBounce{50%{transform:translateY(-3px) rotate(-7deg) scale(1.08)}}
+.stamp svg{width:28px;height:28px;flex:0 0 auto;fill:currentColor;stroke:none;overflow:visible}
+.lcard:after{content:"";width:118px;height:118px;right:-14px;bottom:-26px;opacity:.14;background:linear-gradient(145deg,var(--accent),var(--deep-surface));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='15.6' rx='5.4' ry='4.3'/%3E%3Cellipse cx='4.4' cy='10.6' rx='2.2' ry='3.1' transform='rotate(-18 4.4 10.6)'/%3E%3Cellipse cx='8.6' cy='7.4' rx='2.4' ry='3.4' transform='rotate(-6 8.6 7.4)'/%3E%3Cellipse cx='15.4' cy='7.4' rx='2.4' ry='3.4' transform='rotate(6 15.4 7.4)'/%3E%3Cellipse cx='19.6' cy='10.6' rx='2.2' ry='3.1' transform='rotate(18 19.6 10.6)'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='15.6' rx='5.4' ry='4.3'/%3E%3Cellipse cx='4.4' cy='10.6' rx='2.2' ry='3.1' transform='rotate(-18 4.4 10.6)'/%3E%3Cellipse cx='8.6' cy='7.4' rx='2.4' ry='3.4' transform='rotate(-6 8.6 7.4)'/%3E%3Cellipse cx='15.4' cy='7.4' rx='2.4' ry='3.4' transform='rotate(6 15.4 7.4)'/%3E%3Cellipse cx='19.6' cy='10.6' rx='2.2' ry='3.1' transform='rotate(18 19.6 10.6)'/%3E%3C/svg%3E") center/contain no-repeat}
+.empty .big{display:grid;place-items:center;margin:0 auto 13px;width:76px;height:76px;border-radius:25px;color:var(--accent-ink);background:linear-gradient(145deg,rgba(var(--accent-rgb),.20),var(--soft) 55%,rgba(var(--deep-rgb),.10));border:1px solid rgba(var(--accent-rgb),.30);box-shadow:0 12px 26px rgba(var(--deep-rgb),.16),inset 0 1px 0 rgba(255,255,255,.65)}
+.empty .big svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.empty .big.fill svg{fill:currentColor;stroke:none}
+.meta .icx{--ics:1.4em;vertical-align:-.45em;margin-right:3px}
+.pill .icx{--ics:1.35em;vertical-align:-.42em}
+.vs-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.preset .cek svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#admTitle{display:flex;align-items:center;gap:9px}
+.sql-link{display:flex;align-items:center;justify-content:center;gap:8px}
+.struk h3{display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* ===== Jasa Web Order + Struk Jasa ===== */
+.jasa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px;margin-bottom:16px}
+@media(max-width:480px){.jasa-grid{grid-template-columns:1fr}}
+.jasa-card{background:linear-gradient(165deg,var(--card2),var(--card));border:1.5px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:7px;animation:cardin .5s both;box-shadow:0 14px 34px rgba(26,42,82,.16);position:relative}
+.jasa-card.sel{border-color:var(--lav);box-shadow:0 0 0 2.5px rgba(var(--accent-rgb),.35),0 16px 36px rgba(26,42,82,.20)}
+.jasa-tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:linear-gradient(135deg,#c94f6d,var(--lav) 60%,#24365f);color:#fff}
+.jasa-card h3{margin:0;font-family:Fredoka,system-ui,sans-serif;font-size:19px;color:var(--lav-deep);padding-right:74px}
+.jasa-price{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:23px;color:var(--mint-deep)}
+.jasa-price small{font-size:12.5px;color:var(--mut);font-weight:700}
+.jasa-note{color:var(--mut);font-size:12.5px;font-weight:700;line-height:1.45}
+.jasa-feat{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:6px;flex:1}
+.jasa-feat li{display:flex;gap:7px;align-items:flex-start;color:var(--mut);font-size:13px;font-weight:600;line-height:1.45}
+.jasa-feat li .icx{color:var(--mint-deep);flex:0 0 auto;margin-top:1px}
+.jasa-btns{display:flex;gap:8px;flex-wrap:wrap}
+.jasa-btns .smbtn{flex:1;padding:12px 10px;white-space:nowrap}
+.jasa-btns .smbtn.green{background:linear-gradient(135deg,#3ee07f,var(--green));color:#04240f}
+.jasa-cek{font-size:12.5px;font-weight:700;color:var(--mint-deep);display:none;align-items:center;gap:5px}
+.jasa-card.sel .jasa-cek{display:flex}
+#jasaModal{position:fixed;inset:0;z-index:70;background:rgba(16,24,48,.55);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 14px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#jasaModal.open{display:flex}
+.struk .status-belum{color:#b4233f}
+.struk .status-lunas{color:#128a43}
+.tab[data-i="4"] .ti svg{animation:jasaBob 2.2s ease-in-out infinite;transform-origin:center}
+@keyframes jasaBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2.5px) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.tab[data-i="4"] .ti svg{animation:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1"><stop class="gs1" offset="0"/><stop class="gs2" offset=".55"/><stop class="gs3" offset="1"/></linearGradient><symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.6" rx="5.4" ry="4.3"/><ellipse cx="4.4" cy="10.6" rx="2.2" ry="3.1" transform="rotate(-18 4.4 10.6)"/><ellipse cx="8.6" cy="7.4" rx="2.4" ry="3.4" transform="rotate(-6 8.6 7.4)"/><ellipse cx="15.4" cy="7.4" rx="2.4" ry="3.4" transform="rotate(6 15.4 7.4)"/><ellipse cx="19.6" cy="10.6" rx="2.2" ry="3.1" transform="rotate(18 19.6 10.6)"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3S4 15.2 4 9.6A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8 2.9c0 5.6-8 10.7-8 10.7Z"/></symbol><symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="10" cy="20.4" r="1.3"/><circle cx="17.5" cy="20.4" r="1.3"/></symbol><symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H7.9a1.8 1.8 0 0 1-1.8-1.6Z"/><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9.5L4 20.5Z"/><path d="M8 9h8M8 12.5h5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5V11c0 5-3 8.2-7 10-4-1.8-7-5-7-10V5.5Z"/><path d="m9 11.6 2.1 2.1 4-4.2"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L9.5 22 19.5 10H13Z"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.2h18M7 15.2h4"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8Z"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 17.8h2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol><symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21Z"/><path d="M9 8h6M9 12h6"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 6.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4.5m0 0L7.5 9M12 4.5 16.5 9"/><path d="M4 20h16"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11.5m0 0 4.5-4.5M12 15.5 7.5 11"/><path d="M4 20h16"/></symbol><symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><circle cx="8.4" cy="9.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="12.6" cy="7.6" r="1.25" fill="currentColor" stroke="none"/><circle cx="16" cy="10.6" r="1.25" fill="currentColor" stroke="none"/><path d="M12 20.8c4.9 0 8.8-3.9 8.8-8.8 0-1-.8-1.7-1.8-1.7h-2.6a2.3 2.3 0 0 0-1.7 3.8c.4.5.2 1.4-.6 1.7-.7.3-2.1.6-2.1 2.2 0 1.5.9 2.8 0 2.8Z"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L11 18H6v-5Z"/><path d="m13 6 5 5"/><path d="M4 20.5c2.5.3 5-.7 5-3.5"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"/></symbol><symbol id="i-dotbtn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 9 4.8-9 4.8-9-4.8Z"/><path d="m3.8 12.8 8.2 4.4 8.2-4.4"/><path d="m3.8 17 8.2 4.4 8.2-4.4"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1.1-4.1L16.6 4.4a2.1 2.1 0 0 1 3 3L8.1 18.9Z"/><path d="m14.6 6.4 3 3"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h7V4"/><rect x="8" y="14" width="8" height="6" rx="1"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 5.5 4 10l4.5 4.5"/><path d="M4 10h9.5a5.5 5.5 0 0 1 0 11H9"/></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-13"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2.2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1.3" fill="currentColor" stroke="none"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.5-3.5 4.2-5 7.5-5s6 1.5 7.5 5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M4 4l16 16"/><path d="M9.9 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a17.6 17.6 0 0 1-3 3.7M6.6 7.4A16.9 16.9 0 0 0 2.5 12S6 18 12 18c1.2 0 2.3-.2 3.3-.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3.5 8 8 12l4-7 4 7 4.5-4L19 19H5Z"/><path d="M5 21h14"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4" rx="1"/><path d="M6 14v7h12v-7M12 10v11"/><path d="M12 10a2.6 2.6 0 1 1 2.6-2.6C14.6 9.4 12 10 12 10Zm0 0a2.6 2.6 0 1 0-2.6-2.6C9.4 9.4 12 10 12 10Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.2"/><path d="m4.5 7.5 7.5 5.8 7.5-5.8"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.3-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.7 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6Z"/><path d="M15 3v4h4M9 12h6M9 16h4"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4.2h-4.2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.4"/><rect x="14" y="4" width="6" height="6" rx="1.4"/><rect x="4" y="14" width="6" height="6" rx="1.4"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01" /><rect x="17.5" y="17.5" width="2.8" height="2.8" rx=".8" fill="currentColor" stroke="none"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="12.5" rx="2.6"/><path d="M3.5 10h17"/><path d="M15.8 13.8h4.7v3.9h-4.7a2 2 0 0 1 0-3.9Z"/><circle cx="17.4" cy="15.7" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 6.8v10.4M15.1 9.1c-.7-1-4.9-1.2-4.9 1 0 2.8 5.8 1.4 5.8 3.8 0 2.2-4.2 2-5 .8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.2v13.6a.8.8 0 0 0 1.2.7l10.4-6.8a.8.8 0 0 0 0-1.4L9.7 4.5a.8.8 0 0 0-1.2.7Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.8" y="5" width="3.6" height="14" rx="1.3"/><rect x="13.6" y="5" width="3.6" height="14" rx="1.3"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M5.5 5.4v13.2a.8.8 0 0 0 1.2.7l8.2-6.6a.8.8 0 0 0 0-1.4L6.7 4.7a.8.8 0 0 0-1.2.7Z"/><rect x="16.4" y="5" width="3" height="14" rx="1.2"/></symbol><symbol id="i-music" viewBox="0 0 24 24"><path d="M9.5 18.2V6.2L20 4v11.2"/><circle cx="6.8" cy="18.2" r="2.7"/><circle cx="17.3" cy="15.2" r="2.7"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></symbol><symbol id="i-playcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.6v6.8l5.6-3.4Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6.2" cy="7" r="2.8"/><circle cx="6.2" cy="17" r="2.8"/><path d="M8.4 8.9 20 19M8.4 15.1 20 5"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5 12.6 8.4 17.5 10l-4.9 1.6L11 16.5l-1.6-4.9L4.5 10l4.9-1.6Z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 21 20H3Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6.5 3.5h11M6.5 20.5h11"/><path d="M8 3.5c0 4.5 8 4.7 8 8.5S8 16 8 20.5M16 3.5c0 4.5-8 4.7-8 8.5s8 4 8 8.5"/></symbol><symbol id="i-cat" viewBox="0 0 24 24"><path d="M5.5 10.5 4.8 4.8l4.7 2.4a8.6 8.6 0 0 1 5 0l4.7-2.4-.7 5.7a7.6 7.6 0 1 1-13 0Z"/><circle cx="9.3" cy="13.2" r=".95" fill="currentColor" stroke="none"/><circle cx="14.7" cy="13.2" r=".95" fill="currentColor" stroke="none"/><path d="M11 16.2c.6.6 1.4.6 2 0"/></symbol></defs></svg>
 <canvas id="doodle"></canvas><div class="glow"></div>
 
 <div id="enter">
@@ -515,11 +629,11 @@ details.manual summary{color:var(--title)}
     <div class="brand-tag">Amanah, bergaransi, fast respon</div>
   </div>
   <div class="enter-intro">
-    <p class="enter-welcome">Selamat datang di wibuyyyy store 🐾</p>
+    <p class="enter-welcome">Selamat datang di wibuyyyy store <span class="icx fill" aria-hidden="true"><svg><use href="#i-paw"/></svg></span></p>
     <div class="divider-lav" aria-hidden="true">✧─── ･ ｡ﾟ★: *.✦ .* :★. ───✧</div>
     <p class="enter-ask">nyari apa buyyyy? Klik masuk yah ˃͈◡˂͈</p>
   </div>
-  <button class="bigbtn" id="enterBtn">Masuk 🐾</button>
+  <button class="bigbtn" id="enterBtn">Masuk <span class="icx fill onbtn" aria-hidden="true"><svg><use href="#i-paw"/></svg></span></button>
   <div class="divider-sparkle" aria-hidden="true">*✧･ﾟ: *✧･ﾟ:*✧･ﾟ: *✧･ﾟ:*✧･ﾟ: *✧･ﾟ:</div>
 </div>
 
@@ -527,40 +641,41 @@ details.manual summary{color:var(--title)}
   <section class="panel"><div class="wrap hero">
     <div class="brand">
       <h1 class="brand-name">Wibuyyyy <span class="store">Store</span></h1>
-      <div class="brand-rule">🐾</div>
+      <div class="brand-rule"><span class="icx fill" aria-hidden="true"><svg><use href="#i-paw"/></svg></span></div>
       <div class="brand-tag">Amanah, bergaransi, fast respon</div>
     </div>
-    <p>PALU GADA — apa lu mau, gua ada 🐱 Akun premium bergaransi, proses sat set, dibantu sampai beres.</p>
-    <div class="badges"><span class="badge">🛡️ Full Garansi</span><span class="badge">⚡ Fast Respon 24 Jam</span><span class="badge">🐾 Loyalty Card</span><span class="badge">💳 QRIS • DANA • GoPay</span></div>
+    <p>PALU GADA — apa lu mau, gua ada <span class="icx plain" aria-hidden="true"><svg><use href="#i-cat"/></svg></span> Akun premium bergaransi, proses sat set, dibantu sampai beres.</p>
+    <div class="badges"><span class="badge"><span class="icx sm" aria-hidden="true"><svg><use href="#i-shield"/></svg></span> Full Garansi</span><span class="badge"><span class="icx fill sm" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span> Fast Respon 24 Jam</span><span class="badge"><span class="icx sm" aria-hidden="true"><svg><use href="#i-heart"/></svg></span> Loyalty Card</span><span class="badge"><span class="icx sm" aria-hidden="true"><svg><use href="#i-card"/></svg></span> QRIS • DANA • GoPay</span></div>
     <div class="cta-row">
-      <button class="btn" onclick="goTab(1)">🛍️ Lihat Katalog</button>
-      <button class="btn green" onclick="window.open('https://wa.me/6285716410123?text='+encodeURIComponent('Halo wibuyyyy store 🐾 mau tanya-tanya dulu ya'),'_blank')">💬 Chat WhatsApp</button>
+      <button class="btn" onclick="goTab(1)"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-bag"/></svg></span> Lihat Katalog</button>
+      <button class="btn green" onclick="window.open('https://wa.me/6285716410123?text='+encodeURIComponent('Halo wibuyyyy store 🐾 mau tanya-tanya dulu ya'),'_blank')"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Chat WhatsApp</button>
+      <button class="btn" onclick="goTab(4)"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-layers"/></svg></span> Jasa Web Order</button>
     </div>
     <div class="feat">
-      <div><b>🛡️ Garansi dibantu sampai beres</b><span>Kalau ada kendala, chat aja. Proses garansi bisa cepat bisa lambat, paling lama 1–3 hari, diganti baru — bukan refund.</span></div>
-      <div><b>🐾 Loyalty makin untung</b><span>Belanja minimal Rp20.000 = 1 stamp (maksimal 1 stamp per transaksi). 4 stamp diskon 10%, 8 stamp (full) gratis 1 app premium random. Stamp berlaku 4 bulan ya.</span></div>
-      <div><b>⚡ Order sat set</b><span>Pilih produk, masukin keranjang, checkout langsung nyambung ke WhatsApp. QRIS dikirim di WA setelah stok dikonfirmasi.</span></div>
-      <div><b>🧾 Struk resmi tiap transaksi</b><span>Order selesai langsung dibuatkan struk lengkap dengan nama &amp; nomor loyalty card kamu.</span></div>
+      <div><b><span class="icx" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><span>Garansi dibantu sampai beres</span></b><span>Kalau ada kendala, chat aja. Proses garansi bisa cepat bisa lambat, paling lama 1–3 hari, diganti baru — bukan refund.</span></div>
+      <div><b><span class="icx" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><span>Loyalty makin untung</span></b><span>Belanja minimal Rp20.000 = 1 stamp (maksimal 1 stamp per transaksi). 4 stamp diskon 10%, 8 stamp (full) gratis 1 app premium random. Stamp berlaku 4 bulan ya.</span></div>
+      <div><b><span class="icx fill" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span><span>Order sat set</span></b><span>Pilih produk, masukin keranjang, checkout langsung nyambung ke WhatsApp. QRIS dikirim di WA setelah stok dikonfirmasi.</span></div>
+      <div><b><span class="icx" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span><span>Struk resmi tiap transaksi</span></b><span>Order selesai langsung dibuatkan struk lengkap dengan nama &amp; nomor loyalty card kamu.</span></div>
     </div>
     <section class="home-sec" aria-labelledby="testiTitle">
-      <h2 class="sec-title" id="testiTitle">⭐ Testimoni Pembeli</h2>
-      <p class="sec-sub">Bukti transaksi &amp; kata pembeli sebelumnya, biar kamu makin yakin sebelum order 🐾</p>
+      <h2 class="sec-title" id="testiTitle"><span class="icx fill" aria-hidden="true"><svg><use href="#i-star"/></svg></span> Testimoni Pembeli</h2>
+      <p class="sec-sub">Bukti transaksi &amp; kata pembeli sebelumnya, biar kamu makin yakin sebelum order.</p>
       <div class="testi-card">
         <div class="stars" aria-hidden="true">★★★★★</div>
         <p>Lihat kumpulan testimoni wibuyyyy store langsung di Google Drive — screenshot transaksi dan chat pembeli yang sudah order.</p>
-        <a class="btn testi-btn" href="https://drive.google.com/drive/folders/1KNKRf6FYlzcSk2aDuT5kaBFOJxZfE2CA" target="_blank" rel="noopener noreferrer">⭐ Lihat Testimoni</a>
+        <a class="btn testi-btn" href="https://drive.google.com/drive/folders/1KNKRf6FYlzcSk2aDuT5kaBFOJxZfE2CA" target="_blank" rel="noopener noreferrer"><span class="icx fill onbtn" aria-hidden="true"><svg><use href="#i-star"/></svg></span> Lihat Testimoni</a>
       </div>
     </section>
     <section class="home-sec" aria-labelledby="infoTitle">
-      <h2 class="sec-title" id="infoTitle">💬 Info &amp; FAQ</h2>
+      <h2 class="sec-title" id="infoTitle"><span class="icx" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Info &amp; FAQ</h2>
       <p class="sec-sub">Yang paling sering ditanyain sebelum order, dijawab singkat di sini.</p>
       <div class="faq">
         <details open>
-          <summary>📱 Admin WhatsApp</summary>
-          <p class="ans">Admin WhatsApp <b>085716410123</b>, aktif <b>24 jam</b>. Mau tanya-tanya dulu sebelum order juga boleh banget, dibantu dijelasin sampai paham 🐾</p>
+          <summary><span class="icx" aria-hidden="true"><svg><use href="#i-phone"/></svg></span> Admin WhatsApp</summary>
+          <p class="ans">Admin WhatsApp <b>085716410123</b>, aktif <b>24 jam</b>. Mau tanya-tanya dulu sebelum order juga boleh banget, dibantu dijelasin sampai paham.</p>
         </details>
         <details>
-          <summary>🛍️ Cara order</summary>
+          <summary><span class="icx" aria-hidden="true"><svg><use href="#i-bag"/></svg></span> Cara order</summary>
           <ol>
             <li>Pilih produk di katalog</li>
             <li>Masukkan ke keranjang</li>
@@ -568,32 +683,32 @@ details.manual summary{color:var(--title)}
             <li>Admin konfirmasi stok dulu</li>
             <li>Setelah stok dikonfirmasi, baru bayar pakai QRIS / DANA / GoPay yang dikirim admin di WhatsApp</li>
           </ol>
-          <div class="warn">⚠️ Jangan bayar sebelum stok dikonfirmasi admin ya.</div>
+          <div class="warn"><span class="icx sm" aria-hidden="true"><svg><use href="#i-warn"/></svg></span><span>Jangan bayar sebelum stok dikonfirmasi admin ya.</span></div>
         </details>
         <details>
-          <summary>🛡️ Garansi</summary>
+          <summary><span class="icx" aria-hidden="true"><svg><use href="#i-shield"/></svg></span> Garansi</summary>
           <p class="ans">Kalau ada kendala, kamu <b>dibantu sampai beres</b>. Prosesnya bisa cepat bisa lambat, umumnya paling lama <b>1–3 hari</b>. Bentuk garansinya <b>penggantian, bukan refund</b>.</p>
         </details>
         <details>
-          <summary>🐾 Loyalty stamp</summary>
+          <summary><span class="icx" aria-hidden="true"><svg><use href="#i-heart"/></svg></span> Loyalty stamp</summary>
           <p class="ans">Belanja minimal <b>Rp20.000</b> dalam satu transaksi selesai = <b>1 stamp</b> (maksimal 1 stamp per transaksi). Kumpulin <b>4 stamp</b> buat diskon 10%, <b>8 stamp (full)</b> gratis 1 app premium random. Stamp berlaku <b>4 bulan</b> ya.</p>
         </details>
       </div>
     </section>
-    <div class="swipehint">geser kesamping buat mulai 👉</div>
+    <div class="swipehint">geser kesamping buat mulai <span class="icx plain" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></div>
   </div></section>
 
   <section class="panel"><div class="wrap">
-    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true">🛍️</span><span class="pt-txt">Katalog Premium</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
-    <p class="psub">Harga final, full garansi. Bingung beda varian? Tanya dulu di WA, dijelasin sampai paham 🐾</p>
-    <input class="search" id="search" type="search" placeholder="🔍 Cari Netflix, Spotify, Canva...">
+    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true"><svg><use href="#i-bag"/></svg></span><span class="pt-txt">Katalog Premium</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
+    <p class="psub">Harga final, full garansi. Bingung beda varian? Tanya dulu di WA, dijelasin sampai paham.</p>
+    <div class="searchwrap"><span class="icx" aria-hidden="true"><svg><use href="#i-search"/></svg></span><input class="search" id="search" type="search" placeholder="Cari Netflix, Spotify, Canva..."></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
   </div></section>
 
   <section class="panel"><div class="wrap">
-    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true">🧺</span><span class="pt-txt">Keranjang</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
-    <p class="psub">Cek lagi pesanannya, isi nama, terus checkout ke WhatsApp ya 🐾</p>
+    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true"><svg><use href="#i-cart"/></svg></span><span class="pt-txt">Keranjang</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
+    <p class="psub">Cek lagi pesanannya, isi nama, terus checkout ke WhatsApp ya.</p>
     <div class="box" id="cartBox"></div>
     <div class="box">
       <h2 style="font-size:20px;color:var(--lav-deep)">Data Pembeli</h2>
@@ -605,7 +720,7 @@ details.manual summary{color:var(--title)}
       <input class="fi" id="fLoy" placeholder="cth: WIBU-ABC123 — kosongin aja kalau belum punya">
       <label class="fl" for="fEmail">Email (kalau order Canva / invite)</label>
       <input class="fi" id="fEmail" type="email" placeholder="cth: nama@email.com" autocomplete="email" inputmode="email">
-      <div class="fhint">Buat kirim invite Canva &amp; produk yang pakai email ya — kosongin aja kalau nggak perlu 🐾</div>
+      <div class="fhint">Buat kirim invite Canva &amp; produk yang pakai email ya — kosongin aja kalau nggak perlu.</div>
       <div class="frow">
         <div>
           <label class="fl" for="fDevice">Device kamu</label>
@@ -628,74 +743,105 @@ details.manual summary{color:var(--title)}
       <textarea class="fi" id="fCatatan" placeholder="cth: buat nonton di TV, tolong yang ada sub Indo ya kak"></textarea>
       <label class="fl">Bayar pakai</label>
       <div class="pays" id="pays">
-        <button type="button" class="payopt on" data-pay="QRIS">QRIS<small>dikirim via WA</small></button>
-        <button type="button" class="payopt" data-pay="DANA">DANA<small>nomor via WA</small></button>
-        <button type="button" class="payopt" data-pay="GoPay">GoPay<small>nomor via WA</small></button>
+        <button type="button" class="payopt on" data-pay="QRIS"><span class="icx" aria-hidden="true"><svg><use href="#i-qr"/></svg></span>QRIS<small>dikirim via WA</small></button>
+        <button type="button" class="payopt" data-pay="DANA"><span class="icx" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span>DANA<small>nomor via WA</small></button>
+        <button type="button" class="payopt" data-pay="GoPay"><span class="icx" aria-hidden="true"><svg><use href="#i-coin"/></svg></span>GoPay<small>nomor via WA</small></button>
       </div>
-      <p style="color:var(--mut);font-weight:700;font-size:13px;line-height:1.55">QRIS nggak ditampilin di web ya — dikirim di WhatsApp setelah stok dikonfirmasi, biar aman 🐾</p>
-      <button class="btn green" id="checkoutBtn" style="width:100%;font-size:18px;padding:17px">💬 Checkout via WhatsApp</button>
+      <p style="color:var(--mut);font-weight:700;font-size:13px;line-height:1.55">QRIS nggak ditampilin di web ya — dikirim di WhatsApp setelah stok dikonfirmasi, biar aman.</p>
+      <button class="btn green" id="checkoutBtn" style="width:100%;font-size:18px;padding:17px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Checkout via WhatsApp</button>
     </div>
   </div></section>
 
   <section class="panel"><div class="wrap">
-    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true">🐾</span><span class="pt-txt">Loyalty Card</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
+    <h2 class="ptitle"><span class="pt-ic heart" aria-hidden="true"><svg><use href="#i-heart"/></svg></span><span class="pt-txt">Loyalty Card</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
     <p class="psub">Belanja minimal Rp20.000 = 1 stamp (maksimal 1 stamp per transaksi). Kumpulin sampai 8, tuker hadiahnya — stamp berlaku 4 bulan ya!</p>
     <div class="lcard">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
         <b style="font-family:Fredoka,system-ui,sans-serif;font-size:19px;color:var(--lav-deep)">wibuyyyy store</b>
         <span class="pill" id="loyNo">WIBU-••••••</span>
       </div>
-      <div style="font-weight:700;color:var(--mut);font-size:13px;margin-top:5px" id="loyNama">Daftar atau cek kartu kamu di bawah ya 🐾</div>
+      <div style="font-weight:700;color:var(--mut);font-size:13px;margin-top:5px" id="loyNama">Daftar atau cek kartu kamu di bawah ya.</div>
       <div class="stamps" id="stamps"></div>
       <div style="font-weight:700;color:var(--lav-deep)" id="loyInfo">0 / 8 stamp</div>
-      <div style="color:var(--mut);font-weight:700;font-size:13px;margin-top:4px" id="loyHint">Checkout pertamamu langsung dapat stamp 🐾</div>
-      <div style="color:var(--lav-deep);font-weight:700;font-size:12.5px;margin-top:8px" id="loyExpiry">⏳ Stamp berlaku 4 bulan sejak kartu dibuat / diperbarui</div>
+      <div style="color:var(--mut);font-weight:700;font-size:13px;margin-top:4px" id="loyHint">Checkout pertamamu langsung dapat stamp.</div>
+      <div style="color:var(--lav-deep);font-weight:700;font-size:12.5px;margin-top:8px" id="loyExpiry">Stamp berlaku 4 bulan sejak kartu dibuat / diperbarui</div>
       <div class="qrwrap" id="loyQrWrap">
         <div class="qrbox" id="loyQr" aria-label="QR kode kartu loyalty"></div>
         <div class="qtxt">Kode kartu kamu:<br><span class="qcode" id="loyCodeTxt">WIBU-••••••</span><br>
-        <span style="color:var(--mut);font-size:12.5px">Screenshot / simpan kode ini, sebut pas checkout biar stamp-nya tercatat 🐾</span><br>
-        <button type="button" class="smbtn ghost" id="loyCopy" style="margin-top:9px;padding:9px 16px;min-height:42px">📋 Salin Kode</button></div>
+        <span style="color:var(--mut);font-size:12.5px">Screenshot / simpan kode ini, sebut pas checkout biar stamp-nya tercatat.</span><br>
+        <button type="button" class="smbtn ghost" id="loyCopy" style="margin-top:9px;padding:9px 16px;min-height:42px"><span class="icx sm" aria-hidden="true"><svg><use href="#i-copy"/></svg></span> Salin Kode</button></div>
       </div>
     </div>
     <div class="box">
-      <h2 style="font-size:20px;color:var(--lav-deep)">🐾 Daftar Loyalty Card</h2>
+      <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-heart"/></svg></span> Daftar Loyalty Card</h2>
       <p class="sheet-sub">Belum punya kartu? Daftar pakai nama + nomor WA, langsung dapat kode kartu WIBU-XXXXXX + QR. Kartu berlaku 4 bulan.</p>
       <label class="fl" for="loyRegNama">Nama kamu *</label>
       <input class="fi" id="loyRegNama" placeholder="cth: Renny" autocomplete="name">
       <label class="fl" for="loyRegWa">Nomor WhatsApp *</label>
       <input class="fi" id="loyRegWa" placeholder="cth: 0812xxxxxxx" inputmode="tel" autocomplete="tel">
-      <button type="button" class="btn" id="loyRegBtn" style="width:100%;margin-top:16px">🐾 Daftar &amp; Buat Kartu</button>
+      <button type="button" class="btn" id="loyRegBtn" style="width:100%;margin-top:16px"><span class="icx fill onbtn" aria-hidden="true"><svg><use href="#i-paw"/></svg></span> Daftar &amp; Buat Kartu</button>
     </div>
     <div class="box">
-      <h2 style="font-size:20px;color:var(--lav-deep)">🔍 Cek Stamp</h2>
+      <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-search"/></svg></span> Cek Stamp</h2>
       <p class="sheet-sub">Sudah punya kode kartu? Cek stamp kamu di sini, tanpa login.</p>
       <label class="fl" for="loyCheckCode">Kode kartu</label>
       <input class="fi" id="loyCheckCode" placeholder="cth: WIBU-ABC123" autocomplete="off" style="text-transform:uppercase">
-      <button type="button" class="btn" id="loyCheckBtn" style="width:100%;margin-top:16px">🔍 Cek Stamp Saya</button>
+      <button type="button" class="btn" id="loyCheckBtn" style="width:100%;margin-top:16px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-search"/></svg></span> Cek Stamp Saya</button>
     </div>
     <div class="rules">
-      <div>🐾 Belanja minimal <b>Rp20.000</b> = <b>1 stamp</b> (maksimal 1 stamp per transaksi)</div>
-      <div>🎉 <b>4 stamp</b> → diskon <b>10%</b> buat transaksi berikutnya</div>
-      <div>👑 <b>8 stamp (full)</b> → <b>gratis 1 app premium</b> random</div>
-      <div>⏳ Stamp <b>berlaku 4 bulan</b> — jangan sampai hangus ya</div>
-      <div>🧾 Stamp tercatat di struk tiap transaksi selesai — sebut kode loyalty card (WIBU-XXXXXX) kamu pas checkout ya. Kartu lewat 4 bulan = expired, stamp tidak dihitung; daftar lagi pakai WA yang sama buat mulai siklus baru.</div>
+      <div><span class="icx fill" aria-hidden="true"><svg><use href="#i-paw"/></svg></span><span>Belanja minimal <b>Rp20.000</b> = <b>1 stamp</b> (maksimal 1 stamp per transaksi)</span></div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-gift"/></svg></span><span><b>4 stamp</b> → diskon <b>10%</b> buat transaksi berikutnya</span></div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-crown"/></svg></span><span><b>8 stamp (full)</b> → <b>gratis 1 app premium</b> random</span></div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><span>Stamp <b>berlaku 4 bulan</b> — jangan sampai hangus ya</span></div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span><span>Stamp tercatat di struk tiap transaksi selesai — sebut kode loyalty card (WIBU-XXXXXX) kamu pas checkout ya. Kartu lewat 4 bulan = expired, stamp tidak dihitung; daftar lagi pakai WA yang sama buat mulai siklus baru.</span></div>
+    </div>
+  </div></section>
+
+  <section class="panel" id="panelJasa"><div class="wrap">
+    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span><span class="pt-txt">Jasa Web Order</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
+    <p class="psub">Punya toko premium? Dibikinin web order kayak web ini — etalase, keranjang, checkout langsung ke WhatsApp kamu. <b style="color:var(--lav-deep)">Bayar di akhir setelah web jadi, tanpa DP.</b> Nanti mau naik level? Cukup bayar selisihnya aja.</p>
+    <div class="jasa-grid" id="jasaGrid"></div>
+    <div class="box" id="jasaFormBox">
+      <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span> Struk Online Jasa Web</h2>
+      <p class="fhint" style="font-size:13px">Pilih levelnya, isi nama toko + nama buyer, struknya langsung jadi — bisa di-download PNG, disalin, atau dikirim ke WhatsApp.</p>
+      <label class="fl" for="jasaLevel">Pilihan Level *</label>
+      <select class="fi" id="jasaLevel"></select>
+      <div class="frow">
+        <div><label class="fl" for="jasaToko">Nama Toko *</label><input class="fi" id="jasaToko" placeholder="cth: Ruby Store" autocomplete="organization"></div>
+        <div><label class="fl" for="jasaBuyer">Nama Buyer *</label><input class="fi" id="jasaBuyer" placeholder="cth: Kak Ruby" autocomplete="name"></div>
+      </div>
+      <div class="frow">
+        <div><label class="fl" for="jasaHarga">Harga Final (Rp)</label><input class="fi" id="jasaHarga" inputmode="numeric" placeholder="cth: 100000"><p class="fhint">Otomatis ngikutin level, bisa diubah buat harga kesepakatan / selisih upgrade.</p></div>
+        <div><label class="fl" for="jasaStatus">Status Pembayaran</label>
+          <select class="fi" id="jasaStatus"><option value="belum">Belum bayar</option><option value="lunas">Dibayar</option></select></div>
+      </div>
+      <label class="fl" for="jasaCatatan">Catatan (opsional)</label>
+      <input class="fi" id="jasaCatatan" placeholder="cth: warna pastel pink, katalog Netflix + Spotify">
+      <button type="button" class="btn" id="jasaBuatStruk" style="width:100%;margin-top:18px;font-size:17px;padding:16px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span> Buat Struk Jasa</button>
+      <button type="button" class="btn green" id="jasaOrderWa" style="width:100%;margin-top:10px;font-size:17px;padding:16px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Order Jasa via WhatsApp</button>
+    </div>
+    <div class="rules">
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-wallet"/></svg></span> <b>Bayar di akhir, tanpa DP</b> — web jadi dulu, kamu cek dulu, baru bayar.</div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-refresh"/></svg></span> <b>Upgrade bayar selisih</b> — mulai dari level kecil dulu juga boleh, naik level tinggal tambah selisih harganya.</div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-lock"/></svg></span> <b>Web punya kamu sendiri</b> — dibuat pakai Gmail khusus web kamu, selesai kamu ganti password-nya. Admin nggak pegang password/OTP kamu.</div>
+      <div><span class="icx" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Bingung pilih level? Chat aja dulu, ceritain tokonya jualan apa — disaranin yang pas, nggak harus yang mahal kok.</div>
     </div>
   </div></section>
 
   <section class="panel" id="panelRekapan" style="display:none"><div class="wrap">
-    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true">🧾</span><span class="pt-txt">Admin / Rekapan</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
+    <h2 class="ptitle"><span class="pt-ic" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span><span class="pt-txt">Admin / Rekapan</span><span class="pt-spark" aria-hidden="true">✦</span></h2>
     <p class="psub">Panel admin — cuma kamu yang bisa lihat ini. Order selesai: <b style="color:var(--lav-deep)">ceklis ✓</b> dulu, terus tombol <b style="color:var(--lav-deep)">Buat Struk</b> nyala.</p>
     <div class="admbar">
-      <span class="who">👤 <span id="admEmail">admin</span></span>
-      <button type="button" class="smbtn ghost" id="admRefresh">↻ Refresh</button>
+      <span class="who"><span class="icx sm" aria-hidden="true"><svg><use href="#i-user"/></svg></span><span id="admEmail">admin</span></span>
+      <button type="button" class="smbtn ghost" id="admRefresh"><span class="icx sm" aria-hidden="true"><svg><use href="#i-refresh"/></svg></span> Refresh</button>
       <button type="button" class="smbtn ghost" id="admLogout">Keluar</button>
     </div>
     <div class="achips" id="admNav">
-      <button type="button" class="achip on" data-sec="orders">🧾 Rekapan</button>
-      <button type="button" class="achip" data-sec="loyalty">🐾 Loyalty</button>
-      <button type="button" class="achip" data-sec="katalog">🛍️ Katalog</button>
-      <button type="button" class="achip" data-sec="tema">🎨 Ubah Warna</button>
-      <button type="button" class="achip" data-sec="akun">🔐 Akun &amp; SQL</button>
+      <button type="button" class="achip on" data-sec="orders"><span class="icx sm" aria-hidden="true"><svg><use href="#i-receipt"/></svg></span> Rekapan</button>
+      <button type="button" class="achip" data-sec="loyalty"><span class="icx sm" aria-hidden="true"><svg><use href="#i-heart"/></svg></span> Loyalty</button>
+      <button type="button" class="achip" data-sec="katalog"><span class="icx sm" aria-hidden="true"><svg><use href="#i-bag"/></svg></span> Katalog</button>
+      <button type="button" class="achip" data-sec="tema" data-spin="1"><span class="icx sm" aria-hidden="true"><svg><use href="#i-palette"/></svg></span> Ubah Warna</button>
+      <button type="button" class="achip" data-sec="akun"><span class="icx sm" aria-hidden="true"><svg><use href="#i-lock"/></svg></span> Akun &amp; SQL</button>
     </div>
 
     <div id="admSec-orders">
@@ -713,7 +859,7 @@ details.manual summary{color:var(--title)}
       <button type="button" class="achip" data-f="batal">Batal</button>
     </div>
     <details class="manual">
-      <summary>➕ Catat order manual (dari WA / transaksi lain)</summary>
+      <summary><span class="icx" aria-hidden="true"><svg><use href="#i-plus"/></svg></span> Catat order manual (dari WA / transaksi lain)</summary>
       <label class="fl" for="mNama">Nama customer *</label><input class="fi" id="mNama" placeholder="Nama cust">
       <label class="fl" for="mWa">Nomor WA cust</label><input class="fi" id="mWa" placeholder="0812xxxxxxx" inputmode="tel">
       <label class="fl" for="mLoy">Kode Loyalty Card</label><input class="fi" id="mLoy" placeholder="WIBU-ABC123" style="text-transform:uppercase">
@@ -739,15 +885,15 @@ details.manual summary{color:var(--title)}
 
     <div id="admSec-loyalty" style="display:none">
       <p class="psub">Kartu loyalty customer. Stamp berlaku 4 bulan — kartu expired stamp-nya 0 dan tidak dihitung; tambah stamp di kartu expired = mulai siklus baru 4 bulan.</p>
-      <input class="search" id="loySearch" type="search" placeholder="🔍 Cari nama / WA / kode WIBU-..." style="margin-bottom:14px">
+      <div class="searchwrap" style="margin-bottom:14px"><span class="icx" aria-hidden="true"><svg><use href="#i-search"/></svg></span><input class="search" id="loySearch" type="search" placeholder="Cari nama / WA / kode WIBU-..."></div>
       <div id="admLoyaltyList"></div>
     </div>
 
     <div id="admSec-katalog" style="display:none">
       <p class="psub">Katalog publik membaca dari Supabase. Kalau tabelnya masih kosong, web menampilkan katalog bawaan — upload sekali klik di bawah biar bisa diedit dari sini.</p>
-      <button type="button" class="btn" id="uploadBawaan" style="width:100%;margin-bottom:16px">⬆️ Upload Katalog Bawaan</button>
+      <button type="button" class="btn" id="uploadBawaan" style="width:100%;margin-bottom:16px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-upload"/></svg></span> Upload Katalog Bawaan</button>
       <div class="box" id="prodFormBox">
-        <h2 style="font-size:20px;color:var(--lav-deep)" id="prodFormTitle">➕ Tambah Produk</h2>
+        <h2 style="font-size:20px;color:var(--lav-deep)" id="prodFormTitle"><span class="icx" aria-hidden="true"><svg><use href="#i-plus"/></svg></span> Tambah Produk</h2>
         <label class="fl" for="pNama">Nama produk *</label><input class="fi" id="pNama" placeholder="cth: Netflix">
         <div class="frow">
           <div><label class="fl" for="pKat">Kategori</label>
@@ -769,36 +915,36 @@ details.manual summary{color:var(--title)}
     </div>
 
     <div id="admSec-tema" style="display:none">
-      <p class="psub">Bosen warna yang sekarang? Pilih kombinasi siap pakai atau atur sendiri — preview-nya langsung berubah di seluruh web. Kalau sudah sreg, tap <b>Simpan Warna</b> biar semua pengunjung lihat warna yang sama 🐾</p>
-      <div class="theme-status" id="themeStatus" role="status">🎨 Warna tersimpan: <b>navy-maroon</b></div>
+      <p class="psub">Bosen warna yang sekarang? Pilih kombinasi siap pakai atau atur sendiri — preview-nya langsung berubah di seluruh web. Kalau sudah sreg, tap <b>Simpan Warna</b> biar semua pengunjung lihat warna yang sama.</p>
+      <div class="theme-status" id="themeStatus" role="status"><span class="icx" aria-hidden="true"><svg><use href="#i-palette"/></svg></span><span>Warna tersimpan: <b>navy-maroon</b></span></div>
 
       <div class="box">
-        <h2 style="font-size:20px;color:var(--lav-deep)">🎨 Kombinasi Siap Pakai</h2>
+        <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-palette"/></svg></span> Kombinasi Siap Pakai</h2>
         <p class="sheet-sub">Tap satu kombinasi, langsung jadi preview. Belum tersimpan sampai kamu tap Simpan Warna di bawah.</p>
         <div class="preset-grid" id="presetGrid"></div>
       </div>
 
       <div class="box">
-        <h2 style="font-size:20px;color:var(--lav-deep)">🖌️ Atur Sendiri</h2>
+        <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-brush"/></svg></span> Atur Sendiri</h2>
         <p class="sheet-sub">Geser / pilih warnanya, preview langsung jalan. Kode hex juga bisa diketik, cth: #8A2438.</p>
         <div class="pick-grid">
           <div class="pick">
-            <label for="pickBg">🌤️ Background</label>
+            <label for="pickBg"><span class="icx sm" aria-hidden="true"><svg><use href="#i-sun"/></svg></span> Background</label>
             <small>Warna dasar halaman web</small>
             <div class="pick-row"><input type="color" id="pickBg" value="#fdf6ec" aria-label="Pilih warna background"><input class="hex" id="hexBg" value="#FDF6EC" maxlength="7" aria-label="Kode hex background" autocomplete="off"></div>
           </div>
           <div class="pick">
-            <label for="pickAccent">🔘 Aksen tombol</label>
+            <label for="pickAccent"><span class="icx sm" aria-hidden="true"><svg><use href="#i-dotbtn"/></svg></span> Aksen tombol</label>
             <small>Tombol, harga &amp; tab aktif</small>
             <div class="pick-row"><input type="color" id="pickAccent" value="#8a2438" aria-label="Pilih warna aksen tombol"><input class="hex" id="hexAccent" value="#8A2438" maxlength="7" aria-label="Kode hex aksen tombol" autocomplete="off"></div>
           </div>
           <div class="pick">
-            <label for="pickCard">🃏 Kartu</label>
+            <label for="pickCard"><span class="icx sm" aria-hidden="true"><svg><use href="#i-layers"/></svg></span> Kartu</label>
             <small>Kartu produk &amp; kotak isi</small>
             <div class="pick-row"><input type="color" id="pickCard" value="#ffffff" aria-label="Pilih warna kartu"><input class="hex" id="hexCard" value="#FFFFFF" maxlength="7" aria-label="Kode hex kartu" autocomplete="off"></div>
           </div>
           <div class="pick">
-            <label for="pickText">✏️ Tulisan</label>
+            <label for="pickText"><span class="icx sm" aria-hidden="true"><svg><use href="#i-pen"/></svg></span> Tulisan</label>
             <small>Tulisan utama &amp; judul</small>
             <div class="pick-row"><input type="color" id="pickText" value="#1c2747" aria-label="Pilih warna tulisan"><input class="hex" id="hexText" value="#1C2747" maxlength="7" aria-label="Kode hex tulisan" autocomplete="off"></div>
           </div>
@@ -807,31 +953,31 @@ details.manual summary{color:var(--title)}
 
         <div class="theme-preview" aria-label="Preview warna">
           <div class="pv-card">
-            <div class="pv-title">🐾 wibuyyyy store</div>
+            <div class="pv-title"><span class="icx fill" aria-hidden="true"><svg><use href="#i-paw"/></svg></span> wibuyyyy store</div>
             <p class="pv-sub">Contoh kartu produk — tulisan, harga &amp; tombolnya ikut warna pilihanmu.</p>
             <span class="pv-price">Rp45.000</span>
-            <button type="button" class="btn pv-btn" id="pvBtn">🛒 Contoh Tombol</button>
+            <button type="button" class="btn pv-btn" id="pvBtn"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-cart"/></svg></span> Contoh Tombol</button>
           </div>
         </div>
 
         <div class="theme-actions">
-          <button type="button" class="btn" id="themeSave">💾 Simpan Warna</button>
-          <button type="button" class="smbtn ghost" id="themeCancel">↩️ Batalkan Preview</button>
-          <button type="button" class="smbtn ghost" id="themeReset">🎨 Reset ke Navy-Maroon</button>
+          <button type="button" class="btn" id="themeSave" data-spin="1"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-save"/></svg></span> Simpan Warna</button>
+          <button type="button" class="smbtn ghost" id="themeCancel"><span class="icx sm" aria-hidden="true"><svg><use href="#i-undo"/></svg></span> Batalkan Preview</button>
+          <button type="button" class="smbtn ghost" id="themeReset" data-spin="1"><span class="icx sm" aria-hidden="true"><svg><use href="#i-palette"/></svg></span> Reset ke Navy-Maroon</button>
         </div>
         <p class="fhint">Simpan = warna dipakai semua pengunjung web live. Reset = balik ke navy-maroon bawaan dan langsung tersimpan. Batalkan Preview = balik ke warna tersimpan terakhir tanpa mengubah apa pun.</p>
       </div>
 
       <div class="box">
-        <h2 style="font-size:20px;color:var(--lav-deep)">🗄️ Sekali Saja: SQL Tema</h2>
+        <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-database"/></svg></span> Sekali Saja: SQL Tema</h2>
         <p class="sheet-sub">Biar warna bisa tersimpan untuk semua pengunjung, Run file SQL tema ini <b>sekali</b> di Supabase → SQL Editor. Isinya cuma tabel <b>site_settings</b>: publik hanya bisa <b>membaca</b> tema, yang bisa mengubah cuma admin login. Aman di-Run ulang, katalog/rekapan/loyalty tidak disentuh.</p>
-        <a class="btn" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="display:block;text-align:center;text-decoration:none;margin-top:12px">⬇️ Download SQL Tema</a>
+        <a class="btn" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="display:block;text-align:center;text-decoration:none;margin-top:12px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-download"/></svg></span> Download SQL Tema</a>
       </div>
     </div>
 
     <div id="admSec-akun" style="display:none">
       <div class="box">
-        <h2 style="font-size:20px;color:var(--lav-deep)">🔐 Ganti Password Admin</h2>
+        <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-lock"/></svg></span> Ganti Password Admin</h2>
         <label class="fl" for="pwBaru">Password baru (min. 8 karakter)</label>
         <input class="fi" id="pwBaru" type="password" autocomplete="new-password" placeholder="Password baru">
         <label class="fl" for="pwUlang">Ulangi password baru</label>
@@ -840,10 +986,10 @@ details.manual summary{color:var(--title)}
         <button type="button" class="smbtn ghost" id="admLogout2" style="width:100%;margin-top:11px">Keluar (Logout)</button>
       </div>
       <div class="box">
-        <h2 style="font-size:20px;color:var(--lav-deep)">🗄️ Setup Supabase (SQL)</h2>
-        <p class="sheet-sub">File SQL ini yang bikin tabel orders, loyalty, products, admins, site_settings (tema warna) + kunci RLS-nya. Di-Run sekali di Supabase → SQL Editor, aman di-Run ulang. Kalau setup lama sudah pernah di-Run, cukup Run SQL Tema kecil di menu 🎨 Ubah Warna.</p>
-        <a class="btn" href="assets/supabase-setup.sql" download="supabase-setup.sql" style="display:block;text-align:center;text-decoration:none;margin-top:12px">⬇️ Download SQL Setup</a>
-        <a class="btn" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="display:block;text-align:center;text-decoration:none;margin-top:10px">🎨 Download SQL Tema Saja</a>
+        <h2 style="font-size:20px;color:var(--lav-deep)"><span class="icx" aria-hidden="true"><svg><use href="#i-database"/></svg></span> Setup Supabase (SQL)</h2>
+        <p class="sheet-sub">File SQL ini yang bikin tabel orders, loyalty, products, admins, site_settings (tema warna) + kunci RLS-nya. Di-Run sekali di Supabase → SQL Editor, aman di-Run ulang. Kalau setup lama sudah pernah di-Run, cukup Run SQL Tema kecil di menu Ubah Warna.</p>
+        <a class="btn" href="assets/supabase-setup.sql" download="supabase-setup.sql" style="display:block;text-align:center;text-decoration:none;margin-top:12px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-download"/></svg></span> Download SQL Setup</a>
+        <a class="btn" href="assets/supabase-tema.sql" download="supabase-tema.sql" style="display:block;text-align:center;text-decoration:none;margin-top:10px"><span class="icx onbtn" aria-hidden="true"><svg><use href="#i-palette"/></svg></span> Download SQL Tema Saja</a>
         <ol class="setup-steps">
           <li>Download SQL di atas, buka <b>Supabase → SQL Editor</b>, paste semua, klik <b>Run</b>.</li>
           <li><b>Authentication → Users → Add user</b>: email admin + password bikinanmu sendiri, centang <b>Auto Confirm User</b>.</li>
@@ -856,10 +1002,10 @@ details.manual summary{color:var(--title)}
 </main>
 
 <div id="music">
-  <button id="playBtn" aria-label="Putar / jeda musik">▶</button>
+  <button id="playBtn" aria-label="Putar / jeda musik"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
   <span class="eq" id="eq"><i></i><i></i><i></i><i></i></span>
   <span id="trackname">Saxophone Jazz</span>
-  <button class="next" id="nextBtn" aria-label="Lagu berikutnya">⏭</button>
+  <button class="next" id="nextBtn" aria-label="Lagu berikutnya"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
 </div>
 <nav id="tabs"></nav>
 <div id="toast"></div>
@@ -867,13 +1013,24 @@ details.manual summary{color:var(--title)}
 <div id="modal"><div class="mwrap">
   <div class="struk" id="strukBox"></div>
   <div class="mbtns">
-    <button class="smbtn" id="dlStruk">⬇️ Download Struk</button>
-    <button class="smbtn ghost" id="copyStruk">📋 Salin Teks</button>
-    <button class="smbtn ghost" id="waStruk">💬 Kirim ke Cust</button>
+    <button class="smbtn" id="dlStruk"><span class="icx onbtn sm" aria-hidden="true"><svg><use href="#i-download"/></svg></span> Download Struk</button>
+    <button class="smbtn ghost" id="copyStruk"><span class="icx sm" aria-hidden="true"><svg><use href="#i-copy"/></svg></span> Salin Teks</button>
+    <button class="smbtn ghost" id="waStruk"><span class="icx sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Kirim ke Cust</button>
     <button class="smbtn ghost" id="closeModal">Tutup</button>
   </div>
 </div></div>
 
+
+
+<div id="jasaModal"><div class="mwrap">
+  <div class="struk" id="jasaStrukBox"></div>
+  <div class="mbtns">
+    <button class="smbtn" id="dlJasa"><span class="icx onbtn sm" aria-hidden="true"><svg><use href="#i-download"/></svg></span> Download PNG</button>
+    <button class="smbtn ghost" id="copyJasa"><span class="icx sm" aria-hidden="true"><svg><use href="#i-copy"/></svg></span> Salin Teks</button>
+    <button class="smbtn ghost" id="waJasa"><span class="icx sm" aria-hidden="true"><svg><use href="#i-chat"/></svg></span> Kirim ke WA</button>
+    <button class="smbtn ghost" id="closeJasa">Tutup</button>
+  </div>
+</div></div>
 
 <div id="adminSheet" aria-hidden="true">
   <div class="vs-back" onclick="closeAdmin()"></div>
@@ -881,10 +1038,10 @@ details.manual summary{color:var(--title)}
     <div class="vs-handle" aria-hidden="true"></div>
     <div style="display:flex;align-items:flex-start;gap:12px">
       <div style="flex:1;min-width:0">
-        <h3 id="admTitle">🔐 Login Admin</h3>
+        <h3 id="admTitle"><span class="icx" aria-hidden="true"><svg><use href="#i-lock"/></svg></span> Login Admin</h3>
         <p class="sheet-sub">Rekapan, loyalty &amp; katalog cuma bisa dibuka admin wibuyyyy store.</p>
       </div>
-      <button type="button" class="vs-close" onclick="closeAdmin()" aria-label="Tutup login admin">✕</button>
+      <button type="button" class="vs-close" onclick="closeAdmin()" aria-label="Tutup login admin"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <label class="fl" for="admLoginEmail">Email admin</label>
     <input class="fi" id="admLoginEmail" type="email" autocomplete="username" inputmode="email" placeholder="Email admin">
@@ -892,8 +1049,8 @@ details.manual summary{color:var(--title)}
     <input class="fi" id="admLoginPass" type="password" autocomplete="current-password" placeholder="Password admin">
     <div class="form-err" id="admLoginErr" role="alert"></div>
     <button type="button" class="btn" id="admLoginBtn" style="width:100%;margin-top:18px;font-size:17px;padding:16px">Masuk Panel Admin</button>
-    <a class="sql-link" href="assets/supabase-setup.sql" download="supabase-setup.sql">⬇️ Download SQL Setup Supabase</a>
-    <p class="sheet-sub" style="text-align:center">Baru pertama kali? Run SQL setup dulu di Supabase → SQL Editor, bikin user admin di Authentication, baru login di sini ya 🐾</p>
+    <a class="sql-link" href="assets/supabase-setup.sql" download="supabase-setup.sql"><span class="icx sm" aria-hidden="true"><svg><use href="#i-download"/></svg></span> Download SQL Setup Supabase</a>
+    <p class="sheet-sub" style="text-align:center">Baru pertama kali? Run SQL setup dulu di Supabase → SQL Editor, bikin user admin di Authentication, baru login di sini ya.</p>
   </div>
 </div>
 
@@ -904,10 +1061,10 @@ details.manual summary{color:var(--title)}
     <div class="vs-head">
       <div class="vs-ic" id="vsIc" aria-hidden="true"></div>
       <div class="vs-htxt"><h3 id="vsTitle"></h3><p id="vsSub"></p></div>
-      <button type="button" class="vs-close" onclick="closeVar()" aria-label="Tutup pilihan varian">✕</button>
+      <button type="button" class="vs-close" onclick="closeVar()" aria-label="Tutup pilihan varian"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="vs-list" id="vsList" role="radiogroup" aria-label="Pilihan varian"></div>
-    <p class="vs-note">Harga final, full garansi 🐾</p>
+    <p class="vs-note">Harga final, full garansi.</p>
   </div>
 </div>
 
@@ -919,7 +1076,7 @@ details.manual summary{color:var(--title)}
 var WA_TOKO="6285716410123";
 var SB_URL="https://sdoxzrjhyguqcypbqxkq.supabase.co";
 var SB_KEY="sb_publishable_WtfOE8rU3jyuuW9a68tfGQ_tojckcOE";
-var sb=null,isAdmin=false,adminEmailAktif="",tabCount=4;
+var sb=null,isAdmin=false,adminEmailAktif="",tabCount=5;
 var ordersFilter="semua",admLoyalty=[],admProducts=[],editProdId=null,loyState=null,qrRenderedCode="";
 var STATUS_LABEL={belum_bayar:"BELUM BAYAR",dibayar:"DIBAYAR",proses:"PROSES",selesai:"SELESAI ✓",batal:"BATAL"};
 function withTimeout(promise,ms){
@@ -937,30 +1094,30 @@ function sbInit(){
 var fmt=function(n){return "Rp"+Number(n).toLocaleString("id-ID")};
 var $=function(s){return document.querySelector(s)};
 var KATALOG_BAWAAN=[
- {kat:"Streaming",ic:"🎬",nama:"Netflix",desc:"1P1U = 1 profil khusus kamu, PIN sendiri. 1P2U = 1 profil dipakai 2 orang. Sharing = akun bareng, lebih murah.",v:[["Sharing 1 Hari",6000],["Sharing 3 Hari",12000],["Sharing 5 Hari",15000],["Sharing 7 Hari",18000],["1P2U 1 Bulan",30000],["1P1U 1 Bulan",45000],["Semiprivate 1 Bulan",55000]]},
- {kat:"Streaming",ic:"🏰",nama:"Disney+ Hotstar",desc:"Sharing 1 bulan, nonton film & series Disney, Marvel, Pixar.",v:[["Sharing 1 Bulan",35000]]},
- {kat:"Streaming",ic:"🎥",nama:"HBO Max",desc:"Sharing lebih hemat, Private akun khusus kamu sendiri.",v:[["Sharing 1 Bulan",25000],["Private Standar 1 Bulan",75000]]},
- {kat:"Streaming",ic:"📺",nama:"Prime Video",desc:"Sharing hemat, Private bebas atur profil sendiri.",v:[["Sharing 1 Bulan",15000],["Private 1 Bulan",30000]]},
- {kat:"Streaming",ic:"🌸",nama:"WeTV",desc:"Drama Asia & anime, sharing 1 bulan.",v:[["Sharing 1 Bulan",15000]]},
- {kat:"Streaming",ic:"🍜",nama:"iQIYI",desc:"Standar buat nonton santai, Premium kualitas & fitur lebih lengkap.",v:[["Standar 1 Bulan",15000],["Premium 1 Bulan",25000]]},
- {kat:"Streaming",ic:"💙",nama:"Bstation",desc:"Anime legal tanpa iklan, makin lama makin hemat.",v:[["1 Bulan",15000],["3 Bulan",25000],["12 Bulan",45000]]},
- {kat:"Streaming",ic:"🎞️",nama:"Viu",desc:"Drakor & drama Asia. Private 12 bulan paling hemat.",v:[["1 Bulan",10000],["Private 12 Bulan",40000]]},
- {kat:"Musik",ic:"🎧",nama:"Spotify",desc:"Indplan = paket individual, akun kamu sendiri, bebas iklan.",v:[["Indplan 1 Bulan",35000]]},
- {kat:"Musik",ic:"▶️",nama:"YouTube Premium",desc:"Tanpa iklan + bisa putar di background.",v:[["1 Bulan",12000]]},
- {kat:"Musik",ic:"🍎",nama:"Apple Music",desc:"Musik lossless, akun premium 1 bulan.",v:[["1 Bulan",23000]]},
- {kat:"Editing",ic:"🎨",nama:"Canva Pro",desc:"Member = gabung tim premium. Designer = akses lebih bebas buat desain.",v:[["Member 7 Hari",7000],["Member 1 Bulan",12000],["Designer 1 Bulan",13000]]},
- {kat:"Editing",ic:"✂️",nama:"CapCut Pro",desc:"Private = akun khusus kamu, semua efek & template kebuka.",v:[["Private 7 Hari",20000],["Private 1 Bulan",40000]]},
- {kat:"Editing",ic:"💄",nama:"Meitu VIP+",desc:"Filter & retouch premium buat foto makin cakep.",v:[["7 Hari",25000],["14 Hari",35000]]},
- {kat:"Editing",ic:"🪄",nama:"Wink",desc:"Perbaiki kualitas foto/video jadi HD, sharing hemat.",v:[["Sharing 7 Hari",20000],["Sharing 14 Hari",30000]]},
- {kat:"Editing",ic:"🤳",nama:"Remini",desc:"Foto buram jadi jernih pakai AI.",v:[["1 Bulan",20000]]},
- {kat:"Editing",ic:"🎞️",nama:"Alight Motion",desc:"Edit video & animasi premium setahun penuh.",v:[["12 Bulan",30000]]},
- {kat:"AI & Lainnya",ic:"🤖",nama:"ChatGPT Plus",desc:"Sharing Plus 1 bulan, akses model AI premium.",v:[["Sharing 1 Bulan",45000]]},
- {kat:"AI & Lainnya",ic:"✨",nama:"Gemini Pro",desc:"AI Google Pro 3 bulan, cocok buat kerja & belajar.",v:[["3 Bulan",55000]]},
- {kat:"AI & Lainnya",ic:"💻",nama:"Zoom Pro",desc:"Meeting tanpa batas 40 menit, 1 bulan.",v:[["Pro 1 Bulan",75000]]},
- {kat:"AI & Lainnya",ic:"🦉",nama:"Duolingo Super",desc:"Belajar bahasa tanpa iklan & nyawa tak terbatas.",v:[["1 Bulan",20000]]},
- {kat:"AI & Lainnya",ic:"🛡️",nama:"ExpressVPN",desc:"VPN premium cepat & aman.",v:[["1 Bulan",25000]]},
- {kat:"AI & Lainnya",ic:"🔐",nama:"HMA VPN",desc:"VPN hemat buat kebutuhan harian.",v:[["1 Bulan",20000]]},
- {kat:"AI & Lainnya",ic:"📱",nama:"GetContact Premium",desc:"Lihat siapa yang save nomor kamu. Garansi 25–30 hari.",v:[["Premium",15000]]}
+ {kat:"Streaming",nama:"Netflix",desc:"1P1U = 1 profil khusus kamu, PIN sendiri. 1P2U = 1 profil dipakai 2 orang. Sharing = akun bareng, lebih murah.",v:[["Sharing 1 Hari",6000],["Sharing 3 Hari",12000],["Sharing 5 Hari",15000],["Sharing 7 Hari",18000],["1P2U 1 Bulan",30000],["1P1U 1 Bulan",45000],["Semiprivate 1 Bulan",55000]]},
+ {kat:"Streaming",nama:"Disney+ Hotstar",desc:"Sharing 1 bulan, nonton film & series Disney, Marvel, Pixar.",v:[["Sharing 1 Bulan",35000]]},
+ {kat:"Streaming",nama:"HBO Max",desc:"Sharing lebih hemat, Private akun khusus kamu sendiri.",v:[["Sharing 1 Bulan",25000],["Private Standar 1 Bulan",75000]]},
+ {kat:"Streaming",nama:"Prime Video",desc:"Sharing hemat, Private bebas atur profil sendiri.",v:[["Sharing 1 Bulan",15000],["Private 1 Bulan",30000]]},
+ {kat:"Streaming",nama:"WeTV",desc:"Drama Asia & anime, sharing 1 bulan.",v:[["Sharing 1 Bulan",15000]]},
+ {kat:"Streaming",nama:"iQIYI",desc:"Standar buat nonton santai, Premium kualitas & fitur lebih lengkap.",v:[["Standar 1 Bulan",15000],["Premium 1 Bulan",25000]]},
+ {kat:"Streaming",nama:"Bstation",desc:"Anime legal tanpa iklan, makin lama makin hemat.",v:[["1 Bulan",15000],["3 Bulan",25000],["12 Bulan",45000]]},
+ {kat:"Streaming",nama:"Viu",desc:"Drakor & drama Asia. Private 12 bulan paling hemat.",v:[["1 Bulan",10000],["Private 12 Bulan",40000]]},
+ {kat:"Musik",nama:"Spotify",desc:"Indplan = paket individual, akun kamu sendiri, bebas iklan.",v:[["Indplan 1 Bulan",35000]]},
+ {kat:"Musik",nama:"YouTube Premium",desc:"Tanpa iklan + bisa putar di background.",v:[["1 Bulan",12000]]},
+ {kat:"Musik",nama:"Apple Music",desc:"Musik lossless, akun premium 1 bulan.",v:[["1 Bulan",23000]]},
+ {kat:"Editing",nama:"Canva Pro",desc:"Member = gabung tim premium. Designer = akses lebih bebas buat desain.",v:[["Member 7 Hari",7000],["Member 1 Bulan",12000],["Designer 1 Bulan",13000]]},
+ {kat:"Editing",nama:"CapCut Pro",desc:"Private = akun khusus kamu, semua efek & template kebuka.",v:[["Private 7 Hari",20000],["Private 1 Bulan",40000]]},
+ {kat:"Editing",nama:"Meitu VIP+",desc:"Filter & retouch premium buat foto makin cakep.",v:[["7 Hari",25000],["14 Hari",35000]]},
+ {kat:"Editing",nama:"Wink",desc:"Perbaiki kualitas foto/video jadi HD, sharing hemat.",v:[["Sharing 7 Hari",20000],["Sharing 14 Hari",30000]]},
+ {kat:"Editing",nama:"Remini",desc:"Foto buram jadi jernih pakai AI.",v:[["1 Bulan",20000]]},
+ {kat:"Editing",nama:"Alight Motion",desc:"Edit video & animasi premium setahun penuh.",v:[["12 Bulan",30000]]},
+ {kat:"AI & Lainnya",nama:"ChatGPT Plus",desc:"Sharing Plus 1 bulan, akses model AI premium.",v:[["Sharing 1 Bulan",45000]]},
+ {kat:"AI & Lainnya",nama:"Gemini Pro",desc:"AI Google Pro 3 bulan, cocok buat kerja & belajar.",v:[["3 Bulan",55000]]},
+ {kat:"AI & Lainnya",nama:"Zoom Pro",desc:"Meeting tanpa batas 40 menit, 1 bulan.",v:[["Pro 1 Bulan",75000]]},
+ {kat:"AI & Lainnya",nama:"Duolingo Super",desc:"Belajar bahasa tanpa iklan & nyawa tak terbatas.",v:[["1 Bulan",20000]]},
+ {kat:"AI & Lainnya",nama:"ExpressVPN",desc:"VPN premium cepat & aman.",v:[["1 Bulan",25000]]},
+ {kat:"AI & Lainnya",nama:"HMA VPN",desc:"VPN hemat buat kebutuhan harian.",v:[["1 Bulan",20000]]},
+ {kat:"AI & Lainnya",nama:"GetContact Premium",desc:"Lihat siapa yang save nomor kamu. Garansi 25–30 hari.",v:[["Premium",15000]]}
 ];
 var KATALOG=KATALOG_BAWAAN.slice();
 /* Ikon produk: huruf awal + warna khas aplikasinya */
@@ -989,6 +1146,10 @@ document.addEventListener("click",function(e){
   b.appendChild(rip);setTimeout(function(){rip.remove()},720);
 });
 var toastT;
+function icx(n,c){var f=(n==="paw"||n==="bolt"||n==="star"||n==="play"||n==="pause"||n==="next")?"fill ":"";return '<span class="icx '+f+(c||"")+'" aria-hidden="true"><svg><use href="#i-'+n+'"/></svg></span>'}
+function bigIc(n){var f=(n==="paw"||n==="cat")?" fill":"";return '<span class="big'+f+'" aria-hidden="true"><svg><use href="#i-'+n+'"/></svg></span>'}
+/* ikon warna berputar sekali pas diklik (menu Ubah Warna, Simpan, Reset) */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-spin]");if(!b)return;var i=b.querySelector(".icx");if(!i)return;i.classList.remove("spin");void i.offsetWidth;i.classList.add("spin")});
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2600)}
 
 var cv=$("#doodle"),ctx=cv.getContext("2d"),cvE=$("#doodleEnter"),ctxE=cvE?cvE.getContext("2d"):null,icons=[],waves=[];
@@ -1074,14 +1235,15 @@ var ICONS={
  list:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>',
  cart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.4a1.8 1.8 0 0 0 1.8-1.4L21 8H6"/><circle cx="10" cy="20.4" r="1.3"/><circle cx="17.5" cy="20.4" r="1.3"/></svg>',
  heart:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S4 15.2 4 9.6A4.4 4.4 0 0 1 12 6.7a4.4 4.4 0 0 1 8 2.9c0 5.6-8 10.7-8 10.7Z"/></svg>',
+ jasa:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.4 3.9 5.3 3.9 8.6s-1.3 6.2-3.9 8.6c-2.6-2.4-3.9-5.3-3.9-8.6S9.4 5.8 12 3.4Z"/></svg>',
  receipt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.4L14 21l-2-1.4L10 21l-2-1.4L6 21Z"/><path d="M9 8h6M9 12h6"/></svg>'
 };
-var TABS=[[ICONS.home,"Beranda","26,42,82"],[ICONS.list,"Katalog","138,36,56"],[ICONS.cart,"Keranjang","169,55,84"],[ICONS.heart,"Loyalty","74,103,176"],[ICONS.receipt,"Rekapan","95,24,48"]];
+var TABS=[[ICONS.home,"Beranda","26,42,82"],[ICONS.list,"Katalog","138,36,56"],[ICONS.cart,"Keranjang","169,55,84"],[ICONS.heart,"Loyalty","74,103,176"],[ICONS.jasa,"Jasa","169,55,84"],[ICONS.receipt,"Rekapan","95,24,48"]];
 var pager=$("#pager"),tabAktif=0;
 function buildTabs(){
   var rek=$("#panelRekapan");
   if(rek)rek.style.display=isAdmin?"":"none";
-  tabCount=isAdmin?5:4;
+  tabCount=isAdmin?6:5;
   $("#tabs").innerHTML='<span id="tabPill" aria-hidden="true"></span>'+TABS.slice(0,tabCount).map(function(t,i){
     return '<button class="tab'+(i===tabAktif?" on":"")+'" data-i="'+i+'" aria-label="'+t[1]+'"><span class="ti">'+t[0]+'</span><span class="tl">'+t[1]+'</span>'+(i===2?'<span class="bdg" id="cartBdg">0</span>':"")+'</button>';
   }).join("");
@@ -1274,10 +1436,10 @@ function mainkan(){
     if(audio.readyState<3){
       var cobaLagi=function(){
         audio.removeEventListener("canplay",cobaLagi);
-        if(mauMain)audio.play().catch(function(){toast("🎵 Tap tombol ▶ buat putar lagunya ya")});
+        if(mauMain)audio.play().catch(function(){toast("Tap tombol play buat putar lagunya ya")});
       };
       audio.addEventListener("canplay",cobaLagi);
-    }else toast("🎵 Tap tombol ▶ buat putar lagunya ya");
+    }else toast("Tap tombol play buat putar lagunya ya");
   });
 }
 function loadTrack(i,play){
@@ -1292,17 +1454,21 @@ function loadTrack(i,play){
   if(play)mainkan();
 }
 audio.addEventListener("ended",function(){loadTrack(trackIdx+1,true)});
-audio.addEventListener("playing",function(){gagalLagu=0;$("#eq").classList.add("play");siapinBerikutnya()});
+function setPlayIcon(playing){
+  $("#playBtn").innerHTML='<svg aria-hidden="true"><use href="#i-'+(playing?"pause":"play")+'"/></svg>';
+  $("#music").classList.toggle("playing",!!playing);
+}
+audio.addEventListener("playing",function(){gagalLagu=0;$("#eq").classList.add("play");setPlayIcon(true);siapinBerikutnya()});
 audio.addEventListener("progress",siapinBerikutnya);
 audio.addEventListener("waiting",function(){$("#eq").classList.remove("play")}); /* lagi buffering: eq berhenti, lanjut sendiri pas data masuk */
 audio.addEventListener("error",function(){
   if(!mauMain)return;
   gagalLagu++;
   if(gagalLagu<TRACKS.length)loadTrack(trackIdx+1,true);
-  else{mauMain=false;$("#playBtn").textContent="▶";$("#eq").classList.remove("play");toast("🎵 Lagunya gagal dimuat, tap ▶ buat coba lagi ya")}
+  else{mauMain=false;setPlayIcon(false);$("#eq").classList.remove("play");toast("Lagunya gagal dimuat, tap tombol play buat coba lagi ya")}
 },true);
-audio.addEventListener("play",function(){$("#playBtn").textContent="⏸";$("#eq").classList.add("play")});
-audio.addEventListener("pause",function(){$("#playBtn").textContent="▶";$("#eq").classList.remove("play")});
+audio.addEventListener("play",function(){setPlayIcon(true);$("#eq").classList.add("play")});
+audio.addEventListener("pause",function(){setPlayIcon(false);$("#eq").classList.remove("play")});
 $("#playBtn").addEventListener("click",function(){
   if(audio.paused){
     gagalLagu=0;
@@ -1310,7 +1476,7 @@ $("#playBtn").addEventListener("click",function(){
     else mainkan();
   }else{mauMain=false;audio.pause()}
 });
-$("#nextBtn").addEventListener("click",function(){gagalLagu=0;loadTrack(trackIdx+1,true);toast("🎵 "+TRACKS[trackIdx][0])});
+$("#nextBtn").addEventListener("click",function(){gagalLagu=0;loadTrack(trackIdx+1,true);toast(TRACKS[trackIdx][0])});
 document.addEventListener("visibilitychange",function(){
   if(document.hidden&&!audio.paused){audio.dataset.was="1";audio.pause()}
   else if(!document.hidden&&audio.dataset.was){audio.dataset.was="";if(mauMain)mainkan()}
@@ -1320,14 +1486,15 @@ $("#enterBtn").addEventListener("click",function(e){
   $("#enter").classList.add("gone");
   gagalLagu=0;
   loadTrack(0,true);
-  toast("🎵 "+TRACKS[trackIdx][0]);
+  toast(TRACKS[trackIdx][0]);
   wave(e.clientX,e.clientY,currentEnterRgb);
   setTimeout(function(){hopPaw(document.querySelectorAll(".tab")[0],TABS[0][2])},460);
   setTimeout(function(){var en=$("#enter");if(en)en.remove()},1020);
 });
 
+var KAT_ICON={"Semua":"grid","Streaming":"playcircle","Musik":"music","Editing":"scissors","AI & Lainnya":"sparkles"};
 $("#chips").innerHTML=KATS.map(function(k){
-  return '<button class="chip'+(k==="Semua"?" on":"")+'" data-k="'+k+'">'+k+'</button>';
+  return '<button class="chip'+(k==="Semua"?" on":"")+'" data-k="'+k+'">'+icx(KAT_ICON[k]||"grid","sm")+k+'</button>';
 }).join("");
 document.querySelectorAll(".chip").forEach(function(c){
   c.addEventListener("click",function(){
@@ -1355,8 +1522,8 @@ function renderGrid(){
       '<span class="vtxt"><span class="vlab">Varian</span><span class="vname" id="vn'+idx+'">'+esc(p.v[sel][0])+'</span></span>'+
       '<span class="vchev" aria-hidden="true"><svg width="14" height="9" viewBox="0 0 14 9"><path d="M1.5 1.5 7 7l5.5-5.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>'+
       '<div class="price" id="pr'+idx+'">'+fmt(p.v[sel][1])+'</div>'+
-      '<button class="addbtn" id="add'+idx+'" onclick="addCart('+idx+',this)">+ Keranjang 🧺</button></div>';
-  }).join(""):'<div class="empty" style="grid-column:1/-1"><span class="big">🐱</span>Produknya nggak ketemu, coba kata lain ya</div>';
+      '<button class="addbtn" id="add'+idx+'" onclick="addCart('+idx+',this)">'+icx("cart","onbtn sm")+' Keranjang</button></div>';
+  }).join(""):'<div class="empty" style="grid-column:1/-1">'+bigIc("cat")+'Produknya nggak ketemu, coba kata lain ya</div>';
 }
 /* Bottom sheet varian custom: semua pilihan tampil nama lengkap + harga,
    yang terpilih ditandai gradien navy-maroon + centang. */
@@ -1413,10 +1580,17 @@ function addCart(idx,btn){
   var key=p.nama+"|"+v[0];
   var found=cart.filter(function(c){return c.key===key})[0];
   if(found)found.qty++;else cart.push({key:key,nama:p.nama,varian:v[0],harga:v[1],qty:1});
-  btn.textContent="✓ Masuk keranjang";btn.classList.add("added");
-  setTimeout(function(){btn.textContent="+ Keranjang 🧺";btn.classList.remove("added")},1300);
+  btn.innerHTML=icx("check","onbtn sm")+" Masuk keranjang";btn.classList.add("added");
+  setTimeout(function(){btn.innerHTML=icx("cart","onbtn sm")+" Keranjang";btn.classList.remove("added")},1300);
+  /* keranjang di tab bawah goyang + badge-nya membal */
+  var tabCart=document.querySelectorAll(".tab")[2];
+  if(tabCart){var tiC=tabCart.querySelector(".ti");
+    if(tiC){tiC.classList.remove("wiggle");void tiC.offsetWidth;tiC.classList.add("wiggle");
+      setTimeout(function(){tiC.classList.remove("wiggle")},700)}}
+  setTimeout(function(){var b2=$("#cartBdg");
+    if(b2){b2.classList.remove("popb");void b2.offsetWidth;b2.classList.add("popb")}},30);
   var r=btn.getBoundingClientRect();wave(r.left+r.width/2,r.top,"62,224,127");
-  renderCart();toast("🧺 "+p.nama+" "+v[0]+" masuk keranjang");
+  renderCart();toast(p.nama+" "+v[0]+" masuk keranjang");
 }
 function cartTotal(){return cart.reduce(function(s,c){return s+c.harga*c.qty},0)}
 /* Aturan stamp: belanja minimal Rp20.000 per transaksi selesai = 1 stamp,
@@ -1426,7 +1600,7 @@ function cartCount(){return cart.reduce(function(s,c){return s+c.qty},0)}
 function renderCart(){
   var bdg=$("#cartBdg");bdg.textContent=cartCount();bdg.style.display=cartCount()?"flex":"none";
   if(!cart.length){
-    $("#cartBox").innerHTML='<div class="empty"><span class="big">🧺</span>Keranjang masih kosong<br><button class="btn" style="margin-top:14px" onclick="goTab(1)">🛍️ Lihat Katalog</button></div>';
+    $("#cartBox").innerHTML='<div class="empty">'+bigIc("cart")+'Keranjang masih kosong<br><button class="btn" style="margin-top:14px" onclick="goTab(1)">'+icx("bag","onbtn")+' Lihat Katalog</button></div>';
     return;
   }
   $("#cartBox").innerHTML=cart.map(function(c,i){
@@ -1436,7 +1610,7 @@ function renderCart(){
       '<b style="min-width:74px;text-align:right;color:var(--lav-deep)">'+fmt(c.harga*c.qty)+'</b></div>';
   }).join("")+
   '<div class="total"><span>Total</span><b>'+fmt(cartTotal())+'</b></div>'+
-  '<div style="color:var(--mut);font-weight:700;font-size:13px;margin-top:6px">🐾 '+(stampEarned(cartTotal())?'Transaksi ini dapat 1 stamp loyalty (maksimal 1 stamp per transaksi, berlaku 4 bulan)':'Belanja minimal Rp20.000 dapat 1 stamp loyalty (maksimal 1 stamp per transaksi)')+'</div>';
+  '<div style="color:var(--mut);font-weight:700;font-size:13px;margin-top:6px;display:flex;gap:8px;align-items:flex-start">'+icx("heart","sm")+'<span>'+(stampEarned(cartTotal())?'Transaksi ini dapat 1 stamp loyalty (maksimal 1 stamp per transaksi, berlaku 4 bulan)':'Belanja minimal Rp20.000 dapat 1 stamp loyalty (maksimal 1 stamp per transaksi)')+'</span></div>';
 }
 function chgQty(i,d){
   cart[i].qty+=d;
@@ -1447,6 +1621,8 @@ document.querySelectorAll(".payopt").forEach(function(p){
   p.addEventListener("click",function(){
     payAktif=p.dataset.pay;
     document.querySelectorAll(".payopt").forEach(function(x){x.classList.toggle("on",x===p)});
+    var pi=p.querySelector(".icx");
+    if(pi){pi.classList.remove("slide");void pi.offsetWidth;pi.classList.add("slide")}
   });
 });
 function newCode(){
@@ -1460,9 +1636,9 @@ $("#checkoutBtn").addEventListener("click",function(){
   var nama=$("#fNama").value.trim(),wa=$("#fWa").value.trim(),loy=$("#fLoy").value.trim().toUpperCase();
   var email=$("#fEmail").value.trim(),device=$("#fDevice").value,
       lokasi=$("#fLokasi").value.trim(),catatan=$("#fCatatan").value.trim();
-  if(!cart.length){toast("🧺 Keranjangnya masih kosong");goTab(1);return}
-  if(!nama||!wa){toast("✏️ Isi nama & nomor WA dulu ya");return}
-  if(email&&email.indexOf("@")<1){toast("✏️ Emailnya kayaknya belum bener, cek lagi ya");return}
+  if(!cart.length){toast("Keranjangnya masih kosong");goTab(1);return}
+  if(!nama||!wa){toast("Isi nama & nomor WA dulu ya");return}
+  if(email&&email.indexOf("@")<1){toast("Emailnya kayaknya belum bener, cek lagi ya");return}
   var order={code:newCode(),nama:nama,wa:wa,loy:loy||"-",email:email,device:device,
     lokasi:lokasi,catatan:catatan,pay:payAktif,
     items:cart.map(function(c){return {nama:c.nama,varian:c.varian,harga:c.harga,qty:c.qty}}),
@@ -1482,11 +1658,11 @@ $("#checkoutBtn").addEventListener("click",function(){
      isinya diarahkan ke WhatsApp setelah order kesimpan / fallback. */
   var tabWa=null;
   try{tabWa=window.open("about:blank","_blank")}catch(e){tabWa=null}
-  btn.disabled=true;var btnTxt=btn.textContent;btn.textContent="⏳ Menyimpan order…";
+  btn.disabled=true;var btnTxt=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Menyimpan order…";
   var selesai=function(tersimpan){
-    btn.disabled=false;btn.textContent=btnTxt;
+    btn.disabled=false;btn.innerHTML=btnTxt;
     cart=[];renderCart();
-    toast(tersimpan?"🎉 Order "+order.code+" tersimpan, lanjut ke WhatsApp":"🎉 Order "+order.code+", lanjut ke WhatsApp");
+    toast(tersimpan?"Order "+order.code+" tersimpan, lanjut ke WhatsApp":"Order "+order.code+", lanjut ke WhatsApp");
     if(tabWa&&!tabWa.closed){try{tabWa.location.assign(waUrl);return}catch(e){}}
     var w2=null;
     try{w2=window.open(waUrl,"_blank")}catch(e){w2=null}
@@ -1534,19 +1710,19 @@ function renderLoyalty(){
   $("#stamps").innerHTML=Array.from({length:8},function(_,i){
     var milestone=(i===3||i===7)?" milestone":"";
     var label=i===3?"4 stamp: diskon 10%":i===7?"8 stamp full: gratis 1 app premium":"Stamp "+(i+1);
-    return '<div class="stamp'+milestone+(i<n?" full":"")+'" title="'+label+'" aria-label="'+label+'" style="animation-delay:'+(i*0.07)+'s">'+(i<n?"🐾":(i+1))+'</div>';
+    return '<div class="stamp'+milestone+(i<n?" full":"")+'" title="'+label+'" aria-label="'+label+'" style="animation-delay:'+(i*0.07)+'s">'+(i<n?'<svg aria-hidden="true"><use href="#i-paw"/></svg>':(i+1))+'</div>';
   }).join("");
   $("#loyInfo").textContent=n+" / 8 stamp"+(expired?" (expired)":"");
   $("#loyNo").textContent=loyState?loyState.code:"WIBU-••••••";
-  $("#loyNama").textContent=loyState?("Kartu milik "+loyState.nama):"Daftar atau cek kartu kamu di bawah ya 🐾";
-  $("#loyExpiry").textContent=!loyState?"⏳ Stamp berlaku 4 bulan sejak kartu dibuat / diperbarui":
-    expired?"⏳ Kartu expired "+tglSaja(loyState.expires_at)+" — stamp tidak dihitung lagi. Daftar lagi pakai WA yang sama buat siklus baru ya":
-    "⏳ Berlaku sampai "+tglSaja(loyState.expires_at)+" (4 bulan)";
-  $("#loyHint").textContent=!loyState?"Daftar dulu di bawah, checkout pertamamu langsung dapat stamp 🐾":
-    expired?"Kartu lewat 4 bulan, stamp hangus. Daftar lagi pakai nama + WA yang sama, kode tetap sama, siklus mulai baru 🐾":
-    n>=8?(loyState.free_used?"👑 Full 8 stamp, hadiah gratisnya sudah dipakai. Minta admin reset buat siklus berikutnya ya":"👑 Full 8 stamp! Gratis 1 app premium random, klaim di WA ya"):
-    n>=4?(loyState.discount_used?"🎉 Diskon 10%-nya sudah dipakai. Kurang "+(8-n)+" stamp lagi buat gratis app premium":"🎉 Udah bisa diskon 10%! Kurang "+(8-n)+" stamp lagi buat gratis app premium"):
-    "Kurang "+(4-n)+" stamp lagi buat diskon 10% 🐾";
+  $("#loyNama").textContent=loyState?("Kartu milik "+loyState.nama):"Daftar atau cek kartu kamu di bawah ya.";
+  $("#loyExpiry").textContent=!loyState?"Stamp berlaku 4 bulan sejak kartu dibuat / diperbarui":
+    expired?"Kartu expired "+tglSaja(loyState.expires_at)+" — stamp tidak dihitung lagi. Daftar lagi pakai WA yang sama buat siklus baru ya":
+    "Berlaku sampai "+tglSaja(loyState.expires_at)+" (4 bulan)";
+  $("#loyHint").textContent=!loyState?"Daftar dulu di bawah, checkout pertamamu langsung dapat stamp.":
+    expired?"Kartu lewat 4 bulan, stamp hangus. Daftar lagi pakai nama + WA yang sama, kode tetap sama, siklus mulai baru.":
+    n>=8?(loyState.free_used?"Full 8 stamp, hadiah gratisnya sudah dipakai. Minta admin reset buat siklus berikutnya ya":"Full 8 stamp! Gratis 1 app premium random, klaim di WA ya"):
+    n>=4?(loyState.discount_used?"Diskon 10%-nya sudah dipakai. Kurang "+(8-n)+" stamp lagi buat gratis app premium":"Udah bisa diskon 10%! Kurang "+(8-n)+" stamp lagi buat gratis app premium"):
+    "Kurang "+(4-n)+" stamp lagi buat diskon 10%.";
   var wrap=$("#loyQrWrap");
   if(loyState){
     wrap.classList.add("show");
@@ -1571,45 +1747,45 @@ function setLoyState(l){
 }
 $("#loyCopy").addEventListener("click",function(){
   if(!loyState)return;
-  if(navigator.clipboard)navigator.clipboard.writeText(loyState.code).then(function(){toast("📋 Kode "+loyState.code+" tersalin")});
+  if(navigator.clipboard)navigator.clipboard.writeText(loyState.code).then(function(){toast("Kode "+loyState.code+" tersalin")});
 });
 $("#loyRegBtn").addEventListener("click",function(){
   var btn=this,nama=$("#loyRegNama").value.trim(),wa=$("#loyRegWa").value.trim();
-  if(!nama||!wa){toast("✏️ Isi nama & nomor WA dulu ya");return}
+  if(!nama||!wa){toast("Isi nama & nomor WA dulu ya");return}
   var client=sbInit();
-  if(!client){toast("🐾 Loyalty belum aktif, coba lagi sebentar ya");return}
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Membuat kartu…";
+  if(!client){toast("Loyalty belum aktif, coba lagi sebentar ya");return}
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Membuat kartu…";
   withTimeout(client.rpc("loyalty_register",{p_nama:nama,p_wa:wa}),6000).then(function(res){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(res.error)throw res.error;
     var row=Array.isArray(res.data)?res.data[0]:res.data;
     if(!row)throw new Error("kosong");
     setLoyState(mapLoyRpc(row));
-    toast("🎉 Kartu "+row.code+" jadi! Simpan kodenya ya 🐾");
+    toast("Kartu "+row.code+" jadi! Simpan kodenya ya");
     wave(innerWidth/2,innerHeight/3,currentAccentRgb);
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(window.console)console.warn("loyalty_register gagal:",err&&err.message);
-    toast("🐾 Kartu belum bisa dibuat — cek nomor WA-nya, atau tanya admin di WA ya");
+    toast("Kartu belum bisa dibuat — cek nomor WA-nya, atau tanya admin di WA ya");
   });
 });
 $("#loyCheckBtn").addEventListener("click",function(){
   var btn=this,code=$("#loyCheckCode").value.trim().toUpperCase();
-  if(!code){toast("✏️ Isi kode kartunya dulu ya, cth: WIBU-ABC123");return}
+  if(!code){toast("Isi kode kartunya dulu ya, cth: WIBU-ABC123");return}
   var client=sbInit();
-  if(!client){toast("🐾 Cek stamp belum aktif, coba lagi sebentar ya");return}
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Mengecek…";
+  if(!client){toast("Cek stamp belum aktif, coba lagi sebentar ya");return}
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Mengecek…";
   withTimeout(client.rpc("loyalty_check",{p_code:code}),6000).then(function(res){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(res.error)throw res.error;
     var row=Array.isArray(res.data)?res.data[0]:res.data;
-    if(!row){toast("🔍 Kode "+code+" nggak ketemu, cek lagi ya");return}
+    if(!row){toast("Kode "+code+" nggak ketemu, cek lagi ya");return}
     setLoyState(mapLoyRpc(row));
-    toast(loyExpired(loyState)?"⏳ Kartu "+row.code+" sudah expired":"🐾 Stamp kamu "+loyEff(loyState)+" / 8");
+    toast(loyExpired(loyState)?"⏳ Kartu "+row.code+" sudah expired":"Stamp kamu "+loyEff(loyState)+" / 8");
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(window.console)console.warn("loyalty_check gagal:",err&&err.message);
-    toast("🐾 Belum bisa cek stamp sekarang, tanya admin di WA ya");
+    toast("Belum bisa cek stamp sekarang, tanya admin di WA ya");
   });
 });
 function mapOrder(r){
@@ -1631,7 +1807,7 @@ function loadOrders(){
     }).catch(function(err){
       if(window.console)console.warn("loadOrders gagal:",err&&err.message);
       orders=[];renderOrders();
-      $("#orders").innerHTML='<div class="empty"><span class="big">🗄️</span>Rekapan belum kebaca dari Supabase.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
+      $("#orders").innerHTML='<div class="empty">'+bigIc("database")+'Rekapan belum kebaca dari Supabase.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
     });
 }
 $("#manualBtn").addEventListener("click",function(){
@@ -1639,9 +1815,9 @@ $("#manualBtn").addEventListener("click",function(){
   var nama=$("#mNama").value.trim(),item=$("#mItem").value.trim(),
       harga=parseInt(($("#mHarga").value||"").replace(/\D/g,""),10),
       status=$("#mStatus").value;
-  if(!nama||!item||!harga){toast("✏️ Nama, produk & harga wajib diisi");return}
-  if(!isAdmin||!sb){toast("🔐 Login admin dulu ya");return}
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Menyimpan…";
+  if(!nama||!item||!harga){toast("Nama, produk & harga wajib diisi");return}
+  if(!isAdmin||!sb){toast("Login admin dulu ya");return}
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Menyimpan…";
   withTimeout(sb.from("orders").insert({
     code:newCode(),nama:nama,wa:$("#mWa").value.trim()||null,
     loyalty_code:$("#mLoy").value.trim().toUpperCase()||null,
@@ -1650,17 +1826,17 @@ $("#manualBtn").addEventListener("click",function(){
     payment:$("#mPay").value,items:[{nama:item,varian:"",harga:harga,qty:1}],
     total:harga,status:status
   }).select().single(),8000).then(function(res){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(res.error)throw res.error;
     ["mNama","mWa","mLoy","mEmail","mDevice","mLokasi","mCatatan","mItem","mHarga"].forEach(function(id){$("#"+id).value=""});
     var o=mapOrder(res.data);
-    toast("🧾 Order "+o.code+" tercatat di rekapan");
+    toast("Order "+o.code+" tercatat di rekapan");
     var done=function(){loadOrders()};
     if(o.status==="selesai")applyStamp(o).then(done,done);else done();
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(window.console)console.warn("manual order gagal:",err&&err.message);
-    toast("🧾 Gagal simpan — pastikan SQL setup sudah di-Run ya");
+    toast("Gagal simpan — pastikan SQL setup sudah di-Run ya");
   });
 });
 function renderOrders(){
@@ -1671,9 +1847,9 @@ function renderOrders(){
   }).reduce(function(s2,o){return s2+o.total},0));
   var list=ordersFilter==="semua"?orders:orders.filter(function(o){return o.status===ordersFilter});
   if(!list.length){
-    $("#orders").innerHTML='<div class="empty"><span class="big">🧾</span>'+
+    $("#orders").innerHTML='<div class="empty">'+bigIc("receipt")+
       (orders.length?"Nggak ada order status "+esc(STATUS_LABEL[ordersFilter]||ordersFilter)+".":
-       "Belum ada order.<br>Checkout pembeli &amp; order manual bakal masuk sini 🐾")+'</div>';
+       "Belum ada order.<br>Checkout pembeli &amp; order manual bakal masuk sini.")+'</div>';
     return;
   }
   $("#orders").innerHTML=list.map(function(o,i){
@@ -1683,11 +1859,11 @@ function renderOrders(){
     }).join("");
     return '<div class="order'+(o.status==="selesai"?" done":"")+'" style="animation-delay:'+Math.min(i*40,200)+'ms">'+
       '<div class="head"><div><span class="code">'+esc(o.code)+'</span>'+
-      '<div class="meta">👤 '+esc(o.nama)+' • 📱 '+esc(o.wa)+'<br>🐾 Loyalty: '+esc(o.loy)+' • 💳 '+esc(o.pay)+
-      (o.email?'<br>✉️ '+esc(o.email):"")+
-      ((o.device||o.lokasi)?'<br>'+(o.device?'📱 '+esc(o.device):"")+(o.device&&o.lokasi?" • ":"")+(o.lokasi?'📍 '+esc(o.lokasi):""):"")+
-      (o.catatan?'<br>📝 '+esc(o.catatan):"")+
-      '<br>🕐 '+tglStr(o.tgl)+'</div></div>'+
+      '<div class="meta">'+icx("user","sm")+esc(o.nama)+' • '+icx("phone","sm")+esc(o.wa)+'<br>'+icx("heart","sm")+'Loyalty: '+esc(o.loy)+' • '+icx("card","sm")+esc(o.pay)+
+      (o.email?'<br>'+icx("mail","sm")+esc(o.email):"")+
+      ((o.device||o.lokasi)?'<br>'+(o.device?icx("phone","sm")+esc(o.device):"")+(o.device&&o.lokasi?" • ":"")+(o.lokasi?icx("pin","sm")+esc(o.lokasi):""):"")+
+      (o.catatan?'<br>'+icx("note","sm")+esc(o.catatan):"")+
+      '<br>'+icx("clock","sm")+tglStr(o.tgl)+'</div></div>'+
       '<span class="pill st-'+o.status+'">'+STATUS_LABEL[o.status]+'</span></div>'+
       '<div class="items">'+o.items.map(function(it){
         return "• "+esc(it.nama)+(it.varian?" "+esc(it.varian):"")+" x"+it.qty+" — "+fmt(it.harga*it.qty);
@@ -1696,7 +1872,7 @@ function renderOrders(){
       '<div class="statusrow">'+stBtns+'</div>'+
       '<div class="orow"><label class="checkwrap"><input type="checkbox" '+(o.status==="selesai"?"checked":"")+
         ' onchange="toggleSelesai(\''+o.id+'\',this)"> Selesai ditransaksiin</label>'+
-      '<button class="smbtn" '+(o.status==="selesai"?"":"disabled")+' onclick="buatStruk(\''+o.id+'\')">🧾 Buat Struk</button>'+
+      '<button class="smbtn" '+(o.status==="selesai"?"":"disabled")+' onclick="buatStruk(\''+o.id+'\')">'+icx("receipt","onbtn sm")+' Buat Struk</button>'+
       '<button class="smbtn ghost" onclick="hapusOrder(\''+o.id+'\',this)">Hapus</button></div></div>';
   }).join("");
 }
@@ -1729,11 +1905,11 @@ function applyStamp(o){
   var earned=stampEarned(o.total);
   if(o.stampApplied)return Promise.resolve();
   if(!o.loy||o.loy==="-"||earned<1){
-    if(earned>=1&&(!o.loy||o.loy==="-"))toast("🐾 Order ini dapat "+earned+" stamp, tapi kode loyalty-nya kosong");
+    if(earned>=1&&(!o.loy||o.loy==="-"))toast("Order ini dapat "+earned+" stamp, tapi kode loyalty-nya kosong");
     return Promise.resolve();
   }
   return fetchLoyaltyByCode(o.loy).then(function(card){
-    if(!card){toast("🐾 Kode loyalty "+o.loy+" nggak ketemu, stamp belum masuk");return}
+    if(!card){toast("Kode loyalty "+o.loy+" nggak ketemu, stamp belum masuk");return}
     var patch,added;
     if(loyExpired(card)){
       added=Math.min(8,earned);
@@ -1752,11 +1928,11 @@ function applyStamp(o){
       }).then(function(res){
         if(res&&res.error)throw res.error;
         o.stampApplied=true;o.stampCount=added;
-        toast("🐾 +"+added+" stamp masuk kartu "+o.loy);
+        toast("+"+added+" stamp masuk kartu "+o.loy);
       });
   }).catch(function(err){
     if(window.console)console.warn("applyStamp gagal:",err&&err.message);
-    toast("🐾 Stamp belum masuk, bisa ditambah manual di tab Loyalty");
+    toast("Stamp belum masuk, bisa ditambah manual di tab Loyalty");
   });
 }
 function reverseStamp(o){
@@ -1782,13 +1958,13 @@ function setOrderStatus(id,status){
     if(res.error)throw res.error;
     o.status=status;o.done=status==="selesai";
     renderOrders();
-    toast("🧾 "+o.code+" → "+STATUS_LABEL[status]);
+    toast(""+o.code+" → "+STATUS_LABEL[status]);
     var after=function(){renderOrders()};
     if(status==="selesai"&&lama!=="selesai")applyStamp(o).then(after,after);
     else if(lama==="selesai"&&status!=="selesai")reverseStamp(o).then(after,after);
   }).catch(function(err){
     if(window.console)console.warn("setOrderStatus gagal:",err&&err.message);
-    toast("🧾 Gagal ubah status, coba Refresh dulu ya");
+    toast("Gagal ubah status, coba Refresh dulu ya");
     loadOrders();
   });
 }
@@ -1807,7 +1983,7 @@ function hapusOrder(id,btn){
     if(res.error)throw res.error;
     orders=orders.filter(function(x){return x.id!==id});
     renderOrders();toast("Order "+o.code+" dihapus");
-  }).catch(function(){toast("🧾 Gagal hapus, coba Refresh dulu ya")});
+  }).catch(function(){toast("Gagal hapus, coba Refresh dulu ya")});
 }
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function tglStr(d){
@@ -1858,7 +2034,7 @@ function buatStruk(id){
     var berlaku=c&&!loyExpired(c)?("s/d "+tglSaja(c.expires_at)):
       c&&loyExpired(c)?("expired "+tglSaja(c.expires_at)):"4 bulan";
     $("#strukBox").innerHTML=
-      '<h3>🐾 Wibuyyyy Store 🐾</h3>'+
+      '<h3>'+icx("paw","plain")+' Wibuyyyy Store '+icx("paw","plain")+'</h3>'+
       '<div class="tag">AMANAH • BERGARANSI • FAST RESPON</div><hr>'+
       '<div class="row"><span>Kode Order</span><b>'+esc(o.code)+'</b></div>'+
       '<div class="row"><span>Tanggal</span><b>'+tglStr(o.tgl)+'</b></div>'+
@@ -1876,7 +2052,7 @@ function buatStruk(id){
       '<div class="row grand"><span>TOTAL</span><b class="harga">'+fmt(o.total)+'</b></div>'+
       '<div class="row"><span>Stamp Loyalty</span><b>'+esc(stampVal)+'</b></div>'+
       '<div class="row"><span>Berlaku</span><b>'+esc(berlaku)+'</b></div><hr>'+
-      '<div class="foot">Terima kasih sudah belanja 🙏<br>Garansi dibantu sampai beres,<br>proses 1–3 hari, diganti baru.<br>Kendala? Chat WA 0857-1641-0123 🐾</div>';
+      '<div class="foot">Terima kasih sudah belanja 🙏<br>Garansi dibantu sampai beres,<br>proses 1–3 hari, diganti baru.<br>Kendala? Chat WA 0857-1641-0123</div>';
     $("#modal").classList.add("open");
     wave(innerWidth/2,innerHeight/3,currentAccentRgb);
   };
@@ -1889,13 +2065,13 @@ $("#closeModal").addEventListener("click",function(){$("#modal").classList.remov
 $("#modal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
 $("#copyStruk").addEventListener("click",function(){
   if(!strukAktif)return;
-  navigator.clipboard.writeText(strukText(strukAktif)).then(function(){toast("📋 Struk tersalin")});
+  navigator.clipboard.writeText(strukText(strukAktif)).then(function(){toast("Struk tersalin")});
 });
 $("#waStruk").addEventListener("click",function(){
   if(!strukAktif)return;
   var num=strukAktif.wa.replace(/\D/g,"");
   if(num.indexOf("0")===0)num="62"+num.slice(1);
-  if(num.length<10){toast("📱 Nomor WA cust belum ada");return}
+  if(num.length<10){toast("Nomor WA cust belum ada");return}
   window.open("https://wa.me/"+num+"?text="+encodeURIComponent(strukText(strukAktif)),"_blank");
 });
 $("#dlStruk").addEventListener("click",function(){
@@ -1921,7 +2097,148 @@ $("#dlStruk").addEventListener("click",function(){
   lines.slice(1).forEach(function(l,i){g.fillText(l,44,104+i*34)});
   var a=document.createElement("a");
   a.download="struk-"+o.code+".png";a.href=c.toDataURL("image/png");a.click();
-  toast("⬇️ Struk "+o.code+" terdownload");
+  toast("Struk "+o.code+" terdownload");
+});
+
+
+/* ================= Jasa Web Order: level, harga & struk online jasa =================
+   Terpisah dari katalog/loyalty/rekapan apprem: data & struk jasa tidak
+   masuk Supabase, cuma dibuat di browser buat download/salin/kirim WA. */
+var JASA_LEVELS=[
+ {nama:"Basic",harga:50000,tag:"Buat mulai",feat:["Etalase + katalog produk","Keranjang + checkout ke WhatsApp kamu","Warna & nama toko sesuai brand kamu"]},
+ {nama:"Standar",harga:70000,tag:"",feat:["Semua fitur Basic","Testimoni + Info/FAQ","Pencarian produk"]},
+ {nama:"Medium",harga:100000,tag:"Rekomendasi",feat:["Semua fitur Standar","Admin sendiri: edit katalog & harga","Rekapan order masuk","Loyalty card buat buyer"]},
+ {nama:"Premium",harga:150000,tag:"",feat:["Semua fitur Medium","Struk online otomatis","Tampilan doodle + animasi lucu"]},
+ {nama:"Deluxe",harga:200000,tag:"Kayak web ini",feat:["Semua fitur Premium","Musik latar","Ubah warna web sendiri dari admin"]},
+ {nama:"Bisnis / Rekapan",harga:300000,tag:"Seller rame",note:"Web rekapan khusus: Rp200.000–Rp300.000 tergantung fitur.",feat:["Semua fitur Deluxe","Voucher diskon + tukar stamp jadi app gratis","Admin bikin voucher promo / giveaway sendiri","Atau web rekapan khusus: catat order, renewal, masa aktif, garansi & keuangan"]},
+ {nama:"Sultan / Custom",harga:400000,mulai:true,tag:"Custom",note:"Harga mulai, final tergantung kebutuhan — ceritain dulu ya.",feat:["Custom sesuai kebutuhan tokomu","Buat seller besar / resto / company","Fitur & tampilan dibahas dulu sebelum fix"]}
+];
+var jasaStrukAktif=null;
+function jasaHargaLabel(l){return (l.mulai?"mulai ":"")+fmt(l.harga)}
+function jasaPilih(i,scroll){
+  var sel=$("#jasaLevel");if(!sel)return;
+  sel.value=String(i);
+  $("#jasaHarga").value=JASA_LEVELS[i].harga;
+  document.querySelectorAll(".jasa-card").forEach(function(c,j){c.classList.toggle("sel",j===i)});
+  if(scroll){var box=$("#jasaFormBox");if(box)box.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function jasaOrderWA(i){
+  var l=JASA_LEVELS[i];
+  var toko=$("#jasaToko").value.trim(),buyer=$("#jasaBuyer").value.trim();
+  var lines=["Halo wibuyyyy store 🐾 aku mau order jasa web order",
+    "Level: "+l.nama+" ("+jasaHargaLabel(l)+")"];
+  if(toko)lines.push("Nama toko: "+toko);
+  if(buyer)lines.push("Nama aku: "+buyer);
+  lines.push("Bayar di akhir setelah web jadi ya kak, tanpa DP 🙏🏻");
+  window.open("https://wa.me/"+WA_TOKO+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+function renderJasa(){
+  var grid=$("#jasaGrid"),sel=$("#jasaLevel");
+  if(!grid||!sel)return;
+  grid.innerHTML=JASA_LEVELS.map(function(l,i){
+    return '<div class="jasa-card" id="jasaCard'+i+'">'+
+      (l.tag?'<span class="jasa-tag">'+esc(l.tag)+'</span>':"")+
+      '<h3>'+esc(l.nama)+'</h3>'+
+      '<div class="jasa-price">'+(l.mulai?'<small>mulai</small> ':"")+fmt(l.harga)+'</div>'+
+      (l.note?'<div class="jasa-note">'+esc(l.note)+'</div>':"")+
+      '<ul class="jasa-feat">'+l.feat.map(function(f){
+        return '<li>'+icx("check","sm")+'<span>'+esc(f)+'</span></li>'}).join("")+'</ul>'+
+      '<div class="jasa-cek">'+icx("check","sm")+' Level ini yang dipilih buat struk</div>'+
+      '<div class="jasa-btns">'+
+      '<button type="button" class="smbtn ghost" onclick="jasaPilih('+i+',true)">Pilih Level</button>'+
+      '<button type="button" class="smbtn green" onclick="jasaPilih('+i+');jasaOrderWA('+i+')">'+icx("chat","sm")+' Order WA</button>'+
+      '</div></div>';
+  }).join("");
+  sel.innerHTML=JASA_LEVELS.map(function(l,i){
+    return '<option value="'+i+'">'+esc(l.nama)+" — "+jasaHargaLabel(l)+'</option>'}).join("");
+  jasaPilih(2); /* default Medium */
+}
+renderJasa();
+$("#jasaLevel").addEventListener("change",function(){jasaPilih(+this.value)});
+$("#jasaOrderWa").addEventListener("click",function(){jasaOrderWA(+$("#jasaLevel").value)});
+function jasaKode(){
+  var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",out="";
+  for(var i=0;i<6;i++)out+=c[Math.floor(Math.random()*c.length)];
+  return "WBY-JASA-"+out;
+}
+function jasaStrukText(o){
+  var L=["🐾 wibuyyyy store 🐾","STRUK JASA WEB ORDER","------------------------------",
+    "Kode Order : "+o.code,"Tanggal    : "+tglStr(o.tgl),
+    "Nama Toko  : "+o.toko,"Buyer      : "+o.buyer,
+    "Level      : "+o.level,
+    "Status     : "+(o.lunas?"DIBAYAR ✓":"BELUM BAYAR"),
+    "------------------------------",
+    "Jasa Web Order — Level "+o.level];
+  var harga=fmt(o.harga),pad="";
+  while(pad.length+harga.length<42)pad+=" ";
+  L.push(pad+harga,"------------------------------","TOTAL      : "+fmt(o.harga));
+  if(o.catatan)L.push("Catatan    : "+o.catatan);
+  L.push("------------------------------",
+    "Bayar di akhir setelah web jadi,","tanpa DP. Upgrade level cukup","bayar selisihnya aja.",
+    "makasih banyak sudah mempercayai","wibuyyyy store 🐾 semoga webnya bantu","jualan kakak makin satset dan makin","laris. kalau ada kendala atau mau","revisi, hubungi admin aja ya kak,","kami siap bantu sampai beres.","ditunggu order berikutnya kak!",
+    "Kendala? Chat WA 0857-1641-0123");
+  return L.join("\n");
+}
+$("#jasaBuatStruk").addEventListener("click",function(){
+  var toko=$("#jasaToko").value.trim(),buyer=$("#jasaBuyer").value.trim();
+  if(!toko){toast("Isi nama tokonya dulu ya");$("#jasaToko").focus();return}
+  if(!buyer){toast("Isi nama buyer-nya dulu ya");$("#jasaBuyer").focus();return}
+  var l=JASA_LEVELS[+$("#jasaLevel").value];
+  var harga=parseInt(String($("#jasaHarga").value).replace(/\D/g,""),10);
+  if(!harga||harga<0)harga=l.harga;
+  var o={code:jasaKode(),tgl:new Date(),toko:toko,buyer:buyer,level:l.nama,
+    harga:harga,lunas:$("#jasaStatus").value==="lunas",
+    catatan:$("#jasaCatatan").value.trim()};
+  jasaStrukAktif=o;
+  $("#jasaStrukBox").innerHTML=
+    '<h3>'+icx("paw","plain")+' Wibuyyyy Store '+icx("paw","plain")+'</h3>'+
+    '<div class="tag">STRUK JASA WEB ORDER</div><hr>'+
+    '<div class="row"><span>Kode Order</span><b>'+esc(o.code)+'</b></div>'+
+    '<div class="row"><span>Tanggal</span><b>'+tglStr(o.tgl)+'</b></div>'+
+    '<div class="row"><span>Nama Toko</span><b>'+esc(o.toko)+'</b></div>'+
+    '<div class="row"><span>Buyer</span><b>'+esc(o.buyer)+'</b></div>'+
+    '<div class="row"><span>Level</span><b>'+esc(o.level)+'</b></div>'+
+    '<div class="row"><span>Status</span><b class="'+(o.lunas?"status-lunas":"status-belum")+'">'+(o.lunas?"DIBAYAR ✓":"BELUM BAYAR")+'</b></div><hr>'+
+    '<div class="row item"><span>Jasa Web Order — Level '+esc(o.level)+'</span><b class="harga">'+fmt(o.harga)+'</b></div><hr>'+
+    '<div class="row grand"><span>TOTAL</span><b class="harga">'+fmt(o.harga)+'</b></div>'+
+    (o.catatan?'<div class="row"><span>Catatan</span><b>'+esc(o.catatan)+'</b></div>':"")+'<hr>'+
+    '<div class="foot">Bayar di akhir setelah web jadi,<br>tanpa DP. Upgrade level cukup<br>bayar selisihnya aja.<br>makasih banyak sudah mempercayai<br>wibuyyyy store 🐾 semoga webnya bantu<br>jualan kakak makin satset dan makin<br>laris. kalau ada kendala atau mau<br>revisi, hubungi admin aja ya kak,<br>kami siap bantu sampai beres.<br>ditunggu order berikutnya kak!<br>Kendala? Chat WA 0857-1641-0123</div>';
+  $("#jasaModal").classList.add("open");
+  wave(innerWidth/2,innerHeight/3,TABS[4][2]);
+});
+$("#closeJasa").addEventListener("click",function(){$("#jasaModal").classList.remove("open")});
+$("#jasaModal").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open")});
+$("#copyJasa").addEventListener("click",function(){
+  if(!jasaStrukAktif)return;
+  navigator.clipboard.writeText(jasaStrukText(jasaStrukAktif)).then(function(){toast("Struk jasa tersalin")});
+});
+$("#waJasa").addEventListener("click",function(){
+  if(!jasaStrukAktif)return;
+  window.open("https://wa.me/"+WA_TOKO+"?text="+encodeURIComponent(jasaStrukText(jasaStrukAktif)),"_blank");
+});
+$("#dlJasa").addEventListener("click",function(){
+  if(!jasaStrukAktif)return;
+  var o=jasaStrukAktif,raw=jasaStrukText(o).split("\n"),lines=[];
+  raw.forEach(function(l){
+    while(l.length>42){
+      var cut=l.lastIndexOf(" ",42);
+      if(cut<=2){lines.push(l.slice(0,42));l="  "+l.slice(42)}
+      else{lines.push(l.slice(0,cut).replace(/ +$/,""));l="  "+l.slice(cut+1).replace(/^ +/,"")}
+    }
+    lines.push(l);
+  });
+  var c=document.createElement("canvas");c.width=640;c.height=190+lines.length*34;
+  var g=c.getContext("2d");
+  g.fillStyle="#fffaf0";g.fillRect(0,0,c.width,c.height);
+  g.strokeStyle=(typeof savedTheme!=="undefined"&&savedTheme.accent)?savedTheme.accent:"#8a2438";
+  g.lineWidth=5;g.strokeRect(12,12,c.width-24,c.height-24);
+  g.fillStyle="#1c2747";g.font="bold 25px 'Courier New',monospace";g.textAlign="center";
+  g.fillText("🐾 wibuyyyy store 🐾",320,58);
+  g.font="17px 'Courier New',monospace";g.textAlign="left";
+  lines.slice(1).forEach(function(l,i){g.fillText(l,44,104+i*34)});
+  var a=document.createElement("a");
+  a.download="struk-jasa-"+o.code+".png";a.href=c.toDataURL("image/png");a.click();
+  toast("Struk jasa "+o.code+" terdownload");
 });
 
 /* ================= Ubah Warna: preset, custom, preview, simpan Supabase =================
@@ -2035,7 +2352,7 @@ function renderPresets(){
   var grid=$("#presetGrid");if(!grid)return;
   grid.innerHTML=THEME_PRESETS.map(function(p){
     return '<button type="button" class="preset" data-preset="'+esc(p.preset)+'" aria-label="Pakai kombinasi '+esc(p.name)+'">'+
-      '<span class="cek" aria-hidden="true">✓</span>'+
+      '<span class="cek" aria-hidden="true"><svg><use href="#i-check"/></svg></span>'+
       '<span class="sw" aria-hidden="true"><i style="background:'+p.bg+'"></i><i style="background:'+p.accent+'"></i><i style="background:'+p.card+'"></i><i style="background:'+p.title+'"></i></span>'+
       '<b>'+esc(p.name)+'</b><span>'+esc(p.desc)+'</span></button>';
   }).join("");
@@ -2044,7 +2361,7 @@ function renderPresets(){
       var p=THEME_PRESETS.filter(function(x){return x.preset===btn.dataset.preset})[0];
       if(!p)return;
       setDraftTheme(Object.assign({},p));
-      toast("🎨 Preview "+p.name+" — tap Simpan Warna kalau sreg");
+      toast("Preview "+p.name+" — tap Simpan Warna kalau sreg");
     });
   });
 }
@@ -2062,15 +2379,15 @@ function syncThemeUI(){
   var dirty=themeDirty(),st=$("#themeStatus");
   if(st){
     st.classList.toggle("dirty",dirty);
-    st.innerHTML=dirty
-      ?"👀 Preview <b>"+esc(draftTheme.name)+"</b> — belum tersimpan. Pengunjung masih lihat <b>"+esc(savedTheme.name)+"</b>. Tap <b>Simpan Warna</b> biar dipakai semua orang."
-      :"🎨 Warna tersimpan: <b>"+esc(savedTheme.name)+"</b> — ini yang dilihat semua pengunjung web."+
-        (themeLoadErr?"<br>⚠️ Tema tersimpan belum kebaca dari Supabase (SQL Tema mungkin belum di-Run), jadi web pakai navy-maroon bawaan dulu.":"");
+    st.innerHTML=icx(dirty?"eye":"palette")+"<span>"+(dirty
+      ?"Preview <b>"+esc(draftTheme.name)+"</b> — belum tersimpan. Pengunjung masih lihat <b>"+esc(savedTheme.name)+"</b>. Tap <b>Simpan Warna</b> biar dipakai semua orang."
+      :"Warna tersimpan: <b>"+esc(savedTheme.name)+"</b> — ini yang dilihat semua pengunjung web."+
+        (themeLoadErr?"<br>Tema tersimpan belum kebaca dari Supabase (SQL Tema mungkin belum di-Run), jadi web pakai navy-maroon bawaan dulu.":""))+"</span>";
   }
   var warn=$("#themeWarn"),w=themeWarnings(draftTheme);
   if(warn){
     warn.classList.toggle("show",!!w.length);
-    warn.textContent=w.length?"⚠️ Hati-hati, "+w.join("; ")+". Tetap bisa disimpan, tapi cek preview-nya dulu ya biar buyer tetap nyaman baca.":"";
+    warn.textContent=w.length?"Hati-hati, "+w.join("; ")+". Tetap bisa disimpan, tapi cek preview-nya dulu ya biar buyer tetap nyaman baca.":"";
   }
   var save=$("#themeSave"),cancel=$("#themeCancel");
   if(save)save.disabled=!dirty||themeSaving;
@@ -2121,11 +2438,11 @@ function loadThemePublik(){
     });
 }
 function saveTheme(t,btn){
-  if(!isAdmin||!sb){toast("🔐 Login admin dulu ya");return Promise.resolve(false)}
+  if(!isAdmin||!sb){toast("Login admin dulu ya");return Promise.resolve(false)}
   if(themeSaving)return Promise.resolve(false);
   themeSaving=true;syncThemeUI();
-  var label=btn?btn.textContent:"";
-  if(btn){btn.disabled=true;btn.textContent="⏳ Menyimpan warna…"}
+  var label=btn?btn.innerHTML:"";
+  if(btn){btn.disabled=true;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Menyimpan warna…"}
   var payload=normalizeTheme(t);
   return withTimeout(sb.from("site_settings").upsert({id:"theme",value:payload},{onConflict:"id"}).select("value").single(),9000)
     .then(function(res){
@@ -2134,43 +2451,43 @@ function saveTheme(t,btn){
       savedTheme=normalizeTheme(res.data&&res.data.value?res.data.value:payload);
       draftTheme=Object.assign({},savedTheme);
       applyTheme(savedTheme);
-      toast("🎨 Warna "+savedTheme.name+" tersimpan — semua pengunjung sekarang lihat warna ini");
+      toast("Warna "+savedTheme.name+" tersimpan — semua pengunjung sekarang lihat warna ini");
       return true;
     }).catch(function(err){
       if(window.console)console.warn("simpan tema gagal:",err&&err.message);
       themeLoadErr=true;
-      toast("🎨 Warna belum tersimpan — Run SQL Tema sekali di Supabase → SQL Editor, terus tap Simpan lagi ya");
+      toast("Warna belum tersimpan — Run SQL Tema sekali di Supabase → SQL Editor, terus tap Simpan lagi ya");
       return false;
     }).then(function(ok){
       themeSaving=false;
-      if(btn){btn.textContent=label}
+      if(btn){btn.innerHTML=label}
       syncThemeUI();
       return ok;
     });
 }
 $("#themeSave").addEventListener("click",function(){
-  if(!themeDirty()){toast("🎨 Warna ini sudah tersimpan");return}
+  if(!themeDirty()){toast("Warna ini sudah tersimpan");return}
   saveTheme(draftTheme,this);
 });
 $("#themeCancel").addEventListener("click",function(){
   setDraftTheme(Object.assign({},savedTheme));
-  toast("↩️ Preview dibatalkan, balik ke "+savedTheme.name);
+  toast("Preview dibatalkan, balik ke "+savedTheme.name);
 });
 $("#themeReset").addEventListener("click",function(){
   var btn=this;
   if(btn.dataset.yakin!=="1"){
-    btn.dataset.yakin="1";btn.textContent="Yakin reset ke navy-maroon?";btn.classList.add("warn");
-    setTimeout(function(){btn.dataset.yakin="";btn.textContent="🎨 Reset ke Navy-Maroon";btn.classList.remove("warn")},3500);
+    btn.dataset.yakin="1";btn.innerHTML=icx("warn","sm")+" Yakin reset ke navy-maroon?";btn.classList.add("warn");
+    setTimeout(function(){btn.dataset.yakin="";btn.innerHTML=icx("palette","sm")+" Reset ke Navy-Maroon";btn.classList.remove("warn")},3500);
     return;
   }
   btn.dataset.yakin="";btn.classList.remove("warn");
   setDraftTheme(Object.assign({},DEFAULT_THEME));
   saveTheme(DEFAULT_THEME,btn).then(function(ok){
-    btn.textContent="🎨 Reset ke Navy-Maroon";
-    if(ok)toast("🎨 Sudah balik ke navy-maroon bawaan");
+    btn.innerHTML=icx("palette","sm")+" Reset ke Navy-Maroon";
+    if(ok)toast("Sudah balik ke navy-maroon bawaan");
   });
 });
-$("#pvBtn").addEventListener("click",function(){toast("🎨 Ini contoh tombol dengan warna pilihanmu")});
+$("#pvBtn").addEventListener("click",function(){toast("Ini contoh tombol dengan warna pilihanmu")});
 renderPresets();applyTheme(draftTheme);syncThemeUI();
 
 /* ================= Supabase: katalog publik, login & panel admin ================= */
@@ -2209,7 +2526,7 @@ document.querySelectorAll(".brand-name").forEach(function(el){
   });
 });
 function openAdminGate(){
-  if(isAdmin){goTab(4);return}
+  if(isAdmin){goTab(5);return}
   var sh=$("#adminSheet");
   sh.setAttribute("aria-hidden","false");
   void sh.offsetWidth;
@@ -2230,8 +2547,8 @@ function enterAdminUI(){
   var en=$("#enter");
   if(en){document.body.classList.add("entered");en.classList.add("gone");
     setTimeout(function(){if(en.parentNode)en.remove()},1020)}
-  goTab(4);
-  toast("🔐 Halo admin, panel Rekapan kebuka 🐾");
+  goTab(5);
+  toast("Halo admin, panel Rekapan kebuka");
 }
 function verifyAdmin(session,manual){
   if(!session||!session.user)return Promise.resolve(false);
@@ -2291,15 +2608,15 @@ $("#admLoginBtn").addEventListener("click",function(){
   if(!email||!pass){admLoginError("Isi email & password admin dulu ya.");return}
   var client=sbInit();
   if(!client){admLoginError("Koneksi Supabase belum siap, cek internet terus coba lagi ya.");return}
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Masuk…";
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Masuk…";
   withTimeout(client.auth.signInWithPassword({email:email,password:pass}),10000)
     .then(function(res){
       if(res.error)throw res.error;
       return verifyAdmin(res.data.session,true);
     }).then(function(){
-      btn.disabled=false;btn.textContent=t;$("#admLoginPass").value="";
+      btn.disabled=false;btn.innerHTML=t;$("#admLoginPass").value="";
     }).catch(function(err){
-      btn.disabled=false;btn.textContent=t;
+      btn.disabled=false;btn.innerHTML=t;
       if(window.console)console.warn("login admin gagal:",err&&err.message);
       admLoginError("Email / password salah, atau user admin belum dibuat di Supabase → Authentication → Users. Cek lagi ya.");
     });
@@ -2308,7 +2625,7 @@ $("#admLoginPass").addEventListener("keydown",function(e){
   if(e.key==="Enter")$("#admLoginBtn").click();
 });
 function admLogout(){
-  var done=function(){setAdmin(false,"");goTab(0);toast("🔐 Sudah keluar, Rekapan terkunci lagi")};
+  var done=function(){setAdmin(false,"");goTab(0);toast("Sudah keluar, Rekapan terkunci lagi")};
   if(sb)sb.auth.signOut().then(done,done);else done();
 }
 $("#admLogout").addEventListener("click",admLogout);
@@ -2316,7 +2633,7 @@ $("#admLogout2").addEventListener("click",admLogout);
 $("#admRefresh").addEventListener("click",function(){
   loadOrders();loadAdmLoyalty();loadAdmProducts();loadKatalogPublik();
   if(!themeDirty())loadThemePublik();
-  toast("↻ Data admin dimuat ulang");
+  toast("Data admin dimuat ulang");
 });
 document.querySelectorAll("#admNav .achip").forEach(function(c){
   c.addEventListener("click",function(){
@@ -2328,18 +2645,18 @@ document.querySelectorAll("#admNav .achip").forEach(function(c){
 });
 $("#pwSave").addEventListener("click",function(){
   var btn=this,a=$("#pwBaru").value,b=$("#pwUlang").value;
-  if(a.length<8){toast("🔐 Password baru minimal 8 karakter ya");return}
-  if(a!==b){toast("🔐 Ulangi passwordnya belum sama");return}
+  if(a.length<8){toast("Password baru minimal 8 karakter ya");return}
+  if(a!==b){toast("Ulangi passwordnya belum sama");return}
   if(!sb)return;
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Mengganti…";
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Mengganti…";
   withTimeout(sb.auth.updateUser({password:a}),10000).then(function(res){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(res.error)throw res.error;
     $("#pwBaru").value="";$("#pwUlang").value="";
-    toast("🔐 Password admin berhasil diganti");
+    toast("Password admin berhasil diganti");
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
-    toast("🔐 Gagal ganti password: "+(err&&err.message?err.message:"coba lagi ya"));
+    btn.disabled=false;btn.innerHTML=t;
+    toast("Gagal ganti password: "+(err&&err.message?err.message:"coba lagi ya"));
   });
 });
 
@@ -2359,7 +2676,7 @@ function loadAdmLoyalty(){
       renderAdmLoyalty();
     }).catch(function(err){
       if(window.console)console.warn("loadAdmLoyalty gagal:",err&&err.message);
-      $("#admLoyaltyList").innerHTML='<div class="empty"><span class="big">🗄️</span>Loyalty belum kebaca dari Supabase.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
+      $("#admLoyaltyList").innerHTML='<div class="empty">'+bigIc("database")+'Loyalty belum kebaca dari Supabase.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
     });
 }
 function renderAdmLoyalty(){
@@ -2369,7 +2686,7 @@ function renderAdmLoyalty(){
     return !q||l.nama.toLowerCase().indexOf(q)>-1||l.wa.indexOf(q)>-1||l.code.toLowerCase().indexOf(q)>-1;
   });
   if(!list.length){
-    box.innerHTML='<div class="empty"><span class="big">🐾</span>'+(admLoyalty.length?"Kartunya nggak ketemu.":"Belum ada kartu loyalty. Customer daftar dari tab Loyalty ya.")+'</div>';
+    box.innerHTML='<div class="empty">'+bigIc("paw")+(admLoyalty.length?"Kartunya nggak ketemu.":"Belum ada kartu loyalty. Customer daftar dari tab Loyalty ya.")+'</div>';
     return;
   }
   box.innerHTML=list.map(function(l,i){
@@ -2377,12 +2694,12 @@ function renderAdmLoyalty(){
     var waNum=l.wa.replace(/\D/g,"");
     return '<div class="loyadm" style="animation-delay:'+Math.min(i*40,200)+'ms">'+
       '<div class="head"><div><span class="code" style="font-weight:700;color:var(--lav-deep)">'+esc(l.code)+'</span>'+
-      '<div class="meta">👤 '+esc(l.nama)+' • 📱 '+esc(l.wa)+'<br>'+
-      '🐾 Stamp: <b>'+eff+' / 8</b>'+(expired?' <span class="pill st-batal">EXPIRED</span>':"")+
-      '<br>⏳ '+(expired?"Expired "+tglSaja(l.expires_at):"Berlaku s/d "+tglSaja(l.expires_at))+
-      '<br>🎁 Diskon 10%: '+(eff>=4?(l.discount_used?"sudah dipakai ✓":"siap dipakai"):"belum (butuh 4 stamp)")+
-      ' • Gratis app: '+(eff>=8?(l.free_used?"sudah dipakai ✓":"siap dipakai 👑"):"belum (butuh 8 stamp)")+
-      '</div></div><span class="pill'+(eff>=8?" ok":"")+'">'+eff+'/8 🐾</span></div>'+
+      '<div class="meta">'+icx("user","sm")+esc(l.nama)+' • '+icx("phone","sm")+esc(l.wa)+'<br>'+
+      icx("heart","sm")+'Stamp: <b>'+eff+' / 8</b>'+(expired?' <span class="pill st-batal">EXPIRED</span>':"")+
+      '<br>'+icx("clock","sm")+(expired?"Expired "+tglSaja(l.expires_at):"Berlaku s/d "+tglSaja(l.expires_at))+
+      '<br>'+icx("gift","sm")+'Diskon 10%: '+(eff>=4?(l.discount_used?"sudah dipakai ✓":"siap dipakai"):"belum (butuh 4 stamp)")+
+      ' • Gratis app: '+(eff>=8?(l.free_used?"sudah dipakai ✓":"siap dipakai"):"belum (butuh 8 stamp)")+
+      '</div></div><span class="pill'+(eff>=8?" ok":"")+'">'+icx("paw","sm")+eff+'/8</span></div>'+
       '<div class="orow">'+
       '<button type="button" class="smbtn" onclick="admLoyAdd(\''+l.id+'\',1)">+1 Stamp</button>'+
       '<button type="button" class="smbtn ghost" onclick="admLoyAdd(\''+l.id+'\',-1)">−1</button>'+
@@ -2391,7 +2708,7 @@ function renderAdmLoyalty(){
       '</div><div class="orow">'+
       '<button type="button" class="smbtn ghost" '+(eff>=4&&!l.discount_used?"":"disabled")+' onclick="admLoyReward(\''+l.id+'\',\'discount\')">Tandai Diskon 10% Dipakai</button>'+
       '<button type="button" class="smbtn ghost" '+(eff>=8&&!l.free_used?"":"disabled")+' onclick="admLoyReward(\''+l.id+'\',\'free\')">Tandai Gratis Dipakai</button>'+
-      '<button type="button" class="smbtn ghost" onclick="window.open(\'https://wa.me/'+waNum+'\',\'_blank\')">💬 WA Cust</button>'+
+      '<button type="button" class="smbtn ghost" onclick="window.open(\'https://wa.me/'+waNum+'\',\'_blank\')">'+icx("chat","sm")+' WA Cust</button>'+
       '<button type="button" class="smbtn ghost" onclick="admLoyReset(\''+l.id+'\',this)">Reset</button>'+
       '</div></div>';
   }).join("");
@@ -2406,7 +2723,7 @@ function updateLoyalty(id,patch,msg){
       if(msg)toast(msg);
     }).catch(function(err){
       if(window.console)console.warn("updateLoyalty gagal:",err&&err.message);
-      toast("🐾 Gagal update loyalty, coba Refresh dulu ya");
+      toast("Gagal update loyalty, coba Refresh dulu ya");
     });
 }
 function siklusBaruPatch(stamps){
@@ -2417,26 +2734,26 @@ function siklusBaruPatch(stamps){
 function admLoyAdd(id,delta){
   var l=loyById(id);if(!l||!sb)return;
   if(loyExpired(l)){
-    if(delta<0){toast("🐾 Kartu expired, stamp sudah 0");return}
+    if(delta<0){toast("Kartu expired, stamp sudah 0");return}
     updateLoyalty(id,siklusBaruPatch(Math.min(8,delta)),
-      "🐾 Siklus baru "+l.code+": "+Math.min(8,delta)+" stamp, berlaku 4 bulan");
+      "Siklus baru "+l.code+": "+Math.min(8,delta)+" stamp, berlaku 4 bulan");
     return;
   }
   var n=Math.max(0,Math.min(8,loyEff(l)+delta));
-  updateLoyalty(id,{stamps:n},"🐾 "+l.code+" sekarang "+n+" / 8 stamp");
+  updateLoyalty(id,{stamps:n},""+l.code+" sekarang "+n+" / 8 stamp");
 }
 function admLoySet(id){
   var l=loyById(id);if(!l||!sb)return;
   var n=parseInt($("#kor-"+id).value,10);
-  if(isNaN(n)||n<0||n>8){toast("🐾 Stamp harus 0–8 ya");return}
+  if(isNaN(n)||n<0||n>8){toast("Stamp harus 0–8 ya");return}
   if(loyExpired(l)&&n>0){
-    updateLoyalty(id,siklusBaruPatch(n),"🐾 Siklus baru "+l.code+": "+n+" stamp, berlaku 4 bulan");
-  }else updateLoyalty(id,{stamps:n},"🐾 "+l.code+" dikoreksi jadi "+n+" / 8 stamp");
+    updateLoyalty(id,siklusBaruPatch(n),"Siklus baru "+l.code+": "+n+" stamp, berlaku 4 bulan");
+  }else updateLoyalty(id,{stamps:n},""+l.code+" dikoreksi jadi "+n+" / 8 stamp");
 }
 function admLoyReward(id,type){
   var l=loyById(id);if(!l||!sb)return;
-  if(type==="discount")updateLoyalty(id,{discount_used:true},"🎉 Diskon 10% "+l.code+" ditandai sudah dipakai");
-  else updateLoyalty(id,{free_used:true},"👑 Gratis app "+l.code+" ditandai sudah dipakai");
+  if(type==="discount")updateLoyalty(id,{discount_used:true},"Diskon 10% "+l.code+" ditandai sudah dipakai");
+  else updateLoyalty(id,{free_used:true},"Gratis app "+l.code+" ditandai sudah dipakai");
 }
 function admLoyReset(id,btn){
   var l=loyById(id);if(!l||!sb)return;
@@ -2445,7 +2762,7 @@ function admLoyReset(id,btn){
     setTimeout(function(){btn.dataset.yakin="";btn.textContent="Reset";btn.classList.remove("warn")},3000);
     return;
   }
-  updateLoyalty(id,siklusBaruPatch(0),"🐾 "+l.code+" di-reset, siklus baru 4 bulan");
+  updateLoyalty(id,siklusBaruPatch(0),""+l.code+" di-reset, siklus baru 4 bulan");
 }
 
 /* --- Admin: katalog --- */
@@ -2459,13 +2776,13 @@ function loadAdmProducts(){
       renderAdmProducts();
     }).catch(function(err){
       if(window.console)console.warn("loadAdmProducts gagal:",err&&err.message);
-      $("#admProdList").innerHTML='<div class="empty"><span class="big">🗄️</span>Katalog Supabase belum kebaca.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
+      $("#admProdList").innerHTML='<div class="empty">'+bigIc("database")+'Katalog Supabase belum kebaca.<br>Pastikan SQL setup sudah di-Run, terus tap Refresh ya.</div>';
     });
 }
 function renderAdmProducts(){
   var box=$("#admProdList");if(!box)return;
   if(!admProducts.length){
-    box.innerHTML='<div class="empty"><span class="big">🛍️</span>Tabel katalog masih kosong.<br>Tap <b>Upload Katalog Bawaan</b> di atas, atau tambah produk manual.</div>';
+    box.innerHTML='<div class="empty">'+bigIc("bag")+'Tabel katalog masih kosong.<br>Tap <b>Upload Katalog Bawaan</b> di atas, atau tambah produk manual.</div>';
     return;
   }
   box.innerHTML=admProducts.map(function(p,i){
@@ -2477,8 +2794,8 @@ function renderAdmProducts(){
       '<div class="meta">'+p.v.map(function(v){return esc(v[0])+" — "+fmt(v[1])}).join("<br>")+'</div>'+
       '</div></div></div>'+
       '<div class="orow">'+
-      '<button type="button" class="smbtn" onclick="editProd(\''+p.id+'\')">✏️ Edit</button>'+
-      '<button type="button" class="smbtn ghost" onclick="toggleProd(\''+p.id+'\')">'+(p.aktif?"🙈 Sembunyikan":"👀 Tampilkan")+'</button>'+
+      '<button type="button" class="smbtn" onclick="editProd(\''+p.id+'\')">'+icx("pen","onbtn sm")+' Edit</button>'+
+      '<button type="button" class="smbtn ghost" onclick="toggleProd(\''+p.id+'\')">'+(p.aktif?icx("eyeoff","sm")+" Sembunyikan":icx("eye","sm")+" Tampilkan")+'</button>'+
       '<button type="button" class="smbtn ghost" onclick="hapusProd(\''+p.id+'\',this)">Hapus</button>'+
       '</div></div>';
   }).join("");
@@ -2487,7 +2804,7 @@ function resetProdForm(){
   editProdId=null;
   ["pNama","pLetter","pDesc","pVariants"].forEach(function(id){$("#"+id).value=""});
   $("#pKat").value="Streaming";$("#pColor").value="#1a2a52";$("#pActive").checked=true;
-  $("#prodFormTitle").textContent="➕ Tambah Produk";
+  $("#prodFormTitle").innerHTML=icx("plus")+" Tambah Produk";
   $("#prodSave").textContent="Simpan Produk";
   $("#prodCancel").style.display="none";
 }
@@ -2500,7 +2817,7 @@ function editProd(id){
   $("#pColor").value=/^#[0-9a-fA-F]{6}$/.test(p.color)?p.color:"#1a2a52";
   $("#pDesc").value=p.desc;$("#pActive").checked=p.aktif;
   $("#pVariants").value=p.v.map(function(v){return v[0]+" | "+v[1]}).join("\n");
-  $("#prodFormTitle").textContent="✏️ Edit "+p.nama;
+  $("#prodFormTitle").innerHTML=icx("pen")+" Edit "+esc(p.nama);
   $("#prodSave").textContent="Update Produk";
   $("#prodCancel").style.display="";
   $("#prodFormBox").scrollIntoView({behavior:"smooth",block:"start"});
@@ -2515,25 +2832,25 @@ $("#prodSave").addEventListener("click",function(){
     var harga=parseInt(parts[parts.length-1].replace(/\D/g,""),10);
     return vn&&harga>0?[vn,harga]:null;
   }).filter(Boolean);
-  if(!nama){toast("✏️ Nama produk wajib diisi");return}
-  if(!variants.length){toast("✏️ Varian belum bener, format: Nama | harga");return}
-  if(!isAdmin||!sb){toast("🔐 Login admin dulu ya");return}
+  if(!nama){toast("Nama produk wajib diisi");return}
+  if(!variants.length){toast("Varian belum bener, format: Nama | harga");return}
+  if(!isAdmin||!sb){toast("Login admin dulu ya");return}
   var payload={nama:nama,kat:$("#pKat").value,deskripsi:$("#pDesc").value.trim(),
     icon_letter:($("#pLetter").value.trim()||nama.charAt(0)).toUpperCase().slice(0,1),
     icon_color:$("#pColor").value,variants:variants,is_active:$("#pActive").checked};
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Menyimpan…";
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Menyimpan…";
   var q=editProdId?sb.from("products").update(payload).eq("id",editProdId)
     :sb.from("products").insert(Object.assign({sort_order:admProducts.length},payload));
   withTimeout(q,8000).then(function(res){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(res.error)throw res.error;
-    toast("🛍️ Produk "+nama+" tersimpan");
+    toast("Produk "+nama+" tersimpan");
     resetProdForm();
     loadAdmProducts();loadKatalogPublik();
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(window.console)console.warn("simpan produk gagal:",err&&err.message);
-    toast("🛍️ Gagal simpan produk — pastikan SQL setup sudah di-Run ya");
+    toast("Gagal simpan produk — pastikan SQL setup sudah di-Run ya");
   });
 });
 function toggleProd(id){
@@ -2541,9 +2858,9 @@ function toggleProd(id){
   withTimeout(sb.from("products").update({is_active:!p.aktif}).eq("id",id),8000)
     .then(function(res){
       if(res.error)throw res.error;
-      toast(p.aktif?"🙈 "+p.nama+" disembunyikan dari katalog":"👀 "+p.nama+" tampil lagi di katalog");
+      toast(p.aktif?""+p.nama+" disembunyikan dari katalog":""+p.nama+" tampil lagi di katalog");
       loadAdmProducts();loadKatalogPublik();
-    }).catch(function(){toast("🛍️ Gagal ubah tampil/sembunyi, coba Refresh ya")});
+    }).catch(function(){toast("Gagal ubah tampil/sembunyi, coba Refresh ya")});
 }
 function hapusProd(id,btn){
   var p=admProducts.filter(function(x){return x.id===id})[0];if(!p||!sb)return;
@@ -2554,15 +2871,15 @@ function hapusProd(id,btn){
   }
   withTimeout(sb.from("products").delete().eq("id",id),8000).then(function(res){
     if(res.error)throw res.error;
-    toast("🛍️ "+p.nama+" dihapus dari katalog");
+    toast(""+p.nama+" dihapus dari katalog");
     if(editProdId===id)resetProdForm();
     loadAdmProducts();loadKatalogPublik();
-  }).catch(function(){toast("🛍️ Gagal hapus produk, coba Refresh ya")});
+  }).catch(function(){toast("Gagal hapus produk, coba Refresh ya")});
 }
 $("#uploadBawaan").addEventListener("click",function(){
   var btn=this;
-  if(!isAdmin||!sb){toast("🔐 Login admin dulu ya");return}
-  btn.disabled=true;var t=btn.textContent;btn.textContent="⏳ Mengupload katalog bawaan…";
+  if(!isAdmin||!sb){toast("Login admin dulu ya");return}
+  btn.disabled=true;var t=btn.innerHTML;btn.innerHTML=icx("hourglass","onbtn sm hourglass")+" Mengupload katalog bawaan…";
   withTimeout(sb.from("products").select("nama"),8000).then(function(res){
     if(res.error)throw res.error;
     var ada={};
@@ -2573,21 +2890,21 @@ $("#uploadBawaan").addEventListener("click",function(){
         icon_color:ik[1],variants:p.v,is_active:true,sort_order:i};
     }).filter(function(r){return !ada[r.nama.toLowerCase()]});
     if(!rows.length){
-      btn.disabled=false;btn.textContent=t;
-      toast("🛍️ Katalog bawaan sudah ada semua di Supabase");
+      btn.disabled=false;btn.innerHTML=t;
+      toast("Katalog bawaan sudah ada semua di Supabase");
       loadAdmProducts();loadKatalogPublik();
       return null;
     }
     return withTimeout(sb.from("products").insert(rows),10000).then(function(res2){
       if(res2.error)throw res2.error;
-      btn.disabled=false;btn.textContent=t;
-      toast("🎉 "+rows.length+" produk bawaan ke-upload ke Supabase");
+      btn.disabled=false;btn.innerHTML=t;
+      toast(""+rows.length+" produk bawaan ke-upload ke Supabase");
       loadAdmProducts();loadKatalogPublik();
     });
   }).catch(function(err){
-    btn.disabled=false;btn.textContent=t;
+    btn.disabled=false;btn.innerHTML=t;
     if(window.console)console.warn("upload katalog bawaan gagal:",err&&err.message);
-    toast("🛍️ Upload gagal — pastikan SQL setup sudah di-Run ya");
+    toast("Upload gagal — pastikan SQL setup sudah di-Run ya");
   });
 });
 
