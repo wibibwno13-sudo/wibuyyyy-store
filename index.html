@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="wibuyyyy">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <title>wibuyyyy store</title>
 <script>
 /* ==========================================================================
@@ -30,12 +30,12 @@
    Kosong = MODE DEMO LOKAL (data contoh, hilang saat refresh).
    Terisi = MODE LIVE (katalog/order/member/voucher/klaim/akun/testi/
    setting/audit permanen di Supabase, admin login Auth asli).
-   Panduan lengkap: assets/PANDUAN-SETUP.md
+   Panduan lengkap: tombol Panduan Setup di Admin > Sistem.
    ========================================================================== */
 window.WB_CONFIG = {
   supabaseUrl: "https://sdoxzrjhyguqcypbqxkq.supabase.co",
   supabaseAnonKey: "sb_publishable_WtfOE8rU3jyuuW9a68tfGQ_tojckcOE",
-  adminEmail: "wibibwno13@gmail.com"
+  adminEmail: ""
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
@@ -427,12 +427,23 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;width:2
   background:rgba(212,175,90,.08);margin-bottom:10px}
 .voucher code{font-weight:800;color:var(--gold2);letter-spacing:.06em}
 .testi-preview{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);min-height:150px;
-  background:linear-gradient(150deg,#16235c,#3d0a18);display:grid;place-items:center;padding:20px;text-align:center}
-.watermark{position:absolute;inset:auto 14px 14px auto;z-index:2;transform:rotate(-14deg);font-weight:800;letter-spacing:.2em;
-  color:rgba(243,217,139,.72);font-size:.8rem;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.85)}
-.testi-photo-wrap{width:100%;margin-bottom:14px}
+  background:linear-gradient(150deg,#16235c,#3d0a18);display:grid;place-items:center;padding:20px 20px 70px;text-align:center}
+.watermark{position:absolute;inset:auto 14px 12px auto;z-index:2;transform:rotate(-8deg);font-weight:800;letter-spacing:.14em;
+  color:rgba(243,217,139,.88);font-size:.8rem;pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.85);
+  display:flex;align-items:center;gap:7px}
+.watermark img{width:38px;height:auto;display:block;opacity:.96;
+  filter:drop-shadow(0 3px 7px rgba(0,0,0,.55))}
+.foto-wm{position:absolute;right:8px;bottom:8px;z-index:2;transform:rotate(-6deg);pointer-events:none;
+  display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;
+  background:rgba(5,9,28,.58);border:1px solid rgba(243,217,139,.55);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.foto-wm img{width:25px;height:auto;display:block;opacity:.97;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.foto-wm span{font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#fff3cf;
+  text-shadow:0 1px 6px rgba(0,0,0,.8);white-space:nowrap}
+.testi-photo-wrap{position:relative;width:fit-content;max-width:100%;margin:0 auto 14px}
 .testi-photo-wrap[hidden],.testi-photo-actions[hidden]{display:none}
-.testi-photo{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:13px;
+.testi-photo{display:block;width:auto;max-width:100%;height:auto;max-height:300px;object-fit:contain;border-radius:13px;
   border:1px solid rgba(243,217,139,.55);background:rgba(5,9,28,.72);box-shadow:0 12px 28px rgba(0,0,0,.42)}
 .testi-photo-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;
   border:1.5px dashed rgba(243,217,139,.62);border-radius:14px;padding:12px 14px;font-weight:800;color:var(--gold3);
@@ -1007,8 +1018,19 @@ button:disabled{cursor:not-allowed}
 .drawer{z-index:130}.scrim{z-index:125}.pick-sheet{z-index:135}
 .kata-foto-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:12px}
 .kata-foto-wrap img{width:100%;display:block}
-.kata-wm{position:absolute;right:10px;bottom:8px;transform:rotate(-8deg);font-weight:800;font-size:.72rem;
-  color:rgba(255,243,207,.92);text-shadow:0 1px 8px rgba(0,0,0,.65);letter-spacing:.06em;pointer-events:none}
+.kata-wm{position:absolute;right:8px;bottom:8px;transform:rotate(-6deg);font-weight:800;font-size:.68rem;
+  color:#fff3cf;text-shadow:0 1px 8px rgba(0,0,0,.65);letter-spacing:.06em;pointer-events:none;z-index:2;
+  display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;
+  background:rgba(5,9,28,.58);border:1px solid rgba(243,217,139,.55);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);white-space:nowrap}
+.kata-wm img{width:25px;height:auto;display:block;opacity:.97;
+  filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.kata-card-tanpa-foto{padding-bottom:62px}
+.kata-card-tanpa-foto .kata-wm{background:transparent;border-color:transparent;
+  -webkit-backdrop-filter:none;backdrop-filter:none;right:12px;bottom:10px;
+  color:rgba(243,217,139,.9);font-size:.74rem}
+.kata-card-tanpa-foto .kata-wm img{width:34px}
+html[data-light] .kata-card-tanpa-foto .kata-wm{color:var(--gold2);text-shadow:none}
 .check-toggle{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 13px;border-radius:13px;
   border:1px solid var(--line);background:rgba(127,127,127,.08);font-weight:700;line-height:1.55;margin-top:9px}
 .check-toggle .box{flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--gold);
@@ -1154,6 +1176,69 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 .wb-sync-dot.ok{background:var(--ok);box-shadow:0 0 10px rgba(61,220,151,.8)}
 .wb-sync-dot.err{background:var(--bad)}
 .wb-setup a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* ===== folder pilihan ala HP: Loyalty + Katalog =====
+   Klik tab -> folder emas terbuka, ikon pilihan muncul bertahap seperti
+   folder di layar HP. Loyalty: klik ikon = hanya panel itu tampil +
+   tombol kembali ke folder. Katalog: klik ikon = filter langsung. */
+.folder-home{margin-top:16px;padding:20px 16px 16px;border-radius:26px;border:1px solid var(--line);
+  background:linear-gradient(165deg,var(--card2),var(--card));box-shadow:var(--shadow);text-align:center}
+.folder-visual{position:relative;width:min(320px,84%);height:138px;margin:6px auto 4px;perspective:700px}
+.folder-visual::before{content:"";position:absolute;left:0;right:0;bottom:0;height:104px;border-radius:18px;
+  background:linear-gradient(160deg,#b98a2e,#8a6414);box-shadow:0 16px 32px rgba(80,55,25,.35)}
+.folder-visual::after{content:"";position:absolute;left:0;bottom:96px;width:44%;height:26px;border-radius:14px 18px 0 0;
+  background:linear-gradient(160deg,#c99b3a,#a97f2f)}
+.folder-paper{position:absolute;left:9%;right:9%;bottom:44px;height:86px;border-radius:14px;z-index:1;
+  background:linear-gradient(170deg,#fffdf6,#fff3da);color:#8a1830;font-weight:800;font-size:.92rem;
+  display:flex;align-items:flex-start;justify-content:center;padding-top:12px;
+  box-shadow:0 8px 20px rgba(80,55,25,.22);animation:folderPaper .65s cubic-bezier(.22,1.3,.36,1) both}
+@keyframes folderPaper{from{transform:translateY(38px) rotate(-1.5deg);opacity:.4}to{transform:none;opacity:1}}
+.folder-front{position:absolute;left:0;right:0;bottom:0;height:92px;z-index:2;border-radius:18px;
+  background:linear-gradient(165deg,#f6d67c,#e8b94a 55%,#d4a017);color:#3a2a04;
+  display:flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:1.28rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 28px rgba(80,55,25,.3);
+  transform-origin:50% 100%;animation:folderFlap .7s cubic-bezier(.22,1.25,.36,1) both}
+@keyframes folderFlap{from{transform:rotateX(0)}to{transform:rotateX(-14deg)}}
+.folder-hint{margin-top:10px;font-size:.86rem;color:var(--mut);line-height:1.6}
+.folder-hint b{color:var(--gold2)}
+.folder-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;margin-top:18px}
+.folder-app{border:0;background:none;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;gap:7px;
+  color:var(--ink);font-weight:800;font-size:.76rem;line-height:1.3;min-height:0;
+  animation:folderPop .55s cubic-bezier(.34,1.65,.5,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes folderPop{from{opacity:0;transform:translateY(22px) scale(.55)}to{opacity:1;transform:none}}
+.folder-app[hidden]{display:none}
+.folder-ic{position:relative;width:60px;height:60px;border-radius:19px;display:grid;place-items:center;
+  font-size:1.55rem;color:#fff;background:linear-gradient(150deg,var(--c1),var(--c2));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 20px rgba(30,20,5,.28);
+  transition:transform .18s cubic-bezier(.34,1.6,.5,1),box-shadow .18s}
+.folder-app:hover .folder-ic{transform:translateY(-3px) scale(1.05)}
+.folder-app:active .folder-ic{transform:scale(.9)}
+.folder-app.on .folder-ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 0 3px var(--gold2),0 12px 24px rgba(80,55,25,.4);transform:scale(1.07)}
+.folder-app.on .folder-lbl{color:var(--gold2)}
+.folder-count{position:absolute;top:-7px;right:-7px;min-width:23px;height:23px;padding:0 6px;border-radius:999px;
+  background:#a51e3a;color:#fff;font-size:.7rem;font-weight:900;display:grid;place-items:center;
+  border:2px solid #fff8ec;box-shadow:0 5px 12px rgba(80,20,30,.4)}
+.folder-lbl{max-width:92px;overflow-wrap:anywhere}
+.folder-status{margin-top:16px;font-size:.84rem;font-weight:800;color:var(--gold2)}
+@media(min-width:700px){
+  .folder-grid{gap:20px 12px;max-width:640px;margin-left:auto;margin-right:auto}
+  .folder-ic{width:72px;height:72px;border-radius:22px;font-size:1.85rem}
+  .folder-app{font-size:.85rem}
+}
+@media(max-width:380px){.folder-ic{width:54px;height:54px;border-radius:17px;font-size:1.4rem}
+  .folder-app{font-size:.7rem}.folder-grid{gap:14px 4px}}
+/* panel Loyalty: satu menu tampil, sisanya sembunyi rapi */
+.loyalty-panel{display:none;margin-top:16px}
+.loyalty-panel.on{display:block;animation:loyaltyPanelIn .45s cubic-bezier(.22,1.25,.36,1) both}
+.loyalty-panel[hidden]{display:none!important}
+@keyframes loyaltyPanelIn{from{opacity:0;transform:translateY(20px) scale(.985)}to{opacity:1;transform:none}}
+.loyalty-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.loyalty-bar[hidden]{display:none}
+.loyalty-crumb{font-weight:900;color:var(--gold2);font-size:.95rem}
+.loyalty-crumb span{color:var(--mut);font-weight:700}
+@media(prefers-reduced-motion:reduce){
+  .folder-app,.folder-paper,.folder-front,.loyalty-panel.on{animation:none}
+}
 </style>
 </head>
 <body>
@@ -1208,7 +1293,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
       <h2 style="font-size:1.65rem;margin-top:12px" id="promoTitle">Belanja Rp20rb, dapat 1 stamp. Penuh 8, gratis app premium.</h2>
       <p class="mut" style="margin-top:9px;line-height:1.65" id="promoText">Stamp ke-4 tukar voucher diskon 10%. Maksimal 1 stamp per transaksi, biar adil buat semua buyer.</p>
       <div class="cta-row" style="justify-content:flex-start">
-        <button class="btn btn-gold btn-sm" data-goto="loyalty" data-sound="stamp">Lihat Kartu Stampku</button>
+        <button class="btn btn-gold btn-sm" data-goto="loyalty" data-loyalty-open="kartu" data-sound="stamp">Lihat Kartu Stampku</button>
         <button class="btn btn-sm" data-goto="katalog" data-sound="cta">Mulai Belanja</button>
       </div>
     </div></div>
@@ -1314,18 +1399,22 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
       <input id="searchInput" type="search" placeholder="Cari: netflix, drakor, edit foto…" aria-label="Cari produk">
       <kbd>⌘K</kbd>
     </div>
-    <div class="pills" id="katPills" role="tablist" aria-label="Kategori produk"></div>
+    <div class="folder-home" id="katFolder">
+      <div class="folder-visual" aria-hidden="true"><span class="folder-paper">📁 Katalog App</span><span class="folder-front">♛ Katalog</span></div>
+      <p class="folder-hint">Folder <b>terbuka</b> — pilih kategorinya, produknya langsung berubah di bawah.</p>
+      <div class="folder-grid" id="katFolderGrid" role="tablist" aria-label="Kategori produk"></div>
+      <p class="folder-status" id="katFolderStatus" aria-live="polite"></p>
+    </div>
     <div class="toolbar">
       <button type="button" class="glass-sel" id="sortSel" aria-label="Urutkan produk" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Paling dicari</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true">▾</span></button>
       <button type="button" class="glass-sel" id="stokFilterSel" aria-label="Filter status stok" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Stok: Semua</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true">▾</span></button>
-      <button class="btn btn-sm" id="favFilterBtn" data-sound="fav">♥ Favoritku</button>
       <span class="small mut" id="katCount"></span>
     </div>
     <div class="grid g3" id="prodGrid" style="margin-top:16px"></div>
     <div class="empty card" id="prodEmpty" style="display:none;margin-top:16px">
       <p style="font-size:1.6rem">✦</p>
-      <p style="font-weight:800;margin-top:8px">Belum ketemu di katalog ini</p>
-      <p class="mut small" style="margin-top:6px;line-height:1.6">PALU GADA — tanya aja di WhatsApp, siapa tau ada.</p>
+      <p style="font-weight:800;margin-top:8px" id="prodEmptyTitle">Belum ketemu di katalog ini</p>
+      <p class="mut small" style="margin-top:6px;line-height:1.6" id="prodEmptySub">PALU GADA — tanya aja di WhatsApp, siapa tau ada.</p>
     </div>
     <p class="tiny" style="margin-top:16px;line-height:1.7">Pembayaran tidak ditampilkan di web. QRIS / DANA / GoPay dikirim di WhatsApp setelah stok dikonfirmasi. Garansi: dibantu sampai beres, bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun.</p>
     <div class="cta-row" style="justify-content:flex-start;margin-top:14px"><button type="button" class="btn btn-sm" data-info-open="cara" data-sound="infoTab">ℹ Cara Order &amp; Info Toko</button></div>
@@ -1337,6 +1426,25 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
   <section class="blk" style="margin-top:22px">
     <div class="sec-head"><div><h2>Loyalty <span class="goldtxt">WB Club</span></h2>
     <p class="sub">Belanja min. Rp20.000 = 1 stamp, maksimal 1 stamp per transaksi.</p></div></div>
+    <div class="folder-home" id="loyaltyFolder">
+      <div class="folder-visual" aria-hidden="true"><span class="folder-paper">📁 WB Club</span><span class="folder-front">♛ Loyalty</span></div>
+      <p class="folder-hint">Folder <b>terbuka</b> — pilih menunya, isinya muncul satu-satu biar urut.</p>
+      <div class="folder-grid" id="loyaltyFolderGrid" aria-label="Menu Loyalty WB Club">
+        <button type="button" class="folder-app" style="--i:0;--c1:#d4af5a;--c2:#8a6414" data-loyalty-open="kartu" data-fitur="loyalty" data-sound="folderKartu"><span class="folder-ic">♛</span><span class="folder-lbl">Kartu Member + Stamp</span></button>
+        <button type="button" class="folder-app" style="--i:1;--c1:#c22747;--c2:#5c0f1e" data-loyalty-open="tukar" data-fitur="loyalty" data-sound="folderTukar"><span class="folder-ic">⇄</span><span class="folder-lbl">Tukar Stamp</span></button>
+        <button type="button" class="folder-app" style="--i:2;--c1:#e07a4a;--c2:#96481f" data-loyalty-open="voucher" data-fitur="voucher" data-sound="folderVoucher"><span class="folder-ic">🎟</span><span class="folder-lbl">Voucher Saya</span></button>
+        <button type="button" class="folder-app" style="--i:3;--c1:#2f6fb2;--c2:#173f6b" data-loyalty-open="qr" data-fitur="loyalty" data-sound="folderQr"><span class="folder-ic">▦</span><span class="folder-lbl">QR Member</span></button>
+        <button type="button" class="folder-app" style="--i:4;--c1:#7a5aa6;--c2:#46306b" data-loyalty-open="akun" data-sound="folderAkun"><span class="folder-ic">👤</span><span class="folder-lbl">Cek Akun Saya</span></button>
+        <button type="button" class="folder-app" style="--i:5;--c1:#0f7a4d;--c2:#084c30" data-loyalty-open="order" data-sound="folderOrder"><span class="folder-ic">🧾</span><span class="folder-lbl">Cek Status Order</span></button>
+        <button type="button" class="folder-app" style="--i:6;--c1:#16235c;--c2:#3d0a18" data-loyalty-open="klaim" data-fitur="klaim" data-sound="folderKlaim"><span class="folder-ic">🛡</span><span class="folder-lbl">Klaim Garansi</span></button>
+      </div>
+      <p class="folder-status">Klik Loyalty → pilih menu di folder ini</p>
+    </div>
+    <div class="loyalty-bar" id="loyaltyBar" hidden>
+      <button type="button" class="btn btn-gold btn-sm" id="loyaltyBackBtn" data-sound="folderBack">‹ Kembali ke Folder Loyalty</button>
+      <span class="loyalty-crumb"><span>Loyalty ›</span> <span id="loyaltyCrumb" style="color:var(--gold2)"></span></span>
+    </div>
+    <div class="loyalty-panel" data-loyalty-panel="kartu">
     <div class="card" id="loyaltyDaftarCard" style="margin-bottom:14px">
       <h3 style="font-family:inherit;font-weight:800">Daftar / Cek Kartu Member</h3>
       <p class="small mut" style="margin:7px 0 14px;line-height:1.65">Isi nama + WhatsApp. Kalau nomornya sudah terdaftar, kartumu langsung dibuka. Kalau belum, kode member baru dibuat otomatis.</p>
@@ -1361,24 +1469,41 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
       <div id="memberLevelInfo"></div>
       <div id="memberRewardInfo"></div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:16px">
-        <button class="btn btn-gold btn-sm" id="tukar4Btn" data-sound="tukarMinta">Minta Tukar 4 Stamp → Voucher 10%</button>
-        <button class="btn btn-maroon btn-sm" id="tukar8Btn" data-sound="tukarMinta8">Minta Tukar 8 Stamp → Free Random Premium</button>
+        <button type="button" class="btn btn-gold btn-sm" data-loyalty-open="tukar" data-sound="folderTukar">⇄ Tukar Stamp ›</button>
+        <button type="button" class="btn btn-sm" data-loyalty-open="qr" data-sound="folderQr">▦ QR Memberku ›</button>
       </div>
-      <p class="tiny" style="margin-top:11px;line-height:1.65">Permintaan tukar disetujui admin dulu. Setelah disetujui stamp berkurang sesuai yang ditukar (4 atau 8) — sisanya tetap tersimpan. Voucher tukar berlaku 30 hari, sekali pakai, maks diskon Rp15.000.</p>
       <div class="set-group">
         <div class="set-head"><span class="chip">RIWAYAT STAMP</span><h4>Terakhir di Kartu Ini</h4></div>
         <div class="history-list" id="memberHistory"></div>
       </div>
     </div>
+    </div>
+    <div class="loyalty-panel" data-loyalty-panel="tukar">
+      <div class="card">
+        <h3 style="font-family:inherit;font-weight:800">⇄ Tukar Stamp</h3>
+        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Stamp cukup? Tukar jadi voucher diskon atau free random premium. Belanja min. Rp20.000 = 1 stamp, maksimal 1 stamp per transaksi.</p>
+      <div class="cta-row" style="justify-content:flex-start;margin-top:16px">
+        <button class="btn btn-gold btn-sm" id="tukar4Btn" data-sound="tukarMinta">Minta Tukar 4 Stamp → Voucher 10%</button>
+        <button class="btn btn-maroon btn-sm" id="tukar8Btn" data-sound="tukarMinta8">Minta Tukar 8 Stamp → Free Random Premium</button>
+      </div>
+      <p class="tiny" style="margin-top:11px;line-height:1.65">Permintaan tukar disetujui admin dulu. Setelah disetujui stamp berkurang sesuai yang ditukar (4 atau 8) — sisanya tetap tersimpan. Voucher tukar berlaku 30 hari, sekali pakai, maks diskon Rp15.000.</p>
+        <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
+          <button type="button" class="btn btn-sm" data-loyalty-open="kartu" data-sound="folderKartu">♛ Lihat Kartu + Stampku ›</button>
+          <button type="button" class="btn btn-sm" data-loyalty-open="voucher" data-sound="folderVoucher">🎟 Voucher Saya ›</button>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section class="blk" id="loyaltyVoucherSection">
-    <div class="grid g2" style="align-items:start">
+  <section id="loyaltyVoucherSection">
+    <div class="loyalty-panel" data-loyalty-panel="voucher">
       <div class="card" id="voucherCard">
         <h3 style="font-family:inherit;font-weight:800">Voucher Saya</h3>
         <p class="small mut" style="margin:7px 0 14px;line-height:1.6">Voucher promo + voucher milik kartu aktifmu. Syarat, sisa kuota, dan masa berlaku tampil apa adanya. Kode voucher dari promo atau giveaway bisa dipakai di keranjang.</p>
         <div id="voucherList"></div>
       </div>
+    </div>
+    <div class="loyalty-panel" data-loyalty-panel="qr">
       <div class="card" id="qrMemberCard">
         <h3 style="font-family:inherit;font-weight:800">QR Member</h3>
         <div class="row" style="margin-top:14px;align-items:flex-start">
@@ -1396,8 +1521,8 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
     </div>
   </section>
 
-  <section class="blk">
-    <div class="grid g2" style="align-items:start">
+  <section>
+    <div class="loyalty-panel" data-loyalty-panel="akun">
       <div class="card">
         <h3 style="font-family:inherit;font-weight:800">Cek Akun Saya</h3>
         <p class="small" id="cekAkunWording" style="margin:7px 0 10px;line-height:1.65;color:var(--gold2)"></p>
@@ -1407,6 +1532,8 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
         <button class="btn btn-gold btn-sm" id="cekAkunBtn" data-sound="cek">Cek Akunku</button>
         <div id="aksesResult"></div>
       </div>
+    </div>
+    <div class="loyalty-panel" data-loyalty-panel="order">
       <div class="card">
         <h3 style="font-family:inherit;font-weight:800">Cek Status Order &amp; Klaim Garansi</h3>
         <p class="small mut" style="margin:7px 0 14px;line-height:1.6">Masukkan kode order hasil checkout atau kode klaim garansimu.</p>
@@ -1414,12 +1541,14 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
         <input id="statusInput" placeholder="Contoh: ORD-1234" autocomplete="off"></div>
         <button class="btn btn-gold btn-sm" id="cekStatusBtn" data-sound="cek">Cek Status</button>
         <div id="statusResult"></div>
+        <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
+          <button type="button" class="btn btn-sm" data-loyalty-open="klaim" data-sound="folderKlaim">🛡 Ajukan Klaim Garansi ›</button>
+        </div>
       </div>
     </div>
   </section>
 
-
-  <section class="blk" id="klaimSection">
+  <section class="loyalty-panel" data-loyalty-panel="klaim" id="klaimSection">
     <div class="card">
       <h3 style="font-family:inherit;font-weight:800">Ajukan Klaim Garansi</h3>
       <p class="small mut" style="margin:7px 0 14px;line-height:1.65">Akun bermasalah? Isi form ini, kamu dapat <b style="color:var(--gold2)">kode klaim</b> buat cek statusnya. Garansi <b style="color:var(--gold2)">dibantu sampai beres</b> — bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun (bukan refund). <b>Jangan isi password, PIN, atau OTP</b> di form ini.</p>
@@ -1437,47 +1566,6 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
     </div>
   </section>
 
-  <section class="blk">
-    <div class="card">
-      <h3 style="font-family:inherit;font-weight:800">Upload Testi</h3>
-      <p class="small mut" style="margin:7px 0 14px;line-height:1.6">Tulis pengalamanmu, boleh tambah foto bukti chat. Testi masuk ke Admin dulu — setelah disetujui baru tampil di Kata Buyer beranda.</p>
-      <div class="grid g2" style="align-items:start">
-        <div>
-          <div class="field"><label for="testiNama">Nama panggilan</label><input id="testiNama" placeholder="Contoh: Kak Rara" maxlength="24"></div>
-          <div class="field"><label for="testiIsi">Isi testimoni</label><textarea id="testiIsi" placeholder="Akunnya aman, adminnya fast respon…" maxlength="160"></textarea></div>
-          <div class="field">
-            <label for="testiFotoBtn">Foto bukti <span class="tiny">(opsional)</span></label>
-            <input type="file" id="testiFotoInput" accept="image/*" hidden>
-            <button type="button" class="testi-photo-btn" id="testiFotoBtn" data-sound="foto" aria-describedby="testiFotoStatus testiFotoPrivacy">▣ Pilih Foto</button>
-            <p class="testi-photo-name" id="testiFotoStatus" aria-live="polite">Belum ada foto. Tanpa foto pun kartu teks tetap bisa dibuat.</p>
-            <div class="testi-photo-actions" id="testiFotoActions" hidden>
-              <button type="button" class="btn btn-sm" id="testiFotoGantiBtn" data-sound="foto">Ganti Foto</button>
-              <button type="button" class="btn btn-sm btn-maroon" id="testiFotoHapusBtn" data-sound="hapusFoto">Hapus Foto</button>
-            </div>
-            <p class="testi-privacy" id="testiFotoPrivacy">Sebelum pilih foto, blur dulu nama, nomor HP, alamat, kode, dan data pribadi lain. Foto hanya tampil publik setelah izinmu dan dicek admin.</p>
-          </div>
-          <div class="field"><label>Bintang dari kamu</label>
-            <div class="star-row" id="testiStarRow" role="radiogroup" aria-label="Pilih bintang testimoni"></div></div>
-          <button type="button" class="check-toggle" id="testiIzinToggle" data-sound="centang" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span><span>Aku izin testimoni ini tampil di Beranda setelah dicek admin.</span></button>
-          <button type="button" class="check-toggle" id="testiBlurToggle" data-sound="centang" aria-pressed="false">
-            <span class="box" aria-hidden="true">✓</span><span>Foto (kalau ada) sudah aku blur nama, nomor HP, alamat, kode, dan data pribadi lain.</span></button>
-          <button class="btn btn-gold btn-sm" id="testiBtn" data-sound="testiKirim" style="margin-top:14px">Kirim Testi ke Admin</button><div id="testiResult"></div>
-        </div>
-        <div class="testi-preview" id="testiPreview">
-          <div style="width:100%">
-            <div class="testi-photo-wrap" id="testiPreviewFotoWrap" hidden>
-              <img class="testi-photo" id="testiPreviewFoto" alt="Foto bukti testimoni pilihanmu">
-            </div>
-            <p style="color:var(--gold2);letter-spacing:3px" id="testiPreviewStars">★★★★★</p>
-            <p id="testiPreviewIsi" style="margin-top:10px;line-height:1.65;font-weight:600">Kartu testimoni kamu muncul di sini.</p>
-            <p class="tiny" id="testiPreviewNama" style="margin-top:10px">WIBUYYYY STORE</p>
-          </div>
-          <span class="watermark">WIbuyyyy ✦ WB</span>
-        </div>
-      </div>
-    </div>
-  </section>
 </div>
 
 <!-- ================= JASA ================= -->
@@ -1646,10 +1734,10 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
         <li>Klik <b>Upload Katalog Bawaan</b> <b>sekali saja</b> — sesudah itu jangan klik lagi, katalog dikelola dari Admin.</li>
       </ol>
       <div class="adm-actions wb-tech" style="margin-top:14px">
-        <a class="btn btn-sm btn-gold" href="assets/supabase-setup.sql" download data-sound="admBackup">⬇ Download SQL</a>
-        <a class="btn btn-sm" href="assets/patch-font-permanen.sql" download data-sound="admBackup">⬇ Patch SQL Font Permanen</a>
-        <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup">⬇ Download Zip Web Asli</a>
-        <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor">⬇ Panduan Setup</a>
+        <a class="btn btn-sm btn-gold" href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSB3aWJ1eXl5eSBzdG9yZSDigJQgU3VwYWJhc2Ugc2V0dXAgKFNRTCArIHppcCB2ZXJzaSBhc2xpKQotLSBKYWxhbmthbiBkaSBwcm95ZWsgU3VwYWJhc2Ugd2lidXl5eXkgc3RvcmUgeWFuZyBMQU1BIChsaW1pdCBGcmVlIDIgcHJveWVrCi0tIHN1ZGFoIHRlcmNhcGFpOiB3aWJ1eXl5eSBzdG9yZSBsYW1hICsga2F0YWxvZy1hbmltYXNpIOKAlCBUSURBSyBidWF0IHByb3llawotLSBiYXJ1KS4gU1FMIGluaSBBRElUSUY6IHNlbXVhIHRhYmVsL2Z1bmdzaS9wb2xpY3kgYmFydSBiZXJwcmVmaXggd2IyXywKLS0gdGlkYWsgYWRhIGRyb3AvdGltcGEgdGFiZWwgbGFtYSwgZGF0YSB0b2tvIGxhbWEgYW1hbiBkYW4gd2ViIGxhbWEgdGV0YXAKLS0gamFsYW4gc2FtcGFpIHppcCBiYXJ1IGRpdXBsb2FkLiBBbWFuIGRpamFsYW5rYW4gdWxhbmc6IHNlbXVhIGlkZW1wb3RlbgotLSAoY3JlYXRlIGlmIG5vdCBleGlzdHMgLyBkcm9wIHBvbGljeSBpZiBleGlzdHMgaGFueWEgcG9saWN5IHdiMl8gc2VuZGlyaSAvCi0tIG9uIGNvbmZsaWN0IGRvIG5vdGhpbmcpLgotLQotLSBTRUJFTFVNIFJVTjogZ2FudGkgZW1haWwgYWRtaW4gZGkgYmFnaWFuICJTRUVEIEFETUlOIiBkaSBiYXdhaCBkZW5nYW4KLS0gZW1haWwgbG9naW4gYWRtaW4gV2liaSAoZW1haWwgeWFuZyBzYW1hIGRpYnVhdCBkaSBBdXRoZW50aWNhdGlvbiA+IFVzZXJzKS4KLS0gSkFOR0FOIHBlcm5haCB0YXJ1aCBzZXJ2aWNlX3JvbGUga2V5IC8gc2VjcmV0IGtleSBkaSB3ZWIuIFlhbmcgZGlwYWthaQotLSBmcm9udGVuZCBoYW55YSBQcm9qZWN0IFVSTCArIGFub24gcHVibGljIGtleS4KLS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQoKY3JlYXRlIGV4dGVuc2lvbiBpZiBub3QgZXhpc3RzIHBnY3J5cHRvOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQotLSBIZWxwZXIKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX25vcm1fd2EocCB0ZXh0KQpyZXR1cm5zIHRleHQgbGFuZ3VhZ2Ugc3FsIGltbXV0YWJsZSBhcyAkJAogIHNlbGVjdCBjYXNlCiAgICB3aGVuIHJlZ2V4cF9yZXBsYWNlKGNvYWxlc2NlKHAsJycpLCAnXEQnLCAnJywgJ2cnKSBsaWtlICcwJScKICAgICAgdGhlbiAnNjInIHx8IHN1YnN0cihyZWdleHBfcmVwbGFjZShjb2FsZXNjZShwLCcnKSwgJ1xEJywgJycsICdnJyksIDIpCiAgICBlbHNlIHJlZ2V4cF9yZXBsYWNlKGNvYWxlc2NlKHAsJycpLCAnXEQnLCAnJywgJ2cnKQogIGVuZAokJDsKCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfaGFzaF9rb2RlKHAgdGV4dCkKcmV0dXJucyB0ZXh0IGxhbmd1YWdlIHNxbCBpbW11dGFibGUgYXMgJCQKICBzZWxlY3QgZW5jb2RlKGRpZ2VzdCh1cHBlcih0cmltKGNvYWxlc2NlKHAsJycpKSksICdzaGEyNTYnKSwgJ2hleCcpCiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9tYXNrX2VtYWlsKHAgdGV4dCkKcmV0dXJucyB0ZXh0IGxhbmd1YWdlIHNxbCBpbW11dGFibGUgYXMgJCQKICBzZWxlY3QgY2FzZSB3aGVuIHBvc2l0aW9uKCdAJyBpbiBjb2FsZXNjZShwLCcnKSkgPiAxCiAgICB0aGVuIGxlZnQoc3BsaXRfcGFydChwLCdAJywxKSwxKSB8fCAn4oCi4oCi4oCiQCcgfHwgc3BsaXRfcGFydChwLCdAJywyKQogICAgZWxzZSAn4oCi4oCi4oCiJyBlbmQKJCQ7CgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX21hc2tfd2EocCB0ZXh0KQpyZXR1cm5zIHRleHQgbGFuZ3VhZ2Ugc3FsIGltbXV0YWJsZSBhcyAkJAogIHNlbGVjdCBjYXNlIHdoZW4gbGVuZ3RoKHB1YmxpYy53YjJfbm9ybV93YShwKSkgPj0gOAogICAgdGhlbiBsZWZ0KHB1YmxpYy53YjJfbm9ybV93YShwKSw0KSB8fCAn4oCi4oCi4oCi4oCiJyB8fCByaWdodChwdWJsaWMud2IyX25vcm1fd2EocCksMykKICAgIGVsc2UgJ+KAouKAouKAouKAoicgZW5kCiQkOwoKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9rb2RlX2JhcnUocF9wcmVmaXggdGV4dCwgcF9sZW4gaW50IGRlZmF1bHQgNikKcmV0dXJucyB0ZXh0IGxhbmd1YWdlIHBscGdzcWwgdm9sYXRpbGUgYXMgJCQKZGVjbGFyZSB2IHRleHQ7IGkgaW50OwpiZWdpbgogIHYgOj0gcF9wcmVmaXg7CiAgZm9yIGkgaW4gMS4ucF9sZW4gbG9vcAogICAgdiA6PSB2IHx8IHN1YnN0cignQUJDREVGR0hKS0xNTlBRUlNUVVZXWFlaMjM0NTY3ODknLAogICAgICAgICAgICAgICAgICAgICAxICsgZmxvb3IocmFuZG9tKCkqMzIpOjppbnQsIDEpOwogIGVuZCBsb29wOwogIHJldHVybiB2OwplbmQgJCQ7CgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX3RvdWNoKCkKcmV0dXJucyB0cmlnZ2VyIGxhbmd1YWdlIHBscGdzcWwgYXMgJCQKYmVnaW4gbmV3LnVwZGF0ZWRfYXQgOj0gbm93KCk7IHJldHVybiBuZXc7IGVuZCAkJDsKCi0tIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLS0gVGFiZWwKLS0gZGF0YSBqc29uYiA9IG9iamVrIGZyb250ZW5kIGFwYSBhZGFueWEgKHNlbXVhIGZpZWxkIGZpdHVyIGRlbW8gaWt1dCksCi0tIGtvbG9tIGt1bmNpIGRpIGx1YXIganNvbmIgYnVhdCBmaWx0ZXIvUkxTL3ZhbGlkYXNpIHNlcnZlci4KLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMud2IyX2FkbWlucyAoCiAgZW1haWwgdGV4dCBwcmltYXJ5IGtleSwKICByb2xlICB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ093bmVyJyBjaGVjayAocm9sZSBpbiAoJ093bmVyJywnQWRtaW4nLCdLYXNpci1WaWV3ZXInKSksCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMud2IyX3Byb2R1Y3RzICgKICBpZCB0ZXh0IHByaW1hcnkga2V5LAogIG5hbWEgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIGthdCB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJycsCiAgaGlkZGVuIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCBmYWxzZSwKICBiZXN0IGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCBmYWxzZSwKICBzb3J0IGludCBub3QgbnVsbCBkZWZhdWx0IDAsCiAgZGF0YSBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfc2V0dGluZ3MgKAogIGtleSB0ZXh0IHByaW1hcnkga2V5LAogIHZhbHVlIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMud2IyX29yZGVycyAoCiAga29kZSB0ZXh0IHByaW1hcnkga2V5LAogIHN0YXR1cyB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ0JlbHVtIEJheWFyJywKICB0b3RhbCBiaWdpbnQgbm90IG51bGwgZGVmYXVsdCAwLAogIHdhX25vcm0gdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIG1lbWJlcl9rb2RlIHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICB2b3VjaGVyX2tvZGUgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIGRhdGEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYiwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSBpbmRleCBpZiBub3QgZXhpc3RzIHdiMl9vcmRlcnNfd2FfaWR4IG9uIHB1YmxpYy53YjJfb3JkZXJzKHdhX25vcm0pOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB3YjJfb3JkZXJzX3N0YXR1c19pZHggb24gcHVibGljLndiMl9vcmRlcnMoc3RhdHVzKTsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfbWVtYmVycyAoCiAga29kZSB0ZXh0IHByaW1hcnkga2V5LAogIHdhX25vcm0gdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIG5hbWEgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIHN0YW1wcyBpbnQgbm90IG51bGwgZGVmYXVsdCAwLAogIGxldmVsIHRleHQgbm90IG51bGwgZGVmYXVsdCAnQmlhc2EnLAogIGRhdGEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYiwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSB1bmlxdWUgaW5kZXggaWYgbm90IGV4aXN0cyB3YjJfbWVtYmVyc193YV91bmlxCiAgb24gcHVibGljLndiMl9tZW1iZXJzKHdhX25vcm0pIHdoZXJlIHdhX25vcm0gPD4gJyc7CgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMud2IyX3ZvdWNoZXJzICgKICBrb2RlIHRleHQgcHJpbWFyeSBrZXksCiAgYWt0aWYgYm9vbGVhbiBub3QgbnVsbCBkZWZhdWx0IHRydWUsCiAgZXhwaXJ5IGRhdGUsCiAgZGF0YSBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCi0tIFJla2FwIGFrdW46IGtvZGUgYWtzZXMgZGlzaW1wYW4gYWRtaW4tb25seSArIGhhc2ggYnVhdCBjZWsgYnV5ZXIuCi0tIEpBTkdBTiBzaW1wYW4gcGFzc3dvcmQgYWt1biBidXllciBkaSB0YWJlbCBpbmkuCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfYWt1biAoCiAgaWQgdGV4dCBwcmltYXJ5IGtleSwKICBrb2RlIHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICBrb2RlX2hhc2ggdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIHdhX25vcm0gdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIGRhdGEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYiwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSB1bmlxdWUgaW5kZXggaWYgbm90IGV4aXN0cyB3YjJfYWt1bl9oYXNoX3VuaXEKICBvbiBwdWJsaWMud2IyX2FrdW4oa29kZV9oYXNoKSB3aGVyZSBrb2RlX2hhc2ggPD4gJyc7CgpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX2FrdW5faGFzaF90cmlnZ2VyKCkKcmV0dXJucyB0cmlnZ2VyIGxhbmd1YWdlIHBscGdzcWwgYXMgJCQKYmVnaW4KICBuZXcua29kZV9oYXNoIDo9IGNhc2Ugd2hlbiB0cmltKGNvYWxlc2NlKG5ldy5rb2RlLCcnKSkgPSAnJwogICAgdGhlbiAnJyBlbHNlIHB1YmxpYy53YjJfaGFzaF9rb2RlKG5ldy5rb2RlKSBlbmQ7CiAgbmV3LndhX25vcm0gOj0gcHVibGljLndiMl9ub3JtX3dhKGNvYWxlc2NlKG5ldy5kYXRhLT4+J3dhJywnJykpOwogIG5ldy51cGRhdGVkX2F0IDo9IG5vdygpOwogIHJldHVybiBuZXc7CmVuZCAkJDsKZHJvcCB0cmlnZ2VyIGlmIGV4aXN0cyB3YjJfYWt1bl9oYXNoX3RyZyBvbiBwdWJsaWMud2IyX2FrdW47CmNyZWF0ZSB0cmlnZ2VyIHdiMl9ha3VuX2hhc2hfdHJnIGJlZm9yZSBpbnNlcnQgb3IgdXBkYXRlIG9uIHB1YmxpYy53YjJfYWt1bgogIGZvciBlYWNoIHJvdyBleGVjdXRlIGZ1bmN0aW9uIHB1YmxpYy53YjJfYWt1bl9oYXNoX3RyaWdnZXIoKTsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfa2xhaW0gKAogIGtvZGUgdGV4dCBwcmltYXJ5IGtleSwKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdEaXRlcmltYScsCiAgd2Ffbm9ybSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJycsCiAgb3JkZXJfa29kZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJycsCiAgZGF0YSBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfdGVzdGkgKAogIGlkIHRleHQgcHJpbWFyeSBrZXksCiAgc3RhdHVzIHRleHQgbm90IG51bGwgZGVmYXVsdCAnTWVudW5nZ3UnLAogIGRhdGEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYiwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgdXBkYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMud2IyX2JsYWNrbGlzdCAoCiAgaWQgdGV4dCBwcmltYXJ5IGtleSwKICB3YV9ub3JtIHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICBzdGF0dXMgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdQZXJpbmdhdGFuJywKICBkYXRhIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLndiMl9hdWRpdCAoCiAgaWQgdGV4dCBwcmltYXJ5IGtleSwKICBha3NpIHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICBkZXRhaWwgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICcnLAogIHBlcmFuIHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICB3YWt0dSB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpLAogIGRhdGEganNvbmIgbm90IG51bGwgZGVmYXVsdCAne30nOjpqc29uYgopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB3YjJfYXVkaXRfd2FrdHVfaWR4IG9uIHB1YmxpYy53YjJfYXVkaXQod2FrdHUgZGVzYyk7CgotLSBQZW5hbmRhIHVwbG9hZCBrYXRhbG9nIGJhd2FhbiBzZWthbGkgKGFudGktZG9iZWwpCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy53YjJfc2VlZF9tYXJrZXIgKAogIG1hcmtlciB0ZXh0IHByaW1hcnkga2V5LAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwoKLS0gdHJpZ2dlciB1cGRhdGVkX2F0CmRvICQkCmRlY2xhcmUgdCB0ZXh0OwpiZWdpbgogIGZvcmVhY2ggdCBpbiBhcnJheSBhcnJheVsnd2IyX3Byb2R1Y3RzJywnd2IyX3NldHRpbmdzJywnd2IyX29yZGVycycsJ3diMl9tZW1iZXJzJywKICAgICAgICAgICAgICAgICAgICAgICAgICAgJ3diMl92b3VjaGVycycsJ3diMl9rbGFpbScsJ3diMl90ZXN0aScsJ3diMl9ibGFja2xpc3QnXQogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KCdkcm9wIHRyaWdnZXIgaWYgZXhpc3RzICVJIG9uIHB1YmxpYy4lSScsIHR8fCdfdG91Y2gnLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdjcmVhdGUgdHJpZ2dlciAlSSBiZWZvcmUgaW5zZXJ0IG9yIHVwZGF0ZSBvbiBwdWJsaWMuJUkKICAgICAgICAgICAgICAgICAgICBmb3IgZWFjaCByb3cgZXhlY3V0ZSBmdW5jdGlvbiBwdWJsaWMud2IyX3RvdWNoKCknLAogICAgICAgICAgICAgICAgICAgdHx8J190b3VjaCcsIHQpOwogIGVuZCBsb29wOwplbmQgJCQ7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCi0tIFJMUzogaGFueWEgYWRtaW4gKGVtYWlsIGRpIHdiMl9hZG1pbnMpIHlhbmcgYmlzYSBha3NlcyB0YWJlbCBsYW5nc3VuZy4KLS0gQnV5ZXIvYW5vbiBUSURBSyBwdW55YSBha3NlcyB0YWJlbCDigJQgaGFueWEgbGV3YXQgUlBDIGFtYW4gZGkgYmF3YWguCi0tIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9pc19hZG1pbigpCnJldHVybnMgYm9vbGVhbiBsYW5ndWFnZSBzcWwgc3RhYmxlIHNlY3VyaXR5IGRlZmluZXIKc2V0IHNlYXJjaF9wYXRoID0gcHVibGljIGFzICQkCiAgc2VsZWN0IGV4aXN0cyAoCiAgICBzZWxlY3QgMSBmcm9tIHB1YmxpYy53YjJfYWRtaW5zIGEKICAgIHdoZXJlIGxvd2VyKGEuZW1haWwpID0gbG93ZXIoY29hbGVzY2UoYXV0aC5qd3QoKS0+PidlbWFpbCcsJycpKQogICkKJCQ7CgpkbyAkJApkZWNsYXJlIHQgdGV4dDsKYmVnaW4KICBmb3JlYWNoIHQgaW4gYXJyYXkgYXJyYXlbJ3diMl9hZG1pbnMnLCd3YjJfcHJvZHVjdHMnLCd3YjJfc2V0dGluZ3MnLCd3YjJfb3JkZXJzJywKICAgICd3YjJfbWVtYmVycycsJ3diMl92b3VjaGVycycsJ3diMl9ha3VuJywnd2IyX2tsYWltJywnd2IyX3Rlc3RpJywnd2IyX2JsYWNrbGlzdCcsCiAgICAnd2IyX2F1ZGl0Jywnd2IyX3NlZWRfbWFya2VyJ10KICBsb29wCiAgICBleGVjdXRlIGZvcm1hdCgnYWx0ZXIgdGFibGUgcHVibGljLiVJIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHknLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdkcm9wIHBvbGljeSBpZiBleGlzdHMgJUkgb24gcHVibGljLiVJJywgdHx8J19hZG1pbl9hbGwnLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdjcmVhdGUgcG9saWN5ICVJIG9uIHB1YmxpYy4lSSBmb3IgYWxsIHRvIGF1dGhlbnRpY2F0ZWQKICAgICAgICAgICAgICAgICAgICB1c2luZyAocHVibGljLndiMl9pc19hZG1pbigpKQogICAgICAgICAgICAgICAgICAgIHdpdGggY2hlY2sgKHB1YmxpYy53YjJfaXNfYWRtaW4oKSknLAogICAgICAgICAgICAgICAgICAgdHx8J19hZG1pbl9hbGwnLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdyZXZva2UgYWxsIG9uIHB1YmxpYy4lSSBmcm9tIGFub24nLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KCdncmFudCBzZWxlY3QsIGluc2VydCwgdXBkYXRlLCBkZWxldGUgb24gcHVibGljLiVJIHRvIGF1dGhlbnRpY2F0ZWQnLCB0KTsKICBlbmQgbG9vcDsKZW5kICQkOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQotLSBTRUVEIEFETUlOIOKAlCBHQU5USSBFTUFJTCBJTkkgZGVuZ2FuIGVtYWlsIGFkbWluIFdpYmkgc2ViZWx1bSBSVU4uCi0tIEVtYWlsIHlhbmcgc2FtYSBkaWJ1YXQgZGkgQXV0aGVudGljYXRpb24gPiBVc2VycyA+IEFkZCB1c2VyLgotLSBUYW1iYWggYWRtaW4gbGFpbjogaW5zZXJ0IGJhcmlzIGJhcnUgZGVuZ2FuIHJvbGUgQWRtaW4gLyBLYXNpci1WaWV3ZXIuCi0tIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KaW5zZXJ0IGludG8gcHVibGljLndiMl9hZG1pbnMoZW1haWwsIHJvbGUpCnZhbHVlcyAoJ2dhbnRpLWVtYWlsLWFkbWluQGNvbnRvaC5jb20nLCAnT3duZXInKQpvbiBjb25mbGljdCAoZW1haWwpIGRvIG5vdGhpbmc7CgotLSBTZXR0aW5nIGF3YWwgKGZyb250ZW5kIGp1Z2EgcHVueWEgZGVmYXVsdDsgaW5pIGJpYXIgcHVibGlrIGxhbmdzdW5nIGJlbmFyKQppbnNlcnQgaW50byBwdWJsaWMud2IyX3NldHRpbmdzKGtleSwgdmFsdWUpIHZhbHVlcwogICgndG9nZ2xlcycsICdbWyJTdGF0dXMgdG9rbyBidWthIix0cnVlXSxbIkNoZWNrb3V0IFdoYXRzQXBwIix0cnVlXSwKICAgICAgICAgICAgICAgIFsiTG95YWx0eSBzdGFtcCIsdHJ1ZV0sWyJWb3VjaGVyICYga3Vwb24iLHRydWVdLAogICAgICAgICAgICAgICAgWyJLbGFpbSBnYXJhbnNpIG9ubGluZSIsdHJ1ZV0sWyJNb2RlIG1haW50ZW5hbmNlIixmYWxzZV1dJzo6anNvbmIpLAogICgncGF5bWVudHMnLCAnW1siUVJJUyIsdHJ1ZSwiZGlraXJpbSBkaSBXQSBzZXRlbGFoIHN0b2sgZGlrb25maXJtYXNpIl0sCiAgICAgICAgICAgICAgICAgWyJEQU5BIix0cnVlLCIiXSxbIkdvUGF5Iix0cnVlLCIiXV0nOjpqc29uYiksCiAgKCdsZXZlbEhhcmdhJywgJ3siTWVtYmVyIjo1LCJSZXNlbGxlciI6MTB9Jzo6anNvbmIpLAogICgnZm9udFBhaXInLCAnInNla2FyYW5nIic6Ompzb25iKQpvbiBjb25mbGljdCAoa2V5KSBkbyBub3RoaW5nOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQotLSBSUEMgcHVibGlrIChidXllcikg4oCUIHNlY3VyaXR5IGRlZmluZXIsIG91dHB1dCBkaXNhbml0YXNpLgotLSBNb2RhbC9oYXJnYSBsZXZlbCBtZW50YWgsIFdBL2RldmljZSBidXllciBsYWluLCBub21vciBwYXltZW50LAotLSBkYW4gUVJJUyBUSURBSyBwZXJuYWgga2VsdWFyIGRhcmkgUlBDIHB1Ymxpay4KLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQoKLS0gS2F0YWxvZyBwdWJsaWs6IHRhbnBhIG1vZGFsLCB0YW5wYSBoYXJnYSBraHVzdXMgbGV2ZWwgbWVudGFoCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfa2F0YWxvZ19wdWJsaWsoKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgY29hbGVzY2UoanNvbmJfYWdnKAogICAgKHAuZGF0YSB8fCBqc29uYl9idWlsZF9vYmplY3QoCiAgICAgICd2cycsIGNvYWxlc2NlKCgKICAgICAgICBzZWxlY3QganNvbmJfYWdnKAogICAgICAgICAgKHZzIC0gJ21vZGFsJyAtICdobScgLSAnaHInIC0gJ2xldmVsT3ZlcnJpZGUnKQogICAgICAgICAgb3JkZXIgYnkgb3JkKQogICAgICAgIGZyb20ganNvbmJfYXJyYXlfZWxlbWVudHMoY29hbGVzY2UocC5kYXRhLT4ndnMnLCdbXSc6Ompzb25iKSkKICAgICAgICAgICAgIHdpdGggb3JkaW5hbGl0eSBhcyBlKHZzLCBvcmQpCiAgICAgICksICdbXSc6Ompzb25iKQogICAgKSkgb3JkZXIgYnkgcC5zb3J0LCBwLm5hbWEKICApLCAnW10nOjpqc29uYikKICBmcm9tIHB1YmxpYy53YjJfcHJvZHVjdHMgcAogIHdoZXJlIHAuaGlkZGVuID0gZmFsc2UKJCQ7CgotLSBTZXR0aW5nIHB1Ymxpazogd29yZGluZy9zdGF0dXMvcGF5bWVudCBha3RpZiwgVEFOUEEgbm9tb3IgREFOQS9Hb1BheS9RUklTCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfc2V0dGluZ19wdWJsaWsoKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QganNvbmJfYnVpbGRfb2JqZWN0KAogICAgJ3RvZ2dsZXMnLCAgICBjb2FsZXNjZSgoc2VsZWN0IHZhbHVlIGZyb20gcHVibGljLndiMl9zZXR0aW5ncyB3aGVyZSBrZXk9J3RvZ2dsZXMnKSwgJ1tdJzo6anNvbmIpLAogICAgJ3BheW1lbnRzJywgICBjb2FsZXNjZSgoc2VsZWN0IHZhbHVlIGZyb20gcHVibGljLndiMl9zZXR0aW5ncyB3aGVyZSBrZXk9J3BheW1lbnRzJyksICdbXSc6Ompzb25iKSwKICAgICdsZXZlbEhhcmdhJywgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSdsZXZlbEhhcmdhJyksICd7fSc6Ompzb25iKSwKICAgICd3b3JkaW5nJywgICAgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSAtICdwYXlEYW5hTm9tb3InIC0gJ3BheUdvcGF5Tm9tb3InCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSd3b3JkaW5nJyksICd7fSc6Ompzb25iKSwKICAgICdmb250UGFpcicsICAgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSdmb250UGFpcicpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAnInNla2FyYW5nIic6Ompzb25iKQogICkKJCQ7CgotLSBUZXN0aW1vbmkgYXBwcm92ZWQgc2FqYQpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX3Rlc3RpX3B1YmxpaygpCnJldHVybnMganNvbmIgbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBjb2FsZXNjZShqc29uYl9hZ2coCiAgICAodC5kYXRhIC0gJ2Nla0l6aW4nIC0gJ2Nla0JsdXInKSB8fCBqc29uYl9idWlsZF9vYmplY3QoJ3N0YXR1cycsJ0FwcHJvdmVkJykKICAgIG9yZGVyIGJ5IHQuY3JlYXRlZF9hdCBkZXNjCiAgKSwgJ1tdJzo6anNvbmIpCiAgZnJvbSBwdWJsaWMud2IyX3Rlc3RpIHQgd2hlcmUgdC5zdGF0dXMgPSAnQXBwcm92ZWQnCiQkOwoKLS0gVm91Y2hlciBwcm9tbyBwdWJsaWsgKGJ1a2FuIHZvdWNoZXIga2h1c3VzIG1lbWJlciksIHRhbnBhIGRhZnRhciBwZW1ha2FpCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfdm91Y2hlcl9wdWJsaWsoKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QgY29hbGVzY2UoanNvbmJfYWdnKAogICAgKHYuZGF0YSAtICd1c2VkQnknKSB8fCBqc29uYl9idWlsZF9vYmplY3QoCiAgICAgICd1c2VkQnknLCAnW10nOjpqc29uYiwKICAgICAgJ3Jlc2VydmFzaScsICgKICAgICAgICBzZWxlY3QgY291bnQoKikgZnJvbSBwdWJsaWMud2IyX29yZGVycyBvCiAgICAgICAgd2hlcmUgby52b3VjaGVyX2tvZGUgPSB2LmtvZGUKICAgICAgICAgIGFuZCBvLmRhdGEtPj4ndm91Y2hlclN0YXRlJyA9ICdyZXNlcnZlZCcKICAgICAgICAgIGFuZCBvLnN0YXR1cyA9ICdCZWx1bSBCYXlhcicKICAgICAgKQogICAgKSBvcmRlciBieSB2LmtvZGUKICApLCAnW10nOjpqc29uYikKICBmcm9tIHB1YmxpYy53YjJfdm91Y2hlcnMgdgogIHdoZXJlIHYuYWt0aWYgPSB0cnVlCiAgICBhbmQgKHYuZXhwaXJ5IGlzIG51bGwgb3Igdi5leHBpcnkgPj0gY3VycmVudF9kYXRlKQogICAgYW5kIGNvYWxlc2NlKHYuZGF0YS0+PidtZW1iZXJLb2RlJywnJykgPSAnJwokJDsKCi0tIFZhbGlkYXNpIHZvdWNoZXIgZGkgc2VydmVyIChkaXBha2FpIGNlayArIGNoZWNrb3V0KQpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX3ZvdWNoZXJfaGl0dW5nKAogIHBfa29kZSB0ZXh0LCBwX3N1YnRvdGFsIGJpZ2ludCwgcF9tZW1iZXIgdGV4dCwgcF9leGNsdWRlX29yZGVyIHRleHQgZGVmYXVsdCAnJykKcmV0dXJucyBqc29uYiBsYW5ndWFnZSBwbHBnc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlCiAgdiBwdWJsaWMud2IyX3ZvdWNoZXJzJXJvd3R5cGU7CiAgdl9kaXNjIGJpZ2ludDsgdl9zaXNhIGludDsgdl9yZXNlcnZhc2kgaW50OwpiZWdpbgogIHNlbGVjdCAqIGludG8gdiBmcm9tIHB1YmxpYy53YjJfdm91Y2hlcnMKICAgd2hlcmUga29kZSA9IHVwcGVyKHRyaW0oY29hbGVzY2UocF9rb2RlLCcnKSkpOwogIGlmIG5vdCBmb3VuZCB0aGVuCiAgICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsZmFsc2UsJ2Rpc2MnLDAsCiAgICAgICdtc2cnLCdLb2RlIHZvdWNoZXIgdGlkYWsgZGl0ZW11a2FuLicpOwogIGVuZCBpZjsKICBpZiBub3Qgdi5ha3RpZiB0aGVuCiAgICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsZmFsc2UsJ2Rpc2MnLDAsCiAgICAgICdtc2cnLCdWb3VjaGVyICd8fHYua29kZXx8JyBsYWdpIG5vbmFrdGlmLicpOwogIGVuZCBpZjsKICBpZiB2LmV4cGlyeSBpcyBub3QgbnVsbCBhbmQgdi5leHBpcnkgPCBjdXJyZW50X2RhdGUgdGhlbgogICAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnb2snLGZhbHNlLCdkaXNjJywwLAogICAgICAnbXNnJywnVm91Y2hlciAnfHx2LmtvZGV8fCcgc3VkYWggZXhwaXJlZC4nKTsKICBlbmQgaWY7CiAgc2VsZWN0IGNvdW50KCopIGludG8gdl9yZXNlcnZhc2kgZnJvbSBwdWJsaWMud2IyX29yZGVycyBvCiAgIHdoZXJlIG8udm91Y2hlcl9rb2RlID0gdi5rb2RlCiAgICAgYW5kIG8uZGF0YS0+Pid2b3VjaGVyU3RhdGUnID0gJ3Jlc2VydmVkJwogICAgIGFuZCBvLnN0YXR1cyA9ICdCZWx1bSBCYXlhcicKICAgICBhbmQgby5rb2RlIDw+IGNvYWxlc2NlKHBfZXhjbHVkZV9vcmRlciwnJyk7CiAgdl9zaXNhIDo9IGdyZWF0ZXN0KDAsIGNvYWxlc2NlKCh2LmRhdGEtPj4na3VvdGEnKTo6aW50LDApCiAgICAgICAgICAgICAgICAgICAgICAtIGNvYWxlc2NlKCh2LmRhdGEtPj4ndGVycGFrYWlDb3VudCcpOjppbnQsMCkKICAgICAgICAgICAgICAgICAgICAgIC0gdl9yZXNlcnZhc2kpOwogIGlmIHZfc2lzYSA8PSAwIHRoZW4KICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJyxmYWxzZSwnZGlzYycsMCwKICAgICAgJ21zZycsJ0t1b3RhIHZvdWNoZXIgJ3x8di5rb2RlfHwnIHN1ZGFoIGhhYmlzLicpOwogIGVuZCBpZjsKICBpZiBwX3N1YnRvdGFsIDwgY29hbGVzY2UoKHYuZGF0YS0+PidtaW5CZWxhbmphJyk6OmJpZ2ludCwwKSB0aGVuCiAgICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsZmFsc2UsJ2Rpc2MnLDAsCiAgICAgICdtc2cnLCdWb3VjaGVyICd8fHYua29kZXx8JyBidXR1aCBtaW4uIGJlbGFuamEgUnAnCiAgICAgICAgICAgIHx8IHRvX2NoYXIoKHYuZGF0YS0+PidtaW5CZWxhbmphJyk6OmJpZ2ludCwnRk05OTlHOTk5Rzk5OScpIHx8ICcuJyk7CiAgZW5kIGlmOwogIGlmIGNvYWxlc2NlKHYuZGF0YS0+PidtZW1iZXJLb2RlJywnJykgPD4gJycKICAgICBhbmQgdXBwZXIodHJpbShjb2FsZXNjZShwX21lbWJlciwnJykpKSA8PiB1cHBlcih2LmRhdGEtPj4nbWVtYmVyS29kZScpIHRoZW4KICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJyxmYWxzZSwnZGlzYycsMCwKICAgICAgJ21zZycsJ1ZvdWNoZXIgaW5pIGtodXN1cyBtZW1iZXIgdGVydGVudHUuIElzaSBrb2RlIG1lbWJlciBpdHUgZGkgY2hlY2tvdXQuJyk7CiAgZW5kIGlmOwogIGlmIGNvYWxlc2NlKHYuZGF0YS0+PidzZWthbGlQZXInLCcnKSA9ICdtZW1iZXInIHRoZW4KICAgIGlmIHRyaW0oY29hbGVzY2UocF9tZW1iZXIsJycpKSA9ICcnIHRoZW4KICAgICAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnb2snLGZhbHNlLCdkaXNjJywwLAogICAgICAgICdtc2cnLCdWb3VjaGVyICd8fHYua29kZXx8JyBzZWthbGkgcGFrYWkgcGVyIG1lbWJlciDigJQgaXNpIGtvZGUgbWVtYmVyIGRpIGNoZWNrb3V0IGR1bHUuJyk7CiAgICBlbmQgaWY7CiAgICBpZiBjb2FsZXNjZSh2LmRhdGEtPid1c2VkQnknLCdbXSc6Ompzb25iKSA/IHVwcGVyKHRyaW0ocF9tZW1iZXIpKSB0aGVuCiAgICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJyxmYWxzZSwnZGlzYycsMCwKICAgICAgICAnbXNnJywnTWVtYmVyIGl0dSBzdWRhaCBwZXJuYWggbWVtYWthaSB2b3VjaGVyICd8fHYua29kZXx8Jy4nKTsKICAgIGVuZCBpZjsKICAgIGlmIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMud2IyX29yZGVycyBvCiAgICAgICAgICAgICAgICB3aGVyZSBvLnZvdWNoZXJfa29kZSA9IHYua29kZQogICAgICAgICAgICAgICAgICBhbmQgby5kYXRhLT4+J3ZvdWNoZXJTdGF0ZScgPSAncmVzZXJ2ZWQnCiAgICAgICAgICAgICAgICAgIGFuZCBvLnN0YXR1cyA9ICdCZWx1bSBCYXlhcicKICAgICAgICAgICAgICAgICAgYW5kIHVwcGVyKG8ubWVtYmVyX2tvZGUpID0gdXBwZXIodHJpbShwX21lbWJlcikpCiAgICAgICAgICAgICAgICAgIGFuZCBvLmtvZGUgPD4gY29hbGVzY2UocF9leGNsdWRlX29yZGVyLCcnKSkgdGhlbgogICAgICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsZmFsc2UsJ2Rpc2MnLDAsCiAgICAgICAgJ21zZycsJ1ZvdWNoZXIgJ3x8di5rb2RlfHwnIGxhZ2kgZGlyZXNlcnZhc2kgb3JkZXIgQmVsdW0gQmF5YXIgbWlsaWsgbWVtYmVyIGl0dS4nKTsKICAgIGVuZCBpZjsKICBlbmQgaWY7CiAgaWYgY29hbGVzY2Uodi5kYXRhLT4+J3RpcGUnLCcnKSA9ICdub21pbmFsJyB0aGVuCiAgICB2X2Rpc2MgOj0gbGVhc3QoY29hbGVzY2UoKHYuZGF0YS0+PiduaWxhaScpOjpiaWdpbnQsMCksIHBfc3VidG90YWwpOwogIGVsc2UKICAgIHZfZGlzYyA6PSByb3VuZChwX3N1YnRvdGFsICogY29hbGVzY2UoKHYuZGF0YS0+PiduaWxhaScpOjpudW1lcmljLDApIC8gMTAwKTo6YmlnaW50OwogIGVuZCBpZjsKICBpZiBjb2FsZXNjZSgodi5kYXRhLT4+J21ha3NEaXNrb24nKTo6YmlnaW50LDApID4gMCB0aGVuCiAgICB2X2Rpc2MgOj0gbGVhc3Qodl9kaXNjLCAodi5kYXRhLT4+J21ha3NEaXNrb24nKTo6YmlnaW50KTsKICBlbmQgaWY7CiAgdl9kaXNjIDo9IGdyZWF0ZXN0KDAsIGxlYXN0KHBfc3VidG90YWwsIHZfZGlzYykpOwogIGlmIHZfZGlzYyA8PSAwIHRoZW4KICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJyxmYWxzZSwnZGlzYycsMCwKICAgICAgJ21zZycsJ1ZvdWNoZXIgJ3x8di5rb2RlfHwnIGJlbHVtIG1lbmdoYXNpbGthbiBkaXNrb24gYnVhdCBrZXJhbmphbmcgaW5pLicpOwogIGVuZCBpZjsKICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsdHJ1ZSwnZGlzYycsdl9kaXNjLCdrb2RlJyx2LmtvZGUsCiAgICAnbXNnJywnVm91Y2hlciAnfHx2LmtvZGV8fCcga2VwYWthaSwgcG90b25nYW4gUnAnCiAgICAgICAgICB8fCB0b19jaGFyKHZfZGlzYywnRk05OTlHOTk5Rzk5OScpIHx8ICcuJyk7CmVuZCAkJDsKCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfdm91Y2hlcl9jZWsoCiAgcF9rb2RlIHRleHQsIHBfc3VidG90YWwgYmlnaW50LCBwX21lbWJlciB0ZXh0IGRlZmF1bHQgJycpCnJldHVybnMganNvbmIgbGFuZ3VhZ2Ugc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJAogIHNlbGVjdCBwdWJsaWMud2IyX3ZvdWNoZXJfaGl0dW5nKHBfa29kZSwgcF9zdWJ0b3RhbCwgcF9tZW1iZXIsICcnKQokJDsKCi0tIENoZWNrb3V0IGJ1eWVyOiBoYXJnYSBkaWhpdHVuZyB1bGFuZyBkYXJpIGthdGFsb2cgc2VydmVyIChhbnRpIHV0YWstYXRpayksCi0tIHN0b2sgKyB2b3VjaGVyICsgYmxhY2tsaXN0IGRpdmFsaWRhc2kgc2VydmVyLiBPcmRlciBtYXN1ayBCZWx1bSBCYXlhci4KY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9idWF0X29yZGVyKHAganNvbmIpCnJldHVybnMganNvbmIgbGFuZ3VhZ2UgcGxwZ3NxbCB2b2xhdGlsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlCiAgdl9uYW1hIHRleHQgOj0gdHJpbShjb2FsZXNjZShwLT4+J25hbWEnLCcnKSk7CiAgdl93YSB0ZXh0IDo9IHRyaW0oY29hbGVzY2UocC0+Pid3YScsJycpKTsKICB2X3dhX25vcm0gdGV4dCA6PSBwdWJsaWMud2IyX25vcm1fd2EocC0+Pid3YScpOwogIHZfbWVtYmVyX2tvZGUgdGV4dCA6PSB1cHBlcih0cmltKGNvYWxlc2NlKHAtPj4nbWVtYmVyS29kZScsJycpKSk7CiAgdl92b3VjaGVyX2tvZGUgdGV4dCA6PSB1cHBlcih0cmltKGNvYWxlc2NlKHAtPj4ndm91Y2hlcktvZGUnLCcnKSkpOwogIHZfaXRlbXMganNvbmIgOj0gJ1tdJzo6anNvbmI7CiAgdl9zdWIgYmlnaW50IDo9IDA7IHZfZGlzYyBiaWdpbnQgOj0gMDsgdl9oZW1hdCBiaWdpbnQgOj0gMDsKICB2X2tvZGUgdGV4dDsgaXQganNvbmI7IHByb2QgcHVibGljLndiMl9wcm9kdWN0cyVyb3d0eXBlOwogIHZfdmFyIGpzb25iOyB2X3ZzIGpzb25iOyB2X3B1YmxpayBiaWdpbnQ7IHZfZmluYWwgYmlnaW50OyB2X3F0eSBpbnQ7CiAgdl9tZW1iZXIgcHVibGljLndiMl9tZW1iZXJzJXJvd3R5cGU7IHZfbGV2ZWwgdGV4dCA6PSAnQmlhc2EnOwogIHZfbGV2ZWxfcGVyc2VuIG51bWVyaWMgOj0gMDsgdl9raHVzdXMgYmlnaW50OyB2X21vZGFsIGJpZ2ludDsKICB2X3ZvdWNoZXIganNvbmI7IHZfb3JkZXIganNvbmI7IHZfdGVycGFrYWkgaW50OwpiZWdpbgogIGlmIGxlbmd0aCh2X25hbWEpIDwgMiB0aGVuIHJhaXNlIGV4Y2VwdGlvbiAnTmFtYSAvIHVzZXJuYW1lIGNoZWNrb3V0IGRpaXNpIGR1bHUgeWEuJzsgZW5kIGlmOwogIGlmIHZfd2Ffbm9ybSAhfiAnXjYyOFswLTldezgsMTJ9JCcgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdOb21vciBXaGF0c0FwcCBjaGVja291dCBiZWx1bSBwYXMg4oCUIGFkbWluIGJ1dHVoIG5vbW9yIGFrdGlmLic7CiAgZW5kIGlmOwogIGlmIGpzb25iX3R5cGVvZihwLT4naXRlbXMnKSA8PiAnYXJyYXknIG9yIGpzb25iX2FycmF5X2xlbmd0aChwLT4naXRlbXMnKSA9IDAgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdLZXJhbmphbmdueWEgbWFzaWgga29zb25nLCBrYWsuJzsKICBlbmQgaWY7CiAgaWYganNvbmJfYXJyYXlfbGVuZ3RoKHAtPidpdGVtcycpID4gMzAgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdJdGVtIGtlcmFuamFuZyBrZWJhbnlha2FuLCBjaGF0IGFkbWluIGRpIFdBIHlhLic7CiAgZW5kIGlmOwogIGlmIGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMud2IyX2JsYWNrbGlzdCBiCiAgICAgICAgICAgICAgd2hlcmUgYi53YV9ub3JtID0gdl93YV9ub3JtIGFuZCBiLnN0YXR1cyA9ICdCbGFja2xpc3QnKSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0NoZWNrb3V0IGRpdGFoYW4uIENoYXQgYWRtaW4gZGkgV2hhdHNBcHAgZHVsdSB5YSwga2VyYW5qYW5nbXUgdGlkYWsgaGlsYW5nLic7CiAgZW5kIGlmOwoKICBpZiB2X21lbWJlcl9rb2RlIDw+ICcnIHRoZW4KICAgIHNlbGVjdCAqIGludG8gdl9tZW1iZXIgZnJvbSBwdWJsaWMud2IyX21lbWJlcnMgd2hlcmUga29kZSA9IHZfbWVtYmVyX2tvZGU7CiAgICBpZiBub3QgZm91bmQgdGhlbgogICAgICByYWlzZSBleGNlcHRpb24gJ0tvZGUgbWVtYmVyICUgdGlkYWsgZGl0ZW11a2FuLiBLb3NvbmdrYW4ga2FsYXUgYmVsdW0gamFkaSBtZW1iZXIsIGF0YXUgZGFmdGFyIGR1bHUgZGkgdGFiIExveWFsdHkuJywgdl9tZW1iZXJfa29kZTsKICAgIGVuZCBpZjsKICAgIGlmIGNvYWxlc2NlKHZfbWVtYmVyLmRhdGEtPj4nYmVybGFrdVNhbXBhaScsJycpIDw+ICcnCiAgICAgICBhbmQgKHZfbWVtYmVyLmRhdGEtPj4nYmVybGFrdVNhbXBhaScpOjpkYXRlIDwgY3VycmVudF9kYXRlIHRoZW4KICAgICAgcmFpc2UgZXhjZXB0aW9uICdLYXJ0dSBtZW1iZXIgJSBzdWRhaCBleHBpcmVkIOKAlCBidWthIHVsYW5nIGthcnR1bXUgZGkgdGFiIExveWFsdHksIGF0YXUga29zb25na2FuIGtvZGUgbWVtYmVybnlhLicsIHZfbWVtYmVyX2tvZGU7CiAgICBlbmQgaWY7CiAgICBpZiB2X21lbWJlci5sZXZlbCBpbiAoJ01lbWJlcicsJ1Jlc2VsbGVyJykgdGhlbgogICAgICB2X2xldmVsIDo9IHZfbWVtYmVyLmxldmVsOwogICAgICBzZWxlY3QgY29hbGVzY2UoKHZhbHVlLT4+dl9sZXZlbCk6Om51bWVyaWMsMCkgaW50byB2X2xldmVsX3BlcnNlbgogICAgICAgIGZyb20gcHVibGljLndiMl9zZXR0aW5ncyB3aGVyZSBrZXkgPSAnbGV2ZWxIYXJnYSc7CiAgICBlbmQgaWY7CiAgZW5kIGlmOwoKICBmb3IgaXQgaW4gc2VsZWN0ICogZnJvbSBqc29uYl9hcnJheV9lbGVtZW50cyhwLT4naXRlbXMnKSBsb29wCiAgICB2X3F0eSA6PSBjb2FsZXNjZSgoaXQtPj4ncXR5Jyk6OmludCwgMSk7CiAgICBpZiB2X3F0eSA8IDEgb3Igdl9xdHkgPiAxMCB0aGVuCiAgICAgIHJhaXNlIGV4Y2VwdGlvbiAnSnVtbGFoIHBlciBpdGVtIGhhcnVzIDHigJMxMCBwY3MuJzsKICAgIGVuZCBpZjsKICAgIHNlbGVjdCAqIGludG8gcHJvZCBmcm9tIHB1YmxpYy53YjJfcHJvZHVjdHMgd2hlcmUgaWQgPSBpdC0+PidwaWQnOwogICAgaWYgbm90IGZvdW5kIG9yIHByb2QuaGlkZGVuIHRoZW4KICAgICAgcmFpc2UgZXhjZXB0aW9uICdBZGEgcHJvZHVrIGRpIGtlcmFuamFuZyB5YW5nIHN1ZGFoIHRpZGFrIHRlcnNlZGlhLiBDZWsga2VyYW5qYW5nIGxhZ2kgeWEuJzsKICAgIGVuZCBpZjsKICAgIHZfdmFyIDo9IHByb2QuZGF0YS0+J3YnIC0+IGNvYWxlc2NlKChpdC0+Pid2aScpOjppbnQsIC0xKTsKICAgIHZfdnMgIDo9IHByb2QuZGF0YS0+J3ZzJyAtPiBjb2FsZXNjZSgoaXQtPj4ndmknKTo6aW50LCAtMSk7CiAgICBpZiB2X3ZhciBpcyBudWxsIHRoZW4KICAgICAgcmFpc2UgZXhjZXB0aW9uICdWYXJpYW4gJSBzdWRhaCB0aWRhayBhZGEuIEhhcHVzICYgcGlsaWggdWxhbmcgeWEuJywgcHJvZC5uYW1hOwogICAgZW5kIGlmOwogICAgaWYgY29hbGVzY2Uodl92cy0+PidzdG9rJywndGFueWEnKSA9ICdoYWJpcycgdGhlbgogICAgICByYWlzZSBleGNlcHRpb24gJ1N0b2sgJSAlIGxhZ2kgaGFiaXMuJywgcHJvZC5uYW1hLCB2X3Zhci0+PjA7CiAgICBlbmQgaWY7CiAgICBpZiB2X3ZzID8gJ2p1bWxhaCcgYW5kIHZfdnMtPidqdW1sYWgnIDw+ICdudWxsJzo6anNvbmIgdGhlbgogICAgICBzZWxlY3QgY29hbGVzY2Uoc3VtKChvaS0+PidxdHknKTo6aW50KSwwKSBpbnRvIHZfdGVycGFrYWkKICAgICAgICBmcm9tIHB1YmxpYy53YjJfb3JkZXJzIG8sCiAgICAgICAgICAgICBqc29uYl9hcnJheV9lbGVtZW50cyhjb2FsZXNjZShvLmRhdGEtPidpdGVtcycsJ1tdJzo6anNvbmIpKSBvaQogICAgICAgd2hlcmUgby5zdGF0dXMgPD4gJ0JhdGFsJwogICAgICAgICBhbmQgb2ktPj4ncGlkJyA9IHByb2QuaWQKICAgICAgICAgYW5kIChvaS0+Pid2aScpOjppbnQgPSAoaXQtPj4ndmknKTo6aW50OwogICAgICBpZiB2X3F0eSA+IGdyZWF0ZXN0KDAsICh2X3ZzLT4+J2p1bWxhaCcpOjppbnQgLSB2X3RlcnBha2FpKSB0aGVuCiAgICAgICAgcmFpc2UgZXhjZXB0aW9uICdTdG9rIHRlcnNlZGlhICUgJSB0aW5nZ2FsICUuJywgcHJvZC5uYW1hLCB2X3Zhci0+PjAsCiAgICAgICAgICBncmVhdGVzdCgwLCAodl92cy0+PidqdW1sYWgnKTo6aW50IC0gdl90ZXJwYWthaSk7CiAgICAgIGVuZCBpZjsKICAgIGVuZCBpZjsKICAgIHZfcHVibGlrIDo9ICh2X3Zhci0+PjEpOjpiaWdpbnQ7CiAgICB2X2ZpbmFsIDo9IHZfcHVibGlrOwogICAgdl9tb2RhbCA6PSBjb2FsZXNjZSgodl92cy0+Pidtb2RhbCcpOjpiaWdpbnQsIDApOwogICAgaWYgdl9sZXZlbCA8PiAnQmlhc2EnIHRoZW4KICAgICAgdl9raHVzdXMgOj0gY29hbGVzY2UoKHZfdnMtPj4oY2FzZSB3aGVuIHZfbGV2ZWw9J01lbWJlcicgdGhlbiAnaG0nIGVsc2UgJ2hyJyBlbmQpKTo6YmlnaW50LCAwKTsKICAgICAgaWYgdl9raHVzdXMgPiAwIGFuZCAoY29hbGVzY2UoKHZfdnMtPj4nbGV2ZWxPdmVycmlkZScpOjpib29sZWFuLGZhbHNlKQogICAgICAgICAgICAgICAgICAgICAgICAgICBvciB2X2todXN1cyA+PSB2X3B1YmxpaykgdGhlbgogICAgICAgIHZfZmluYWwgOj0gbGVhc3Qodl9wdWJsaWssIHZfa2h1c3VzKTsKICAgICAgZWxzaWYgdl9sZXZlbF9wZXJzZW4gPiAwIHRoZW4KICAgICAgICB2X2ZpbmFsIDo9IGdyZWF0ZXN0KDEwMDAsCiAgICAgICAgICAocm91bmQodl9wdWJsaWsgKiAoMTAwIC0gdl9sZXZlbF9wZXJzZW4pIC8gMTAwIC8gNTAwKSAqIDUwMCk6OmJpZ2ludCk7CiAgICAgIGVuZCBpZjsKICAgICAgaWYgbm90IGNvYWxlc2NlKCh2X3ZzLT4+J2xldmVsT3ZlcnJpZGUnKTo6Ym9vbGVhbixmYWxzZSkgYW5kIHZfbW9kYWwgPiAwIHRoZW4KICAgICAgICB2X2ZpbmFsIDo9IGdyZWF0ZXN0KHZfZmluYWwsIGxlYXN0KHZfcHVibGlrLCB2X21vZGFsKSk7CiAgICAgIGVuZCBpZjsKICAgICAgaWYgdl9maW5hbCA+IHZfcHVibGlrIHRoZW4gdl9maW5hbCA6PSB2X3B1YmxpazsgZW5kIGlmOwogICAgZW5kIGlmOwogICAgdl9zdWIgOj0gdl9zdWIgKyB2X2ZpbmFsICogdl9xdHk7CiAgICB2X2hlbWF0IDo9IHZfaGVtYXQgKyAodl9wdWJsaWsgLSB2X2ZpbmFsKSAqIHZfcXR5OwogICAgdl9pdGVtcyA6PSB2X2l0ZW1zIHx8IGpzb25iX2J1aWxkX29iamVjdCgKICAgICAgJ3BpZCcsIHByb2QuaWQsICd2aScsIChpdC0+Pid2aScpOjppbnQsCiAgICAgICduYW1hJywgcHJvZC5uYW1hLCAndmFyaWFuJywgdl92YXItPj4wLAogICAgICAncXR5Jywgdl9xdHksICdoYXJnYScsIHZfZmluYWwsICdoYXJnYVB1YmxpaycsIHZfcHVibGlrLAogICAgICAnbGV2ZWwnLCB2X2xldmVsLCAncmVuZXdhbEtvZGUnLCBjb2FsZXNjZShpdC0+PidyZW5ld2FsS29kZScsJycpLAogICAgICAnbW9kYWwnLCB2X21vZGFsKTsKICBlbmQgbG9vcDsKCiAgaWYgdl92b3VjaGVyX2tvZGUgPD4gJycgdGhlbgogICAgdl92b3VjaGVyIDo9IHB1YmxpYy53YjJfdm91Y2hlcl9oaXR1bmcodl92b3VjaGVyX2tvZGUsIHZfc3ViLCB2X21lbWJlcl9rb2RlLCAnJyk7CiAgICBpZiBub3QgKHZfdm91Y2hlci0+PidvaycpOjpib29sZWFuIHRoZW4KICAgICAgcmFpc2UgZXhjZXB0aW9uICclJywgdl92b3VjaGVyLT4+J21zZyc7CiAgICBlbmQgaWY7CiAgICB2X2Rpc2MgOj0gKHZfdm91Y2hlci0+PidkaXNjJyk6OmJpZ2ludDsKICBlbmQgaWY7CgogIGxvb3AKICAgIHZfa29kZSA6PSBwdWJsaWMud2IyX2tvZGVfYmFydSgnT1JELScsIDYpOwogICAgZXhpdCB3aGVuIG5vdCBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLndiMl9vcmRlcnMgd2hlcmUga29kZSA9IHZfa29kZSk7CiAgZW5kIGxvb3A7CgogIHZfb3JkZXIgOj0ganNvbmJfYnVpbGRfb2JqZWN0KAogICAgJ2tvZGUnLCB2X2tvZGUsICduYW1hJywgdl9uYW1hLCAnd2EnLCB2X3dhLAogICAgJ2RldmljZScsIHRyaW0oY29hbGVzY2UocC0+PidkZXZpY2UnLCcnKSksCiAgICAnbG9rYXNpJywgdHJpbShjb2FsZXNjZShwLT4+J2xva2FzaScsJycpKSwKICAgICdwYXltZW50JywgY29hbGVzY2UobnVsbGlmKHRyaW0oY29hbGVzY2UocC0+PidwYXltZW50JywnJykpLCcnKSwnUVJJUycpLAogICAgJ21lbWJlcktvZGUnLCB2X21lbWJlcl9rb2RlLCAnc3RhdHVzJywgJ0JlbHVtIEJheWFyJywKICAgICdzdWJ0b3RhbCcsIHZfc3ViLCAnZGlzYycsIHZfZGlzYywKICAgICd2b3VjaGVyS29kZScsIGNhc2Ugd2hlbiB2X2Rpc2MgPiAwIHRoZW4gdl92b3VjaGVyX2tvZGUgZWxzZSAnJyBlbmQsCiAgICAndm91Y2hlclN0YXRlJywgY2FzZSB3aGVuIHZfZGlzYyA+IDAgdGhlbiAncmVzZXJ2ZWQnIGVsc2UgJycgZW5kLAogICAgJ3ZvdWNoZXJQZW5hbmRhJywgJycsCiAgICAndG90YWwnLCB2X3N1YiAtIHZfZGlzYywgJ3N0ZW1wZWxEaWJlcmknLCBmYWxzZSwKICAgICd3YWt0dScsIHRvX2NoYXIobm93KCkgYXQgdGltZSB6b25lICd1dGMnLCdZWVlZLU1NLUREIlQiSEgyNDpNSTpTUyJaIicpLAogICAgJ3RhaGFwJywgJ01lbnVuZ2d1IEJheWFyJywKICAgICdzdW1iZXInLCBjb2FsZXNjZShudWxsaWYodHJpbShjb2FsZXNjZShwLT4+J3N1bWJlcicsJycpKSwnJyksJ1dlYicpLAogICAgJ3JlZmVycmFsS29kZScsIHVwcGVyKHRyaW0oY29hbGVzY2UocC0+PidyZWZlcnJhbCcsJycpKSksCiAgICAncGVtYmF3YUtvZGUnLCAnJywgJ3JlbmV3YWxLb2RlJywgJycsICdyZW5ld2FscycsICdbXSc6Ompzb25iLAogICAgJ3JlbmV3YWxBcHBsaWVkJywgZmFsc2UsICdyZW5ld2FsU25hcHNob3RzJywgJ1tdJzo6anNvbmIsCiAgICAnY2F0YXRhbkludGVybmFsJywgJycsICdyZWZSZXdhcmREaWJlcmknLCBmYWxzZSwgJ2dhdGV3YXknLCBudWxsLAogICAgJ2hlbWF0TGV2ZWwnLCB2X2hlbWF0LAogICAgJ21vZGFsVG90YWwnLCAoc2VsZWN0IGNvYWxlc2NlKHN1bSgoeC0+Pidtb2RhbCcpOjpiaWdpbnQgKiAoeC0+PidxdHknKTo6aW50KSwwKQogICAgICAgICAgICAgICAgICAgICBmcm9tIGpzb25iX2FycmF5X2VsZW1lbnRzKHZfaXRlbXMpIHgpLAogICAgJ3Jpd2F5YXRTdGF0dXMnLCBqc29uYl9idWlsZF9hcnJheShqc29uYl9idWlsZF9vYmplY3QoCiAgICAgICd3YWt0dScsIHRvX2NoYXIobm93KCkgYXQgdGltZSB6b25lICd1dGMnLCdZWVlZLU1NLUREIlQiSEgyNDpNSTpTUyJaIicpLAogICAgICAndGVrcycsICdPcmRlciBkaWJ1YXQg4oCUIE1lbnVuZ2d1IEJheWFyJykpLAogICAgJ2l0ZW1zJywgdl9pdGVtcywKICAgICdjYXRhdGFuJywgdHJpbShjb2FsZXNjZShwLT4+J2NhdGF0YW4nLCcnKSkKICApOwoKICBpbnNlcnQgaW50byBwdWJsaWMud2IyX29yZGVycyhrb2RlLCBzdGF0dXMsIHRvdGFsLCB3YV9ub3JtLCBtZW1iZXJfa29kZSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHZvdWNoZXJfa29kZSwgZGF0YSkKICB2YWx1ZXMgKHZfa29kZSwgJ0JlbHVtIEJheWFyJywgdl9zdWIgLSB2X2Rpc2MsIHZfd2Ffbm9ybSwgdl9tZW1iZXJfa29kZSwKICAgICAgICAgIGNhc2Ugd2hlbiB2X2Rpc2MgPiAwIHRoZW4gdl92b3VjaGVyX2tvZGUgZWxzZSAnJyBlbmQsIHZfb3JkZXIpOwoKICBpbnNlcnQgaW50byBwdWJsaWMud2IyX2F1ZGl0KGlkLCBha3NpLCBkZXRhaWwsIHBlcmFuLCBkYXRhKQogIHZhbHVlcyAoJ3JwYy0nIHx8IHZfa29kZSwgJ0NoZWNrb3V0IGJ1eWVyJywKICAgICAgICAgICdPcmRlciAnIHx8IHZfa29kZSB8fCAnIMK3IFJwJyB8fCB0b19jaGFyKHZfc3ViIC0gdl9kaXNjLCdGTTk5OUc5OTlHOTk5JyksCiAgICAgICAgICAnQnV5ZXInLCAne30nOjpqc29uYikKICBvbiBjb25mbGljdCAoaWQpIGRvIG5vdGhpbmc7CgogIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ2tvZGUnLCB2X2tvZGUsCiAgICAnc3VidG90YWwnLCB2X3N1YiwgJ2Rpc2MnLCB2X2Rpc2MsICd0b3RhbCcsIHZfc3ViIC0gdl9kaXNjLAogICAgJ2hlbWF0TGV2ZWwnLCB2X2hlbWF0LCAnaXRlbXMnLCB2X2l0ZW1zLAogICAgJ3ZvdWNoZXJLb2RlJywgY2FzZSB3aGVuIHZfZGlzYyA+IDAgdGhlbiB2X3ZvdWNoZXJfa29kZSBlbHNlICcnIGVuZCk7CmVuZCAkJDsKCi0tIENlayBzdGF0dXMgb3JkZXIgLyBrbGFpbSBwYWthaSBrb2RlICh0YW5wYSBXQS9kZXZpY2UgYnV5ZXIpCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfY2VrX3N0YXR1cyhwX2tvZGUgdGV4dCkKcmV0dXJucyBqc29uYiBsYW5ndWFnZSBwbHBnc3FsIHN0YWJsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlIHZfa29kZSB0ZXh0IDo9IHVwcGVyKHRyaW0oY29hbGVzY2UocF9rb2RlLCcnKSkpOwogICAgICAgIG8gcHVibGljLndiMl9vcmRlcnMlcm93dHlwZTsgayBwdWJsaWMud2IyX2tsYWltJXJvd3R5cGU7CmJlZ2luCiAgc2VsZWN0ICogaW50byBvIGZyb20gcHVibGljLndiMl9vcmRlcnMgd2hlcmUga29kZSA9IHZfa29kZTsKICBpZiBmb3VuZCB0aGVuCiAgICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdqZW5pcycsJ29yZGVyJywna29kZScsby5rb2RlLAogICAgICAnc3RhdHVzJyxvLnN0YXR1cywndGFoYXAnLGNvYWxlc2NlKG8uZGF0YS0+Pid0YWhhcCcsJycpLAogICAgICAndG90YWwnLG8udG90YWwsJ3dha3R1JyxvLmRhdGEtPj4nd2FrdHUnLAogICAgICAncGF5bWVudCcsY29hbGVzY2Uoby5kYXRhLT4+J3BheW1lbnQnLCcnKSwKICAgICAgJ2l0ZW1zJywgY29hbGVzY2UoKAogICAgICAgIHNlbGVjdCBqc29uYl9hZ2coanNvbmJfYnVpbGRfb2JqZWN0KAogICAgICAgICAgJ25hbWEnLCB4LT4+J25hbWEnLCd2YXJpYW4nLHgtPj4ndmFyaWFuJywKICAgICAgICAgICdxdHknLCh4LT4+J3F0eScpOjppbnQsJ2hhcmdhJywoeC0+PidoYXJnYScpOjpiaWdpbnQpKQogICAgICAgIGZyb20ganNvbmJfYXJyYXlfZWxlbWVudHMoY29hbGVzY2Uoby5kYXRhLT4naXRlbXMnLCdbXSc6Ompzb25iKSkgeAogICAgICApLCdbXSc6Ompzb25iKSwKICAgICAgJ3Jpd2F5YXRTdGF0dXMnLCBjb2FsZXNjZShvLmRhdGEtPidyaXdheWF0U3RhdHVzJywnW10nOjpqc29uYikpOwogIGVuZCBpZjsKICBzZWxlY3QgKiBpbnRvIGsgZnJvbSBwdWJsaWMud2IyX2tsYWltIHdoZXJlIGtvZGUgPSB2X2tvZGU7CiAgaWYgZm91bmQgdGhlbgogICAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnamVuaXMnLCdrbGFpbScsJ2tvZGUnLGsua29kZSwKICAgICAgJ3N0YXR1cycsay5zdGF0dXMsJ3Byb2R1aycsY29hbGVzY2Uoay5kYXRhLT4+J3Byb2R1aycsJycpLAogICAgICAnb3JkZXInLGsub3JkZXJfa29kZSwnY2F0YXRhbicsY29hbGVzY2Uoay5kYXRhLT4+J2NhdGF0YW4nLCcnKSwKICAgICAgJ2RpYnVhdCcsY29hbGVzY2Uoay5kYXRhLT4+J2RpYnVhdCcsJycpLAogICAgICAncml3YXlhdFJlcGxhY2UnLCBjb2FsZXNjZShrLmRhdGEtPidyaXdheWF0UmVwbGFjZScsJ1tdJzo6anNvbmIpKTsKICBlbmQgaWY7CiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnamVuaXMnLCd0aWRhay1hZGEnKTsKZW5kICQkOwoKLS0gS2xhaW0gZ2FyYW5zaSBidXllcjogd2FqaWIgb3JkZXIgYWRhICsgV0EgY29jb2sgKyBvcmRlciBzdWRhaCBkaWJheWFyCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfYnVhdF9rbGFpbShwIGpzb25iKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHBscGdzcWwgdm9sYXRpbGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKZGVjbGFyZQogIHZfb3JkZXIgdGV4dCA6PSB1cHBlcih0cmltKGNvYWxlc2NlKHAtPj4nb3JkZXInLCcnKSkpOwogIHZfd2Ffbm9ybSB0ZXh0IDo9IHB1YmxpYy53YjJfbm9ybV93YShwLT4+J3dhJyk7CiAgbyBwdWJsaWMud2IyX29yZGVycyVyb3d0eXBlOyB2X2tvZGUgdGV4dDsgdl9rbGFpbSBqc29uYjsKYmVnaW4KICBpZiBsZW5ndGgodHJpbShjb2FsZXNjZShwLT4+J25hbWEnLCcnKSkpIDwgMiB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ05hbWEgcGFuZ2dpbGFubnlhIGRpaXNpIGR1bHUgeWEuJzsKICBlbmQgaWY7CiAgaWYgbGVuZ3RoKHRyaW0oY29hbGVzY2UocC0+PidrZW5kYWxhJywnJykpKSA8IDUgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdDZXJpdGFrYW4ga2VuZGFsYW55YSBzZWRpa2l0IHlhLCBiaWFyIGFkbWluIGxhbmdzdW5nIHBhaGFtLic7CiAgZW5kIGlmOwogIHNlbGVjdCAqIGludG8gbyBmcm9tIHB1YmxpYy53YjJfb3JkZXJzIHdoZXJlIGtvZGUgPSB2X29yZGVyOwogIGlmIG5vdCBmb3VuZCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0tvZGUgb3JkZXIgJSB0aWRhayBkaXRlbXVrYW4uIENlayBsYWdpIGtvZGVueWEsIGF0YXUgY2hhdCBhZG1pbiBkaSBXQS4nLCB2X29yZGVyOwogIGVuZCBpZjsKICBpZiBvLnN0YXR1cyBub3QgaW4gKCdEaWJheWFyJywnU2VsZXNhaScpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnT3JkZXIgJSBtYXNpaCAlIOKAlCBnYXJhbnNpIGphbGFuIHNldGVsYWggcGVtYmF5YXJhbiBkaWtvbmZpcm1hc2kgJiBha3VuIGRpa2lyaW0uJywgdl9vcmRlciwgby5zdGF0dXM7CiAgZW5kIGlmOwogIGlmIG8ud2Ffbm9ybSA8PiB2X3dhX25vcm0gdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdEYXRhIGtsYWltIHRpZGFrIGNvY29rIGRlbmdhbiBvcmRlciAlIChXQSBiZWRhKS4gUGFrYWkgV0EgeWFuZyBkaXBha2FpIHNhYXQgY2hlY2tvdXQgeWEuJywgdl9vcmRlcjsKICBlbmQgaWY7CiAgaWYgZXhpc3RzIChzZWxlY3QgMSBmcm9tIHB1YmxpYy53YjJfa2xhaW0gawogICAgICAgICAgICAgIHdoZXJlIGsub3JkZXJfa29kZSA9IHZfb3JkZXIKICAgICAgICAgICAgICAgIGFuZCBrLnN0YXR1cyBpbiAoJ0RpdGVyaW1hJywnRGlwcm9zZXMnKSkgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdLbGFpbSBidWF0IG9yZGVyICUgc3VkYWggamFsYW4uIENlayBzdGF0dXNueWEgcGFrYWkga29kZSBrbGFpbSBpdHUg4oCUIHRpZGFrIHBlcmx1IGtsYWltIGRvYmVsLicsIHZfb3JkZXI7CiAgZW5kIGlmOwogIGlmIChzZWxlY3QgY291bnQoKikgZnJvbSBwdWJsaWMud2IyX2tsYWltIGsKICAgICAgIHdoZXJlIGsud2Ffbm9ybSA9IHZfd2Ffbm9ybSBhbmQgay5jcmVhdGVkX2F0ID4gbm93KCkgLSBpbnRlcnZhbCAnMSBob3VyJykgPj0gMyB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ1N1ZGFoIDMga2xhaW0gZGFsYW0gMSBqYW0gdGVyYWtoaXIuIFR1bmdndSBkdWx1IGF0YXUgY2hhdCBhZG1pbiBkaSBXQS4nOwogIGVuZCBpZjsKICBsb29wCiAgICB2X2tvZGUgOj0gcHVibGljLndiMl9rb2RlX2JhcnUoJ0tMTS0nLCA2KTsKICAgIGV4aXQgd2hlbiBub3QgZXhpc3RzIChzZWxlY3QgMSBmcm9tIHB1YmxpYy53YjJfa2xhaW0gd2hlcmUga29kZSA9IHZfa29kZSk7CiAgZW5kIGxvb3A7CiAgdl9rbGFpbSA6PSBqc29uYl9idWlsZF9vYmplY3QoCiAgICAna29kZScsIHZfa29kZSwgJ25hbWEnLCB0cmltKHAtPj4nbmFtYScpLCAnd2EnLCB0cmltKHAtPj4nd2EnKSwKICAgICdvcmRlcicsIHZfb3JkZXIsCiAgICAncHJvZHVrJywgY29hbGVzY2UobnVsbGlmKHRyaW0oY29hbGVzY2UocC0+Pidwcm9kdWsnLCcnKSksJycpLAogICAgICAoc2VsZWN0IHN0cmluZ19hZ2coeC0+PiduYW1hJyB8fCAnICcgfHwgKHgtPj4ndmFyaWFuJyksICcsICcpCiAgICAgICAgIGZyb20ganNvbmJfYXJyYXlfZWxlbWVudHMoY29hbGVzY2Uoby5kYXRhLT4naXRlbXMnLCdbXSc6Ompzb25iKSkgeCkpLAogICAgJ2tlbmRhbGEnLCB0cmltKHAtPj4na2VuZGFsYScpLCAnc3RhdHVzJywgJ0RpdGVyaW1hJywKICAgICdkaWJ1YXQnLCB0b19jaGFyKG5vdygpIGF0IHRpbWUgem9uZSAndXRjJywnWVlZWS1NTS1ERCJUIkhIMjQ6TUk6U1MiWiInKSwKICAgICd0YXJnZXRTZWxlc2FpJywgdG9fY2hhcigobm93KCkgKyBpbnRlcnZhbCAnMyBkYXlzJykgYXQgdGltZSB6b25lICd1dGMnLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgICdZWVlZLU1NLUREIlQiSEgyNDpNSTpTUyJaIicpLAogICAgJ3Jpd2F5YXRSZXBsYWNlJywgJ1tdJzo6anNvbmIsCiAgICAnY2F0YXRhbicsICdLbGFpbSBkaXRlcmltYS4gR2FyYW5zaSBkaWJhbnR1IHNhbXBhaSBiZXJlcyDigJQgYmlzYSBjZXBhdCBiaXNhIGxhbWJhdCwgcGFsaW5nIGxhbWEgMeKAkzMgaGFyaSwgYmVudHVrbnlhIHBlbmdnYW50aWFuIGFrdW4uIEFkbWluIGFrYW4gdXBkYXRlIGJlcmthbGEgZGkgV2hhdHNBcHAuJwogICk7CiAgaW5zZXJ0IGludG8gcHVibGljLndiMl9rbGFpbShrb2RlLCBzdGF0dXMsIHdhX25vcm0sIG9yZGVyX2tvZGUsIGRhdGEpCiAgdmFsdWVzICh2X2tvZGUsICdEaXRlcmltYScsIHZfd2Ffbm9ybSwgdl9vcmRlciwgdl9rbGFpbSk7CiAgaW5zZXJ0IGludG8gcHVibGljLndiMl9hdWRpdChpZCwgYWtzaSwgZGV0YWlsLCBwZXJhbiwgZGF0YSkKICB2YWx1ZXMgKCdycGMtJyB8fCB2X2tvZGUsICdLbGFpbSBtYXN1aycsCiAgICAgICAgICAnS2xhaW0gJyB8fCB2X2tvZGUgfHwgJyBkYXJpIG9yZGVyICcgfHwgdl9vcmRlciwgJ0J1eWVyJywgJ3t9Jzo6anNvbmIpCiAgb24gY29uZmxpY3QgKGlkKSBkbyBub3RoaW5nOwogIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ2tvZGUnLCB2X2tvZGUsICdrbGFpbScsIHZfa2xhaW0pOwplbmQgJCQ7CgotLSBDZWsgcmVrYXAgYWt1biBwYWthaSBrb2RlIGFrc2VzIChoYXNoOyBlbWFpbC9XQSB0ZXItbWFza2luZywgdGFucGEgcGFzc3dvcmQpCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfY2VrX2FrdW4ocF9rb2RlIHRleHQpCnJldHVybnMganNvbmIgbGFuZ3VhZ2UgcGxwZ3NxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKZGVjbGFyZSBhIHB1YmxpYy53YjJfYWt1biVyb3d0eXBlOwpiZWdpbgogIHNlbGVjdCAqIGludG8gYSBmcm9tIHB1YmxpYy53YjJfYWt1bgogICB3aGVyZSBrb2RlX2hhc2ggPSBwdWJsaWMud2IyX2hhc2hfa29kZShwX2tvZGUpIGFuZCBrb2RlX2hhc2ggPD4gJyc7CiAgaWYgbm90IGZvdW5kIHRoZW4gcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnb2snLCBmYWxzZSk7IGVuZCBpZjsKICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsIHRydWUsCiAgICAnbmFtYScsIGNvYWxlc2NlKGEuZGF0YS0+PiduYW1hJywnJyksCiAgICAncHJvZHVrJywgY29hbGVzY2UoYS5kYXRhLT4+J3Byb2R1aycsJycpLAogICAgJ2VtYWlsTWFzaycsIHB1YmxpYy53YjJfbWFza19lbWFpbChhLmRhdGEtPj4nZW1haWwnKSwKICAgICd3YU1hc2snLCBwdWJsaWMud2IyX21hc2tfd2EoYS5kYXRhLT4+J3dhJyksCiAgICAnbXVsYWknLCBjb2FsZXNjZShhLmRhdGEtPj4nbXVsYWknLCcnKSwKICAgICdkdXJhc2lIYXJpJywgY29hbGVzY2UoKGEuZGF0YS0+PidkdXJhc2lIYXJpJyk6OmludCwgMzApLAogICAgJ2hhcmdhJywgY29hbGVzY2UoKGEuZGF0YS0+PidoYXJnYScpOjpiaWdpbnQsIDApLAogICAgJ2tvZGUnLCB1cHBlcih0cmltKHBfa29kZSkpKTsKZW5kICQkOwoKLS0gRGFmdGFyIC8gYnVrYSBrYXJ0dSBtZW1iZXIgcGFrYWkgbmFtYSArIFdBIChpZGVudGl0YXMgPSBub21vciBXQSBidXllciwKLS0gc2FtYSBzZXBlcnRpIGFsdXIgZGVtbzsgc3RhbXAgaGFueWEgYmlzYSBkaXRhbWJhaCBhZG1pbikKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9tZW1iZXJfYnVrYShwX25hbWEgdGV4dCwgcF93YSB0ZXh0KQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHBscGdzcWwgdm9sYXRpbGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKZGVjbGFyZQogIHZfd2Ffbm9ybSB0ZXh0IDo9IHB1YmxpYy53YjJfbm9ybV93YShwX3dhKTsKICBtIHB1YmxpYy53YjJfbWVtYmVycyVyb3d0eXBlOyB2X2tvZGUgdGV4dDsgdl9kYXRhIGpzb25iOwpiZWdpbgogIGlmIGxlbmd0aCh0cmltKGNvYWxlc2NlKHBfbmFtYSwnJykpKSA8IDIgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdOYW1hIC8gdXNlcm5hbWUgZGlpc2kgZHVsdSB5YS4nOwogIGVuZCBpZjsKICBpZiB2X3dhX25vcm0gIX4gJ142MjhbMC05XXs4LDEyfSQnIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnTm9tb3IgV2hhdHNBcHAgYmVsdW0gcGFzIOKAlCBwYWthaSBub21vciBha3RpZiBrYW11IHlhLic7CiAgZW5kIGlmOwogIHNlbGVjdCAqIGludG8gbSBmcm9tIHB1YmxpYy53YjJfbWVtYmVycyB3aGVyZSB3YV9ub3JtID0gdl93YV9ub3JtOwogIGlmIGZvdW5kIHRoZW4KICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ2JhcnUnLCBmYWxzZSwgJ21lbWJlcicsIG0uZGF0YSk7CiAgZW5kIGlmOwogIGxvb3AKICAgIHZfa29kZSA6PSBwdWJsaWMud2IyX2tvZGVfYmFydSgnV0ItJywgNik7CiAgICBleGl0IHdoZW4gbm90IGV4aXN0cyAoc2VsZWN0IDEgZnJvbSBwdWJsaWMud2IyX21lbWJlcnMgd2hlcmUga29kZSA9IHZfa29kZSk7CiAgZW5kIGxvb3A7CiAgdl9kYXRhIDo9IGpzb25iX2J1aWxkX29iamVjdCgKICAgICdpZCcsICdtLScgfHwgbG93ZXIodl9rb2RlKSwgJ25hbWEnLCB0cmltKHBfbmFtYSksICd3YScsIHRyaW0ocF93YSksCiAgICAna29kZScsIHZfa29kZSwgJ3N0YW1wcycsIDAsICdsZXZlbCcsICdCaWFzYScsCiAgICAncmVmS29kZScsIHVwcGVyKHJlZ2V4cF9yZXBsYWNlKHNwbGl0X3BhcnQodHJpbShwX25hbWEpLCcgJywxKSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAnW15BLVphLXowLTldJywnJywnZycpKQogICAgICAgICAgICAgICB8fCAnLScgfHwgcHVibGljLndiMl9rb2RlX2JhcnUoJycsIDQpLAogICAgJ211bGFpJywgdG9fY2hhcihjdXJyZW50X2RhdGUsJ1lZWVktTU0tREQnKSwKICAgICdiZXJsYWt1U2FtcGFpJywgdG9fY2hhcihjdXJyZW50X2RhdGUgKyBpbnRlcnZhbCAnNCBtb250aHMnLCdZWVlZLU1NLUREJyksCiAgICAnc3RhbXBPcmRlcnMnLCAne30nOjpqc29uYiwgJ2hpc3RvcnknLCAnW10nOjpqc29uYiwgJ2hhZGlhaCcsICdbXSc6Ompzb25iCiAgKTsKICBpbnNlcnQgaW50byBwdWJsaWMud2IyX21lbWJlcnMoa29kZSwgd2Ffbm9ybSwgbmFtYSwgc3RhbXBzLCBsZXZlbCwgZGF0YSkKICB2YWx1ZXMgKHZfa29kZSwgdl93YV9ub3JtLCB0cmltKHBfbmFtYSksIDAsICdCaWFzYScsIHZfZGF0YSk7CiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnb2snLCB0cnVlLCAnYmFydScsIHRydWUsICdtZW1iZXInLCB2X2RhdGEpOwplbmQgJCQ7CgotLSBNaW50YSB0dWthciBzdGFtcCAocGVyc2V0dWp1YW4gdGV0YXAgZGkgYWRtaW4pCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfbWVtYmVyX3R1a2FyKHBfa29kZSB0ZXh0LCBwX2plbmlzIHRleHQpCnJldHVybnMganNvbmIgbGFuZ3VhZ2UgcGxwZ3NxbCB2b2xhdGlsZSBzZWN1cml0eSBkZWZpbmVyCnNldCBzZWFyY2hfcGF0aCA9IHB1YmxpYyBhcyAkJApkZWNsYXJlCiAgbSBwdWJsaWMud2IyX21lbWJlcnMlcm93dHlwZTsgdl9idXR1aCBpbnQ7IHZfbGFiZWwgdGV4dDsgdl9yZXdhcmQganNvbmI7CmJlZ2luCiAgaWYgcF9qZW5pcyA9ICd2b3VjaGVyNCcgdGhlbiB2X2J1dHVoIDo9IDQ7CiAgICB2X2xhYmVsIDo9ICdUdWthciA0IHN0YW1wIOKGkiB2b3VjaGVyIDEwJSc7CiAgZWxzaWYgcF9qZW5pcyA9ICdmcmVlOCcgdGhlbiB2X2J1dHVoIDo9IDg7CiAgICB2X2xhYmVsIDo9ICdUdWthciA4IHN0YW1wIOKGkiBmcmVlIHJhbmRvbSBwcmVtaXVtJzsKICBlbHNlIHJhaXNlIGV4Y2VwdGlvbiAnSmVuaXMgdHVrYXIgdGlkYWsgZGlrZW5hbC4nOwogIGVuZCBpZjsKICBzZWxlY3QgKiBpbnRvIG0gZnJvbSBwdWJsaWMud2IyX21lbWJlcnMKICAgd2hlcmUga29kZSA9IHVwcGVyKHRyaW0oY29hbGVzY2UocF9rb2RlLCcnKSkpIGZvciB1cGRhdGU7CiAgaWYgbm90IGZvdW5kIHRoZW4gcmFpc2UgZXhjZXB0aW9uICdLYXJ0dSBtZW1iZXIgdGlkYWsgZGl0ZW11a2FuLic7IGVuZCBpZjsKICBpZiBjb2FsZXNjZShtLmRhdGEtPj4nYmVybGFrdVNhbXBhaScsJycpIDw+ICcnCiAgICAgYW5kIChtLmRhdGEtPj4nYmVybGFrdVNhbXBhaScpOjpkYXRlIDwgY3VycmVudF9kYXRlIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnS2FydHUgaW5pIHN1ZGFoIGV4cGlyZWQg4oCUIGJ1a2EgdWxhbmcga2FydHVtdSBidWF0IHBlcmJhcnVpLic7CiAgZW5kIGlmOwogIGlmIG0uc3RhbXBzIDwgdl9idXR1aCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ1N0YW1wIGthbXUgJSBkYXJpICUg4oCUIGJlbHVtIGN1a3VwIGJ1YXQgdHVrYXIgaW5pLicsIG0uc3RhbXBzLCB2X2J1dHVoOwogIGVuZCBpZjsKICBpZiBleGlzdHMgKHNlbGVjdCAxIGZyb20ganNvbmJfYXJyYXlfZWxlbWVudHMoY29hbGVzY2UobS5kYXRhLT4naGFkaWFoJywnW10nOjpqc29uYikpIHIKICAgICAgICAgICAgICB3aGVyZSByLT4+J2plbmlzJyA9IHBfamVuaXMKICAgICAgICAgICAgICAgIGFuZCByLT4+J3N0YXR1cycgPSAnTWVudW5nZ3UgUGVyc2V0dWp1YW4nKSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ1Blcm1pbnRhYW4gdHVrYXIgaW5pIHN1ZGFoIG1lbnVuZ2d1IHBlcnNldHVqdWFuIGFkbWluLic7CiAgZW5kIGlmOwogIHZfcmV3YXJkIDo9IGpzb25iX2J1aWxkX29iamVjdCgKICAgICdpZCcsICdyLScgfHwgcHVibGljLndiMl9rb2RlX2JhcnUoJycsIDgpLCAnamVuaXMnLCBwX2plbmlzLAogICAgJ2xhYmVsJywgdl9sYWJlbCwgJ3N0YXR1cycsICdNZW51bmdndSBQZXJzZXR1anVhbicsCiAgICAnd2FrdHUnLCB0b19jaGFyKGN1cnJlbnRfZGF0ZSwnWVlZWS1NTS1ERCcpLAogICAgJ3ZvdWNoZXJLb2RlJywgJycsICdoYWRpYWgnLCAnJyk7CiAgdXBkYXRlIHB1YmxpYy53YjJfbWVtYmVycwogICAgIHNldCBkYXRhID0ganNvbmJfc2V0KG0uZGF0YSwgJ3toYWRpYWh9JywKICAgICAgICAgICBqc29uYl9idWlsZF9hcnJheSh2X3Jld2FyZCkgfHwgY29hbGVzY2UobS5kYXRhLT4naGFkaWFoJywnW10nOjpqc29uYikpCiAgIHdoZXJlIGtvZGUgPSBtLmtvZGUKICAgcmV0dXJuaW5nICogaW50byBtOwogIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ21lbWJlcicsIG0uZGF0YSk7CmVuZCAkJDsKCi0tIFVwbG9hZCB0ZXN0aW1vbmkgS0hVU1VTIEFETUlOIChidXllciB0aWRhayBiaXNhIGtpcmltIHRlc3RpIGRhcmkgd2ViOwotLSBidXllciBoYW55YSBsaWhhdCBLYXRhIEJ1eWVyLiBNYXN1ayBNZW51bmdndSwgdGFtcGlsIHNldGVsYWggYXBwcm92ZSkKY3JlYXRlIG9yIHJlcGxhY2UgZnVuY3Rpb24gcHVibGljLndiMl9raXJpbV90ZXN0aShwIGpzb25iKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHBscGdzcWwgdm9sYXRpbGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKZGVjbGFyZSB2X2lkIHRleHQ7IHZfZGF0YSBqc29uYjsgdl9zdGF0dXMgdGV4dDsKYmVnaW4KICBpZiBub3QgcHVibGljLndiMl9pc19hZG1pbigpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnSGFueWEgYWRtaW4geWFuZyBiaXNhIHVwbG9hZCB0ZXN0aW1vbmkuJzsKICBlbmQgaWY7CiAgaWYgbGVuZ3RoKHRyaW0oY29hbGVzY2UocC0+Pidpc2knLCcnKSkpIDwgMyB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0lzaSB0ZXN0aW1vbmlueWEgZHVsdSB5YS4nOwogIGVuZCBpZjsKICBpZiBjb2FsZXNjZSgocC0+PidpemluJyk6OmJvb2xlYW4sIGZhbHNlKSBpcyBub3QgdHJ1ZSB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0NlbnRhbmcgaXppbiB0YW1waWwgZGFyaSBidXllciBkdWx1IHlhIOKAlCB0ZXN0aSB0aWRhayB0YW1waWwgdGFucGEgaXppbi4nOwogIGVuZCBpZjsKICBpZiBsZW5ndGgoY29hbGVzY2UocC0+Pidmb3RvJywnJykpID4gMjAwMDAwMCB0aGVuCiAgICByYWlzZSBleGNlcHRpb24gJ0ZvdG8ga2VnZWRlYW4gYnVhdCBkaWtpcmltIGRhcmkgd2ViIChtYWtzIMKxMSw1IE1CKS4gS2VjaWxrYW4gZHVsdSB5YS4nOwogIGVuZCBpZjsKICBpZiBjb2FsZXNjZShwLT4+J2ZvdG8nLCcnKSA8PiAnJwogICAgIGFuZCBsZWZ0KHAtPj4nZm90bycsIDExKSA8PiAnZGF0YTppbWFnZS8nIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnRm9ybWF0IGZvdG8gdGlkYWsgZGlkdWt1bmcuJzsKICBlbmQgaWY7CiAgdl9zdGF0dXMgOj0gY2FzZSB3aGVuIGNvYWxlc2NlKChwLT4+J2FwcHJvdmUnKTo6Ym9vbGVhbiwgZmFsc2UpCiAgICAgICAgICAgICAgICAgICB0aGVuICdBcHByb3ZlZCcgZWxzZSAnTWVudW5nZ3UnIGVuZDsKICB2X2lkIDo9ICd0LScgfHwgcHVibGljLndiMl9rb2RlX2JhcnUoJycsIDgpOwogIHZfZGF0YSA6PSBqc29uYl9idWlsZF9vYmplY3QoCiAgICAnaWQnLCB2X2lkLAogICAgJ25hbWEnLCBjb2FsZXNjZShudWxsaWYodHJpbShjb2FsZXNjZShwLT4+J25hbWEnLCcnKSksJycpLCdCdXllciB3aWJ1eXl5eScpLAogICAgJ2lzaScsIGxlZnQodHJpbShwLT4+J2lzaScpLCAxNjApLAogICAgJ2ZvdG8nLCBudWxsaWYocC0+Pidmb3RvJywnJyksCiAgICAnc3RhdHVzJywgdl9zdGF0dXMsICdjb250b2gnLCBmYWxzZSwKICAgICdiaW50YW5nJywgbGVhc3QoNSwgZ3JlYXRlc3QoMSwgY29hbGVzY2UoKHAtPj4nYmludGFuZycpOjppbnQsNSkpKSwKICAgICdpemluJywgdHJ1ZSwgJ2JsdXInLCBjb2FsZXNjZSgocC0+PidibHVyJyk6OmJvb2xlYW4sZmFsc2UpLAogICAgJ2Nla0l6aW4nLCB0cnVlLCAnY2VrQmx1cicsIGNvYWxlc2NlKChwLT4+J2JsdXInKTo6Ym9vbGVhbixmYWxzZSkpOwogIGluc2VydCBpbnRvIHB1YmxpYy53YjJfdGVzdGkoaWQsIHN0YXR1cywgZGF0YSkgdmFsdWVzICh2X2lkLCB2X3N0YXR1cywgdl9kYXRhKTsKICByZXR1cm4ganNvbmJfYnVpbGRfb2JqZWN0KCdvaycsIHRydWUsICdpZCcsIHZfaWQsICdzdGF0dXMnLCB2X3N0YXR1cyk7CmVuZCAkJDsKCi0tIFVwbG9hZCBrYXRhbG9nIGJhd2FhbiBTRUtBTEkgKGFkbWluIHNhamEsIGFudGktZG9iZWwgcGFrYWkgbWFya2VyKQpjcmVhdGUgb3IgcmVwbGFjZSBmdW5jdGlvbiBwdWJsaWMud2IyX3VwbG9hZF9rYXRhbG9nX2Jhd2FhbihwX3Byb2R1Y3RzIGpzb25iKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHBscGdzcWwgdm9sYXRpbGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKZGVjbGFyZSB2X2p1bWxhaCBpbnQgOj0gMDsgcHIganNvbmI7IHZfc29ydCBpbnQgOj0gMDsKYmVnaW4KICBpZiBub3QgcHVibGljLndiMl9pc19hZG1pbigpIHRoZW4KICAgIHJhaXNlIGV4Y2VwdGlvbiAnSGFueWEgYWRtaW4geWFuZyBiaXNhIHVwbG9hZCBrYXRhbG9nIGJhd2Fhbi4nOwogIGVuZCBpZjsKICBpZiBleGlzdHMgKHNlbGVjdCAxIGZyb20gcHVibGljLndiMl9zZWVkX21hcmtlcgogICAgICAgICAgICAgIHdoZXJlIG1hcmtlciA9ICdrYXRhbG9nLWJhd2Fhbi12MScpIHRoZW4KICAgIHJldHVybiBqc29uYl9idWlsZF9vYmplY3QoJ29rJywgdHJ1ZSwgJ3N1ZGFoQWRhJywgdHJ1ZSwKICAgICAgJ21zZycsICdLYXRhbG9nIGJhd2FhbiBzdWRhaCBwZXJuYWggZGl1cGxvYWQg4oCUIHRpZGFrIGRpdXBsb2FkIHVsYW5nIGJpYXIgdGlkYWsgZG9iZWwuJyk7CiAgZW5kIGlmOwogIGlmIGpzb25iX3R5cGVvZihwX3Byb2R1Y3RzKSA8PiAnYXJyYXknIG9yIGpzb25iX2FycmF5X2xlbmd0aChwX3Byb2R1Y3RzKSA9IDAgdGhlbgogICAgcmFpc2UgZXhjZXB0aW9uICdEYXRhIGthdGFsb2cgYmF3YWFuIGtvc29uZy4nOwogIGVuZCBpZjsKICBmb3IgcHIgaW4gc2VsZWN0ICogZnJvbSBqc29uYl9hcnJheV9lbGVtZW50cyhwX3Byb2R1Y3RzKSBsb29wCiAgICB2X3NvcnQgOj0gdl9zb3J0ICsgMTsKICAgIGluc2VydCBpbnRvIHB1YmxpYy53YjJfcHJvZHVjdHMoaWQsIG5hbWEsIGthdCwgaGlkZGVuLCBiZXN0LCBzb3J0LCBkYXRhKQogICAgdmFsdWVzIChwci0+PidpZCcsIGNvYWxlc2NlKHByLT4+J25hbWEnLCcnKSwgY29hbGVzY2UocHItPj4na2F0JywnJyksCiAgICAgICAgICAgIGNvYWxlc2NlKChwci0+PidoaWRkZW4nKTo6Ym9vbGVhbixmYWxzZSksCiAgICAgICAgICAgIGNvYWxlc2NlKChwci0+PidiZXN0Jyk6OmJvb2xlYW4sZmFsc2UpLCB2X3NvcnQsIHByKQogICAgb24gY29uZmxpY3QgKGlkKSBkbyBub3RoaW5nOwogICAgaWYgZm91bmQgdGhlbiB2X2p1bWxhaCA6PSB2X2p1bWxhaCArIDE7IGVuZCBpZjsKICBlbmQgbG9vcDsKICBpbnNlcnQgaW50byBwdWJsaWMud2IyX3NlZWRfbWFya2VyKG1hcmtlcikgdmFsdWVzICgna2F0YWxvZy1iYXdhYW4tdjEnKQogIG9uIGNvbmZsaWN0IChtYXJrZXIpIGRvIG5vdGhpbmc7CiAgcmV0dXJuIGpzb25iX2J1aWxkX29iamVjdCgnb2snLCB0cnVlLCAnc3VkYWhBZGEnLCBmYWxzZSwgJ2p1bWxhaCcsIHZfanVtbGFoLAogICAgJ21zZycsICdLYXRhbG9nIGJhd2FhbiB0ZXJ1cGxvYWQgJyB8fCB2X2p1bWxhaCB8fCAnIHByb2R1ay4gSmFuZ2FuIGtsaWsgbGFnaS4nKTsKZW5kICQkOwoKLS0gSGFrIGVrc2VrdXNpIFJQQwpkbyAkJApkZWNsYXJlIGYgdGV4dDsKYmVnaW4KICBmb3JlYWNoIGYgaW4gYXJyYXkgYXJyYXlbCiAgICAnd2IyX2thdGFsb2dfcHVibGlrKCknLCd3YjJfc2V0dGluZ19wdWJsaWsoKScsJ3diMl90ZXN0aV9wdWJsaWsoKScsCiAgICAnd2IyX3ZvdWNoZXJfcHVibGlrKCknLCd3YjJfdm91Y2hlcl9jZWsodGV4dCxiaWdpbnQsdGV4dCknLAogICAgJ3diMl9idWF0X29yZGVyKGpzb25iKScsJ3diMl9jZWtfc3RhdHVzKHRleHQpJywnd2IyX2J1YXRfa2xhaW0oanNvbmIpJywKICAgICd3YjJfY2VrX2FrdW4odGV4dCknLCd3YjJfbWVtYmVyX2J1a2EodGV4dCx0ZXh0KScsCiAgICAnd2IyX21lbWJlcl90dWthcih0ZXh0LHRleHQpJywnd2IyX2lzX2FkbWluKCknXQogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KCdyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy4lcyBmcm9tIHB1YmxpYycsIGYpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2dyYW50IGV4ZWN1dGUgb24gZnVuY3Rpb24gcHVibGljLiVzIHRvIGFub24sIGF1dGhlbnRpY2F0ZWQnLCBmKTsKICBlbmQgbG9vcDsKICAtLSBSUEMga2h1c3VzIGFkbWluOiBoYW55YSBhdXRoZW50aWNhdGVkIChkYW4gZGkgZGFsYW0gZnVuZ3NpIHRldGFwCiAgLS0gZGljZWsgd2IyX2lzX2FkbWluKSwgYW5vbi9jdXN0b21lciB0aWRhayBiaXNhIG1lbWFuZ2dpbCBzYW1hIHNla2FsaQogIGZvcmVhY2ggZiBpbiBhcnJheSBhcnJheVsnd2IyX2tpcmltX3Rlc3RpKGpzb25iKScsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICd3YjJfdXBsb2FkX2thdGFsb2dfYmF3YWFuKGpzb25iKSddCiAgbG9vcAogICAgZXhlY3V0ZSBmb3JtYXQoJ3Jldm9rZSBhbGwgb24gZnVuY3Rpb24gcHVibGljLiVzIGZyb20gcHVibGljLCBhbm9uJywgZik7CiAgICBleGVjdXRlIGZvcm1hdCgnZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMuJXMgdG8gYXV0aGVudGljYXRlZCcsIGYpOwogIGVuZCBsb29wOwogIC0tIGhlbHBlciBpbnRlcm5hbCB0aWRhayBkaWJ1a2Ega2UgcHVibGlrCiAgZXhlY3V0ZSAncmV2b2tlIGFsbCBvbiBmdW5jdGlvbiBwdWJsaWMud2IyX3ZvdWNoZXJfaGl0dW5nKHRleHQsYmlnaW50LHRleHQsdGV4dCkgZnJvbSBwdWJsaWMsIGFub24sIGF1dGhlbnRpY2F0ZWQnOwplbmQgJCQ7CgotLSBTZWxlc2FpLiBMYW5qdXQgcGFuZHVhbjogYXNzZXRzL1BBTkRVQU4tU0VUVVAubWQKLS0gVXJ1dGFuOiBidWF0IHVzZXIgYWRtaW4gQXV0aCAtPiBpc2kgVVJMK2Fub24gZGkgaW5kZXguaHRtbCAoV0JfQ09ORklHKQotLSAtPiB1cGxvYWQgemlwIGtlIHJlcG8gd2lidXl5eXktc3RvcmUgLT4gbG9naW4gYWRtaW4gLT4gVXBsb2FkIEthdGFsb2cgQmF3YWFuIFNFS0FMSS4K" download data-sound="admBackup">⬇ Download SQL</a>
+        <a class="btn btn-sm" href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBQQVRDSCBLRUNJTDogZm9udCBhZG1pbiBwZXJtYW5lbiDigJQgd2lidXl5eXkgc3RvcmUKLS0gSmFsYW5rYW4gU0VLQUxJIGRpIFN1cGFiYXNlIERhc2hib2FyZCA+IFNRTCBFZGl0b3IgPiBSdW4KLS0gKHByb3llayB3aWJ1eXl5eSBzdG9yZSB5YW5nIGxhbWEsIHlhbmcgc2FtYSBkZW5nYW4gd2IyXykuCi0tCi0tIEtlbmFwYSBwZXJsdTogcGlsaWhhbiBmb250IGFkbWluIHNla2FyYW5nIGRpc2ltcGFuIHBlcm1hbmVuIGRpCi0tIHdiMl9zZXR0aW5ncyAoa2V5ICdmb250UGFpcicpLCB0YXBpIFJQQyBwdWJsaWsgd2IyX3NldHRpbmdfcHVibGlrIHZlcnNpCi0tIGxhbWEgYmVsdW0gbWVuZ2lyaW1ueWEga2UgYnV5ZXIuIFBhdGNoIGluaSBjdW1hIG1lbXBlcmJhcnVpIFJQQyBpdHUuCi0tCi0tIEFtYW46IGlkZW1wb3RlbiwgdGlkYWsgbWVuZ2hhcHVzL21lbmltcGEgZGF0YSBhcGEgcHVuLiBLYWxhdSBhZG1pbiBzdWRhaAotLSBtZW55aW1wYW4gZm9udCAobWlzLiAiZnJlZG9rYSIpLCBwaWxpaGFuIGl0dSBUSURBSyBkaXRpbXBhLgotLSBTZXRlbGFoIFJ1bjogdXBsb2FkIGluZGV4Lmh0bWwvemlwIHRlcmJhcnUsIGxvZ2luIGFkbWluLCBwZW5jZXQKLS0gVGVyYXBrYW4gZm9udCBzZWthbGkgbGFnaSAocGlsaWhhbiBsYW1hIHRpZGFrIHBlcm5haCB0ZXJzaW1wYW4pLAotLSBsYWx1IGtlbHVhci1tYXN1ayB3ZWIgYnVhdCBjZWsgZm9udCB0aWRhayBiYWxpayBsYWdpLgotLSA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CgotLSBCYXJpcyBzZXR0aW5nIGZvbnQgKGhhbnlhIGthbGF1IGJlbHVtIGFkYSkKaW5zZXJ0IGludG8gcHVibGljLndiMl9zZXR0aW5ncyhrZXksIHZhbHVlKQp2YWx1ZXMgKCdmb250UGFpcicsICcic2VrYXJhbmciJzo6anNvbmIpCm9uIGNvbmZsaWN0IChrZXkpIGRvIG5vdGhpbmc7CgotLSBTZXR0aW5nIHB1YmxpayBzZWthcmFuZyBpa3V0IG1lbmdpcmltIGZvbnRQYWlyIGtlIHNlbXVhIGJ1eWVyCmNyZWF0ZSBvciByZXBsYWNlIGZ1bmN0aW9uIHB1YmxpYy53YjJfc2V0dGluZ19wdWJsaWsoKQpyZXR1cm5zIGpzb25iIGxhbmd1YWdlIHNxbCBzdGFibGUgc2VjdXJpdHkgZGVmaW5lcgpzZXQgc2VhcmNoX3BhdGggPSBwdWJsaWMgYXMgJCQKICBzZWxlY3QganNvbmJfYnVpbGRfb2JqZWN0KAogICAgJ3RvZ2dsZXMnLCAgICBjb2FsZXNjZSgoc2VsZWN0IHZhbHVlIGZyb20gcHVibGljLndiMl9zZXR0aW5ncyB3aGVyZSBrZXk9J3RvZ2dsZXMnKSwgJ1tdJzo6anNvbmIpLAogICAgJ3BheW1lbnRzJywgICBjb2FsZXNjZSgoc2VsZWN0IHZhbHVlIGZyb20gcHVibGljLndiMl9zZXR0aW5ncyB3aGVyZSBrZXk9J3BheW1lbnRzJyksICdbXSc6Ompzb25iKSwKICAgICdsZXZlbEhhcmdhJywgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSdsZXZlbEhhcmdhJyksICd7fSc6Ompzb25iKSwKICAgICd3b3JkaW5nJywgICAgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSAtICdwYXlEYW5hTm9tb3InIC0gJ3BheUdvcGF5Tm9tb3InCiAgICAgICAgICAgICAgICAgICAgICAgICAgICBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSd3b3JkaW5nJyksICd7fSc6Ompzb25iKSwKICAgICdmb250UGFpcicsICAgY29hbGVzY2UoKHNlbGVjdCB2YWx1ZSBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5PSdmb250UGFpcicpLAogICAgICAgICAgICAgICAgICAgICAgICAgICAnInNla2FyYW5nIic6Ompzb25iKQogICkKJCQ7CgpyZXZva2UgYWxsIG9uIGZ1bmN0aW9uIHB1YmxpYy53YjJfc2V0dGluZ19wdWJsaWsoKSBmcm9tIHB1YmxpYzsKZ3JhbnQgZXhlY3V0ZSBvbiBmdW5jdGlvbiBwdWJsaWMud2IyX3NldHRpbmdfcHVibGlrKCkgdG8gYW5vbiwgYXV0aGVudGljYXRlZDsKCi0tIENlayBoYXNpbCAob3BzaW9uYWwpOiBoYXJ1cyBrZWx1YXIgMSBiYXJpcyBmb250UGFpcgotLSBzZWxlY3Qga2V5LCB2YWx1ZSBmcm9tIHB1YmxpYy53YjJfc2V0dGluZ3Mgd2hlcmUga2V5ID0gJ2ZvbnRQYWlyJzsK" download data-sound="admBackup">⬇ Patch SQL Font Permanen</a>
+        <a class="btn btn-sm btn-gold" href="#" download data-sound="admBackup">⬇ Download Zip Web Asli</a>
+        <a class="btn btn-sm" href="data:application/octet-stream;base64,IyBQYW5kdWFuIFNldHVwIHdpYnV5eXl5IFN0b3JlIFZlcnNpIEFzbGkgKFNRTCArIFppcCkKClVydXRhbiBpbmkgeWFuZyBiZW5hcjogKipTUUwgZHVsdSwgYmFydSB6aXAqKi4gV2ViIGRlbW8geWFuZyBzZWthcmFuZyB0ZXRhcApqYWxhbiBzZWJhZ2FpIGRlbW8gbG9rYWwgc2VsYW1hIGBXQl9DT05GSUdgIGRpIGBpbmRleC5odG1sYCBtYXNpaCBrb3NvbmcuCkJlZ2l0dSBVUkwgKyBhbm9uIGtleSBkaWlzaSwgd2ViIHlhbmcgc2FtYSBiZXJ1YmFoIGphZGkgdG9rbyBsaXZlIHBlcm1hbmVuCuKAlCBzZW11YSBmaXR1ciBkZW1vIChrYXRhbG9nL3Zhcmlhbi9rZXJhbmphbmcsIGxveWFsdHkvc3RhbXAvdm91Y2hlciwga2xhaW0KZ2FyYW5zaSwgcmVrYXAgYWt1biBrb2RlIGFrc2VzLCB0ZXN0aSwgc2V0dGluZy93b3JkaW5nLCBzdWFyYSBraGFzIHBlcgp0b21ib2wsIHByZXZpZXcgdGVtYS9mb250LCBqYXNhIHdlYikgdGV0YXAgYWRhLCBkYXRhbnlhIHBpbmRhaCBrZSBTdXBhYmFzZS4KCiMjIElzaSBwYWtldAoKfCBGaWxlIHwgQnVhdCBhcGEgfAp8LS0tfC0tLXwKfCBgaW5kZXguaHRtbGAgfCBXZWIgdG9rbyAocm9vdCByZXBvIEdpdEh1YikgfAp8IGBhc3NldHMvbG9nby13Yi53ZWJwYCwgYGFzc2V0cy9pY29uLTE5Mi5wbmdgLCBgYXNzZXRzL2ljb24tNTEyLnBuZ2AgfCBMb2dvICsgaWtvbiBQV0EgfAp8IGBhc3NldHMvbWFuaWZlc3Qud2VibWFuaWZlc3RgIHwgUFdBIHBhc2FuZyBrZSBsYXlhciB1dGFtYSB8CnwgYHN3LmpzYCB8IFNlcnZpY2Ugd29ya2VyIFBXQSAoZGkgemlwIHN1ZGFoIGRpIHJvb3QsIHNlamFqYXIgaW5kZXguaHRtbCkgfAp8IGBhc3NldHMvc3VwYWJhc2Utc2V0dXAuc3FsYCB8IFNRTCBsZW5na2FwOiB0YWJlbCwgUkxTLCBSUEMgYnV5ZXIgYW1hbiB8CnwgYGFzc2V0cy9wYXRjaC1mb250LXBlcm1hbmVuLnNxbGAgfCBQYXRjaCBrZWNpbCBmb250IHBlcm1hbmVuIChkYXRhYmFzZSB5YW5nIHN1ZGFoIGphbGFuKSB8CnwgYGFzc2V0cy9QQU5EVUFOLVNFVFVQLm1kYCB8IFBhbmR1YW4gaW5pIHwKCiMjIExhbmdrYWggMSDigJQgUGFrYWkgcHJveWVrIFN1cGFiYXNlIHdpYnV5eXl5IHN0b3JlIHlhbmcgTEFNQQoKTGltaXQgRnJlZSBQbGFuICoqMiBwcm95ZWsgc3VkYWggdGVyY2FwYWkqKiAocHJveWVrIHdpYnV5eXl5IHN0b3JlIGxhbWEgKwpga2F0YWxvZy1hbmltYXNpYCksIGphZGkgKipqYW5nYW4gYnVhdCBwcm95ZWsgYmFydSoqIOKAlCBTUUwgdmVyc2kgaW5pIG1lbWFuZwpkaWJ1YXQgKiphZGl0aWYqKiBidWF0IGphbGFuIGRpIHByb3llayBsYW1hOgoKLSBTZW11YSB0YWJlbCwgZnVuZ3NpLCBwb2xpY3ksIGRhbiBSUEMgYmFydSBiZXJwcmVmaXggKipgd2IyX2AqKgogIChgd2IyX3Byb2R1Y3RzYCwgYHdiMl9vcmRlcnNgLCBgd2IyX21lbWJlcnNgLCBkc3QpIOKAlCB0aWRhayB0YWJyYWthbgogIGRlbmdhbiB0YWJlbCB0b2tvIGxhbWEuCi0gKipUaWRhayBhZGEqKiBwZXJpbnRhaCBkcm9wL3RpbXBhIHRhYmVsIGxhbWEuIERhdGEgbGFtYSBhbWFuLCBkYW4gd2ViCiAgdG9rbyBsYW1hIHRldGFwIGphbGFuIHNlcGVydGkgYmlhc2Egc2FtcGFpIHppcCBiYXJ1IGRpdXBsb2FkLgotIElkZW1wb3RlbjogU1FMIGFtYW4gZGktUnVuIHVsYW5nLCB0aWRhayBtZW5nZ2FuZGFrYW4gZGF0YS4KCjEuIHN1cGFiYXNlLmNvbSDihpIgYnVrYSBwcm95ZWsgKip3aWJ1eXl5eSBzdG9yZSBsYW1hKiogKGJ1a2FuCiAgIGBrYXRhbG9nLWFuaW1hc2lgKS4KCiMjIExhbmdrYWggMiDigJQgSmFsYW5rYW4gU1FMCgoxLiBCdWthIGBhc3NldHMvc3VwYWJhc2Utc2V0dXAuc3FsYCwgY2FyaSBiYWdpYW4gKipTRUVEIEFETUlOKiosIGdhbnRpCiAgIGBnYW50aS1lbWFpbC1hZG1pbkBjb250b2guY29tYCBkZW5nYW4gZW1haWwgYWRtaW4gV2liaS4KMi4gU3VwYWJhc2UgRGFzaGJvYXJkIOKGkiAqKlNRTCBFZGl0b3IqKiDihpIgTmV3IHF1ZXJ5IOKGkiBwYXN0ZSBzZWx1cnVoIGlzaSBTUUwKICAg4oaSICoqUnVuKiouIEhhcnVzIHN1a3NlcyB0YW5wYSBlcnJvci4KMy4gU1FMIGluaSBpZGVtcG90ZW46IGFtYW4gZGktUnVuIHVsYW5nIGthbGF1IHBlcmx1LCB0aWRhayBtZW5nZ2FuZGFrYW4gZGF0YS4KCllhbmcgZGlidWF0IFNRTDogdGFiZWwga2F0YWxvZywgb3JkZXIvcmVrYXBhbiwgbWVtYmVyL3N0YW1wLCB2b3VjaGVyLApyZWthcCBha3VuIChrb2RlIGFrc2VzIHRlci1oYXNoKSwga2xhaW0gZ2FyYW5zaSwgdGVzdGltb25pLCBibGFja2xpc3QsCnNldHRpbmcvd29yZGluZywgYXVkaXQgbG9nLCBwZW5hbmRhIHVwbG9hZCBrYXRhbG9nIHNla2FsaSwgUkxTIGFkbWluLW9ubHksCmRhbiBSUEMgYnV5ZXIgYW1hbiAoY2hlY2tvdXQgaGFyZ2EgZGloaXR1bmcgdWxhbmcgc2VydmVyLCBjZWsgb3JkZXIva2xhaW0sCmNlayBha3VuIHRlci1tYXNraW5nLCBkYWZ0YXIgbWVtYmVyLCB0dWthciBzdGFtcCkuCk1vZGFsLCBXQS9kZXZpY2UgYnV5ZXIgbGFpbiwgbm9tb3IgcGF5bWVudCwgZGFuIFFSSVMgdGlkYWsgcGVybmFoIGtlbHVhcgprZSBwdWJsaWsuIFFSSVMgdGV0YXAgZGlraXJpbSBkaSBXaGF0c0FwcCBzZXRlbGFoIHN0b2sgZGlrb25maXJtYXNpLgoKIyMgTGFuZ2thaCAzIOKAlCBVc2VyIGFkbWluIEF1dGgKCjEuIERhc2hib2FyZCDihpIgKipBdXRoZW50aWNhdGlvbiDihpIgVXNlcnMg4oaSIEFkZCB1c2VyKiouCjIuIEVtYWlsID0gZW1haWwgeWFuZyBzYW1hIHNlcGVydGkgZGkgU1FMLCBwYXNzd29yZCBiZWJhcyB5YW5nIGt1YXQuCiAgIENlbnRhbmcgYXV0by1jb25maXJtIGthbGF1IGFkYS4KMy4gKE9wc2lvbmFsIG11bHRpLWFkbWluKSBUYW1iYWggdXNlciBsYWluLCBsYWx1IGRpIFNRTCBFZGl0b3I6CiAgIGBpbnNlcnQgaW50byB3YjJfYWRtaW5zKGVtYWlsLCByb2xlKSB2YWx1ZXMgKCdlbWFpbEBsYWluLmNvbScsJ0FkbWluJyk7YAogICBSb2xlIHlhbmcgYWRhOiBgT3duZXJgLCBgQWRtaW5gLCBgS2FzaXItVmlld2VyYC4gUGVyYW4gdGVyaWthdCBha3VuCiAgIGxvZ2luLCB0aWRhayBiaXNhIGRpZ2FudGkgc2VuZGlyaSBkYXJpIHdlYi4KCiMjIExhbmdrYWggNCDigJQgSXNpIFdCX0NPTkZJRyBkaSBpbmRleC5odG1sCgpEYXNoYm9hcmQgcHJveWVrICoqd2lidXl5eXkgc3RvcmUgbGFtYSoqIOKGkiAqKlByb2plY3QgU2V0dGluZ3Mg4oaSIEFQSSoqLCBzYWxpbiBVUkwgKyBhbm9uIGtleSBwcm95ZWsgbGFtYSBpdHU6CgotICoqUHJvamVjdCBVUkwqKiDihpIgYHN1cGFiYXNlVXJsYAotICoqYW5vbiBwdWJsaWMga2V5Kiog4oaSIGBzdXBhYmFzZUFub25LZXlgCgpEaSBwYWxpbmcgYXRhcyBgaW5kZXguaHRtbGAgYWRhOgoKYGBganMKd2luZG93LldCX0NPTkZJRyA9IHsKICBzdXBhYmFzZVVybDogImh0dHBzOi8veHh4eC5zdXBhYmFzZS5jbyIsCiAgc3VwYWJhc2VBbm9uS2V5OiAiZXlKLi4uIiwKICBhZG1pbkVtYWlsOiAiZW1haWwgYWRtaW4ga2FtdSIKfTsKYGBgCgoqKkphbmdhbiBwZXJuYWgqKiB0YXJ1aCBgc2VydmljZV9yb2xlYCBrZXkgLyBzZWNyZXQga2V5IGRpIHdlYi4KQW5vbiBrZXkgbWVtYW5nIGFtYW4gZGlwYXNhbmcgZGkgd2ViIGthcmVuYSBkaWphZ2EgUkxTICsgUlBDLgoKIyMgTGFuZ2thaCA1IOKAlCBVcGxvYWQgemlwIGtlIHJlcG8gd2lidXl5eXktc3RvcmUKCjEuIERvd25sb2FkIHppcCBkYXJpIGthcnR1ICoqRGF0YWJhc2UgU3VwYWJhc2UgJiBQYWtldCBaaXAqKiBkaSB0YWIgQWRtaW4KICAgd2ViIGRlbW8gKGF0YXUgcGFrYWkgZmlsZSB5YW5nIGRpa2lyaW0gcGFrIHdpKS4KMi4gSXNpIGBXQl9DT05GSUdgIGRpIGBpbmRleC5odG1sYCBkaSBkYWxhbSB6aXAgKGxhbmdrYWggNCkuCjMuIFJlcG8gR2l0SHViICoqd2lidXl5eXktc3RvcmUqKiDihpIgVXBsb2FkIGZpbGVzIOKGkiBwaWxpaCAqKnNlbXVhIGlzaSB6aXAqKgogICAoYGluZGV4Lmh0bWxgICsgYHN3LmpzYCBkaSByb290LCBmb2xkZXIgYGFzc2V0cy9gIGlrdXQpIOKGkiBDb21taXQuCiAgIEphbmdhbiB1cGxvYWQgZmlsZSB6aXAtbnlhIGl0dSBzZW5kaXJpLCBkYW4gamFuZ2FuIHVwbG9hZCB6aXAgR2l0SHViCiAgIGtlIE5ldGxpZnkuCjQuIFNldHRpbmdzIOKGkiBQYWdlcyDihpIgYnJhbmNoIGBtYWluYCwgZm9sZGVyIGAvIChyb290KWAga2FsYXUgYmVsdW0gYWt0aWYuCgojIyBMYW5na2FoIDYg4oCUIExvZ2luICsgdXBsb2FkIGthdGFsb2cgYmF3YWFuIFNFS0FMSQoKMS4gQnVrYSB3ZWIgbGl2ZS1ueWEg4oaSIHRhYiAqKkFkbWluKiog4oaSIGthcnR1ICoqTG9naW4gQWRtaW4qKiDihpIKICAgbG9naW4gZW1haWwgKyBwYXNzd29yZCBBdXRoIHRhZGkuIFNlYmVsdW0gbG9naW4geWFuZyB0YW1waWwgY3VtYQogICBmb3JtIGxvZ2luIGJlcnNpaDsgZGV0YWlsIHRla25pcyBiYXJ1IG11bmN1bCBzZXRlbGFoIGxvZ2luLgoyLiBNZW51IGFkbWluIHRlcmJhZ2kgNiBrYXRlZ29yaSBuZW1wZWwgZGkgYXRhczogKipSaW5na2FzYW4sCiAgIE9wZXJhc2lvbmFsLCBDdXN0b21lciwgS2V1YW5nYW4sIEtvbnRlbiwgU2lzdGVtKiouIEtsaWsga2F0ZWdvcmkKICAgY3VtYSBtZW5hbXBpbGthbiBzZWN0aW9uIGl0dSwgZGFuIGthdGVnb3JpIHRlcmFraGlyIGRpaW5nYXQuCiAgIEthcnR1ICoqRGF0YWJhc2UgU3VwYWJhc2UgJiBQYWtldCBaaXAqKiBhZGEgZGkga2F0ZWdvcmkgKipTaXN0ZW0qKi4KMy4gRGkga2F0ZWdvcmkgKipTaXN0ZW0qKiwga2xpayAqKlVwbG9hZCBLYXRhbG9nIEJhd2FhbiAoU2VrYWxpIFNhamEpKioKICAgc2F0dSBrYWxpLiAyNCBwcm9kdWsgaGFyZ2EKICAga2VzZXBha2F0YW4gbWFzdWsga2UgU3VwYWJhc2UuIFNlc3VkYWggaXR1IHRvbWJvbG55YSBtYXRpIHNlbmRpcmkg4oCUCiAgICoqamFuZ2FuIGtsaWsgbGFnaSoqIChhbnRpLWRvYmVsIGp1Z2EgZGlqYWdhIGRpIHNlcnZlcikuCjQuIFNlc3VkYWggaW5pIGthdGFsb2cgZGlrZWxvbGEgZGFyaSBBZG1pbiBzZXBlcnRpIGJpYXNhOyBzZXRpYXAgcGVydWJhaGFuCiAgIGFkbWluIG90b21hdGlzIHRlcnNpbXBhbiBwZXJtYW5lbiAoaW5kaWthdG9yICJUZXJzaW1wYW4gcGVybWFuZW4gZGkKICAgU3VwYWJhc2UiIGRpIGthcnR1IHNldHVwKS4gQWRhIGp1Z2EgdG9tYm9sIHNpbXBhbiBtYW51YWwgKyBtdWF0IHVsYW5nLgoKIyMgVGVzIHdhamliIHNldGVsYWggbGl2ZSAoSFAgV2liaSkKCjEuIEJ1eWVyOiBwaWxpaCB2YXJpYW4g4oaSIGtlcmFuamFuZyDihpIgdm91Y2hlciDihpIgY2hlY2tvdXQg4oaSIGJpbGwgV0EgbXVuY3VsLAogICBvcmRlciBtYXN1ayBSZWthcGFuIEFkbWluIHNlYmFnYWkgQmVsdW0gQmF5YXIsIGtlcmFuamFuZyBrb3Nvbmcgc2V0ZWxhaAogICBrbGlrIEJ1a2EgV0EuCjIuIENlayBzdGF0dXMgcGFrYWkga29kZSBvcmRlcjsga2xhaW0gZ2FyYW5zaSBwYWthaSBvcmRlciB5YW5nIHN1ZGFoCiAgIERpYmF5YXIgKyBXQSB5YW5nIHNhbWEuCjMuIERhZnRhciBtZW1iZXIg4oaSIHN0YW1wIGRhcmkgYWRtaW4gKCsxLCBtYWtzIDEgcGVyIHRyYW5zYWtzaSBtaW4KICAgUnAyMC4wMDApIOKGkiBtaW50YSB0dWthciA0Lzgg4oaSIGFkbWluIHNldHVqdWkuCjQuIFJla2FwIGFrdW46IGFkbWluIHRhbWJhaCBha3VuIOKGkiBidXllciBjZWsgcGFrYWkga29kZSBha3NlcwogICAoZW1haWwgdGVyLW1hc2tpbmcsIHRhbnBhIHBhc3N3b3JkKS4KNS4gQWRtaW4gdXBsb2FkIHRlc3RpIHNlbmRpcmkgKEFkbWluIOKGkiBLb250ZW4g4oaSIFVwbG9hZCBUZXN0aSkg4oaSIGFwcHJvdmUg4oaSIHRhbXBpbCBkaSBLYXRhIEJ1eWVyIEJlcmFuZGEuIEJ1eWVyIHRpZGFrIGJpc2EgdXBsb2FkIHRlc3RpLgo2LiBMb2dvdXQgYWRtaW4g4oaSIG1lbnUgYWRtaW4gdGVya3VuY2k7IGxvZ2luIGxhZ2kg4oaSIGRhdGEgdGV0YXAgYWRhCiAgIHNldGVsYWggcmVmcmVzaC4KNy4gQnVueWkga2hhcyB0aWFwIHRvbWJvbCArIHNwZWFrZXIgbWF0aSA9IGRpYW07IHRlbWEgdGVyYW5nL2ZvbnQgZ2VtZXMuCjguIFBhc2FuZyBrZSBsYXlhciB1dGFtYSAoUFdBKSBkYXJpIGJyb3dzZXIgSFAuCgojIyBVcGRhdGU6IGZvbnQgYWRtaW4gcGVybWFuZW4gKGRhdGFiYXNlIHN1ZGFoIGphbGFuKQoKRHVsdSBwaWxpaGFuIGZvbnQgZGkgQWRtaW4gY3VtYSBiZXJsYWt1IHNlbGFtYSBoYWxhbWFuIGRpYnVrYSDigJQga2VsdWFyIHdlYiwKZm9udCBiYWxpayBzZW11bGEuIFNla2FyYW5nIFRlcmFwa2FuIGZvbnQgbWVueWltcGFuIHBpbGloYW4gcGVybWFuZW4ga2UKU3VwYWJhc2UgKGB3YjJfc2V0dGluZ3NgIGtleSBgZm9udFBhaXJgKSBkYW4gZm9udCBpdHUgZGltdWF0IGJ1YXQgYWRtaW4gKwpzZW11YSBidXllciBzZXRpYXAgd2ViIGRpYnVrYS4gQnVhdCBkYXRhYmFzZSB5YW5nIHN1ZGFoIGphbGFuLCB1cnV0YW5ueWE6CgoxLiBTdXBhYmFzZSBEYXNoYm9hcmQg4oaSICoqU1FMIEVkaXRvcioqIOKGkiBwYXN0ZSBpc2kKICAgYGFzc2V0cy9wYXRjaC1mb250LXBlcm1hbmVuLnNxbGAg4oaSICoqUnVuKiogKHNla2FsaSBzYWphLCBhbWFuLCB0aWRhawogICBtZW5naGFwdXMgZGF0YSwgcGlsaWhhbiBmb250IHlhbmcgc3VkYWggdGVyc2ltcGFuIHRpZGFrIGRpdGltcGEpLgoyLiBVcGxvYWQgYGluZGV4Lmh0bWxgICsgaXNpIHppcCB0ZXJiYXJ1IGtlIHJlcG8gR2l0SHViICoqd2lidXl5eXktc3RvcmUqKgogICBzZXBlcnRpIGJpYXNhIChXQl9DT05GSUcgZGkgaW5kZXguaHRtbCB0ZXRhcCB5YW5nIHN1ZGFoIHRlcmlzaSDigJQKICAgamFuZ2FuIGRpdGltcGEga29zb25nOyBzYWxpbiBVUkwgKyBhbm9uIGtleSBsYW1hIGthbGF1IHBlcmx1KS4KMy4gQnVrYSB3ZWIgbGl2ZSDihpIgbG9naW4gQWRtaW4g4oaSIGthdGVnb3JpICoqU2lzdGVtKiog4oaSIFByZXZpZXcgRm9udCBHZW1lcyDihpIKICAgcGlsaWggZm9udCDihpIgKipUZXJhcGthbiBrZSBTZWx1cnVoIFdlYioqIHNla2FsaSBsYWdpLiBQaWxpaGFuIGZvbnQgeWFuZwogICBsYW1hIG1lbWFuZyB0aWRhayBwZXJuYWggdGVyc2ltcGFuLCBqYWRpIGhhcnVzIGRpdGVyYXBrYW4gdWxhbmcgc2VrYWxpLgo0LiBDZWs6IGtlbHVhciB3ZWIsIG1hc3VrIGxhZ2kgKGRhbiBidWthIHNlYmFnYWkgYnV5ZXIgdGFucGEgbG9naW4pIOKAlAogICBmb250IGhhcnVzIHRldGFwIHlhbmcgZGlwaWxpaCwgdGlkYWsgYmFsaWsga2Ugc2VtdWxhLgoKIyMgQ2F0YXRhbiBwZW50aW5nCgotIERhdGEgY29udG9oIGRlbW8gKFJhcmEsIE9SRC1ERU1PLCBXQi1ERU1PLTEyMzQsIGRsbCkgKip0aWRhayoqIGlrdXQKICB0ZXJ1cGxvYWQga2UgU3VwYWJhc2UuIFRva28gbGl2ZSBtdWxhaSBiZXJzaWg7IGthdGFsb2cgYmF3YWFuIHNhamEgeWFuZwogIGRpdXBsb2FkIHNla2FsaS4KLSBHYXJhbnNpIGtlIGJ1eWVyIHRldGFwOiBkaWJhbnR1IHNhbXBhaSBiZXJlcywgYmlzYSBjZXBhdCBiaXNhIGxhbWJhdCwKICBwYWxpbmcgbGFtYSAx4oCTMyBoYXJpLCBwZW5nZ2FudGlhbiBha3VuIOKAlCBidWthbiByZWZ1bmQuCi0gSmFuZ2FuIHNpbXBhbiBwYXNzd29yZCBha3VuIGJ1eWVyIGRpIHJla2FwIGFrdW4uIEtvZGUgYWtzZXMgaGFueWEKICBtZW1idWthIHJla2FwIGJ1eWVyIGl0dSBzZW5kaXJpLgotIEJhY2t1cCBiZXJrYWxhOiB0b21ib2wgYmFja3VwIEpTT04gZGkgQWRtaW4gdGV0YXAgYWRhOyBTdXBhYmFzZSBqdWdhCiAgYmlzYSBkaS1leHBvcnQgZGFyaSBEYXNoYm9hcmQuCi0gS2FsYXUgd2ViIG1hc2loIG1lbmFtcGlsa2FuIHBpbGwgKipERU1PKiosIGJlcmFydGkgYFdCX0NPTkZJR2AgYmVsdW0KICB0ZXJpc2kgLyBmaWxlIGxhbWEgeWFuZyBrZS11cGxvYWQuIFBpbGwgKipMSVZFKiogPSBzdWRhaCB0ZXJzYW1idW5nLgo=" download data-sound="admEkspor">⬇ Panduan Setup</a>
       </div>
       <div id="wbLoginBox" hidden>
         <div class="set-group">
@@ -1821,9 +1909,54 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 
   <section class="blk">
     <div class="grid g2" style="align-items:start">
-      <div class="card"><h3 style="font-family:inherit;font-weight:800">Admin Testimoni</h3>
-        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Testi buyer masuk sini dulu. Cek foto: pastikan nama, nomor HP, dan data pribadi sudah di-blur dan ada izin tampil. Approve = tampil di Kata Buyer beranda.</p>
-        <div id="adminTestiList"></div></div>
+      <div class="card" id="adminTestiCard"><h3 style="font-family:inherit;font-weight:800">Upload Testi — Admin</h3>
+        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Menu khusus admin di Konten — dibuat sendiri sama admin. Buyer tidak upload testi dari web, buyer hanya lihat <b style="color:var(--gold2)">Kata Buyer</b> di Beranda. Tambah testi di sini: nama, bintang, isi, foto bukti. Preview langsung ber-watermark logo WB.</p>
+        <div class="grid g2" style="align-items:start;margin-top:14px">
+          <div>
+            <div class="field"><label for="testiNama">Nama buyer</label><input id="testiNama" placeholder="Contoh: Kak Rara" maxlength="24"></div>
+            <div class="field"><label for="testiIsi">Isi testimoni</label><textarea id="testiIsi" placeholder="Akunnya aman, adminnya fast respon…" maxlength="160"></textarea></div>
+            <div class="field">
+              <label for="testiFotoBtn">Foto bukti <span class="tiny">(opsional)</span></label>
+              <input type="file" id="testiFotoInput" accept="image/*" hidden>
+              <button type="button" class="testi-photo-btn" id="testiFotoBtn" data-sound="foto" aria-describedby="testiFotoStatus testiFotoPrivacy">▣ Pilih Foto</button>
+              <p class="testi-photo-name" id="testiFotoStatus" aria-live="polite">Belum ada foto. Tanpa foto pun kartu teks tetap bisa dibuat.</p>
+              <div class="testi-photo-actions" id="testiFotoActions" hidden>
+                <button type="button" class="btn btn-sm" id="testiFotoGantiBtn" data-sound="foto">Ganti Foto</button>
+                <button type="button" class="btn btn-sm btn-maroon" id="testiFotoHapusBtn" data-sound="hapusFoto">Hapus Foto</button>
+              </div>
+              <p class="testi-privacy" id="testiFotoPrivacy">Sebelum pilih foto, blur dulu nama, nomor HP, alamat, kode, dan data pribadi lain. Foto hanya tampil publik setelah ada izin buyer dan dicek admin.</p>
+            </div>
+            <div class="field"><label>Bintang</label>
+              <div class="star-row" id="testiStarRow" role="radiogroup" aria-label="Pilih bintang testimoni"></div></div>
+            <button type="button" class="check-toggle" id="testiIzinToggle" data-sound="centang" aria-pressed="false">
+              <span class="box" aria-hidden="true">✓</span><span>Izin tampil dari buyer sudah ada.</span></button>
+            <button type="button" class="check-toggle" id="testiBlurToggle" data-sound="centang" aria-pressed="false">
+              <span class="box" aria-hidden="true">✓</span><span>Foto (kalau ada) sudah di-blur nama, nomor HP, alamat, kode, dan data pribadi lain.</span></button>
+            <div class="adm-actions">
+              <button type="button" class="btn btn-gold btn-sm" id="testiBtn" data-sound="testiKirim">Simpan Testi</button>
+              <button type="button" class="btn btn-maroon btn-sm" id="testiApproveBtn" data-sound="admTestiApprove">Simpan &amp; Approve</button>
+              <button type="button" class="btn btn-sm" id="testiDownloadBtn" data-sound="admTestiDownload">Download PNG</button>
+            </div>
+            <div id="testiResult"></div>
+          </div>
+          <div class="testi-preview" id="testiPreview">
+            <div style="width:100%">
+              <div class="testi-photo-wrap" id="testiPreviewFotoWrap" hidden>
+                <img class="testi-photo" id="testiPreviewFoto" alt="Foto bukti testimoni pilihan admin">
+                <span class="foto-wm" aria-hidden="true"><img src="logo-wb.webp" alt=""><span>WIbuyyyy ✦ WB</span></span>
+              </div>
+              <p style="color:var(--gold2);letter-spacing:3px" id="testiPreviewStars">★★★★★</p>
+              <p id="testiPreviewIsi" style="margin-top:10px;line-height:1.65;font-weight:600">Kartu testimoni muncul di sini.</p>
+              <p class="tiny" id="testiPreviewNama" style="margin-top:10px">WIBUYYYY STORE</p>
+            </div>
+            <span class="watermark" aria-hidden="true"><span>WIbuyyyy ✦</span><img src="logo-wb.webp" alt=""></span>
+          </div>
+        </div>
+        <div style="margin-top:20px;padding-top:16px;border-top:1px dashed rgba(212,175,90,.3)">
+          <h4 style="margin:0;font-weight:800">Testimoni Tersimpan</h4>
+          <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Data testi lama tetap di sini. Cek checklist izin + blur, lalu Approve = tampil di Kata Buyer beranda. Tiap testi juga bisa di-download PNG ber-watermark logo WB.</p>
+          <div id="adminTestiList"></div>
+        </div></div>
       <div class="card"><h3 style="font-family:inherit;font-weight:800">Admin Klaim Garansi</h3>
         <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Ubah status + catatan — buyer langsung melihatnya saat cek kode klaim. Janji ke buyer: dibantu sampai beres, 1–3 hari, penggantian akun.</p>
         <div id="adminKlaimList"></div></div>
@@ -2919,6 +3052,15 @@ SOUNDS.temaGelap=[587,"sine",.16];
 SOUNDS.pickerClose=[494,"sine",.12];
 SOUNDS.navHome=[587,"sine",.09];SOUNDS.navKatalog=[740,"triangle",.09];SOUNDS.navLoyalty=[880,"triangle",.11];
 SOUNDS.speakerOn=[784,"triangle",.12];SOUNDS.speakerOff=[392,"sine",.12];
+/* folder Loyalty/Katalog: tiap ikon nada khas sendiri (naik bertahap) */
+SOUNDS.folderKartu=[659,"triangle",.16];SOUNDS.folderTukar=[740,"sine",.13];
+SOUNDS.folderVoucher=[831,"triangle",.15];SOUNDS.folderQr=[932,"sine",.11];
+SOUNDS.folderAkun=[1047,"triangle",.14];SOUNDS.folderOrder=[1175,"sine",.12];
+SOUNDS.folderKlaim=[587,"triangle",.18];SOUNDS.folderBack=[494,"sine",.14];
+SOUNDS.katSemua=[659,"triangle",.13];SOUNDS.katBest=[1047,"triangle",.17];
+SOUNDS.katStreaming=[740,"sine",.12];SOUNDS.katMusik=[880,"triangle",.14];
+SOUNDS.katEditing=[988,"sine",.12];SOUNDS.katAi=[1319,"sine",.15];
+SOUNDS.katFav=[1175,"triangle",.15];
 function hashSuara(nama){var h=0;for(var i=0;i<String(nama).length;i++)h=(h*31+String(nama).charCodeAt(i))>>>0;return h;}
 function playAdminSound(name){
   if(!soundOn)return;
@@ -3442,7 +3584,7 @@ function hargaLevelInfo(p,i){
   return{publik:publik,final:final,level:level,hemat:publik-final};
 }
 function prodById(id){return katalog.find(function(p){return p.id===id})}
-var cart=[], favs={}, varPilihan={}, katAktif="Semua", favOnly=false, kuponAktif=null, stokFilterAktif="semua";
+var cart=[], favs={}, varPilihan={}, katAktif="Semua", favOnly=false, bestOnly=false, katFolderAktif="Semua", kuponAktif=null, stokFilterAktif="semua";
 
 /* ---------- navigasi gooey ---------- */
 var currentView="home";
@@ -3509,9 +3651,53 @@ function gotoView(name){
     spawnEcho($("#jasaPills .pill.on"));
     spawnEcho($("#hargaChip"));
   });
-  if(name==="katalog")requestAnimationFrame(function(){glidePills($("#katPills"))});
+  if(name==="katalog"&&typeof syncKatFolder==="function")syncKatFolder();
 }
-$$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){gotoView(b.getAttribute("data-view"))})});
+/* ---------- folder Loyalty: satu panel tampil, kembali ke folder ---------- */
+var LOYALTY_JUDUL={kartu:"Kartu Member + Stamp",tukar:"Tukar Stamp",voucher:"Voucher Saya",
+  qr:"QR Member",akun:"Cek Akun Saya",order:"Cek Status Order",klaim:"Klaim Garansi"};
+var loyaltyPanelAktif=null;
+function bukaLoyaltyPanel(nama){
+  if(!LOYALTY_JUDUL[nama])return;
+  loyaltyPanelAktif=nama;
+  $("#loyaltyFolder").hidden=true;
+  $("#loyaltyBar").hidden=false;
+  $("#loyaltyCrumb").textContent=LOYALTY_JUDUL[nama];
+  $$("[data-loyalty-panel]").forEach(function(pn){
+    pn.classList.toggle("on",pn.getAttribute("data-loyalty-panel")===nama);});
+  window.scrollTo({top:0,behavior:"auto"});
+}
+function tutupLoyaltyPanel(){
+  loyaltyPanelAktif=null;
+  var f=$("#loyaltyFolder"); if(f)f.hidden=false;
+  var b=$("#loyaltyBar"); if(b)b.hidden=true;
+  $$("[data-loyalty-panel]").forEach(function(pn){pn.classList.remove("on")});
+}
+window.bukaLoyaltyPanel=bukaLoyaltyPanel;
+window.tutupLoyaltyPanel=tutupLoyaltyPanel;
+/* fitur dimatikan admin = ikon foldernya ikut sembunyi; panel aktif ditutup */
+window.syncFolderFitur=function(loyalty,voucher,klaim){
+  var on={loyalty:loyalty,voucher:voucher,klaim:klaim};
+  $$("#loyaltyFolderGrid [data-fitur]").forEach(function(b){
+    b.hidden=!on[b.getAttribute("data-fitur")];});
+  if(loyaltyPanelAktif==="voucher"&&!voucher)tutupLoyaltyPanel();
+  if(loyaltyPanelAktif==="klaim"&&!klaim)tutupLoyaltyPanel();
+  if(["kartu","tukar","qr"].indexOf(loyaltyPanelAktif)>-1&&!loyalty)tutupLoyaltyPanel();
+};
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-loyalty-open]");
+  if(b&&!b.hasAttribute("data-goto")){
+    if(currentView!=="loyalty")gotoView("loyalty");
+    bukaLoyaltyPanel(b.getAttribute("data-loyalty-open"));
+    return;
+  }
+  if(e.target.closest("#loyaltyBackBtn")){tutupLoyaltyPanel();window.scrollTo({top:0,behavior:"auto"});}
+});
+$$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){
+  var v=b.getAttribute("data-view");
+  if(v==="loyalty")tutupLoyaltyPanel(); /* klik Loyalty = folder pilihan muncul */
+  gotoView(v);
+})});
 /* Akses owner: ?admin=1, atau tekan lama logo (header / hero / footer) 2 detik.
    Tab Admin tidak tampil buat publik sebelum akses ini dipakai. */
 (function(){
@@ -3537,7 +3723,12 @@ $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){gotoVie
   });
 })();
 document.addEventListener("click",function(e){
-  var g=e.target.closest("[data-goto]"); if(g)gotoView(g.getAttribute("data-goto"));
+  var g=e.target.closest("[data-goto]");
+  if(g){gotoView(g.getAttribute("data-goto"));
+    if(g.getAttribute("data-goto")==="loyalty"){
+      var tujuan=g.getAttribute("data-loyalty-open");
+      if(tujuan)bukaLoyaltyPanel(tujuan); else tutupLoyaltyPanel();
+    }}
 });
 window.addEventListener("resize",function(){moveBlob();glidePills($("#katPills"));glidePills($("#jasaPills"))});
 
@@ -3749,6 +3940,7 @@ function renderKatalog(){
   var tampil=katalog.filter(function(p){return !p.hidden});
   var list=tampil.filter(function(p){
     if(katAktif!=="Semua"&&p.kat!==katAktif)return false;
+    if(bestOnly&&!p.best)return false;
     if(stokFilterAktif!=="semua"&&!p.v.some(function(v,i){return stokVarian(p,i)===stokFilterAktif}))return false;
     if(favOnly&&!favs[p.id])return false;
     if(!q)return true;
@@ -3777,7 +3969,16 @@ function renderKatalog(){
   if(sort==="nama")list.sort(function(a,b){return a.nama.localeCompare(b.nama)});
   $("#prodGrid").innerHTML=list.map(prodCard).join("");
   $("#prodEmpty").style.display=list.length?"none":"block";
+  if(!list.length){
+    $("#prodEmptyTitle").textContent=favOnly?"Belum ada favoritmu"
+      :bestOnly?"Belum ada Best Seller":"Belum ketemu di katalog ini";
+    $("#prodEmptySub").textContent=favOnly?"Sentuh ♡ di kartu produk buat menyimpannya di Favoritku."
+      :"PALU GADA — tanya aja di WhatsApp, siapa tau ada.";
+  }
   $("#katCount").textContent=list.length+" produk ditampilkan";
+  var kfs=$("#katFolderStatus");
+  if(kfs)kfs.textContent="Menampilkan: "+katFolderAktif+" · "+list.length+" produk";
+  syncKatFolder();
   if(typeof analitikLihat==="function")analitikLihat(list);
   if(typeof renderLevelHargaInfo==="function")renderLevelHargaInfo();
   var kt=$("#katTotal"); if(kt)kt.textContent=tampil.length;
@@ -3792,7 +3993,53 @@ function renderBest(){
     :'<div class="empty card" style="grid-column:1/-1"><p style="font-weight:800">Belum ada Best Seller</p><p class="mut small" style="margin-top:6px">Admin bisa menandai produk sebagai Best Seller dari Kelola Katalog.</p></div>';
   bindSpotlight($("#bestGrid"));
 }
-buildPills($("#katPills"),["Semua","Streaming","Musik","Editing","AI & Lainnya"],"Semua",function(v){katAktif=v;renderKatalog()});
+/* folder Katalog: Semua, Best Seller, Streaming, Musik, Editing,
+   AI & Lainnya, Favoritku — klik ikon filter langsung berubah */
+var KAT_FOLDER=[
+  {val:"Semua",ic:"✦",c1:"#d4af5a",c2:"#8a6414",sound:"katSemua"},
+  {val:"Best Seller",ic:"★",c1:"#f0b429",c2:"#b45309",sound:"katBest"},
+  {val:"Streaming",ic:"▶",c1:"#e0245e",c2:"#8a1830",sound:"katStreaming"},
+  {val:"Musik",ic:"♪",c1:"#22a06b",c2:"#0b5c3a",sound:"katMusik"},
+  {val:"Editing",ic:"✎",c1:"#7a5aa6",c2:"#46306b",sound:"katEditing"},
+  {val:"AI & Lainnya",ic:"✧",c1:"#16235c",c2:"#3d0a18",sound:"katAi"},
+  {val:"Favoritku",ic:"♥",c1:"#c22747",c2:"#5c0f1e",sound:"katFav"}
+];
+function katFolderCount(val){
+  var tampil=katalog.filter(function(p){return !p.hidden});
+  if(val==="Semua")return tampil.length;
+  if(val==="Best Seller")return tampil.filter(function(p){return p.best}).length;
+  if(val==="Favoritku")return tampil.filter(function(p){return favs[p.id]}).length;
+  return tampil.filter(function(p){return p.kat===val}).length;
+}
+function syncKatFolder(){
+  $$("#katFolderGrid .folder-app").forEach(function(b){
+    var val=b.getAttribute("data-kat-folder");
+    b.classList.toggle("on",val===katFolderAktif);
+    b.setAttribute("aria-selected",val===katFolderAktif?"true":"false");
+    var badge=b.querySelector(".folder-count");
+    if(badge)badge.textContent=katFolderCount(val);
+  });
+}
+(function buildKatFolder(){
+  var grid=$("#katFolderGrid"); if(!grid)return;
+  grid.innerHTML=KAT_FOLDER.map(function(k,i){
+    return '<button type="button" class="folder-app" role="tab" aria-selected="false"'
+      +' style="--i:'+i+';--c1:'+k.c1+';--c2:'+k.c2+'" data-kat-folder="'+k.val+'" data-sound="'+k.sound+'">'
+      +'<span class="folder-ic">'+k.ic+'<span class="folder-count">0</span></span>'
+      +'<span class="folder-lbl">'+k.val+"</span></button>";
+  }).join("");
+  grid.querySelectorAll("[data-kat-folder]").forEach(function(b){
+    b.addEventListener("click",function(){
+      katFolderAktif=b.getAttribute("data-kat-folder");
+      bestOnly=katFolderAktif==="Best Seller";
+      favOnly=katFolderAktif==="Favoritku";
+      katAktif=(bestOnly||favOnly)?"Semua":katFolderAktif;
+      spawnEcho(b.querySelector(".folder-ic"));
+      renderKatalog();
+    });
+  });
+  syncKatFolder();
+})();
 $("#searchInput").addEventListener("input",renderKatalog);
 glassSelect($("#sortSel"),[
   {value:"pop",label:"Paling dicari"},
@@ -3800,10 +4047,6 @@ glassSelect($("#sortSel"),[
   {value:"mahal",label:"Harga termahal"},
   {value:"nama",label:"Nama A–Z"}
 ],"pop",function(){renderKatalog()},"Urutkan Produk","Tampilannya langsung berubah sesuai produk yang lagi tampil.");
-$("#favFilterBtn").addEventListener("click",function(){
-  favOnly=!favOnly; this.classList.toggle("btn-gold",favOnly);
-  toastDemo(favOnly?"Menampilkan favoritmu aja":"Menampilkan semua produk"); renderKatalog();
-});
 document.addEventListener("keydown",function(e){
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();gotoView("katalog");
     setTimeout(function(){$("#searchInput").focus()},80);}
@@ -5323,7 +5566,7 @@ $("#cekStatusBtn").addEventListener("click",function(){
     playSound("checkoutError");
   });
 });
-/* Upload Testi: foto opsional, hanya preview lokal di browser (object URL),
+/* Upload Testi ADMIN (menu Konten): foto opsional, hanya preview lokal di browser (object URL),
    tidak dikirim/disimpan ke mana pun. Tanpa foto kartu teks tetap jalan. */
 var testiFotoUrl=null;
 function testiFotoResetUI(){
@@ -5391,29 +5634,55 @@ renderTestiStars();
 function syncTestiPreview(){
   var nama=$("#testiNama").value.trim();
   var isi=$("#testiIsi").value.trim();
-  $("#testiPreviewIsi").textContent=isi?"“"+isi+"”":"Kartu testimoni kamu muncul di sini.";
+  $("#testiPreviewIsi").textContent=isi?"“"+isi+"”":"Kartu testimoni muncul di sini.";
   $("#testiPreviewNama").textContent=(nama?nama.toUpperCase():"WIBUYYYY STORE")+(nama?" · WIBUYYYY STORE":"");
 }
 ["testiNama","testiIsi"].forEach(function(id){
   document.getElementById(id).addEventListener("input",syncTestiPreview);
 });
-$("#testiBtn").addEventListener("click",function(e){
+function resetTestiForm(){
+  $("#testiNama").value=""; $("#testiIsi").value="";
+  ["testiIzinToggle","testiBlurToggle"].forEach(function(id){
+    var t=$("#"+id); t.classList.remove("on"); t.setAttribute("aria-pressed","false");
+  });
+  testiBintang=5; renderTestiStars(); syncTestiPreview(); testiFotoClear();
+}
+function simpanTestiAdmin(approve,e){
   var nama=$("#testiNama").value.trim()||"Buyer wibuyyyy";
   var isi=$("#testiIsi").value.trim();
-  if(!isi){toastDemo("Isi testimoninya dulu ya");playSound("error");return;}
+  if(!isi){toastDemo("Isi testimoninya dulu ya");playSound("error");$("#testiIsi").focus();return;}
   if(!$("#testiIzinToggle").classList.contains("on")){
-    toastDemo("Centang izin tampil dulu ya — testi tidak tampil tanpa izinmu");playSound("error");
+    toastDemo("Centang izin tampil dari buyer dulu ya — testi tidak tampil tanpa izin");playSound("error");
     $("#testiIzinToggle").focus();return;
   }
   if(!$("#testiBlurToggle").classList.contains("on")){
-    toastDemo("Konfirmasi blur data pribadi dulu ya, biar aman buat kamu");playSound("error");
+    toastDemo("Konfirmasi foto sudah di-blur dulu ya, biar data buyer aman");playSound("error");
     $("#testiBlurToggle").focus();return;
   }
   $("#testiPreviewIsi").textContent="“"+isi+"”";
   $("#testiPreviewNama").textContent=nama.toUpperCase()+" · WIBUYYYY STORE";
   sparklesAt(e.clientX,e.clientY,10);
-  if(typeof kirimTestiDemo==="function")kirimTestiDemo(nama,isi,testiFotoUrl,testiBintang,true,true);
-  toastDemo("Testi terkirim ke Admin — tampil setelah di-approve ✦");
+  var t=(typeof kirimTestiDemo==="function")?kirimTestiDemo(nama,isi,testiFotoUrl,testiBintang,true,true):null;
+  if(approve&&t){
+    t.status="Approved"; t.cekIzin=true; t.cekBlur=true;
+    if(typeof renderAdminTesti==="function")renderAdminTesti();
+    if(typeof logAudit==="function")logAudit("Testimoni approve","Testi "+t.nama+" tampil di Beranda");
+    $("#testiResult").innerHTML='<div class="result"><b>Testi tersimpan &amp; tampil di Kata Buyer ✦</b>'
+      +'<br><span class="small mut">Sudah di-approve admin. Buyer lihatnya di Beranda, bagian Kata Buyer.</span></div>';
+    toastDemo("Testi "+nama+" tampil di Kata Buyer beranda ✦");
+  }else{
+    toastDemo("Testi tersimpan — Approve di daftar Testimoni Tersimpan biar tampil ✦");
+  }
+  resetTestiForm();
+}
+$("#testiBtn").addEventListener("click",function(e){simpanTestiAdmin(false,e);});
+$("#testiApproveBtn").addEventListener("click",function(e){simpanTestiAdmin(true,e);});
+$("#testiDownloadBtn").addEventListener("click",function(){
+  var nama=$("#testiNama").value.trim()||"Buyer wibuyyyy";
+  var isi=$("#testiIsi").value.trim();
+  if(!isi){toastDemo("Isi testimoninya dulu ya, baru download PNG-nya");playSound("error");$("#testiIsi").focus();return;}
+  if(typeof downloadTestiPng==="function")
+    downloadTestiPng({id:"preview",nama:nama,isi:isi,foto:testiFotoUrl,bintang:testiBintang});
 });
 
 /* ---------- jasa: data ---------- */
@@ -5422,7 +5691,7 @@ var PAKET=[
  {lvl:"Basic",harga:50000,anim:"Maks. 5 animasi",suara:"Tanpa suara tombol",hot:0,fitur:["Katalog + harga + varian","Checkout rapi ke WhatsApp","Tema warna dasar tokomu","Revisi minor 1x"]},
  {lvl:"Standar",harga:70000,anim:"Maks. 8 animasi",suara:"Suara tombol utama + speaker",hot:0,fitur:["Semua fitur Basic","Pencarian produk","Keranjang belanja","Revisi minor 2x"]},
  {lvl:"Medium",harga:100000,anim:"Maks. 12 animasi",suara:"Suara beda per aksi penting",hot:0,fitur:["Semua fitur Standar","Loyalty stamp + voucher","Klaim garansi dari web","Revisi minor 2x"]},
- {lvl:"Premium",harga:150000,anim:"Maks. 18 animasi",suara:"Semua tombol utama bersuara khas",hot:1,fitur:["Semua fitur Medium","Rekap akun + kode akses buyer","Upload testi ber-watermark","Revisi minor 3x"]},
+ {lvl:"Premium",harga:150000,anim:"Maks. 18 animasi",suara:"Semua tombol utama bersuara khas",hot:1,fitur:["Semua fitur Medium","Rekap akun + kode akses buyer","Admin upload testi ber-watermark","Revisi minor 3x"]},
  {lvl:"Deluxe",harga:200000,anim:"Maks. 25 animasi",suara:"Semua tombol bersuara khas",hot:0,fitur:["Semua fitur Premium","Musik latar + ganti warna sendiri","Menu liquid / gooey nav","Revisi minor 3x"]},
  {lvl:"Bisnis",harga:300000,anim:"Efek dashboard sesuai tim",suara:"Suara khas + kontrol admin",hot:0,konsultasi:1,fitur:["KONSULTASI DULU — belum paket jadi penuh","Dashboard omzet & profit","Kalender expired + radar logout","Grafik keuangan + template wording","Revisi minor 3x"]},
  {lvl:"Sultan / Custom",harga:400000,mulai:1,anim:"Efek khusus dibuatkan",suara:"Sesuai kebutuhan",hot:0,konsultasi:1,fitur:["KONSULTASI DULU — belum paket jadi penuh","Mini-game / roda hadiah beraturan","Integrasi khusus & multi-admin","Domain & kebutuhan resto/company","Harga final setelah kebutuhan jelas"]}
@@ -5505,11 +5774,11 @@ var NEEDS={
  utama:[["Katalog produk + varian & harga",0,1],["Penjelasan tiap varian (bedanya apa)",1,1],
   ["Pencarian produk",1,1],["Filter kategori",1,1],["Keranjang belanja",1,1],
   ["Checkout rapi ke WhatsApp",0,1],["Voucher / kupon diskon",2,0],["Loyalty stamp",2,1],
-  ["Tukar stamp jadi voucher / free app",3,0],["Upload testimoni + watermark",3,0],
+  ["Tukar stamp jadi voucher / free app",3,0],["Kata Buyer — testimoni tampil di beranda",3,0],
   ["Klaim garansi dari web",2,0],["Cek akun saya pakai kode akses",3,0],
   ["Cek status order / klaim",2,0]],
  admin:[["Admin katalog: tambah/edit produk & harga",2,0],["Admin pencarian member loyalty",3,0],
-  ["Admin buat voucher promo / giveaway",3,0],["Admin kelola testimoni",3,0],
+  ["Admin buat voucher promo / giveaway",3,0],["Admin upload + kelola testimoni ber-watermark",3,0],
   ["Rekapan order otomatis",3,0],["Rekap akun buyer + kode akses",3,0],
   ["Pengingat expired (draft WA)",3,0],["Struk online",3,0],
   ["Setting toko & wording lengkap",4,0]],
@@ -5617,7 +5886,7 @@ var PASANGAN_ADMIN={
   "Voucher / kupon diskon":"Admin buat voucher promo / giveaway",
   "Loyalty stamp":"Admin pencarian member loyalty",
   "Tukar stamp jadi voucher / free app":"Admin pencarian member loyalty",
-  "Upload testimoni + watermark":"Admin kelola testimoni",
+  "Kata Buyer — testimoni tampil di beranda":"Admin upload + kelola testimoni ber-watermark",
   "Klaim garansi dari web":"Rekapan order otomatis",
   "Cek akun saya pakai kode akses":"Rekap akun buyer + kode akses",
   "Cek status order / klaim":"Rekapan order otomatis",
@@ -6745,12 +7014,43 @@ function latarKartu(ctx,w,h){
   ctx.strokeStyle="rgba(243,217,139,.35)"; ctx.lineWidth=2;
   ctx.strokeRect(44,44,w-88,h-88);
 }
-function watermarkKartu(ctx,w,h){
+function watermarkKartu(ctx,w,h,logoImg){
+  var s=w/1080;
   ctx.save();
-  ctx.translate(w-190,h-110); ctx.rotate(-14*Math.PI/180);
-  ctx.font="800 44px 'Plus Jakarta Sans',sans-serif";
-  ctx.fillStyle="rgba(243,217,139,.55)"; ctx.textAlign="center";
-  ctx.fillText("WIbuyyyy ✦ WB",0,0);
+  if(logoImg&&logoImg.width){
+    /* logo WB asli di pojok kanan bawah, miring halus, tidak menutup isi */
+    ctx.translate(w-150*s,h-82*s); ctx.rotate(-8*Math.PI/180);
+    ctx.font="800 "+Math.round(38*s)+"px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillStyle="rgba(243,217,139,.92)"; ctx.textAlign="right"; ctx.textBaseline="middle";
+    ctx.shadowColor="rgba(0,0,0,.7)"; ctx.shadowBlur=10*s; ctx.shadowOffsetY=2*s;
+    ctx.fillText("WIbuyyyy ✦",-26*s,0);
+    var lw=96*s, lh=lw*logoImg.height/logoImg.width;
+    ctx.globalAlpha=.96;
+    ctx.drawImage(logoImg,34*s-lw/2,-lh/2,lw,lh);
+  }else{
+    ctx.translate(w-190,h-110); ctx.rotate(-14*Math.PI/180);
+    ctx.font="800 44px 'Plus Jakarta Sans',sans-serif";
+    ctx.fillStyle="rgba(243,217,139,.55)"; ctx.textAlign="center";
+    ctx.fillText("WIbuyyyy ✦ WB",0,0);
+  }
+  ctx.restore();
+}
+function watermarkFotoPng(ctx,x,y,lebar,tinggi,logoImg){
+  if(!logoImg||!logoImg.width)return;
+  ctx.save();
+  ctx.translate(x+lebar-128,y+tinggi-56); ctx.rotate(-6*Math.PI/180);
+  ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(-118,-34,236,68,34); else ctx.rect(-118,-34,236,68);
+  ctx.fillStyle="rgba(5,9,28,.58)"; ctx.fill();
+  ctx.strokeStyle="rgba(243,217,139,.55)"; ctx.lineWidth=2; ctx.stroke();
+  var lw=46, lh=lw*logoImg.height/logoImg.width;
+  ctx.globalAlpha=.97;
+  ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=8; ctx.shadowOffsetY=2;
+  ctx.drawImage(logoImg,-104,-lh/2,lw,lh);
+  ctx.shadowBlur=6;
+  ctx.font="800 27px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillStyle="#fff3cf"; ctx.textAlign="left"; ctx.textBaseline="middle";
+  ctx.fillText("WIbuyyyy ✦ WB",-48,1);
   ctx.restore();
 }
 
@@ -7259,29 +7559,29 @@ $("#klaimBtn").addEventListener("click",function(){
   toastDemo("Klaim "+klaim.kode+" masuk ke Admin — status: Diterima");
 });
 
-/* ---------- testimoni: buyer -> admin -> beranda ---------- */
+/* ---------- testimoni: admin upload -> approve -> Kata Buyer beranda ---------- */
 function testiPakaiFoto(url){return testis.some(function(t){return t.foto===url})}
 function kirimTestiDemo(nama,isi,foto,bintang,izin,blur){
   var t={id:"t"+(testiSeq++),nama:nama,isi:isi,foto:foto||null,status:"Menunggu",contoh:false,
-    bintang:Math.max(1,Math.min(5,bintang||5)),izin:!!izin,blur:!!blur,cekIzin:false,cekBlur:false};
-  if(typeof logAudit==="function")logAudit("Testimoni masuk","Testi "+nama+" ("+t.bintang+" bintang) menunggu cek admin");
+    bintang:Math.max(1,Math.min(5,bintang||5)),izin:!!izin,blur:!!blur,cekIzin:!!izin,cekBlur:!!blur};
+  if(typeof logAudit==="function")logAudit("Testimoni ditambah admin","Testi "+nama+" ("+t.bintang+" bintang) tersimpan, menunggu approve");
   testis.unshift(t); renderAdminTesti();
-  $("#testiResult").innerHTML='<div class="result"><b>Testi terkirim ke Admin ✦</b>'
-    +'<br><span class="small mut">Status: menunggu dicek admin. Setelah di-approve, testimu tampil di Kata Buyer beranda. '
-    +"Pastikan foto sudah di-blur data pribadinya dan kamu izin tampil ya.</span></div>";
+  $("#testiResult").innerHTML='<div class="result"><b>Testi tersimpan ✦</b>'
+    +'<br><span class="small mut">Status: menunggu approve. Pencet Approve di daftar Testimoni Tersimpan di bawah biar tampil di Kata Buyer beranda.</span></div>';
   return t;
 }
 function renderKataBuyer(){
   var approved=testis.filter(function(t){return t.status==="Approved"});
   if(!approved.length){
     $("#kataDinamis").innerHTML='<div class="card" style="grid-column:1/-1"><p style="font-weight:800">Testimoni buyer akan tampil di sini</p>'
-      +'<p class="small mut" style="margin-top:7px;line-height:1.65">Sudah order? Ceritakan pengalamanmu lewat form testimoni di tab Loyalty — setelah disetujui admin, testimonimu tampil di sini.</p></div>';
+      +'<p class="small mut" style="margin-top:7px;line-height:1.65">Testimoni buyer yang sudah di-approve admin tampil di sini.</p></div>';
     return;
   }
   $("#kataDinamis").innerHTML=approved.map(function(t){
     var bintang=Math.max(1,Math.min(5,t.bintang||5));
-    return '<div class="card">'
-      +(t.foto?'<div class="kata-foto-wrap"><img class="kata-foto" src="'+esc(t.foto)+'" alt="Foto bukti testimoni '+esc(t.nama)+'"><span class="kata-wm">WIbuyyyy ✦ WB</span></div>':"")
+    return '<div class="card'+(t.foto?"":" kata-card-tanpa-foto")+'">'
+      +(t.foto?'<div class="kata-foto-wrap"><img class="kata-foto" src="'+esc(t.foto)+'" alt="Foto bukti testimoni '+esc(t.nama)+'"><span class="kata-wm" aria-hidden="true"><img src="logo-wb.webp" alt=""><span>WIbuyyyy ✦ WB</span></span></div>'
+        :'<span class="kata-wm" aria-hidden="true"><span>WIbuyyyy ✦</span><img src="logo-wb.webp" alt=""></span>')
       +'<p style="color:var(--gold2);letter-spacing:3px" aria-label="'+bintang+' dari 5 bintang">'
       +"★★★★★".slice(0,bintang)+"☆☆☆☆☆".slice(0,5-bintang)+"</p>"
       +'<p style="margin-top:10px;line-height:1.65">“'+esc(t.isi)+'”</p>'
@@ -7302,7 +7602,7 @@ function renderAdminTesti(){
       +(t.contoh?' <span class="badge gold">CONTOH</span>':"")+"</p>"
       +'<p class="small mut" style="margin-top:5px;line-height:1.65">“'+esc(t.isi)+'”</p></div>'
       +badgeStatus(t.status)+"</div>"
-      +'<p class="tiny" style="margin-top:9px;line-height:1.6">Bintang buyer: '+(t.bintang||5)+'/5 · izin buyer: '+(t.izin?"ada ✓":"belum ada")+' · konfirmasi blur buyer: '+(t.blur?"sudah ✓":"belum")+'</p>'
+      +'<p class="tiny" style="margin-top:9px;line-height:1.6">Bintang: '+(t.bintang||5)+'/5 · izin tampil buyer: '+(t.izin?"ada ✓":"belum ada")+' · konfirmasi blur foto: '+(t.blur?"sudah ✓":"belum")+'</p>'
       +'<button type="button" class="check-toggle'+(t.cekIzin?" on":"")+'" data-testi-cek="'+t.id+':izin" data-sound="centang" aria-pressed="'+!!t.cekIzin+'"><span class="box" aria-hidden="true">✓</span><span>Admin: izin tampil pemilik sudah terkonfirmasi</span></button>'
       +'<button type="button" class="check-toggle'+(t.cekBlur?" on":"")+'" data-testi-cek="'+t.id+':blur" data-sound="centang" aria-pressed="'+!!t.cekBlur+'"><span class="box" aria-hidden="true">✓</span><span>Admin: foto aman — data pribadi sudah di-blur / tidak ada foto</span></button>'
       +'<div class="adm-actions">'
@@ -7314,13 +7614,13 @@ function renderAdminTesti(){
       +'<button type="button" class="btn btn-xs" data-testi-caption="'+t.id+'" data-sound="admTestiCaption">Salin Caption</button>'
       +'<button type="button" class="btn btn-xs btn-maroon" data-testi-del="'+t.id+'" data-sound="admTestiDelete">Hapus</button>'
       +"</div></div>";
-  }).join(""):'<p class="small mut" style="margin-top:14px">Belum ada testimoni masuk. Buyer bisa kirim dari tab Loyalty → Upload Testi.</p>';
+  }).join(""):'<p class="small mut" style="margin-top:14px">Belum ada testimoni tersimpan. Tambah sendiri lewat form Upload Testi di atas.</p>';
 }
 function downloadTestiPng(t){
   var canvas=document.createElement("canvas");
   canvas.width=1080; canvas.height=1350;
   var ctx=canvas.getContext("2d");
-  function gambar(fotoImg){
+  function gambar(fotoImg,logoImg){
     latarKartu(ctx,1080,1350);
     var y=150;
     if(fotoImg){
@@ -7333,6 +7633,7 @@ function downloadTestiPng(t){
       ctx.restore();
       ctx.strokeStyle="rgba(243,217,139,.8)"; ctx.lineWidth=4;
       ctx.strokeRect(fx,fy,fw,fh);
+      watermarkFotoPng(ctx,fx,fy,fw,fh,logoImg);
       y=fy+fh+110;
     }
     ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
@@ -7347,16 +7648,20 @@ function downloadTestiPng(t){
     ctx.fillText(t.nama.toUpperCase(),540,Math.min(y,1160));
     ctx.font="700 30px 'Plus Jakarta Sans',sans-serif"; ctx.fillStyle="#b9bed6";
     ctx.fillText("wibuyyyy store · PALU GADA ✦",540,Math.min(y+58,1225));
-    watermarkKartu(ctx,1080,1350);
+    watermarkKartu(ctx,1080,1350,logoImg);
     unduhCanvas(canvas,"testi-wibuyyyy-"+t.id+".png");
-    toastDemo("Kartu testi "+t.nama+" diunduh sebagai PNG ber-watermark ✦");
+    toastDemo("Kartu testi "+t.nama+" diunduh sebagai PNG ber-watermark logo WB ✦");
   }
-  if(t.foto){
-    var img=new Image();
-    img.onload=function(){gambar(img)};
-    img.onerror=function(){gambar(null)};
-    img.src=t.foto;
-  }else gambar(null);
+  var fotoImg=null,logoImg=null,sisa=t.foto?2:1;
+  function selesai(){if(--sisa===0)gambar(fotoImg,logoImg);}
+  function muat(src,cb){
+    var im=new Image();
+    im.onload=function(){cb(im)};
+    im.onerror=function(){cb(null)};
+    im.src=src;
+  }
+  muat("logo-wb.webp",function(im){logoImg=im;selesai();});
+  if(t.foto)muat(t.foto,function(im){fotoImg=im;selesai();});
 }
 document.addEventListener("click",function(e){
   var cekT=e.target.closest("[data-testi-cek]");
@@ -7934,6 +8239,7 @@ function applyAllSettings(){
   $("#voucherCard").hidden=!voucher;
   $("#loyaltyVoucherSection").hidden=!loyalty&&!voucher;
   $("#klaimSection").hidden=!klaim;
+  if(window.syncFolderFitur)syncFolderFitur(loyalty,voucher,klaim);
   $("#kuponRow").hidden=!voucher;
   $("#kuponStatus").hidden=!voucher;
   if(!voucher&&typeof kuponAktif!=="undefined"&&kuponAktif){
@@ -11378,7 +11684,7 @@ tangkap("klaimBtn",function(){
   }).catch(function(err){gagal(err.message,null)});
 });
 
-/* testi: foto dikecilkan di browser lalu dikirim ke server */
+/* testi admin: foto dikecilkan di browser lalu dikirim ke server */
 function fotoKeDataUrl(cb){
   var input=el("testiFotoInput"),file=input&&input.files&&input.files[0];
   if(!file){cb(null);return;}
@@ -11397,38 +11703,47 @@ function fotoKeDataUrl(cb){
   img.onerror=function(){URL.revokeObjectURL(url);cb(null);};
   img.src=url;
 }
-tangkap("testiBtn",function(e){
+function simpanTestiLive(approve,e){
+  if(!adminUser){toastDemo("Login admin dulu ya — upload testi khusus admin");playSound("error");return;}
   var nama=el("testiNama").value.trim()||"Buyer wibuyyyy";
   var isi=el("testiIsi").value.trim();
   if(!isi){toastDemo("Isi testimoninya dulu ya");playSound("error");return;}
   if(!el("testiIzinToggle").classList.contains("on")){
-    toastDemo("Centang izin tampil dulu ya — testi tidak tampil tanpa izinmu");
+    toastDemo("Centang izin tampil dari buyer dulu ya — testi tidak tampil tanpa izin");
     playSound("error");el("testiIzinToggle").focus();return;
   }
   if(!el("testiBlurToggle").classList.contains("on")){
-    toastDemo("Konfirmasi blur data pribadi dulu ya, biar aman buat kamu");
+    toastDemo("Konfirmasi foto sudah di-blur dulu ya, biar data buyer aman");
     playSound("error");el("testiBlurToggle").focus();return;
   }
   fotoKeDataUrl(function(foto){
     rpc("wb2_kirim_testi",{p:{nama:nama,isi:isi,foto:foto,
       bintang:(typeof testiBintang!=="undefined"?testiBintang:5),
-      izin:true,blur:true}})
+      izin:true,blur:true,approve:!!approve}})
     .then(function(r){
-      testis.unshift({id:r.id,nama:nama,isi:isi,foto:foto,status:"Menunggu",
+      testis.unshift({id:r.id,nama:nama,isi:isi,foto:foto,
+        status:(r&&r.status)||(approve?"Approved":"Menunggu"),
         contoh:false,bintang:(typeof testiBintang!=="undefined"?testiBintang:5),
-        izin:true,blur:true,cekIzin:false,cekBlur:false});
+        izin:true,blur:true,cekIzin:true,cekBlur:true});
       if(typeof renderAdminTesti==="function")renderAdminTesti();
-      hasilBox("testiResult",'<div class="result"><b>Testi terkirim ke Admin ✦</b>'
-        +'<br><span class="small mut">Status: menunggu dicek admin. Setelah di-approve, testimu tampil di Kata Buyer beranda.</span></div>');
+      hasilBox("testiResult",approve
+        ?'<div class="result"><b>Testi tersimpan &amp; tampil di Kata Buyer ✦</b>'
+          +'<br><span class="small mut">Sudah di-approve admin. Buyer lihatnya di Beranda, bagian Kata Buyer.</span></div>'
+        :'<div class="result"><b>Testi tersimpan ✦</b>'
+          +'<br><span class="small mut">Status: menunggu approve. Pencet Approve di daftar Testimoni Tersimpan di bawah biar tampil di Kata Buyer beranda.</span></div>');
       if(typeof sparklesAt==="function")sparklesAt(e.clientX,e.clientY,10);
-      toastDemo("Testi terkirim ke Admin — tampil setelah di-approve ✦");
+      toastDemo(approve?"Testi "+nama+" tampil di Kata Buyer beranda ✦"
+        :"Testi tersimpan — Approve di daftar Testimoni Tersimpan biar tampil ✦");
+      if(typeof resetTestiForm==="function")resetTestiForm();
       jadwalSync(600);
     }).catch(function(err){
       hasilBox("testiResult",'<div class="result err">'+esc(err.message)+"</div>");
       playSound("error");
     });
   });
-});
+}
+tangkap("testiBtn",function(e){simpanTestiLive(false,e);});
+tangkap("testiApproveBtn",function(e){simpanTestiLive(true,e);});
 
 /* mulai */
 muatPublik().then(cekSesi);

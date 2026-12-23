@@ -2,14 +2,14 @@
    Di zip/GitHub file ini ditaruh di ROOT repo (sejajar index.html)
    biar scope-nya mencakup seluruh web. Cache hanya file statis toko;
    data Supabase tidak pernah di-cache. */
-var WB_CACHE = "wibuyyyy-store-v2";
+var WB_CACHE = "wibuyyyy-store-v5-folder";
 var WB_ASSETS = [
   "./",
   "./index.html",
-  "./assets/logo-wb.webp",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
-  "./assets/manifest.webmanifest"
+  "./logo-wb.webp",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./manifest.webmanifest"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
