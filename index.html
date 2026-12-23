@@ -1647,6 +1647,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
       </ol>
       <div class="adm-actions wb-tech" style="margin-top:14px">
         <a class="btn btn-sm btn-gold" href="assets/supabase-setup.sql" download data-sound="admBackup">⬇ Download SQL</a>
+        <a class="btn btn-sm" href="assets/patch-font-permanen.sql" download data-sound="admBackup">⬇ Patch SQL Font Permanen</a>
         <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup">⬇ Download Zip Web Asli</a>
         <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor">⬇ Panduan Setup</a>
       </div>
@@ -1678,7 +1679,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
   </div>
 
     <section class="blk" id="fontGemesSection">
-      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Khusus admin. Klik pasangan font buat lihat contohnya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Default awal tetap Playfair Display + Plus Jakarta Sans.</p></div></div>
+      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Khusus admin. Klik pasangan font buat lihat contohnya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Sekali diterapkan di web live, font tersimpan permanen di server dan dipakai semua buyer: keluar-masuk web tidak balik lagi. Default awal tetap Playfair Display + Plus Jakarta Sans.</p></div></div>
       <div class="card">
         <div class="font-opts" role="group" aria-label="Pilihan pasangan font gemes">
           <button type="button" class="font-opt on" data-fontpair="fredoka" data-sound="fontFredoka" aria-pressed="true">
@@ -1757,7 +1758,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
           <button type="button" class="btn btn-gold" id="fontApplyBtn" data-sound="fontApply">Terapkan ke Seluruh Web</button>
           <button type="button" class="btn" id="fontResetBtn" data-sound="fontReset" disabled>Kembalikan Font Sekarang</button>
         </div>
-        <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan: judul &amp; tombol pakai font judul pilihan, isi/katalog/admin pakai font isi pasangannya. Logo WB itu gambar, jadi tidak berubah. Struk &amp; kode tetap monospace biar rapi. Pilihan font ini buat kamu lihat-lihat dulu; font toko tetap seperti semula sampai kamu menetapkannya.</p>
+        <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan: judul &amp; tombol pakai font judul pilihan, isi/katalog/admin pakai font isi pasangannya. Logo WB itu gambar, jadi tidak berubah. Struk &amp; kode tetap monospace biar rapi. Di web live, Terapkan menyimpan font ke server (setting <code>fontPair</code> di Supabase) — semua buyer langsung lihat font yang sama setiap web dibuka. Di demo lokal (Supabase belum diisi) pilihan cuma berlaku selama halaman ini dibuka.</p>
       </div>
     </section>
 
@@ -8229,10 +8230,13 @@ applyAllSettings();
 
 <script>
 "use strict";
-/* ---------- preview font gemes (Admin saja) ----------
+/* ---------- font gemes (Admin saja) ----------
    Default awal tetap Playfair Display + Plus Jakarta Sans. Klik pasangan cuma
-   mengubah kotak preview; font seluruh demo baru berubah setelah Terapkan.
-   Tidak disimpan permanen: refresh = balik ke font sekarang. */
+   mengubah kotak preview; font seluruh web baru berubah setelah Terapkan.
+   Di web live Terapkan menyimpan pilihan ke Supabase wb2_settings
+   (key "fontPair") lewat snapshot sync lapisan Supabase, dan font itu
+   dimuat lagi buat admin + semua buyer setiap web dibuka (RPC
+   wb2_setting_publik). Di demo lokal tidak ada server: refresh = balik. */
 var FONT_PAIRS={
   fredoka:{label:"Fredoka + Nunito",display:"'Fredoka',sans-serif",body:"'Nunito',sans-serif"},
   baloo:{label:"Baloo 2 + Nunito",display:"'Baloo 2',sans-serif",body:"'Nunito',sans-serif"},
@@ -8268,6 +8272,16 @@ function renderFontPreview(){
   $("#fontApplyBtn").disabled=fontPreviewKey===fontAppliedKey;
   $("#fontResetBtn").disabled=fontAppliedKey==="sekarang";
 }
+function fontPairValid(key){
+  return (typeof key==="string"&&FONT_PAIRS[key])?key:null;
+}
+/* font dari server: preview + yang dipakai disamakan, tanpa toast/audit */
+function terapkanFontDariServer(key){
+  var valid=fontPairValid(key); if(!valid)return false;
+  fontPreviewKey=valid;
+  applyFontPair(valid);
+  return true;
+}
 function applyFontPair(key){
   var pair=FONT_PAIRS[key]; if(!pair)return;
   if(key!=="sekarang")muatFontGemes();
@@ -8289,15 +8303,33 @@ $$(".font-opt").forEach(function(b){
     renderFontPreview();
   });
 });
+function simpanFontKeServer(){
+  /* lapisan Supabase live mendaftarkan wbSimpanFont: true = terjadwal simpan,
+     false = live tapi belum bisa simpan (belum login/data belum siap/viewer),
+     null = demo lokal, tidak ada server */
+  return (typeof window.wbSimpanFont==="function")?window.wbSimpanFont():null;
+}
 $("#fontApplyBtn").addEventListener("click",function(){
   applyFontPair(fontPreviewKey);
-  if(typeof logAudit==="function")logAudit("Font","Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan ke seluruh web ini");
-  toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan ke seluruh web ini ✦ Logo WB & struk tidak berubah.");
+  if(typeof logAudit==="function")logAudit("Font","Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan ke seluruh web");
+  var simpan=simpanFontKeServer();
+  if(simpan===true)
+    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan & disimpan permanen ke server ✦ Semua buyer lihat font ini, keluar-masuk web tidak balik lagi.");
+  else if(simpan===false)
+    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan di halaman ini saja — login admin dulu biar tersimpan permanen ke server.");
+  else
+    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan di demo lokal ini ✦ Di web live pilihan ini tersimpan permanen di server.");
 });
 $("#fontResetBtn").addEventListener("click",function(){
   applyFontPair("sekarang");
   if(typeof logAudit==="function")logAudit("Font","Font dikembalikan ke Playfair Display + Plus Jakarta Sans");
-  toastDemo("Balik ke font sekarang: Playfair Display + Plus Jakarta Sans");
+  var simpan=simpanFontKeServer();
+  if(simpan===true)
+    toastDemo("Balik ke font sekarang: Playfair Display + Plus Jakarta Sans — tersimpan permanen ke server ✓");
+  else if(simpan===false)
+    toastDemo("Balik ke font sekarang di halaman ini saja — login admin dulu biar tersimpan permanen ke server.");
+  else
+    toastDemo("Balik ke font sekarang: Playfair Display + Plus Jakarta Sans");
 });
 $("#fontPvVarianBtn").addEventListener("click",function(){
   toastDemo("Contoh tombol Pilih Varian pakai font "+FONT_PAIRS[fontPreviewKey].label);
@@ -9608,7 +9640,8 @@ function backupDataDemo(){
     blacklist:blacklist,levelHarga:levelHarga,analitik:analitik,auditLog:auditLog,
     testis:(typeof testis!=="undefined"?testis:[]),
     rewards:(typeof rewards!=="undefined"?rewards:[]),
-    setting:{applied:SETTING_APPLIED,
+    setting:{fontPair:(typeof fontAppliedKey!=="undefined"?fontAppliedKey:"sekarang"),
+      applied:SETTING_APPLIED,
       toggles:(typeof SETTINGS!=="undefined"?SETTINGS:[]),
       payments:(typeof PAYMENTS!=="undefined"?PAYMENTS:[])}};
   unduhTeks("backup-demo-wibuyyyy.json",JSON.stringify(data,null,2),"application/json");
@@ -10469,6 +10502,8 @@ document.addEventListener("click",function(e){
       r=r||{};return{id:sanTeks(r.id,60)||("rw-restore-"+i),
         label:sanTeks(r.label,160),status:sanTeks(r.status,60),
         waktu:sanTanggal(r.waktu),voucherKode:sanTeks(r.voucherKode,40).toUpperCase()};});
+  if(d.setting&&typeof terapkanFontDariServer==="function")
+    terapkanFontDariServer(d.setting.fontPair);
   if(d.setting&&d.setting.applied){
     SETTING_IDS.forEach(function(id){
       if(id in d.setting.applied&&typeof d.setting.applied[id]==="string"){
@@ -10675,6 +10710,10 @@ function terapkanSettingPublik(s){
     levelHarga.Member=+s.levelHarga.Member||0;
     levelHarga.Reseller=+s.levelHarga.Reseller||0;
   }
+  var fontKey=(typeof s.fontPair==="string")?s.fontPair
+    :(s.fontPair&&typeof s.fontPair==="object"?s.fontPair.key:null);
+  if(fontKey&&typeof terapkanFontDariServer==="function")
+    terapkanFontDariServer(fontKey);
   if(s.wording&&typeof SETTING_APPLIED!=="undefined"){
     Object.keys(s.wording).forEach(function(id){
       SETTING_APPLIED[id]=s.wording[id];
@@ -10831,7 +10870,7 @@ function muatAdmin(){
     }));
     var set={}; h[9].forEach(function(r){set[r.key]=r.value});
     terapkanSettingPublik({toggles:set.toggles,payments:set.payments,
-      levelHarga:set.levelHarga,wording:set.wording});
+      levelHarga:set.levelHarga,wording:set.wording,fontPair:set.fontPair});
     if(set.wording)Object.keys(set.wording).forEach(function(id){
       SETTING_APPLIED[id]=set.wording[id];
       var input=el(id); if(input)input.value=set.wording[id];
@@ -10946,7 +10985,10 @@ function snapshotEntitas(){
       {key:"payments",value:clone((typeof PAYMENTS!=="undefined"?PAYMENTS:[])
         .filter(function(p){return String(p[0]).indexOf("Gateway")<0&&String(p[0]).indexOf("Otomatis")<0}))},
       {key:"levelHarga",value:clone(typeof levelHarga!=="undefined"?levelHarga:{})},
-      {key:"wording",value:wording}
+      {key:"wording",value:wording},
+      {key:"fontPair",value:(typeof fontPairValid==="function"
+        &&typeof fontAppliedKey!=="undefined"
+        &&fontPairValid(fontAppliedKey))||"sekarang"}
     ]}
   };
 }
@@ -11028,6 +11070,12 @@ function jadwalSync(ms){
   clearTimeout(syncTimer);
   syncTimer=setTimeout(syncSekarang,ms==null?900:ms);
 }
+/* Terapkan font admin: simpan sekarang juga ke wb2_settings.fontPair */
+window.wbSimpanFont=function(){
+  if(!adminUser||!dataSiap||adminRole==="Kasir-Viewer")return false;
+  jadwalSync(150);
+  return true;
+};
 document.addEventListener("click",function(){jadwalSync(1100)},true);
 document.addEventListener("change",function(){jadwalSync(1100)},true);
 setInterval(function(){syncSekarang()},6000);
