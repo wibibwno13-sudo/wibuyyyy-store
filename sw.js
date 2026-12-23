@@ -7,8 +7,8 @@ var WB_ASSETS = [
   "./",
   "./index.html",
   "./assets/logo-wb.webp",
-  "./assets/icon-192.png",
-  "./assets/icon-512.png",
+  "./icon-192.png",
+  "./icon-512.png",
   "./assets/manifest.webmanifest"
 ];
 self.addEventListener("install", function (e) {
