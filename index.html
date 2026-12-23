@@ -1,25 +1,24 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-light="1" data-theme="ivory">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="description" content="wibuyyyy store by WIbuyyyy — katalog app premium harga kesepakatan, loyalty WB, voucher, klaim garansi, checkout WhatsApp, dan jasa web order seller.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="wibuyyyy store — katalog app premium harga kesepakatan, loyalty WB, voucher, klaim garansi, checkout WhatsApp, dan jasa web order seller.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="wibuyyyy store — by WIbuyyyy">
+<meta property="og:title" content="wibuyyyy store">
 <meta property="og:description" content="App premium harga kesepakatan, garansi dibantu sampai beres, loyalty WB, dan jasa web order seller. PALU GADA.">
 <meta property="og:image" content="logo-wb.webp">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1434">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff8ec">
+<meta name="theme-color" content="#fff8ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="wibuyyyy">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>wibuyyyy store — by WIbuyyyy</title>
+<title>wibuyyyy store</title>
 <script>
 /* ==========================================================================
    KONFIGURASI SUPABASE — wibuyyyy store versi asli
@@ -120,8 +119,8 @@ p{margin:0}
 /* judul Jasa Web: Scramble Decode sekali saat tab dibuka.
    Lebar wadah dikunci selebar kata final + tanpa overflow hidden,
    jadi huruf acak tidak menggeser judul dan ekor y tampil utuh. */
-.jasa-title{line-height:1.32;padding-bottom:.12em}
-.jasa-title .scramble{display:inline-block;width:4.52em;text-align:left;white-space:nowrap;
+.jasa-title{line-height:1.32;padding-bottom:.12em;white-space:nowrap}
+.jasa-title .scramble{display:inline-block;min-width:4.95em;padding-right:.1em;text-align:left;white-space:nowrap;
   font-variant-numeric:tabular-nums}
 .jasa-jenis-chips{justify-content:center;margin:14px auto 0;max-width:580px;gap:8px}
 button.jasa-jenis-chip{font:inherit;cursor:pointer;min-height:40px;padding:9px 15px;
@@ -544,6 +543,10 @@ button.bidang-chip.btn-gold{background:linear-gradient(160deg,var(--gold2),var(-
 .nav-btn .ic{font-size:1.18rem;line-height:1;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
 .nav-btn.on{color:#2a1e04}
 .nav-btn.on .ic{transform:translateY(-2px) scale(1.18)}
+/* tab Admin tidak tampil buat publik; muncul hanya setelah akses owner (?admin=1 / tekan lama logo) */
+.nav-btn[data-view="admin"]{display:none}
+body.admin-mode .nav-btn[data-view="admin"]{display:flex}
+.top-logo,footer .wb-logo,#logoStage img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
 /* drawer & modal */
 .scrim{position:fixed;inset:0;background:rgba(3,5,18,.72);backdrop-filter:blur(6px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.show{opacity:1;pointer-events:auto}
@@ -586,7 +589,7 @@ footer{margin:44px 0 8px;text-align:center;color:var(--dim);font-size:.82rem;lin
 .ripple{position:absolute;border-radius:50%;background:rgba(255,243,207,.45);transform:scale(0);pointer-events:none;animation:rip .65s ease-out forwards}
 @keyframes rip{to{transform:scale(2.4);opacity:0}}
 @media(max-width:560px){.pill{font-size:.64rem;padding:10px 0;letter-spacing:-.015em}.cmd kbd{display:none}.ba{min-height:392px}.ba-lines{font-size:.8rem}.ba-tag{letter-spacing:.09em}.grid.g3:not(#prodGrid)>*:last-child:nth-child(odd){grid-column:1/-1}.prod .fav{position:absolute;top:10px;right:10px;width:36px;height:36px}.prod-top{padding-right:40px;flex-direction:column;align-items:flex-start;gap:8px}.prod-ic{width:40px;height:40px;border-radius:12px}.prod .kat{letter-spacing:.03em}.topbar-in{gap:7px;padding:9px 11px}.top-logo{width:34px}.brand{font-size:.84rem}.demo-pill{padding:4px 7px;font-size:.6rem}.top-actions{gap:6px}.icon-btn{width:40px;height:40px;border-radius:12px}.prod{padding:12px}.prod .desc{font-size:.76rem}.beam-in{padding:18px}.card{padding:15px}.hero{padding-top:16px}.logo-stage{width:min(196px,50vw)}.hero h1{margin-top:14px}.hero .tag{margin-top:9px}.type-line{margin-top:10px}.status{margin-top:11px}.hero .cta-row{margin-top:15px;gap:9px;flex-wrap:nowrap}.hero .cta-row .btn{padding:12px 13px;font-size:.9rem;white-space:nowrap}}
-@media(max-width:380px){.topbar-in{gap:5px;padding:8px 8px}.top-logo{width:30px}.brand{font-size:.76rem}.brand small{font-size:.6rem}.demo-pill{display:none}.icon-btn{width:37px;height:37px}.hero .cta-row .btn{padding:11px 9px;font-size:.82rem}.jasa-title{font-size:1.72rem!important}}
+@media(max-width:380px){.topbar-in{gap:5px;padding:8px 8px}.top-logo{width:30px}.brand{font-size:.76rem}.demo-pill{display:none}.icon-btn{width:37px;height:37px}.hero .cta-row .btn{padding:11px 9px;font-size:.82rem}.jasa-title{font-size:1.5rem!important}}
 
 /* ===== tahap 1: pasangan buyer-admin (demo lokal) ===== */
 .price-coret{display:block;font-size:.74rem;color:var(--dim);text-decoration:line-through;font-weight:600}
@@ -745,8 +748,8 @@ html[data-fontpair="chewy"] .hero h1{font-size:clamp(1.85rem,7.2vw,3.05rem)}
 html[data-fontpair="gaegu"] .hero h1{font-size:clamp(2rem,8vw,3.4rem)}
 html[data-fontpair="chewy"] .jasa-title{font-size:clamp(1.65rem,6.2vw,2.5rem)!important}
 html[data-fontpair="gaegu"] .jasa-title{font-size:clamp(1.8rem,6.8vw,2.7rem)!important}
-html[data-fontpair="chewy"] .jasa-title .scramble{width:4.65em}
-html[data-fontpair="gaegu"] .jasa-title .scramble{width:4.35em}
+html[data-fontpair="chewy"] .jasa-title .scramble{min-width:5.05em}
+html[data-fontpair="gaegu"] .jasa-title .scramble{min-width:4.8em}
 html[data-fontpair="chewy"] .hero .cta-row,html[data-fontpair="gaegu"] .hero .cta-row{flex-wrap:wrap}
 html[data-fontpair="chewy"] .btn,html[data-fontpair="gaegu"] .btn{white-space:normal}
 html[data-fontpair="chewy"] .pill{font-size:.58rem}
@@ -912,7 +915,7 @@ html[data-light] .font-actions .btn:disabled{opacity:.68;color:var(--mut)}
 
 @media(max-width:420px){.font-stage{padding:16px}.fo-brand{font-size:1.12rem}.pv-price{margin-left:58px}}
 
-/* ===== tahap seller: stok varian, antrian, level, referral, gateway demo,
+/* ===== tahap seller: stok varian, antrian, level, gateway demo,
    analitik, profit, blacklist, poster, impor/ekspor, multi-admin ===== */
 .adm-rolebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;padding:14px 16px;
   border-radius:18px;border:1px solid rgba(243,217,139,.45);
@@ -1157,10 +1160,8 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 <header class="topbar">
   <div class="topbar-in">
     <img class="top-logo wb-logo" src="logo-wb.webp" alt="Logo WB wibuyyyy">
-    <div class="brand" id="brandBox">wibuyyyy <span>store</span><small>by WIbuyyyy</small></div>
+    <div class="brand" id="brandBox">wibuyyyy <span>store</span></div>
     <div class="top-actions">
-      <button class="icon-btn" id="themeToggleBtn" aria-label="Ganti tema terang" title="Tema terang / gelap" data-sound="temaTerang">☀️</button>
-      <button class="icon-btn" id="auroraBtn" data-sound="aurora" aria-label="Mode Aurora Galaxy" title="Mode Aurora">✦</button>
       <button class="icon-btn" id="soundBtn" data-sound="speaker" aria-label="Suara tombol nyala atau mati" title="Suara tombol">🔊</button>
       <button class="icon-btn" id="cartBtn" data-sound="cart" aria-label="Buka keranjang" title="Keranjang">🛒<span class="cart-badge" id="cartBadge">0</span></button>
     </div>
@@ -1252,7 +1253,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 
   <section class="blk" id="infoToko">
     <div class="sec-head"><div><h2>Info <span class="goldtxt">Toko</span></h2>
-    <p class="sub">Cara order, aturan, garansi, payment, dan FAQ <span data-store-name>wibuyyyy store</span> — baca dulu biar ordernya tenang.</p></div></div>
+    <p class="sub">Cara order, aturan, garansi, payment, FAQ, dan pasang ke layar utama <span data-store-name>wibuyyyy store</span> — baca dulu biar ordernya tenang.</p></div></div>
     <div class="card">
       <div class="info-tabs" role="tablist" aria-label="Bagian info toko">
         <button type="button" class="info-tab on" data-info-tab="cara" data-sound="infoTab" role="tab" aria-selected="true">Cara Order</button>
@@ -1263,11 +1264,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
       </div>
       <div class="info-body" id="infoTokoBody"></div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:18px" id="infoWaRow"></div>
-    </div>
-  </section>
-
-  <section class="blk" id="pwaSection">
-    <div class="card">
+      <div id="pwaSection" style="margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)">
       <div class="row" style="align-items:flex-start">
         <img class="wb-logo" src="logo-wb.webp" alt="Logo WB wibuyyyy" style="width:56px;flex:none">
         <div class="grow">
@@ -1288,6 +1285,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
           </details>
           <p class="tiny" style="margin-top:12px;line-height:1.65">Tampilan tombol pasang bisa beda-beda tiap browser. Kalau tombolnya tidak muncul, cara manual di atas tetap bisa dipakai.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1421,14 +1419,6 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
   </section>
 
 
-  <section class="blk" id="referralSection">
-    <div class="card">
-      <h3 style="font-family:inherit;font-weight:800">Referral WB — Ajak Teman, Dapat Voucher</h3>
-      <p class="small mut" style="margin:7px 0 14px;line-height:1.65">Bagikan kode referral kartumu. Temanmu isi kode itu saat checkout; setelah ordernya <b style="color:var(--gold2)">Selesai</b>, kamu otomatis dapat voucher reward (sekali per order). Reward-nya masuk ke daftar voucher kartumu.</p>
-      <div id="referralBuyerBox"></div>
-    </div>
-  </section>
-
   <section class="blk" id="klaimSection">
     <div class="card">
       <h3 style="font-family:inherit;font-weight:800">Ajukan Klaim Garansi</h3>
@@ -1494,14 +1484,13 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 <div class="view" id="view-jasa">
   <section class="blk" style="margin-top:22px;text-align:center">
     <img class="wb-logo" src="logo-wb.webp" alt="Logo WB WIbuyyyy" style="width:104px;animation:breathe 4.6s ease-in-out infinite">
-    <h2 class="jasa-title" id="jasaTitle" aria-label="Jasa Web WIbuyyyy" style="font-size:clamp(1.9rem,7vw,2.9rem);margin-top:16px">Jasa Web <span class="scramble goldtxt" id="jasaScramble" aria-hidden="true">WIbuyyyy</span></h2>
+    <h2 class="jasa-title" id="jasaTitle" aria-label="Jasa Web WIbuyyyy" style="font-size:clamp(1.62rem,6.2vw,2.9rem);margin-top:16px">Jasa Web <span class="scramble goldtxt" id="jasaScramble" aria-hidden="true">WIbuyyyy</span></h2>
     <p class="mut" style="margin:11px auto 0;max-width:560px;line-height:1.65">Web order, rekapan, POS kasir, sampai company profile — dibuat per seller, bukan template pasaran. Preview dulu, bayar setelah setuju.</p>
     <div class="row jasa-jenis-chips" role="group" aria-label="Jenis web yang bisa dibuat">
       <button type="button" class="chip jenis-chip jasa-jenis-chip btn-gold" data-jenis="Web Order App-Prem" data-sound="tab" aria-pressed="true">Web Order</button>
       <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="Rekapan Seller" data-sound="tab" aria-pressed="false">Rekapan</button>
       <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="POS Kasir Agen" data-sound="tab" aria-pressed="false">POS Kasir</button>
       <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="Toko / Usaha" data-sound="tab" aria-pressed="false">Toko/Usaha</button>
-      <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="Portofolio" data-sound="tab" aria-pressed="false">Portofolio</button>
       <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="Company Profile" data-sound="tab" aria-pressed="false">Company Profile</button>
       <button type="button" class="chip jenis-chip jasa-jenis-chip" data-jenis="Resto / Custom" data-sound="tab" aria-pressed="false">Resto/Custom</button>
     </div>
@@ -1599,25 +1588,97 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
     </section>
   </div>
 
-  <!-- DEMO EFEK -->
-  <div class="jasa-sub" id="jasa-demo" style="display:none">
+  <!-- CARA ORDER -->
+  <div class="jasa-sub" id="jasa-cara" style="display:none">
     <section class="blk">
-      <div class="sec-head"><div><h2>Galeri 9 Efek</h2>
-      <p class="sub">Semua bisa dicoba langsung di sini. Efek dipilih sesuai tema tokomu — nggak ditumpuk semua, biar web tetap ringan di HP buyer.</p></div></div>
-      <div class="grid g3" id="demoGrid"></div>
+      <div class="sec-head"><div><h2>Alur Pengerjaan</h2><p class="sub">Jelas dari awal, nggak ada yang disembunyikan.</p></div></div>
+      <div class="card" id="alurList"></div>
+    </section>
+    <section class="blk">
+      <div class="grid g2" style="align-items:start">
+        <div class="card"><h3 style="font-family:inherit;font-weight:800">Checklist Data dari Kamu</h3>
+          <div id="checklistData" style="margin-top:10px"></div></div>
+        <div class="card"><h3 style="font-family:inherit;font-weight:800">Kepemilikan &amp; Keamanan</h3>
+          <div class="small mut" style="margin-top:10px;line-height:1.8">
+            <p>✦ Hosting, data toko, dan domain atas akun kamu sendiri. Selesai setup, kamu ganti password — kami tidak pegang password, OTP, atau kunci rahasia kamu.</p>
+            <p style="margin-top:9px">✦ QRIS tidak ditampilkan di web; dikirim di WhatsApp setelah stok dikonfirmasi. Pembayaran otomatis hanya memakai akun seller sendiri.</p>
+            <p style="margin-top:9px">✦ Hasil web tidak boleh dijual ulang sebagai template. Portofolio kami tampilkan kecuali kamu minta privasi sebelum pengerjaan.</p>
+          </div></div>
+      </div>
+    </section>
+    <section class="blk">
+      <div class="card"><h3 style="font-family:inherit;font-weight:800">Syarat &amp; Ketentuan Ringkas</h3>
+        <div class="small mut" style="margin-top:10px;line-height:1.8" id="skList"></div></div>
     </section>
   </div>
 
-  <!-- PORTOFOLIO -->
-  <div class="jasa-sub" id="jasa-porto" style="display:none">
+  <!-- FAQ -->
+  <div class="jasa-sub" id="jasa-faq" style="display:none">
     <section class="blk">
-      <div class="sec-head"><div><h2>Portofolio</h2><p class="sub">Contoh jenis web yang sudah pernah dibuat. Tampilan asli hanya ditampilkan seizin pemiliknya.</p></div></div>
-      <div class="row" id="portoFilter"></div>
-      <div class="grid g3" id="portoGrid" style="margin-top:16px"></div>
+      <div class="sec-head"><div><h2>Sering Ditanyakan</h2><p class="sub">Termasuk yang biasanya cuma dipendam. Tanya aja, kami jawab jujur.</p></div></div>
+      <div id="faqList"></div>
+      <div class="beam" style="margin-top:20px"><div class="beam-in spotlight" style="text-align:center">
+        <h3 style="font-size:1.4rem">Masih ragu? Konsultasi dulu aja, gratis.</h3>
+        <p class="mut small" style="margin-top:9px;line-height:1.65">Ceritakan tokomu, kami bantu pilihkan level yang masuk akal buat budgetmu.</p>
+        <div class="cta-row"><button class="btn btn-gold" id="faqWaBtn" data-sound="wa">Konsultasi via WA (Preview)</button></div>
+      </div></div>
     </section>
+  </div>
+</div>
+
+<!-- ================= ADMIN ================= -->
+<div class="view" id="view-admin">
+  <div class="wb-setup-wrap">
+  <section class="blk wb-setup" id="wbSetupSection">
+    <div class="card">
+      <div class="wb-status">
+        <div class="grow">
+          <h3 style="font-family:inherit;font-weight:800" id="wbSetupTitle">Login Admin</h3>
+          <p class="small mut wb-tech" style="margin-top:7px;line-height:1.65" id="wbModeInfo">Mengecek mode database…</p>
+          <p class="tiny wb-tech" style="margin-top:8px;line-height:1.65"><span class="wb-sync-dot" id="wbSyncDot"></span><span id="wbSyncInfo">Belum tersambung ke server.</span></p>
+        </div>
+      </div>
+      <ol class="wb-tech">
+        <li>Buka proyek Supabase <b>wibuyyyy store yang lama</b> (limit Free 2 proyek sudah tercapai — tidak perlu proyek baru). SQL ini <b>aditif</b>: semua tabel/fungsi baru berprefix <code>wb2_</code>, tabel lama tidak di-drop/ditimpa, data lama aman. <b>SQL Editor</b> → paste isi <code>assets/supabase-setup.sql</code> (ganti email admin di dalamnya) → <b>Run</b>.</li>
+        <li><b>Authentication → Users → Add user</b>: email + password admin Wibi (email sama seperti di SQL).</li>
+        <li>Isi <code>supabaseUrl</code> + <code>supabaseAnonKey</code> di <code>WB_CONFIG</code> paling atas <code>index.html</code> (Project Settings → API). Jangan pakai service_role key.</li>
+        <li>Upload isi zip ke repo GitHub <b>wibuyyyy-store</b> (index.html di root), buka webnya, login admin di kartu ini.</li>
+        <li>Klik <b>Upload Katalog Bawaan</b> <b>sekali saja</b> — sesudah itu jangan klik lagi, katalog dikelola dari Admin.</li>
+      </ol>
+      <div class="adm-actions wb-tech" style="margin-top:14px">
+        <a class="btn btn-sm btn-gold" href="assets/supabase-setup.sql" download data-sound="admBackup">⬇ Download SQL</a>
+        <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup">⬇ Download Zip Web Asli</a>
+        <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor">⬇ Panduan Setup</a>
+      </div>
+      <div id="wbLoginBox" hidden>
+        <div class="set-group">
+          <div class="set-head"><span class="chip">KHUSUS ADMIN</span><h4>Login Admin</h4></div>
+          <p class="small mut" style="line-height:1.65">Menu admin terkunci sampai login. Pakai email + password admin toko.</p>
+          <div class="form-grid" style="margin-top:12px">
+            <div class="field"><label for="wbLoginEmail">Email admin</label><input id="wbLoginEmail" type="email" inputmode="email" autocomplete="off" value="" placeholder="Email admin"></div>
+            <div class="field"><label for="wbLoginPw">Password</label><input id="wbLoginPw" type="password" autocomplete="current-password" placeholder="password admin"></div>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="wbLoginBtn" data-sound="admSave">Login Admin</button>
+            <button type="button" class="btn btn-sm" id="wbLogoutBtn" data-sound="close" hidden>Logout</button>
+          </div>
+          <div id="wbLoginMsg"></div>
+        </div>
+      </div>
+      <div id="wbLiveBox" hidden>
+        <div class="adm-actions" style="margin-top:14px">
+          <button type="button" class="btn btn-sm btn-gold" id="wbUploadKatalogBtn" data-sound="admImpor">Upload Katalog Bawaan (Sekali Saja)</button>
+          <button type="button" class="btn btn-sm" id="wbReloadBtn" data-sound="admRefresh">Muat Ulang Data Server</button>
+          <button type="button" class="btn btn-sm" id="wbSyncNowBtn" data-sound="admSave">Simpan Perubahan ke Server Sekarang</button>
+        </div>
+        <div id="wbLiveMsg"></div>
+      </div>
+    </div>
+  </section>
+  </div>
 
     <section class="blk" id="fontGemesSection">
-      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Klik pasangan font buat lihat contoh tokonya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Default awal tetap Playfair Display + Plus Jakarta Sans.</p></div></div>
+      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Khusus admin. Klik pasangan font buat lihat contohnya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Default awal tetap Playfair Display + Plus Jakarta Sans.</p></div></div>
       <div class="card">
         <div class="font-opts" role="group" aria-label="Pilihan pasangan font gemes">
           <button type="button" class="font-opt on" data-fontpair="fredoka" data-sound="fontFredoka" aria-pressed="true">
@@ -1699,183 +1760,6 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
         <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan: judul &amp; tombol pakai font judul pilihan, isi/katalog/admin pakai font isi pasangannya. Logo WB itu gambar, jadi tidak berubah. Struk &amp; kode tetap monospace biar rapi. Pilihan font ini buat kamu lihat-lihat dulu; font toko tetap seperti semula sampai kamu menetapkannya.</p>
       </div>
     </section>
-
-    <section class="blk" id="temaTerangSection">
-      <div class="sec-head"><div><h2>Preview Tema Terang</h2><p class="sub">Tema terang premium gemes buat yang bosan gelap. Klik pilihan buat preview, pencet Terapkan kalau sreg — atau pakai tombol ☀️ di header buat ganti Terang/Gelap kapan aja. Default tetap gelap navy-maroon-gold sampai kamu yang milih.</p></div></div>
-      <div class="card">
-        <div class="font-opts" role="group" aria-label="Pilihan tema terang">
-          <button type="button" class="font-opt on" data-ltopt="ivory" data-sound="ltIvory" aria-pressed="true">
-            <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:var(--font-display);font-weight:700">Ivory Sultan</span>
-            <span class="lt-swatches" aria-hidden="true"><i style="background:#fff8ec"></i><i style="background:#1b2340"></i><i style="background:#8a1830"></i><i style="background:#d4af5a"></i></span>
-            <span class="fo-desc">Krem ivory, navy, maroon, gold. Identitas WB tetap kerasa mahal.</span>
-            <span class="fo-tag gold">★ REKOMENDASI UTAMA</span>
-          </button>
-          <button type="button" class="font-opt" data-ltopt="lavender" data-sound="ltLavender" aria-pressed="false">
-            <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:var(--font-display);font-weight:700">Lavender Mint Cream</span>
-            <span class="lt-swatches" aria-hidden="true"><i style="background:#f3edff"></i><i style="background:#b9e8cf"></i><i style="background:#7a5aa6"></i><i style="background:#9c3a5f"></i></span>
-            <span class="fo-desc">Lavender lembut ketemu mint cream, manis tapi tetap rapi.</span>
-            <span class="fo-tag ">GEMES KALEM</span>
-          </button>
-          <button type="button" class="font-opt" data-ltopt="peach" data-sound="ltPeach" aria-pressed="false">
-            <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:var(--font-display);font-weight:700">Peach Coral Cream</span>
-            <span class="lt-swatches" aria-hidden="true"><i style="background:#fff1e6"></i><i style="background:#ffb38a"></i><i style="background:#e07a4a"></i><i style="background:#8a2a20"></i></span>
-            <span class="fo-desc">Peach &amp; coral hangat, kayak toko kue premium.</span>
-            <span class="fo-tag ">HANGAT</span>
-          </button>
-          <button type="button" class="font-opt" data-ltopt="sky" data-sound="ltSky" aria-pressed="false">
-            <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:var(--font-display);font-weight:700">Sky Milk</span>
-            <span class="lt-swatches" aria-hidden="true"><i style="background:#eef7ff"></i><i style="background:#bcd9ff"></i><i style="background:#2f6fb2"></i><i style="background:#9c3a5f"></i></span>
-            <span class="fo-desc">Biru susu segar, bersih dan adem dilihat lama.</span>
-            <span class="fo-tag ">SEGAR</span>
-          </button>
-          <button type="button" class="font-opt" data-ltopt="pink" data-sound="ltPink" aria-pressed="false">
-            <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:var(--font-display);font-weight:700">Pink Putih Gemes</span>
-            <span class="lt-swatches" aria-hidden="true"><i style="background:#fff5f8"></i><i style="background:#ffc7da"></i><i style="background:#c94f7c"></i><i style="background:#8a1830"></i></span>
-            <span class="fo-desc">Pink putih manis, paling gemes di antara semuanya.</span>
-            <span class="fo-tag ">PALING GEMES</span>
-          </button>
-        </div>
-
-        <div class="lt-stage" id="ltStage" data-lt="ivory" aria-live="polite">
-          <p class="pv-kicker">CONTOH TOKO KAMU</p>
-          <p class="pv-brand" style="font-family:var(--font-display)">WIbuyyyy</p>
-          <p class="pv-headline" style="font-family:var(--font-display)">Toko premium, <span class="goldtxt">rasa sultan.</span></p>
-          <span class="pv-palu">PALU GADA — apa lu mau, gua ada</span>
-          <div class="pv-prod">
-            <span class="pv-prod-ic" aria-hidden="true">N</span>
-            <div class="pv-prod-main">
-              <p class="pv-prod-name">Netflix Premium 1P1U</p>
-              <p class="pv-prod-desc">1 profil, 1 user · 1 bulan · garansi dibantu sampai beres</p>
-            </div>
-            <span class="pv-price" data-preview-netflix-price>Rp45.000</span>
-          </div>
-          <div class="pv-btns">
-            <button type="button" class="btn btn-gold" id="ltPvVarianBtn" data-sound="ltPvVarian">Pilih Varian</button>
-            <button type="button" class="btn btn-maroon" id="ltPvCartBtn" data-sound="ltPvCart" aria-label="Contoh tombol keranjang di preview tema terang">Masukkan Keranjang</button>
-          </div>
-          <p class="pv-small">Teks kecil katalog tetap kontras dan kebaca: harga kesepakatan, checkout ke WhatsApp, loyalty stamp, voucher — semua ikut tema terang kalau diterapkan.</p>
-        </div>
-
-        <p class="font-status" id="ltStatus">Lagi di-preview: <b>Ivory Sultan</b> · Dipakai di web ini sekarang: <b>Gelap Navy-Maroon-Gold</b></p>
-        <div class="font-actions">
-          <button type="button" class="btn btn-gold" id="ltApplyBtn" data-sound="ltApply">Terapkan ke Seluruh Web</button>
-          <button type="button" class="btn" id="ltResetBtn" data-sound="ltReset" disabled>Kembali Gelap</button>
-        </div>
-        <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan, tema terang jalan di Beranda, Katalog, Loyalty, Jasa Web, Admin, sheet, drawer, form, footer, dan nav bawah. Logo WB itu gambar, jadi tidak berubah. QR &amp; struk tetap putih terbaca. Pilihan tema ini buat kamu lihat-lihat dulu; tema toko tetap seperti semula sampai kamu menetapkannya.</p>
-      </div>
-    </section>
-    <section class="blk">
-      <div class="sec-head"><div><h2>Preview Tema Langsung</h2><p class="sub">Coba warna &amp; gaya font di contoh toko ini. Di level Deluxe, buyer juga bisa ganti warna sendiri.</p></div></div>
-      <div class="card">
-        <div class="row" id="themeSwatches"></div>
-        <div class="row" style="margin-top:14px">
-          <button class="btn btn-sm" id="fontToggleBtn" data-sound="tema">Ganti Gaya Font</button>
-          <button class="btn btn-sm" id="themeSparkBtn" data-sound="spark">Tes Sparkles ✦</button>
-        </div>
-        <div class="theme-mock" id="themeMock" style="margin-top:16px;position:relative;overflow:hidden">
-          <p class="tiny" style="letter-spacing:.16em;color:inherit;opacity:.75">CONTOH TOKO KAMU</p>
-          <h3 id="themeMockTitle" style="font-size:1.6rem;margin-top:7px">Premium Store</h3>
-          <p class="small" style="margin-top:8px;opacity:.85;line-height:1.65">Katalog rapi, checkout ke WhatsApp, loyalty stamp, voucher — semua dalam tema pilihanmu sendiri.</p>
-          <span class="mock-btn">Lihat Katalog ✦</span>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- CARA ORDER -->
-  <div class="jasa-sub" id="jasa-cara" style="display:none">
-    <section class="blk">
-      <div class="sec-head"><div><h2>Alur Pengerjaan</h2><p class="sub">Jelas dari awal, nggak ada yang disembunyikan.</p></div></div>
-      <div class="card" id="alurList"></div>
-    </section>
-    <section class="blk">
-      <div class="grid g2" style="align-items:start">
-        <div class="card"><h3 style="font-family:inherit;font-weight:800">Checklist Data dari Kamu</h3>
-          <div id="checklistData" style="margin-top:10px"></div></div>
-        <div class="card"><h3 style="font-family:inherit;font-weight:800">Kepemilikan &amp; Keamanan</h3>
-          <div class="small mut" style="margin-top:10px;line-height:1.8">
-            <p>✦ Hosting, data toko, dan domain atas akun kamu sendiri. Selesai setup, kamu ganti password — kami tidak pegang password, OTP, atau kunci rahasia kamu.</p>
-            <p style="margin-top:9px">✦ QRIS tidak ditampilkan di web; dikirim di WhatsApp setelah stok dikonfirmasi. Pembayaran otomatis hanya memakai akun seller sendiri.</p>
-            <p style="margin-top:9px">✦ Hasil web tidak boleh dijual ulang sebagai template. Portofolio kami tampilkan kecuali kamu minta privasi sebelum pengerjaan.</p>
-          </div></div>
-      </div>
-    </section>
-    <section class="blk">
-      <div class="card"><h3 style="font-family:inherit;font-weight:800">Syarat &amp; Ketentuan Ringkas</h3>
-        <div class="small mut" style="margin-top:10px;line-height:1.8" id="skList"></div></div>
-    </section>
-  </div>
-
-  <!-- FAQ -->
-  <div class="jasa-sub" id="jasa-faq" style="display:none">
-    <section class="blk">
-      <div class="sec-head"><div><h2>Sering Ditanyakan</h2><p class="sub">Termasuk yang biasanya cuma dipendam. Tanya aja, kami jawab jujur.</p></div></div>
-      <div id="faqList"></div>
-      <div class="beam" style="margin-top:20px"><div class="beam-in spotlight" style="text-align:center">
-        <h3 style="font-size:1.4rem">Masih ragu? Konsultasi dulu aja, gratis.</h3>
-        <p class="mut small" style="margin-top:9px;line-height:1.65">Ceritakan tokomu, kami bantu pilihkan level yang masuk akal buat budgetmu.</p>
-        <div class="cta-row"><button class="btn btn-gold" id="faqWaBtn" data-sound="wa">Konsultasi via WA (Preview)</button></div>
-      </div></div>
-    </section>
-  </div>
-</div>
-
-<!-- ================= ADMIN ================= -->
-<div class="view" id="view-admin">
-  <div class="wb-setup-wrap">
-  <section class="blk wb-setup" id="wbSetupSection">
-    <div class="card">
-      <div class="wb-status">
-        <div class="grow">
-          <h3 style="font-family:inherit;font-weight:800" id="wbSetupTitle">Login Admin</h3>
-          <p class="small mut wb-tech" style="margin-top:7px;line-height:1.65" id="wbModeInfo">Mengecek mode database…</p>
-          <p class="tiny wb-tech" style="margin-top:8px;line-height:1.65"><span class="wb-sync-dot" id="wbSyncDot"></span><span id="wbSyncInfo">Belum tersambung ke server.</span></p>
-        </div>
-        <span class="badge gold wb-tech" id="wbModeBadge">MODE DEMO</span>
-      </div>
-      <ol class="wb-tech">
-        <li>Buka proyek Supabase <b>wibuyyyy store yang lama</b> (limit Free 2 proyek sudah tercapai — tidak perlu proyek baru). SQL ini <b>aditif</b>: semua tabel/fungsi baru berprefix <code>wb2_</code>, tabel lama tidak di-drop/ditimpa, data lama aman. <b>SQL Editor</b> → paste isi <code>assets/supabase-setup.sql</code> (ganti email admin di dalamnya) → <b>Run</b>.</li>
-        <li><b>Authentication → Users → Add user</b>: email + password admin Wibi (email sama seperti di SQL).</li>
-        <li>Isi <code>supabaseUrl</code> + <code>supabaseAnonKey</code> di <code>WB_CONFIG</code> paling atas <code>index.html</code> (Project Settings → API). Jangan pakai service_role key.</li>
-        <li>Upload isi zip ke repo GitHub <b>wibuyyyy-store</b> (index.html di root), buka webnya, login admin di kartu ini.</li>
-        <li>Klik <b>Upload Katalog Bawaan</b> <b>sekali saja</b> — sesudah itu jangan klik lagi, katalog dikelola dari Admin.</li>
-      </ol>
-      <div class="adm-actions wb-tech" style="margin-top:14px">
-        <a class="btn btn-sm btn-gold" href="assets/supabase-setup.sql" download data-sound="admBackup">⬇ Download SQL</a>
-        <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup">⬇ Download Zip Web Asli</a>
-        <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor">⬇ Panduan Setup</a>
-      </div>
-      <div id="wbLoginBox" hidden>
-        <div class="set-group">
-          <div class="set-head"><span class="chip">KHUSUS ADMIN</span><h4>Login Admin</h4></div>
-          <p class="small mut" style="line-height:1.65">Menu admin terkunci sampai login. Pakai email + password admin toko.</p>
-          <div class="form-grid" style="margin-top:12px">
-            <div class="field"><label for="wbLoginEmail">Email admin</label><input id="wbLoginEmail" type="email" inputmode="email" autocomplete="username" placeholder="email admin kamu"></div>
-            <div class="field"><label for="wbLoginPw">Password</label><input id="wbLoginPw" type="password" autocomplete="current-password" placeholder="password admin"></div>
-          </div>
-          <div class="adm-actions">
-            <button type="button" class="btn btn-gold btn-sm" id="wbLoginBtn" data-sound="admSave">Login Admin</button>
-            <button type="button" class="btn btn-sm" id="wbLogoutBtn" data-sound="close" hidden>Logout</button>
-          </div>
-          <div id="wbLoginMsg"></div>
-        </div>
-      </div>
-      <div id="wbLiveBox" hidden>
-        <div class="adm-actions" style="margin-top:14px">
-          <button type="button" class="btn btn-sm btn-gold" id="wbUploadKatalogBtn" data-sound="admImpor">Upload Katalog Bawaan (Sekali Saja)</button>
-          <button type="button" class="btn btn-sm" id="wbReloadBtn" data-sound="admRefresh">Muat Ulang Data Server</button>
-          <button type="button" class="btn btn-sm" id="wbSyncNowBtn" data-sound="admSave">Simpan Perubahan ke Server Sekarang</button>
-        </div>
-        <div id="wbLiveMsg"></div>
-      </div>
-    </div>
-  </section>
-  </div>
 
   <section class="blk" style="margin-top:22px">
     <div class="sec-head"><div><h2>Admin <span class="goldtxt">WIbuyyyy</span></h2>
@@ -2054,16 +1938,6 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
         <button type="button" class="btn btn-sm btn-gold" id="adminFontBtn" data-sound="admFontPreview">Preview Font Gemes →</button>
       </div>
 
-      <div class="font-admin-link">
-        <div class="grow">
-          <span class="chip">TEMA TERANG</span>
-          <p class="small mut" style="margin-top:8px;line-height:1.65">Ivory Sultan, Lavender Mint, Peach Coral, Sky Milk, Pink Putih Gemes — preview dulu, atau langsung ganti Terang/Gelap dari sini.</p>
-        </div>
-        <button type="button" class="btn btn-sm" id="adminThemeToggleBtn" data-sound="temaTerang">☀️ Terang</button>
-        <button type="button" class="btn btn-sm btn-gold" id="adminTemaBtn" data-sound="admTemaPreview">Preview Tema Terang →</button>
-      </div>
-
-
       <div class="set-group">
         <div class="set-head"><span class="chip">1 · TOKO</span><h4>Status, Jam &amp; Promo</h4></div>
         <div id="settingToggles" style="margin-top:4px"></div>
@@ -2089,7 +1963,7 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
           <div class="field"><label for="setSosTikTok">TikTok</label><input id="setSosTikTok" placeholder="@akun-tiktok tokomu"></div>
           <div class="field"><label for="setSosTelegram">Telegram</label><input id="setSosTelegram" placeholder="@channel-telegram tokomu"></div>
           <div class="field"><label for="setSosWaChannel">WhatsApp Channel</label><input id="setSosWaChannel" placeholder="Link / nama channel WA tokomu"></div>
-          <div class="field"><label for="setAlamatWeb">Alamat web toko (buat link produk/referral penuh)</label><input id="setAlamatWeb" type="url" inputmode="url" placeholder="Contoh: https://tokomu.com"></div>
+          <div class="field"><label for="setAlamatWeb">Alamat web toko (buat link produk penuh)</label><input id="setAlamatWeb" type="url" inputmode="url" placeholder="Contoh: https://tokomu.com"></div>
         </div>
       </div>
 
@@ -2226,17 +2100,7 @@ Terima kasih sudah percaya ✦</textarea></div>
 
   <section class="blk">
     <div class="grid g2" style="align-items:start">
-      <div class="card"><h3 style="font-family:inherit;font-weight:800">Ganti Warna &amp; Tema</h3>
-        <p class="small mut" style="margin:8px 0 13px;line-height:1.6">Preset atau hex sendiri. Sentuh, seluruh demo ini ikut berubah warna aksennya.</p>
-        <div class="row" id="adminSwatches"></div>
-        <div class="row" style="margin-top:14px">
-          <button type="button" class="swatch" id="hexSwatchBtn" aria-label="Buka palet warna aksen" style="background:#d4af5a" data-sound="admColor"></button>
-          <input id="hexPick" value="#d4af5a" aria-label="Kode warna hex" maxlength="7" spellcheck="false" autocomplete="off"
-            style="width:112px;min-height:48px;border-radius:13px;border:1px solid var(--line);background:rgba(5,9,28,.6);padding:11px 13px;font-family:ui-monospace,monospace;font-weight:700;text-transform:uppercase">
-          <button class="btn btn-sm" id="hexApplyBtn" data-sound="admColor">Pakai Warna Ini</button>
-          <button class="btn btn-sm" id="adminAuroraBtn" data-sound="admAurora">Mode Aurora Galaxy</button>
-        </div>
-        <h3 style="font-family:inherit;font-weight:800;margin-top:24px">Banner Promo</h3>
+      <div class="card"><h3 style="font-family:inherit;font-weight:800">Banner Promo</h3>
         <div class="field" style="margin-top:12px"><label for="bannerText">Teks chip promo beranda</label>
         <input id="bannerText" value="LOYALTY WB"></div>
         <button class="btn btn-sm" id="bannerBtn" data-sound="admEdit">Masukkan ke Draft Setting</button>
@@ -2337,13 +2201,6 @@ Terima kasih sudah percaya ✦</div></div>
         <input id="blSearch" placeholder="Ketik nama atau nomor WA…" autocomplete="off"></div>
         <div id="blList"></div>
       </div>
-    </div>
-  </section>
-
-  <section class="blk" id="secReferralAdm">
-    <div class="card"><h3 style="font-family:inherit;font-weight:800">Referral — Pembawa Order &amp; Reward</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Setiap member punya kode referral. Checkout yang memakai kode itu tercatat di sini; saat order <b style="color:var(--gold2)">Selesai</b>, pembawanya otomatis dapat voucher reward sekali per order.</p>
-      <div id="referralAdmList"></div>
     </div>
   </section>
 
@@ -2471,16 +2328,14 @@ Terima kasih sudah percaya ✦</div></div>
 
 </div>
 
+
 <footer>
   <img class="wb-logo" src="logo-wb.webp" alt="Logo WB wibuyyyy" style="width:52px">
-  <p style="margin-top:12px"><b style="color:var(--gold2)" data-store-name>wibuyyyy store</b> by WIbuyyyy — <span class="palu">PALU GADA</span>, apa lu mau gua ada.</p>
-  <p id="footerKontak" style="margin-top:6px"></p>
-  <div class="sos-row" id="footerSosmed" aria-label="Sosial media dan kontak toko"></div>
-  <div class="cta-row" style="margin-top:16px">
+  <p style="margin-top:12px"><b style="color:var(--gold2)" data-store-name>wibuyyyy store</b></p>
+  <div class="sos-row" id="footerSosmed" aria-label="Kontak toko" style="margin-top:12px"></div>
+  <div class="cta-row" style="margin-top:14px">
     <button type="button" class="btn btn-sm" data-info-open="cara" data-sound="infoTab">ℹ Info Toko</button>
-    <button type="button" class="btn btn-sm" id="footerPwaBtn" data-sound="pwaInstall">⬇ Pasang ke Layar Utama</button>
   </div>
-  <p style="margin-top:16px">© <span id="footerYear">2026</span> <span data-store-name>wibuyyyy store</span> by WIbuyyyy. PALU GADA — apa lu mau, gua ada.</p>
 </footer>
 </main>
 
@@ -2525,7 +2380,6 @@ Terima kasih sudah percaya ✦</div></div>
       <div class="field"><label for="coMember">Kode member (opsional)</label><input id="coMember" placeholder="Contoh: WB-XXXX-001" maxlength="24" autocomplete="off" style="text-transform:uppercase"></div>
       <div class="field"><label for="coSumber">Tahu wibuyyyy dari mana?</label>
         <button type="button" class="glass-sel" id="coSumber" aria-label="Sumber buyer" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"></button></div>
-      <div class="field"><label for="coReferral">Kode referral teman (opsional)</label><input id="coReferral" placeholder="Contoh: RARA-WB" maxlength="24" autocomplete="off" style="text-transform:uppercase"></div>
       <div class="field span2"><label for="coCatatan">Catatan (opsional)</label><textarea id="coCatatan" placeholder="Contoh: profil atas nama Rara, tolong dibantu login" maxlength="240"></textarea></div>
     </div>
     <div id="checkoutMsg"></div>
@@ -3206,31 +3060,6 @@ $("#soundBtn").addEventListener("click",function(){
   playSound(soundOn?"speakerOn":"speakerOff");
   toastDemo(soundOn?"Suara tombol nyala":"Suara tombol mati. Musik latar memang tidak ada.");
 });
-function toggleAurora(){document.body.classList.toggle("aurora");
-  if(typeof logAudit==="function")logAudit("Mode Aurora","Aurora Galaxy "+(document.body.classList.contains("aurora")?"nyala":"mati"));
-  toastDemo(document.body.classList.contains("aurora")?"Mode Aurora Galaxy nyala ✦":"Balik ke navy-maroon-gold");}
-$("#auroraBtn").addEventListener("click",toggleAurora);
-$("#adminAuroraBtn").addEventListener("click",toggleAurora);
-/* Jaring pengaman tombol matahari: terdaftar sejak script pertama.
-   Begitu script tema utama jalan, window.__temaSiap=true dan handler ini
-   diam. Kalau script akhir gagal/delay di HP, tombol tetap berfungsi. */
-var temaDaruratTerakhir=0;
-document.addEventListener("click",function(e){
-  if(window.__temaSiap||e.__temaDitangani)return;
-  if(!e.target.closest("#themeToggleBtn,#adminThemeToggleBtn"))return;
-  e.__temaDitangani=true;
-  var root=document.documentElement, terang=root.hasAttribute("data-light");
-  if(terang){root.removeAttribute("data-theme");root.removeAttribute("data-light");}
-  else{root.setAttribute("data-theme","ivory");root.setAttribute("data-light","1");}
-  try{window.ltAppliedKey=terang?null:"ivory";}catch(e){}
-  var tg=$("#themeToggleBtn");
-  if(tg){tg.textContent=terang?"☀️":"🌙";
-    tg.setAttribute("aria-label",terang?"Ganti tema terang":"Kembali ke tema gelap");}
-  var admTg=$("#adminThemeToggleBtn"); if(admTg)admTg.textContent=terang?"☀️ Terang":"🌙 Gelap";
-  playSound(terang?"themeDark":"themeLight");
-  toastDemo(terang?"Balik ke tema gelap navy-maroon-gold 🌙":"Tema terang Ivory Sultan nyala ☀️");
-});
-
 /* ---------- toast & loader khas WB ---------- */
 var toastT;
 function toastDemo(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
@@ -3650,8 +3479,21 @@ function playScramble(){
     if(frame>=total){clearInterval(scrambleTimer);scrambleTimer=null;el.textContent=final}
   },40);
 }
+var adminMode=false;
+function bukaAdmin(){
+  adminMode=true;
+  document.body.classList.add("admin-mode");
+  gotoView("admin");
+  requestAnimationFrame(moveBlob);
+}
+function tutupAdmin(){
+  adminMode=false;
+  document.body.classList.remove("admin-mode");
+  gotoView("home");
+  requestAnimationFrame(moveBlob);
+}
 function gotoView(name){
-  if(name==="jasa"&&typeof muatFontGemes==="function")muatFontGemes();
+  if(name==="admin"&&!adminMode)name="home";
   if(name!=="admin"&&typeof stopScanKamera==="function")stopScanKamera(false);
   currentView=name;
   $$(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
@@ -3669,6 +3511,30 @@ function gotoView(name){
   if(name==="katalog")requestAnimationFrame(function(){glidePills($("#katPills"))});
 }
 $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){gotoView(b.getAttribute("data-view"))})});
+/* Akses owner: ?admin=1, atau tekan lama logo (header / hero / footer) 2 detik.
+   Tab Admin tidak tampil buat publik sebelum akses ini dipakai. */
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get("admin")==="1")bukaAdmin();
+  }catch(e){}
+  var timer=null,terpicu=false;
+  function mulai(e){
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    clearTimeout(timer);
+    timer=setTimeout(function(){terpicu=true;bukaAdmin();setTimeout(function(){terpicu=false;},800);},2000);
+  }
+  function batal(){clearTimeout(timer);timer=null;}
+  $$(".top-logo,#logoStage,footer .wb-logo").forEach(function(el){
+    el.addEventListener("pointerdown",mulai);
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      el.addEventListener(ev,batal);
+    });
+    el.addEventListener("contextmenu",function(e){e.preventDefault();});
+    el.addEventListener("click",function(e){
+      if(terpicu){terpicu=false;e.preventDefault();e.stopPropagation();}
+    },true);
+  });
+})();
 document.addEventListener("click",function(e){
   var g=e.target.closest("[data-goto]"); if(g)gotoView(g.getAttribute("data-goto"));
 });
@@ -4377,8 +4243,7 @@ function renderMemberCard(popLast){
       cx.fillText("QR muncul di sini",cv.width/2,cv.height/2+24);
       cv.setAttribute("aria-label","QR member belum aktif — buka kartu dulu");}
     if(typeof renderMemberLevelInfo==="function")renderMemberLevelInfo(null);
-    if(typeof renderReferralBuyer==="function")renderReferralBuyer(null);
-    var stat0=$("#statMember");
+      var stat0=$("#statMember");
     if(stat0){stat0.setAttribute("data-count",members.length);stat0.textContent=members.length;}
     return;
   }
@@ -4425,7 +4290,6 @@ function renderMemberCard(popLast){
   }).join(""):'<p class="small mut">Belum ada riwayat stamp.</p>';
   if(typeof drawMemberQr==="function")drawMemberQr(m.kode);
   if(typeof renderMemberLevelInfo==="function")renderMemberLevelInfo(m);
-  if(typeof renderReferralBuyer==="function")renderReferralBuyer(m);
   /* checkout TIDAK diisi otomatis dari kartu contoh/member aktif.
      Buyer sendiri yang mengetik / menekan tombol Pakai Kode di kartu. */
   var stat=$("#statMember");
@@ -4478,7 +4342,7 @@ function renderMembers(){
       +(m.kode===activeMemberKode?' <span class="badge gold">Kartu Buyer Aktif</span>':"")
       +(pending?' <span class="badge warn">'+pending+" tukar menunggu</span>":"")
       +' <span class="badge '+(m.level==="Reseller"?"gold":m.level==="Member"?"info":"warn")+'">Level '+escT2(m.level||"Biasa")+"</span></p>"
-      +'<p class="tiny" style="margin-top:3px"><code style="color:var(--gold2);font-weight:800">'+escT2(m.kode)+"</code> · referral <code style=\"color:var(--gold2);font-weight:800\">"+escT2(m.refKode||"-")+"</code> · WA "+escT2(maskWa(m.wa))
+      +'<p class="tiny" style="margin-top:3px"><code style="color:var(--gold2);font-weight:800">'+escT2(m.kode)+"</code> · WA "+escT2(maskWa(m.wa))
       +" · berlaku s.d. "+formatTanggal(m.berlakuSampai)+"</p></div>"
       +'<span class="badge gold">'+m.stamps+" / 8 stamp</span></div>"
       +'<div class="adm-actions">'
@@ -4523,10 +4387,7 @@ function renderMemberDetail(){
           +'" data-member-level="'+m.kode+":"+lv+'" data-sound="admLevelSet"'
           +((m.level||"Biasa")===lv?" disabled":"")+">Jadikan "+lv+"</button>";
       }).join("")
-    +"</div>"
-    +'<p class="small mut" style="margin-top:10px;line-height:1.65">Kode referral: <code style="color:var(--gold2);font-weight:800">'
-    +escT2(m.refKode||"-")+"</code> · reward referral: "
-    +m.hadiah.filter(function(r){return r.jenis==="referral"}).length+" voucher</p></div>"
+    +"</div></div>"
     +'<div class="set-group"><div class="set-head"><span class="chip">TUKAR STAMP</span><h4>Persetujuan Admin</h4></div>'
     +(pending.length?pending.map(function(r){
         return '<div class="history-row"><span class="delta">✦</span><div class="grow"><b>'+escT2(r.label)+"</b>"
@@ -5080,7 +4941,6 @@ function kosongkanCartSetelahWa(){
   var ki=$("#kuponInput"); if(ki)ki.value="";
   var ks=$("#kuponStatus"); if(ks)ks.innerHTML="";
   var cc=$("#coCatatan"); if(cc)cc.value="";
-  var cr=$("#coReferral"); if(cr)cr.value="";
   if(typeof pendingCheckout!=="undefined")pendingCheckout=null;
   updateCartUI();
 }
@@ -5123,7 +4983,6 @@ function billCheckoutText(order,buyer,snapshot,t){
     +"\nLokasi        : "+buyer.lokasi
     +"\nMember        : "+(buyer.memberKode||"-")
     +"\nSumber        : "+(buyer.sumber||"Web")
-    +(buyer.referral?"\nReferral      : "+buyer.referral:"")
     +"\nPayment       : "+buyer.payment+(buyer.payment==="QRIS"?" (dikirim di WA setelah stok dikonfirmasi)"
       :buyer.payment.indexOf("Otomatis")>-1?" (bayar QRIS otomatis)":"")
     +(buyer.catatan?"\nCatatan       : "+buyer.catatan:"");
@@ -5166,7 +5025,7 @@ $("#checkoutBtn").addEventListener("click",function(){
     payment:$("#coPayment").value||"",
     memberKode:checkoutMemberKode(),
     sumber:($("#coSumber")&&$("#coSumber").value)||"Web",
-    referral:($("#coReferral")?$("#coReferral").value.trim().toUpperCase():""),
+    referral:"",
     renewalKode:"" /* renewal terikat item keranjang, bukan pending global */
   };
   $("#checkoutMsg").innerHTML="";
@@ -5193,13 +5052,6 @@ $("#checkoutBtn").addEventListener("click",function(){
     var bl=cekBlacklistCheckout(buyer);
     if(bl&&bl.tahan)return checkoutError(bl.msg,$("#coWa"));
     if(bl&&bl.peringatan)buyer.catatanInternal="Peringatan buyer (internal admin, tidak masuk bill buyer): "+bl.peringatan;
-  }
-  if(buyer.referral){
-    var pembawa=(typeof memberByRef==="function")?memberByRef(buyer.referral):null;
-    if(!pembawa)return checkoutError("Kode referral "+buyer.referral+" tidak ditemukan. Kosongkan kalau tidak pakai referral ya.",$("#coReferral"));
-    if(buyer.memberKode&&pembawa.kode===buyer.memberKode)
-      return checkoutError("Kode referral itu punyamu sendiri — referral buat teman yang kamu ajak ya kak.",$("#coReferral"));
-    buyer.pembawaKode=pembawa.kode;
   }
   /* revalidasi penuh: produk/varian/stok/harga/qty bisa berubah
      setelah masuk keranjang */
@@ -5230,7 +5082,7 @@ $("#checkoutBtn").addEventListener("click",function(){
     kupon:kuponAktif?kuponAktif.kode:"",sub:t.sub,disc:t.disc,total:t.total,
     nama:buyer.nama,wa:normalizeWa(buyer.wa),device:buyer.device,lokasi:buyer.lokasi,
     catatan:buyer.catatan,payment:buyer.payment,member:buyer.memberKode,
-    sumber:buyer.sumber,referral:buyer.referral||"",pembawa:buyer.pembawaKode||""});
+    sumber:buyer.sumber,referral:"",pembawa:""});
   if(pendingCheckout&&pendingCheckout.signature===signature){
     var orderLama=orders.find(function(o){return o.kode===pendingCheckout.orderKode});
     if(orderLama&&orderLama.status==="Belum Bayar"){
@@ -5254,7 +5106,7 @@ $("#checkoutBtn").addEventListener("click",function(){
         kedaluwarsa:new Date(Date.now()+15*60000).toISOString()};
     }
     if(typeof analitikCheckout==="function")analitikCheckout(snapshot,buyer,order);
-    if(typeof logAudit==="function")logAudit("Checkout buyer","Order "+order.kode+" · "+rp(order.total)+" · sumber "+buyer.sumber+(buyer.referral?" · referral "+buyer.referral:""));
+    if(typeof logAudit==="function")logAudit("Checkout buyer","Order "+order.kode+" · "+rp(order.total)+" · sumber "+buyer.sumber);
     var txt=billCheckoutText(order,buyer,snapshot,t);
     order.billText=txt;
     if(typeof renderRekapan==="function")renderRekapan();
@@ -5564,7 +5416,7 @@ $("#testiBtn").addEventListener("click",function(e){
 });
 
 /* ---------- jasa: data ---------- */
-var JENIS=["Web Order App-Prem","Rekapan Seller","POS Kasir Agen","Toko / Usaha","Portofolio","Company Profile","Resto / Custom"];
+var JENIS=["Web Order App-Prem","Rekapan Seller","POS Kasir Agen","Toko / Usaha","Company Profile","Resto / Custom"];
 var PAKET=[
  {lvl:"Basic",harga:50000,anim:"Maks. 5 animasi",suara:"Tanpa suara tombol",hot:0,fitur:["Katalog + harga + varian","Checkout rapi ke WhatsApp","Tema warna dasar tokomu","Revisi minor 1x"]},
  {lvl:"Standar",harga:70000,anim:"Maks. 8 animasi",suara:"Suara tombol utama + speaker",hot:0,fitur:["Semua fitur Basic","Pencarian produk","Keranjang belanja","Revisi minor 2x"]},
@@ -5956,125 +5808,17 @@ $("#homeSimBtn").addEventListener("click",function(){
 <script>
 "use strict";
 /* ---------- subtab jasa ---------- */
-var JASA_SUBS={"Paket":"jasa-paket","Efek":"jasa-demo","Portofolio":"jasa-porto","Cara Order":"jasa-cara","FAQ":"jasa-faq"};
+var JASA_SUBS={"Paket":"jasa-paket","Cara Order":"jasa-cara","FAQ":"jasa-faq"};
 function setJasaSub(name){
+  if(!JASA_SUBS[name])name="Paket";
   Object.keys(JASA_SUBS).forEach(function(k){
     document.getElementById(JASA_SUBS[k]).style.display=k===name?"block":"none";
   });
   var box=$("#jasaPills");
   box.querySelectorAll(".pill").forEach(function(p){p.classList.toggle("on",p.getAttribute("data-val")===name)});
   glidePills(box);
-  if(name==="Efek")requestAnimationFrame(playFall);
-  if(name==="Portofolio"&&typeof muatFontGemes==="function")muatFontGemes();
 }
 buildPills($("#jasaPills"),Object.keys(JASA_SUBS),"Paket",setJasaSub);
-
-/* ---------- galeri 9 demo efek (semua bisa dicoba) ---------- */
-/* Huruf Jatuh hanya di kartu Demo Animasi Teks ini, bukan di judul utama */
-var FALL_COLORS=["c1","c2","c3","c4","c5","c1","c3","c5"];
-var FALL_STAGE='<div class="fall-wrap" id="fallWrap">'
-  +'<div class="fall-row" role="group" aria-label="Huruf WIbuyyyy, klik hurufnya buat pop">'
-  +"WIbuyyyy".split("").map(function(ch,i){
-      return '<button type="button" class="fall-letter '+FALL_COLORS[i]+'" style="--i:'+i
-        +'" data-sound="pop" aria-label="Huruf '+ch+', klik buat pop">'+ch+"</button>";
-    }).join("")
-  +'</div><button type="button" class="btn btn-gold btn-sm fall-replay" data-sound="jatuh">↓ Jatuhkan lagi</button></div>';
-function playFall(){
-  var w=$("#fallWrap"); if(!w||reduced)return;
-  w.classList.remove("play"); void w.offsetWidth; w.classList.add("play");
-}
-var DEMOS=[
- {nama:"Efek Tombol",lvl:"Basic–Deluxe",desc:"17 efek tombol + suara khas per tombol.",stage:'<button class="btn btn-gold btn-sm demo-try" data-sound="add">Sentuh Aku ✦</button>'},
- {nama:"Efek Animasi Teks",lvl:"Basic–Deluxe",desc:"Scramble Decode di judul, shimmer gold, Huruf Jatuh — klik hurufnya, dia melompat pop.",stage:FALL_STAGE,wide:1},
- {nama:"Efek Pixel",lvl:"Premium–Deluxe",desc:"Tema pixel 8bit/16bit, stamp pixel, blip retro.",stage:'<span style="font-family:ui-monospace,monospace;letter-spacing:2px;color:var(--gold2)">▓▒░ WB ░▒▓<br>PRESS START</span>'},
- {nama:"Efek Animasi Berguna",lvl:"Medium–Sultan",desc:"Ikon hidup, urutan katalog-koin-stamp, GIF maskot.",stage:'<button class="btn btn-sm demo-confetti" data-sound="voucher">Tes Confetti 🎉</button>'},
- {nama:"Efek Gooey Nav",lvl:"Deluxe",desc:"Menu bawah droplet liquid yang berpindah halus.",stage:'<span class="chip">⌂ Beranda</span> <span class="chip maroon">✦ Katalog</span>'},
- {nama:"Efek Motion Cards",lvl:"Standar–Deluxe",desc:"Kartu interaktif: tilt, spotlight, border beam.",stage:'<div class="card tilt" style="padding:14px 20px"><b>Kartu 3D</b><p class="tiny">Sentuh &amp; gerakkan</p></div>'},
- {nama:"Efek Cursor",lvl:"Premium–Deluxe",desc:"Jejak sparkles, magnetic button, spotlight.",stage:'<button class="btn btn-sm demo-spark" data-sound="spark">Tes Sparkles ✦</button>'},
- {nama:"16 Anti AI Slop UI",lvl:"Basic–Bisnis",desc:"Border beam, bento, dynamic pill, command bar.",stage:'<span class="chip">⌘K Cari produk…</span>'},
- {nama:"Efek Lanjutan",lvl:"Standar–Bisnis",desc:"Liquid glass, aurora, 25 loading, micro-interactions.",stage:'<button class="btn btn-sm demo-loader" data-sound="cek">Tes Loading WB</button>'}
-];
-$("#demoGrid").innerHTML=DEMOS.map(function(d){
-  return '<article class="card demo-card'+(d.wide?" demo-card-wide":"")+'"><div class="demo-stage">'+d.stage+"</div>"
-    +'<div class="row" style="justify-content:space-between"><h3 style="font-family:inherit;font-weight:800;font-size:.98rem">'+d.nama+'</h3><span class="badge gold">'+d.lvl+"</span></div>"
-    +'<p class="small mut" style="line-height:1.6">'+d.desc+"</p></article>";
-}).join("");
-document.addEventListener("click",function(e){
-  var fl=e.target.closest(".fall-letter");
-  if(fl&&!reduced){fl.classList.remove("popping");void fl.offsetWidth;fl.classList.add("popping");
-    setTimeout(function(){fl.classList.remove("popping")},560);}
-  if(e.target.closest(".fall-replay"))playFall();
-  if(e.target.closest(".demo-try"))toastDemo("Rasanya beda kan? Itu baru satu tombol ✦");
-  if(e.target.closest(".demo-confetti"))confettiBurst(e.clientX,e.clientY);
-  if(e.target.closest(".demo-spark"))sparklesAt(e.clientX,e.clientY,16);
-  if(e.target.closest(".demo-loader"))showLoader("Loading khas WIbuyyyy…",900,function(){toastDemo("Satu gaya loading buat katalog, checkout & klaim")});
-});
-$$("#demoGrid .tilt").forEach(function(card){
-  card.addEventListener("pointermove",function(e){
-    if(reduced)return; var r=card.getBoundingClientRect();
-    card.style.transform="rotateY("+(((e.clientX-r.left)/r.width-.5)*16)+"deg) rotateX("+(-((e.clientY-r.top)/r.height-.5)*16)+"deg)";
-  });
-  card.addEventListener("pointerleave",function(){card.style.transform=""});
-});
-
-/* ---------- portofolio & preview tema ---------- */
-var PORTO=[
- {nama:"Web Order Seller App-Prem",jenis:"Web Order",desc:"Katalog, loyalty stamp, voucher, upload testi, rekap akun + kode akses.",lvl:"Premium"},
- {nama:"Web Order Loyalty + QR Member",jenis:"Web Order",desc:"Stamp otomatis, tukar voucher, pencarian member dari admin.",lvl:"Medium"},
- {nama:"Rekapan Seller",jenis:"Rekapan",desc:"Rekap order, kalender expired, pengingat buyer lewat draft WA.",lvl:"Bisnis"},
- {nama:"POS Kasir Agen",jenis:"POS",desc:"Scan barcode, stok ribuan pcs, faktur barang masuk, hutang, laporan.",lvl:"Bisnis"},
- {nama:"Web Order Tema Pastel",jenis:"Web Order",desc:"Warna pilihan seller, suara klik khas, PWA pasang ke layar utama.",lvl:"Deluxe"},
- {nama:"Etalase + Menu Jasa",jenis:"Custom",desc:"Toko sekaligus etalase jasa: simulator level, galeri efek, form intake.",lvl:"Sultan / Custom"}
-];
-var portoFilter="Semua";
-function renderPorto(){
-  $("#portoGrid").innerHTML=PORTO.filter(function(p){return portoFilter==="Semua"||p.jenis===portoFilter})
-    .map(function(p){return '<article class="card demo-card"><div class="demo-stage">'
-      +'<img class="wb-logo" src="logo-wb.webp" alt="" style="width:64px"></div>'
-      +'<div class="row" style="justify-content:space-between"><span class="badge gold">'+p.jenis+'</span><span class="tiny">level '+p.lvl+"</span></div>"
-      +'<h3 style="font-family:inherit;font-weight:800;font-size:.98rem">'+p.nama+'</h3>'
-      +'<p class="small mut" style="line-height:1.6">'+p.desc+"</p>"
-      +'<p class="tiny">Contoh tampilan</p></article>'}).join("");
-}
-$("#portoFilter").innerHTML=["Semua","Web Order","Rekapan","POS","Custom"].map(function(f,i){
-  return '<button class="btn btn-sm porto-chip'+(i===0?" btn-gold":"")+'" data-porto="'+f+'" data-sound="tab">'+f+"</button>";
-}).join("");
-document.addEventListener("click",function(e){
-  var c=e.target.closest(".porto-chip"); if(!c)return;
-  portoFilter=c.getAttribute("data-porto");
-  $$(".porto-chip").forEach(function(x){x.classList.toggle("btn-gold",x===c)});
-  renderPorto();
-});
-renderPorto();
-var THEMES=[
- {nama:"Navy Maroon Gold",bg:"#101c47",ink:"#f6f1e3",acc:"#d4af5a"},
- {nama:"Pink Pastel",bg:"#ffe4ef",ink:"#5c2438",acc:"#ff8fb8"},
- {nama:"Galaxy Ungu",bg:"#241047",ink:"#efe6ff",acc:"#b18cff"},
- {nama:"Matcha Cream",bg:"#f2f0dc",ink:"#37451f",acc:"#8fae4c"},
- {nama:"Hitam Elegan",bg:"#101014",ink:"#f3ead2",acc:"#c9a45c"},
- {nama:"Biru Langit",bg:"#dff2ff",ink:"#173a56",acc:"#3aa0e8"}
-];
-$("#themeSwatches").innerHTML=THEMES.map(function(t,i){
-  return '<button class="swatch'+(i===0?" on":"")+'" data-theme="'+i+'" data-sound="tema" aria-label="Tema '+t.nama+'" title="'+t.nama
-    +'" style="background:linear-gradient(140deg,'+t.bg+' 55%,'+t.acc+' 55%)"></button>';
-}).join("");
-document.addEventListener("click",function(e){
-  var s=e.target.closest("#themeSwatches [data-theme]"); if(!s)return;
-  var t=THEMES[+s.getAttribute("data-theme")], mock=$("#themeMock");
-  if(!t||!mock)return;
-  mock.style.setProperty("--mock-bg",t.bg); mock.style.setProperty("--mock-ink",t.ink);
-  mock.style.setProperty("--mock-acc",t.acc);
-  $$("#themeSwatches .swatch").forEach(function(x){x.classList.toggle("on",x===s)});
-  toastDemo("Tema: "+t.nama);
-});
-var fontAlt=false;
-$("#fontToggleBtn").addEventListener("click",function(){
-  fontAlt=!fontAlt;
-  $("#themeMockTitle").style.fontFamily=fontAlt?"'Plus Jakarta Sans',sans-serif":"'Playfair Display',serif";
-  $("#themeMockTitle").style.letterSpacing=fontAlt?"-.02em":"0";
-  toastDemo(fontAlt?"Font modern sans":"Font elegan serif");
-});
-$("#themeSparkBtn").addEventListener("click",function(e){sparklesAt(e.clientX,e.clientY,16)});
 
 /* ---------- cara order, checklist, S&K, FAQ ---------- */
 var ALUR=[
@@ -6892,43 +6636,6 @@ $("#bannerBtn").addEventListener("click",function(){
   toastDemo("Teks banner masuk draft — klik Simpan Setting di kartu Setting biar tampil di Beranda buyer");
   var bar=$("#settingDraftBar"); if(bar&&!bar.hidden)bar.scrollIntoView({behavior:"smooth",block:"center"});
 });
-var ADMIN_COLORS=["#d4af5a","#ff8fb8","#b18cff","#3ddc97","#3aa0e8","#ff7a5c"];
-$("#adminSwatches").innerHTML=ADMIN_COLORS.map(function(c,i){
-  return '<button class="swatch'+(i===0?" on":"")+'" data-admin-color="'+c+'" data-sound="admColor" aria-label="Warna aksen '+c+'" style="background:'+c+'"></button>';
-}).join("");
-function setAccent(hex){
-  document.documentElement.style.setProperty("--gold",hex);
-  document.documentElement.style.setProperty("--acc",hex);
-  document.documentElement.style.setProperty("--line",hex+"59");
-}
-document.addEventListener("click",function(e){
-  var s=e.target.closest("[data-admin-color]"); if(!s)return;
-  setAccent(s.getAttribute("data-admin-color"));
-  if(typeof logAudit==="function")logAudit("Warna aksen","Warna aksen diganti "+s.getAttribute("data-admin-color").toUpperCase());
-  $("#hexPick").value=s.getAttribute("data-admin-color");
-  $("#hexSwatchBtn").style.background=s.getAttribute("data-admin-color");
-  $$("#adminSwatches .swatch").forEach(function(x){x.classList.toggle("on",x===s)});
-  toastDemo("Warna aksen diganti — lihat seluruh demo ini");
-});
-$("#hexSwatchBtn").addEventListener("click",function(){
-  openColorPicker($("#hexPick").value,function(hex){
-    $("#hexPick").value=hex; $("#hexSwatchBtn").style.background=hex;
-    setAccent(hex);
-    if(typeof logAudit==="function")logAudit("Warna aksen","Warna aksen dari palet "+hex.toUpperCase());
-    toastDemo("Warna aksen "+hex.toUpperCase()+" dipakai (demo)");
-  },this);
-});
-$("#hexPick").addEventListener("input",function(){
-  if(/^#[0-9a-f]{6}$/i.test(this.value.trim()))$("#hexSwatchBtn").style.background=this.value.trim();
-});
-$("#hexApplyBtn").addEventListener("click",function(){
-  var hex=$("#hexPick").value.trim();
-  if(!/^#[0-9a-f]{6}$/i.test(hex)){toastDemo("Kode hex-nya belum pas, contoh #D4AF5A");playSound("admWarn");$("#hexPick").focus();return;}
-  $("#hexSwatchBtn").style.background=hex;
-  setAccent(hex); playSound("admColor");
-  if(typeof logAudit==="function")logAudit("Warna aksen","Warna hex "+hex.toUpperCase()+" dipakai");
-  toastDemo("Warna hex "+hex.toUpperCase()+" dipakai (demo)");
-});
 function bulkHarga(faktor){
   katalog.forEach(function(p){p.v=p.v.map(function(v){
     var out=[v[0],Math.max(1000,Math.round(v[1]*faktor/500)*500)];
@@ -6971,7 +6678,7 @@ $("#pwBtn").addEventListener("click",function(){
 });
 var CHANGELOG=[
  ["Kategori Admin + Wording Bersih","Menu admin jadi 6 kategori sticky (Ringkasan, Operasional, Customer, Keuangan, Konten, Sistem) — klik kategori cuma menampilkan section itu, kategori terakhir diingat. Database, login, dan upload katalog ada di Sistem setelah login. Sisi buyer + footer bersih dari tulisan internal demo/Supabase/zip."],
- ["Fitur Seller Lengkap","Stok per varian, antrian order, renewal 1 klik, pengingat expired, garansi tracker SLA, harga level, link produk, analitik, profit privat, blacklist, impor/ekspor, poster otomatis, referral, multi-admin + audit log, simulasi gateway — demo lokal, tanpa bundle/flash sale."],
+ ["Fitur Seller Lengkap","Stok per varian, antrian order, renewal 1 klik, pengingat expired, garansi tracker SLA, harga level, link produk, analitik, profit privat, blacklist, impor/ekspor, poster otomatis, multi-admin + audit log, simulasi gateway — demo lokal, tanpa bundle/flash sale."],
  ["Awal","Logo WB hidup, liquid glass nav, simulator kebutuhan per jenis web, admin dashboard."],
  ["Update Keilyn","Voucher, tukar stamp otomatis, rekap akun + kode akses, setting & wording lengkap."],
  ["Tahap 1 Pasangan Admin","Kelola katalog, admin testi, klaim garansi, kelola rekapan, struk order + stamp — demo lokal."],
@@ -7156,7 +6863,7 @@ function renderRekapan(){
     var kasir=(typeof roleAktif!=="undefined"&&roleAktif==="Kasir-Viewer");
     var detail=[o.wa?"WA "+(kasir?maskWa(o.wa):o.wa):"",o.device||"",o.lokasi||"",o.payment?"Payment "+o.payment:"",
       o.memberKode?"Member "+o.memberKode:"",o.voucherKode?"Voucher "+o.voucherKode+" −"+rp(o.disc||0):"",
-      o.sumber?"Sumber "+o.sumber:"",o.referralKode?"Referral "+o.referralKode:"",
+      o.sumber?"Sumber "+o.sumber:"",
       o.renewalKode?"Renewal "+o.renewalKode:"",
       o.gateway?"Gateway simulasi: "+o.gateway.status:"",
       o.waktu?waktuWIB(new Date(o.waktu)):""].filter(Boolean).join(" · ");
@@ -7237,13 +6944,13 @@ function buatOrderDemo(snapshot,totals,buyer){
     voucherLabel:voucher&&totals.disc?voucherLabel(voucher):"",
     total:totals.total,stempelDiberi:false,waktu:new Date().toISOString(),
     tahap:"Menunggu Bayar",sumber:buyer.sumber||"Web",
-    referralKode:buyer.referral||"",pembawaKode:buyer.pembawaKode||"",
+    referralKode:"",pembawaKode:"",
     renewalKode:(snapshot.find(function(c){return c.renewalKode})||{}).renewalKode||"",
     renewals:snapshot.filter(function(c){return c.renewalKode}).map(function(c){
       return{akunKode:c.renewalKode,pid:c.pid,vi:c.vi,qty:c.qty,varian:c.varian,nama:c.nama};}),
     renewalApplied:false,renewalSnapshots:[],voucherState:"",voucherPenanda:"",
     catatanInternal:buyer.catatanInternal||"",
-    sumberVerifikasi:buyer.referral?"Referral terverifikasi kode":(buyer.sumberDariLink?"Link produk/referral":"Klaim buyer di checkout"),
+    sumberVerifikasi:buyer.sumberDariLink?"Link produk":"Klaim buyer di checkout",
     refRewardDiberi:false,gateway:null,
     hematLevel:totals.hematLevel||0,
     riwayatStatus:[{waktu:new Date().toISOString(),teks:"Order dibuat — Menunggu Bayar"}],
@@ -8095,29 +7802,11 @@ function urlAman(v){v=String(v||"").trim();return /^https?:\/\/[^\s]+$/i.test(v)
 function renderFooter(){
   var links=[];
   links.push({label:"WhatsApp "+waDisplay(waUtamaDigits()),href:"https://wa.me/"+waUtamaDigits(),sound:"wa"});
-  var k2=waKeduaDigits();
-  if(k2)links.push({label:"WA Admin 2 "+waDisplay(k2),href:"https://wa.me/"+k2,sound:"wa"});
   var x=handleBersih(settingVal("setSosX"));
   if(x)links.push({label:"X @"+x,href:"https://x.com/"+encodeURIComponent(x),sound:"sosmed"});
-  var x2=handleBersih(settingVal("setSosX2"));
-  if(x2)links.push({label:"X @"+x2,href:"https://x.com/"+encodeURIComponent(x2),sound:"sosmed"});
-  var ig=handleBersih(settingVal("setSosIG"));
-  if(ig)links.push({label:"Instagram @"+ig,href:"https://instagram.com/"+encodeURIComponent(ig),sound:"sosmed"});
-  var tt=handleBersih(settingVal("setSosTikTok"));
-  if(tt)links.push({label:"TikTok @"+tt,href:"https://tiktok.com/@"+encodeURIComponent(tt),sound:"sosmed"});
-  var tg=handleBersih(settingVal("setSosTelegram"));
-  if(tg)links.push({label:"Telegram @"+tg,href:"https://t.me/"+encodeURIComponent(tg),sound:"sosmed"});
-  var wc=urlAman(settingVal("setSosWaChannel"));
-  if(wc)links.push({label:"WhatsApp Channel",href:wc,sound:"sosmed"});
-  var testi=urlAman(settingVal("setTestiLink"));
-  if(testi)links.push({label:"★ Testimoni Buyer",href:testi,sound:"sosmed"});
   $("#footerSosmed").innerHTML=links.map(function(l){
     return '<a class="sos-link" href="'+esc(l.href)+'" target="_blank" rel="noopener" data-sound="'+l.sound+'">'+esc(l.label)+" ↗</a>";
   }).join("");
-  var fy=$("#footerYear"); if(fy)fy.textContent=new Date().getFullYear();
-  $("#footerKontak").textContent="WhatsApp "+waDisplay(waUtamaDigits())
-    +(k2?" · Admin 2 "+waDisplay(k2):"")+" · Jam operasional: "+jamToko()
-    +(settingOn("Status toko buka")?" · Buka":" · Tutup sementara");
 }
 
 /* ---------- info toko buyer ---------- */
@@ -8229,9 +7918,9 @@ function applyAllSettings(){
   var kata=toko.split(/\s+/);
   $("#brandBox").innerHTML=(kata.length>1
     ? esc(kata.slice(0,-1).join(" "))+" <span>"+esc(kata[kata.length-1])+"</span>"
-    : esc(toko))+"<small>by WIbuyyyy</small>";
+    : esc(toko));
   $$("[data-store-name]").forEach(function(el){el.textContent=toko});
-  document.title=toko+" — by WIbuyyyy";
+  document.title=toko;
   $("#homeWording").textContent=fillTpl(wordingVal("setWordingHome",""),{});
   $("#promoTitle").textContent=settingVal("setPromo");
   $("#promoChip").textContent=(settingVal("bannerText")||"LOYALTY WB").toUpperCase();
@@ -8409,10 +8098,6 @@ $("#setResetBtn").addEventListener("click",function(){
     renderPaymentToggles();
   }
   qrisClear(false);
-  document.body.classList.remove("aurora");
-  if(typeof setAccent==="function")setAccent("#d4af5a");
-  $("#hexPick").value="#d4af5a"; $("#hexSwatchBtn").style.background="#d4af5a";
-  $$("#adminSwatches .swatch").forEach(function(x,i){x.classList.toggle("on",i===0)});
   infoTabAktif="cara";
   $$("[data-info-tab]").forEach(function(b){
     var on=b.getAttribute("data-info-tab")==="cara";
@@ -8533,14 +8218,6 @@ function pwaInstall(){
   toastDemo("Prompt pasang belum tersedia — cara manualnya dibuka di bawah");
 }
 $("#pwaInstallBtn").addEventListener("click",pwaInstall);
-$("#footerPwaBtn").addEventListener("click",function(){
-  gotoView("home");
-  setTimeout(function(){
-    var el=$("#pwaSection");
-    if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-    setTimeout(pwaInstall,450);
-  },80);
-});
 $("#pwaManual").addEventListener("toggle",function(){
   if(this.open)playSound("pwaManual");
 });
@@ -8552,7 +8229,7 @@ applyAllSettings();
 
 <script>
 "use strict";
-/* ---------- preview font gemes (Jasa Web > Portofolio + tombol Admin Setting) ----------
+/* ---------- preview font gemes (Admin saja) ----------
    Default awal tetap Playfair Display + Plus Jakarta Sans. Klik pasangan cuma
    mengubah kotak preview; font seluruh demo baru berubah setelah Terapkan.
    Tidak disimpan permanen: refresh = balik ke font sekarang. */
@@ -8630,8 +8307,7 @@ $("#fontPvCartBtn").addEventListener("click",function(){
 });
 $("#adminFontBtn").addEventListener("click",function(){
   muatFontGemes();
-  gotoView("jasa");
-  setJasaSub("Portofolio");
+  if(typeof pilihKategoriAdmin==="function")pilihKategoriAdmin("grp-sistem");
   setTimeout(function(){
     var el=$("#fontGemesSection");
     if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
@@ -8639,104 +8315,6 @@ $("#adminFontBtn").addEventListener("click",function(){
 });
 renderFontPreview();
 
-/* ---------- preview tema terang + toggle Terang/Gelap ----------
-   Default tetap gelap navy-maroon-gold. Klik pilihan cuma preview;
-   Terapkan / toggle ☀️ header / toggle Admin yang mengubah seluruh demo.
-   Tidak disimpan permanen: refresh = balik gelap. */
-var LIGHT_THEMES={ivory:"Ivory Sultan",lavender:"Lavender Mint Cream",peach:"Peach Coral Cream",
-  sky:"Sky Milk",pink:"Pink Putih Gemes"};
-var ltPreviewKey="ivory", ltAppliedKey=null;
-function renderTemaTerang(){
-  var stage=$("#ltStage"); if(!stage)return;
-  stage.setAttribute("data-lt",ltPreviewKey);
-  $$("[data-ltopt]").forEach(function(b){
-    var on=b.getAttribute("data-ltopt")===ltPreviewKey;
-    b.classList.toggle("on",on);
-    b.setAttribute("aria-pressed",on?"true":"false");
-  });
-  $("#ltStatus").innerHTML="Lagi di-preview: <b>"+LIGHT_THEMES[ltPreviewKey]+"</b> · Dipakai di web ini sekarang: <b>"
-    +(ltAppliedKey?LIGHT_THEMES[ltAppliedKey]:"Gelap Navy-Maroon-Gold")+"</b>"
-    +(ltPreviewKey===ltAppliedKey?" · Tema ini sudah yang lagi dipakai.":"");
-  $("#ltApplyBtn").disabled=ltPreviewKey===ltAppliedKey;
-  $("#ltResetBtn").disabled=!ltAppliedKey;
-  var tg=$("#themeToggleBtn");
-  tg.textContent=ltAppliedKey?"🌙":"☀️";
-  tg.setAttribute("aria-label",ltAppliedKey?"Kembali ke tema gelap":"Ganti tema terang");
-  $("#adminThemeToggleBtn").textContent=ltAppliedKey?"🌙 Gelap":"☀️ Terang";
-}
-function applyTemaTerang(key){
-  ltAppliedKey=key;
-  if(key){
-    document.documentElement.setAttribute("data-theme",key);
-    document.documentElement.setAttribute("data-light","1");
-  }else{
-    document.documentElement.removeAttribute("data-theme");
-    document.documentElement.removeAttribute("data-light");
-  }
-  var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute("content",key?"#fff8ec":"#0b1434");
-  renderTemaTerang();
-  if(typeof renderPoster==="function")renderPoster();
-}
-var temaToggleTerakhir=0;
-function toggleTemaTerang(fromAdmin,e){
-  /* Tanpa guard waktu: tap bolak-balik cepat harus selalu jalan. Dobel
-     handler dicegah penanda di event yang sama, bukan jam. */
-  if(e){if(e.__temaDitangani)return; e.__temaDitangani=true;}
-  /* Sumber kebenaran = DOM, bukan variabel: kalau tema terang dinyalakan
-     handler darurat (script utama telat), ltAppliedKey bisa kosong padahal
-     data-light nyala — klik berikutnya harus mematikan, bukan menyalakan lagi. */
-  if(document.documentElement.hasAttribute("data-light")||ltAppliedKey){
-    applyTemaTerang(null);
-    playSound(fromAdmin?"admThemeDark":"themeDark");
-    if(typeof logAudit==="function")logAudit("Tema","Balik ke tema gelap navy-maroon-gold");
-    toastDemo("Balik ke tema gelap navy-maroon-gold 🌙");
-  }else{
-    applyTemaTerang(ltPreviewKey);
-    playSound(fromAdmin?"admThemeLight":"themeLight");
-    if(typeof logAudit==="function")logAudit("Tema","Tema terang "+LIGHT_THEMES[ltAppliedKey]+" diterapkan");
-    toastDemo("Tema terang "+LIGHT_THEMES[ltAppliedKey]+" nyala ☀️ Logo WB tetap utuh.");
-  }
-}
-$$("[data-ltopt]").forEach(function(b){
-  b.addEventListener("click",function(){
-    ltPreviewKey=b.getAttribute("data-ltopt");
-    renderTemaTerang();
-  });
-});
-$("#ltApplyBtn").addEventListener("click",function(){
-  applyTemaTerang(ltPreviewKey);
-  if(typeof logAudit==="function")logAudit("Tema","Tema terang "+LIGHT_THEMES[ltAppliedKey]+" diterapkan dari preview");
-  toastDemo("Tema "+LIGHT_THEMES[ltAppliedKey]+" diterapkan ke seluruh demo ☀️");
-});
-$("#ltResetBtn").addEventListener("click",function(){
-  applyTemaTerang(null);
-  if(typeof logAudit==="function")logAudit("Tema","Kembali gelap navy-maroon-gold dari preview");
-  toastDemo("Kembali gelap navy-maroon-gold 🌙");
-});
-$("#ltPvVarianBtn").addEventListener("click",function(){
-  toastDemo("Contoh tombol Pilih Varian di tema "+LIGHT_THEMES[ltPreviewKey]);
-});
-$("#ltPvCartBtn").addEventListener("click",function(){
-  toastDemo("Contoh tombol Masukkan Keranjang di tema "+LIGHT_THEMES[ltPreviewKey]);
-});
-/* Delegasi dokumen (bukan binding langsung) + penanda: kalau script akhir
-   ini gagal di HP buyer, handler darurat di script pertama yang jalan;
-   kalau script ini sehat, penanda mencegah toggle dobel. */
-window.__temaSiap=true;
-document.addEventListener("click",function(e){
-  if(e.target.closest("#themeToggleBtn"))toggleTemaTerang(false,e);
-  else if(e.target.closest("#adminThemeToggleBtn"))toggleTemaTerang(true,e);
-});
-$("#adminTemaBtn").addEventListener("click",function(){
-  gotoView("jasa");
-  setJasaSub("Portofolio");
-  setTimeout(function(){
-    var el=$("#temaTerangSection");
-    if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
-  },120);
-});
-renderTemaTerang();
 </script>
 
 <script>
@@ -8748,7 +8326,7 @@ renderTemaTerang();
 SOUNDS.shareOpen=[1047,"triangle",.14]; SOUNDS.shareCopy=[1319,"triangle",.12];
 SOUNDS.renewal=[784,"triangle",.16]; SOUNDS.antrian=[659,"sine",.12];
 SOUNDS.gatewayOk=[880,"triangle",.2]; SOUNDS.gatewayFail=[330,"sine",.18];
-SOUNDS.gatewayExpire=[262,"sine",.22]; SOUNDS.referral=[1175,"triangle",.16];
+SOUNDS.gatewayExpire=[262,"sine",.22];
 SOUNDS.stokFilter=[740,"sine",.1]; SOUNDS.levelHarga=[988,"triangle",.14];
 ADMIN_SOUNDS.admRole=[[523.25,0,.14,"triangle",.046],[783.99,.07,.22,"sine",.038]];
 ADMIN_SOUNDS.admGroup=[[622.25,0,.12,"sine",.04],[880,.06,.18,"sine",.034]];
@@ -8810,7 +8388,7 @@ function logAudit(aksi,detail){
 var ANALITIK_CONTOH={"Netflix":[320,148,64,39],"Spotify":[210,96,41,27],"Canva Pro":[188,84,38,24],
  "ChatGPT Plus":[176,79,33,19],"Disney+ Hotstar":[142,61,25,15],"CapCut Pro":[131,58,24,14],
  "Viu":[118,52,21,13],"YouTube Premium":[104,47,20,12]};
-var analitik={produk:{},sumber:{"Web":46,"X":38,"WhatsApp":29,"Referral":12,"Lainnya":5}};
+var analitik={produk:{},sumber:{"Web":46,"X":38,"WhatsApp":29,"Lainnya":5}};
 var analitikLihatSet={};
 function analitikSeed(){
   analitik.produk={};
@@ -8818,7 +8396,7 @@ function analitikSeed(){
     var c=ANALITIK_CONTOH[p.nama]||[40+((p.nama.length*7)%50),18+((p.nama.length*3)%22),7+(p.nama.length%9),3+(p.nama.length%6)];
     analitik.produk[p.id]={lihat:c[0],klik:c[1],keranjang:c[2],checkout:c[3]};
   });
-  analitik.sumber={"Web":46,"X":38,"WhatsApp":29,"Referral":12,"Lainnya":5};
+  analitik.sumber={"Web":46,"X":38,"WhatsApp":29,"Lainnya":5};
   analitikLihatSet={};
 }
 function analitikOf(p){
@@ -8848,15 +8426,12 @@ function analitikCheckout(snapshot,buyer,order){
 
 /* ---------- perkaya data contoh lama ---------- */
 (function perkayaContoh(){
-  var sumberContoh={"ORD-DEMO":"Web","ORD-002":"X","ORD-003":"WhatsApp","ORD-004":"Referral","ORD-005":"WhatsApp","ORD-006":"X"};
+  var sumberContoh={"ORD-DEMO":"Web","ORD-002":"X","ORD-003":"WhatsApp","ORD-004":"WhatsApp","ORD-005":"WhatsApp","ORD-006":"X"};
   orders.forEach(function(o){
     o.tahap=o.status==="Belum Bayar"?"Menunggu Bayar"
       :o.status==="Selesai"?"Selesai":o.status==="Batal"?"Batal"
       :o.kode==="ORD-003"?"Dikirim":"Diproses";
     o.sumber=o.sumber||sumberContoh[o.kode]||"Web";
-    o.referralKode=o.referralKode||(o.kode==="ORD-004"?"RARA-WB":"");
-    o.pembawaKode=o.pembawaKode||(o.kode==="ORD-004"?"WB-DEMO-001":"");
-    o.refRewardDiberi=!!o.refRewardDiberi||o.kode==="ORD-004";
     o.renewalKode=o.renewalKode||""; o.gateway=o.gateway||null;
     o.riwayatStatus=o.riwayatStatus||[{waktu:o.waktu,teks:"Order dibuat (contoh) — "+o.tahap}];
     o.items.forEach(function(it){
@@ -8871,16 +8446,6 @@ function analitikCheckout(snapshot,buyer,order){
     });
     o.modalTotal=o.items.reduce(function(s,it){return s+(it.modal||0)*it.qty},0);
   });
-  /* reward referral contoh buat Rara dari ORD-004 yang sudah Selesai */
-  var rara=memberByKode("WB-DEMO-001");
-  if(rara&&!voucherByKode("REF-CONTOH")){
-    vouchers.unshift({id:"v-ref-contoh",kode:"REF-CONTOH",tipe:"persen",nilai:10,kuota:1,terpakaiCount:0,
-      expiry:tanggalPlusHari(30),minBelanja:0,maksDiskon:15000,aktif:true,sekaliPer:"member",
-      memberKode:rara.kode,sumber:"Reward referral order ORD-004 (contoh)",usedBy:[]});
-    rara.hadiah.unshift({id:"r-ref-contoh",jenis:"referral",
-      label:"Reward referral — order ORD-004 selesai (contoh)",status:"Disetujui — Voucher Aktif",
-      waktu:tanggalPlusHari(-4),voucherKode:"REF-CONTOH",hadiah:""});
-  }
   analitikSeed();
 })();
 
@@ -8954,8 +8519,6 @@ function rollbackAnalitikOrder(o){
   o.analitikTercatat=false;
 }
 function rollbackOrder(o,alasan){
-  var r1=rollbackRewardReferral(o);
-  if(!r1.ok)return r1;
   var r2=rollbackRenewalOrder(o);
   if(!r2.ok)return r2;
   lepasVoucherOrder(o,alasan||"batal");
@@ -9005,7 +8568,6 @@ function ubahStatusOrder(o,status,sumberAksi){
     teks:"Status "+lama+" → "+status+" · antrian: "+o.tahap+(sumberAksi?" ("+sumberAksi+")":"")});
   logAudit("Status order","Order "+o.kode+" "+lama+" → "+status+" · antrian "+o.tahap);
   if(status==="Selesai"){
-    beriRewardReferral(o);
     perpanjangAkunDariOrder(o);
   }
   renderRekapan(); renderSellerAdmin(); renderVouchers(); renderMembers(); renderMemberCard();
@@ -9055,7 +8617,7 @@ function renderAntrian(){
       +'<div class="grow"><p style="font-weight:800">'+esc(pesananTeks(o))+"</p>"
       +'<p class="tiny" style="margin-top:3px;line-height:1.65"><code style="color:var(--gold2);font-weight:800">'
       +esc(o.kode)+"</code> · "+esc(o.nama)+" · "+esc(o.payment||"")
-      +(o.sumber?" · sumber "+esc(o.sumber):"")+(o.referralKode?" · referral "+esc(o.referralKode):"")
+      +(o.sumber?" · sumber "+esc(o.sumber):"")
       +(o.gateway?" · gateway simulasi: "+esc(o.gateway.status):"")
       +"<br>"+esc(waktuWIB(new Date(o.waktu)))+"</p></div>"
       +'<b style="color:var(--gold2)">'+rp(o.total)+"</b>"+badgeStatus(o.status)+tahapBadge(o)+"</div>"
@@ -9130,92 +8692,6 @@ function renderGatewayAdm(){
         :"")
       +"</div>";
   }).join(""):'<p class="small mut" style="margin-top:12px;line-height:1.65">Belum ada order gateway simulasi. Coba checkout dari Katalog dan pilih payment <b>QRIS Gateway</b>.</p>';
-}
-
-/* ---------- referral ---------- */
-function memberByRef(kode){
-  kode=String(kode||"").trim().toUpperCase();
-  return members.find(function(m){return (m.refKode||"").toUpperCase()===kode})||null;
-}
-function buatRefKode(nama){
-  var base=String(nama||"WB").toUpperCase().replace(/[^A-Z]/g,"").slice(0,8)||"WB";
-  var k=base+"-WB", n=2;
-  while(memberByRef(k)){k=base+n+"-WB";n++;}
-  return k;
-}
-function beriRewardReferral(o){
-  if(!o.pembawaKode||o.refRewardDiberi)return;
-  var pembawa=memberByKode(o.pembawaKode);
-  if(!pembawa||pembawa.kode===o.memberKode)return;
-  var kode;
-  do{kode="REF-"+kodeAcak(6);}while(voucherByKode(kode));
-  vouchers.unshift({id:"v"+(voucherSeq++)+"-"+Date.now().toString(36),kode:kode,tipe:"persen",nilai:10,
-    kuota:1,terpakaiCount:0,expiry:tanggalPlusHari(30),minBelanja:0,maksDiskon:15000,aktif:true,
-    sekaliPer:"member",memberKode:pembawa.kode,
-    sumber:"Reward referral order "+o.kode+" selesai",usedBy:[]});
-  pembawa.hadiah.unshift({id:"r"+(rewardSeq++)+"-"+Date.now().toString(36),jenis:"referral",
-    label:"Reward referral — order "+o.kode+" selesai",status:"Disetujui — Voucher Aktif",
-    waktu:isoDateOnly(new Date()),voucherKode:kode,hadiah:""});
-  o.refRewardDiberi=true; o.refRewardVoucherKode=kode; o.refRewardMemberKode=pembawa.kode;
-  logAudit("Reward referral",pembawa.nama+" dapat voucher "+kode+" dari order "+o.kode);
-  toastDemo("🎁 Reward referral: "+pembawa.nama+" dapat voucher "+kode+" (order "+o.kode+" selesai)");
-}
-function rollbackRewardReferral(o){
-  if(!o.refRewardDiberi)return{ok:true};
-  var kode=o.refRewardVoucherKode;
-  if(kode){
-    var dipakai=orders.some(function(x){
-      return x!==o&&x.voucherKode===kode&&(x.voucherState==="consumed"||x.voucherState==="reserved");});
-    if(dipakai)return{ok:false,msg:"Reward referral "+kode+" sudah dipakai/direservasi order lain — order ini tidak bisa dibatalkan otomatis. Selesaikan manual sama pembawanya dulu."};
-    vouchers=vouchers.filter(function(v){return v.kode!==kode});
-    members.forEach(function(m){
-      m.hadiah=m.hadiah.filter(function(r){return r.voucherKode!==kode});
-    });
-  }
-  o.refRewardDiberi=false; o.refRewardVoucherKode="";
-  logAudit("Rollback reward referral","Reward referral order "+o.kode+" ditarik kembali");
-  return{ok:true};
-}
-function renderReferralBuyer(m){
-  var box=$("#referralBuyerBox"); if(!box)return;
-  if(!m){box.innerHTML='<p class="small mut" style="line-height:1.65">Buka kartumu dulu buat lihat kode referral + reward-mu. Kode referral tidak tampil publik.</p>';return;}
-  if(!m.refKode)m.refKode=buatRefKode(m.nama);
-  var rewards=m.hadiah.filter(function(r){return r.jenis==="referral"});
-  var dibawa=orders.filter(function(o){return o.pembawaKode===m.kode});
-  box.innerHTML='<p class="small mut" style="line-height:1.65">Kode referral kartumu (<b style="color:var(--gold2)">'
-    +esc(m.nama)+'</b>):</p>'
-    +'<p style="margin-top:10px"><span class="ref-code">'+esc(m.refKode)+"</span></p>"
-    +'<div class="adm-actions">'
-    +'<button type="button" class="btn btn-sm btn-gold" data-ref-copy="'+esc(m.refKode)+'" data-sound="referral">Salin Kode + Link Referral</button>'
-    +'<button type="button" class="btn btn-sm" data-ref-open="'+esc(m.refKode)+'" data-sound="shareOpen">Buka Link Contoh</button></div>'
-    +'<p class="small mut" style="margin-top:12px;line-height:1.65">Order yang kamu bawa: <b style="color:var(--gold2)">'
-    +dibawa.length+"</b> · reward voucher diterima: <b style=\"color:var(--gold2)\">"+rewards.length+"</b></p>"
-    +(rewards.length?'<div class="history-list" style="margin-top:10px">'+rewards.map(function(r){
-        return '<div class="history-row"><span class="delta">🎁</span><div class="grow"><b>'+esc(r.label)+"</b>"
-          +(r.voucherKode?'<br><span class="tiny">Voucher: <code style="color:var(--gold2);font-weight:800">'
-            +esc(r.voucherKode)+"</code> · diskon 10% maks. Rp15.000 · 30 hari</span>":"")
-          +'<br><span class="tiny">'+formatTanggal(r.waktu)+" · "+esc(r.status)+"</span></div></div>";
-      }).join("")+"</div>"
-      :'<p class="small mut" style="margin-top:8px;line-height:1.65">Belum ada reward. Ajak teman checkout pakai kodemu — reward masuk otomatis setelah ordernya Selesai.</p>');
-}
-function renderReferralAdm(){
-  var box=$("#referralAdmList"); if(!box)return;
-  var rows=members.map(function(m){
-    var dibawa=orders.filter(function(o){return o.pembawaKode===m.kode});
-    var selesai=dibawa.filter(function(o){return o.status==="Selesai"}).length;
-    var reward=m.hadiah.filter(function(r){return r.jenis==="referral"}).length;
-    return{m:m,dibawa:dibawa.length,selesai:selesai,reward:reward,
-      omzet:dibawa.filter(function(o){return o.status==="Dibayar"||o.status==="Selesai"})
-        .reduce(function(s,o){return s+o.total},0)};
-  }).sort(function(a,b){return b.dibawa-a.dibawa});
-  box.innerHTML=rows.map(function(r){
-    return '<div class="list-row"><div class="grow"><p style="font-weight:800">'+esc(r.m.nama)
-      +' <span class="badge gold">'+esc(r.m.refKode||"-")+"</span></p>"
-      +'<p class="tiny" style="margin-top:3px">Membawa '+r.dibawa+" order · "+r.selesai
-      +" selesai · omzet dibawa "+rp(r.omzet)+" · reward diberikan "+r.reward+" voucher</p></div>"
-      +'<span class="badge '+(r.reward?"ok":"warn")+'">'+r.reward+" reward</span></div>";
-  }).join("")
-  +'<p class="tiny" style="margin-top:10px;line-height:1.65">Reward: voucher diskon 10% maks. Rp15.000, kuota 1, berlaku 30 hari, khusus pembawa — diberikan sekali per order saat status Selesai. Referral diri sendiri ditolak saat checkout.</p>';
 }
 
 /* ---------- renewal 1 klik ---------- */
@@ -9650,10 +9126,10 @@ function csvSel(v){
 }
 function eksporProfitCsv(){
   var list=profitOrders();
-  var baris=[["kode","waktu","buyer","produk","status","sumber","referral","harga_jual","voucher_diskon","hemat_level","modal_privat","profit"]];
+  var baris=[["kode","waktu","buyer","produk","status","sumber","harga_jual","voucher_diskon","hemat_level","modal_privat","profit"]];
   list.forEach(function(o){
     var pr=orderProfit(o);
-    baris.push([o.kode,o.waktu,o.nama,pesananTeks(o),o.status,o.sumber||"",o.referralKode||"",
+    baris.push([o.kode,o.waktu,o.nama,pesananTeks(o),o.status,o.sumber||"",
       o.total,o.disc||0,o.hematLevel||0,pr.modal,pr.profit]);
   });
   unduhTeks("laporan-profit-wibuyyyy.csv",
@@ -9693,7 +9169,7 @@ function renderAnalitik(){
   var sumber=Object.keys(analitik.sumber).sort(function(a,b){return analitik.sumber[b]-analitik.sumber[a]});
   var maksS=sumber.length?analitik.sumber[sumber[0]]:1;
   var totalS=sumber.reduce(function(s,k){return s+analitik.sumber[k]},0)||1;
-  $("#analitikSumber").innerHTML='<p class="tiny" style="line-height:1.65;margin-bottom:8px">Sumber dari klaim buyer di checkout (belum terverifikasi), kecuali referral/link produk yang tercatat dari kode/link. Angka awal contoh.</p>'
+  $("#analitikSumber").innerHTML='<p class="tiny" style="line-height:1.65;margin-bottom:8px">Sumber dari klaim buyer di checkout (belum terverifikasi), kecuali link produk yang tercatat dari link. Angka awal contoh.</p>'
     +sumber.map(function(k){
     return '<div class="bar-row"><span style="font-weight:800">'+esc(k)+"</span>"
       +'<span class="bar-track"><span class="bar-fill" style="display:block;width:'
@@ -9719,8 +9195,7 @@ function renderPoster(){
   var canvas=$("#posterCanvas"); if(!canvas)return;
   var katEl=$("#posterKat"), kat=katEl?katEl.value:"Semua";
   var judul=($("#posterJudul")&&$("#posterJudul").value.trim())||"PRICELIST APP PREMIUM";
-  var temaKey=document.documentElement.getAttribute("data-theme")||"gelap";
-  var t=POSTER_TEMA[temaKey]||POSTER_TEMA.gelap;
+  var t=POSTER_TEMA.ivory;
   var cs=getComputedStyle(document.documentElement);
   var fDisplay=(cs.getPropertyValue("--font-display")||"'Playfair Display',serif").trim();
   var fBody=(cs.getPropertyValue("--font-body")||"'Plus Jakarta Sans',sans-serif").trim();
@@ -9842,7 +9317,7 @@ function renderPoster(){
   if(info)info.textContent="Poster "+(kat==="Semua"?"semua kategori":kat)+": "+produk.length
     +" produk, "+blok.reduce(function(s2,b){return s2+b.baris.length},0)
     +" varian, "+halaman.length+" halaman (halaman "+(posterHalaman+1)+" lagi ditampilkan), tema "
-    +(temaKey==="gelap"?"gelap navy-maroon-gold":LIGHT_THEMES[temaKey]||temaKey)
+    +"Ivory Sultan"
     +". Harga publik kesepakatan + harga coret + label stok lengkap; katalog besar otomatis berpaging, tidak kepotong.";
   var prev=$("#posterPrevBtn"),next=$("#posterNextBtn");
   if(prev)prev.disabled=posterHalaman<=0;
@@ -10167,11 +9642,6 @@ function linkProduk(pid,vi){
   var alamat=alamatWebToko();
   return alamat?alamat+"/"+hash:hash;
 }
-function linkReferral(kode){
-  var hash="#ref="+kode;
-  var alamat=alamatWebToko();
-  return alamat?alamat+"/"+hash:hash;
-}
 function bukaShare(pid,vi){
   var p=prodById(pid); if(!p)return;
   if(vi==null||!p.v[vi])vi=0;
@@ -10213,11 +9683,6 @@ function parseHashProduk(){
       openVariantSheet(params.produk,null,params.v!=null?+params.v:null);
       toastDemo("Link produk dibuka — langsung ke varian yang dipilih ✦");
     },250);
-  }else if(params.ref){
-    var inp=$("#coReferral");
-    if(inp)inp.value=params.ref.toUpperCase();
-    gotoView("katalog");
-    toastDemo("Kode referral "+params.ref.toUpperCase()+" terpasang — otomatis terisi saat checkout");
   }
 }
 window.addEventListener("hashchange",parseHashProduk);
@@ -10238,15 +9703,15 @@ function kelompokkanAdmin(){
   var secRekapan=sectionDari("#rekapList"),secKalender=sectionDari("#expiredList"),
       secKlaim=sectionDari("#adminKlaimList"),secAkun=sectionDari("#akunList"),
       secMember=sectionDari("#adminVoucherList"),secSetting=sectionDari("#settingToggles"),
-      secKatalog=sectionDari("#adminProdList"),secWarna=sectionDari("#adminSwatches"),
+      secKatalog=sectionDari("#adminProdList"),secWarna=sectionDari("#bannerBtn"),
       secChangelog=sectionDari("#changelogList");
-  var kartuTesti=kartuDari("#adminTestiList"),kartuWarna=kartuDari("#adminSwatches"),
+  var kartuTesti=kartuDari("#adminTestiList"),kartuWarna=kartuDari("#bannerBtn"),
       kartuPassword=kartuDari("#pwBtn"),kartuGrafik=kartuDari("#chartSvg"),
       secStats=sectionDari("#statOmzet");
   var grupDef=[
     ["grp-ringkasan","RINGKASAN","Angka toko sekilas, grafik omzet, dan peran aktif. Mulai dari sini, lalu pilih kategori lain di atas — yang tampil cuma kategori yang dipilih."],
     ["grp-operasional","OPERASIONAL","Antrian, rekapan, pengingat expired, garansi, rekap akun, stok per varian — kerja harian seller."],
-    ["grp-customer","CUSTOMER","Member, stamp, voucher, harga level, blacklist, referral — hubungan sama buyer."],
+    ["grp-customer","CUSTOMER","Member, stamp, voucher, harga level, blacklist — hubungan sama buyer."],
     ["grp-keuangan","KEUANGAN","Profit privat, analitik seller, simulasi gateway — angka yang cuma admin yang lihat."],
     ["grp-konten","KONTEN","Katalog, poster pricelist, impor/ekspor, testimoni, tampilan — yang dilihat buyer."],
     ["grp-sistem","SISTEM","Database, login, upload katalog, setting toko, multi-admin + audit log, backup, password, changelog — dapur web-nya."]
@@ -10285,7 +9750,6 @@ function kelompokkanAdmin(){
   taruh("grp-customer",secMember);
   taruh("grp-customer",$("#secLevel"));
   taruh("grp-customer",$("#secBlacklist"));
-  taruh("grp-customer",$("#secReferralAdm"));
   taruh("grp-keuangan",$("#secProfit"));
   taruh("grp-keuangan",$("#secAnalitik"));
   taruh("grp-keuangan",$("#secGatewayAdm"));
@@ -10296,6 +9760,7 @@ function kelompokkanAdmin(){
   taruh("grp-konten",bungkusKartu(kartuWarna));
   taruh("grp-sistem",view.querySelector(".wb-setup-wrap"));
   taruh("grp-sistem",secSetting);
+  taruh("grp-sistem",$("#fontGemesSection"));
   taruh("grp-sistem",$("#secMultiAdmin"));
   taruh("grp-sistem",$("#secBackup"));
   taruh("grp-sistem",$("#secBackend"));
@@ -10387,7 +9852,7 @@ function terapkanPeran(peran,beriTahu){
 }
 function renderSellerAdmin(){
   renderAntrian(); renderPengingat(); renderGaransiStats(); renderStokCepat();
-  renderLevelInfo(); renderBlacklist(); renderReferralAdm(); renderProfit();
+  renderLevelInfo(); renderBlacklist(); renderProfit();
   renderAnalitik(); renderGatewayAdm(); renderPoster(); renderAudit();
   if(roleAktif==="Kasir-Viewer"){
     $$("#view-admin .adm-group button, #view-admin .adm-group input, #view-admin .adm-group textarea")
@@ -10451,22 +9916,6 @@ document.addEventListener("click",function(e){
     if(inpKode){inpKode.value=kodePakai;}
     renderKatalog(); renderBest(); updateCartUI();
     toastDemo("Kode "+kodePakai+" terpasang di checkout — harga privat levelmu tampil berlabel di katalog");
-    return;
-  }
-  el=e.target.closest("[data-ref-copy]");
-  if(el){
-    var kodeRef=el.getAttribute("data-ref-copy");
-    salinTeks("Order app premium di "+namaToko()+" pakai kode referralku "+kodeRef
-      +" ya — harga kesepakatan, garansi dibantu sampai beres ✦\nLink: "+linkReferral(kodeRef)
-      +(alamatWebToko()?"":"\n(isi Alamat Web Toko di Admin → Setting biar link referral jadi URL penuh)"),
-      "Kode + link referral tersalin ✓");
-    return;
-  }
-  el=e.target.closest("[data-ref-open]");
-  if(el){
-    var fragRef="#ref="+el.getAttribute("data-ref-open");
-    if(location.hash===fragRef)parseHashProduk();
-    else location.hash=fragRef;
     return;
   }
   el=e.target.closest("[data-pengingat-copy]");
@@ -10639,7 +10088,7 @@ $("#analitikSimBtn").addEventListener("click",function(){
     a.keranjang+=Math.floor(lihat*.2);
     a.checkout+=Math.floor(lihat*.11);
   });
-  ["Web","X","WhatsApp","Referral"].forEach(function(k){
+  ["Web","X","WhatsApp"].forEach(function(k){
     analitik.sumber[k]+=Math.floor(Math.random()*5);
   });
   renderAnalitik();
@@ -11089,7 +10538,6 @@ glassSelect($("#coSumber"),[
   {value:"Web",label:"Web langsung"},
   {value:"X",label:"X (Twitter)"},
   {value:"WhatsApp",label:"WhatsApp"},
-  {value:"Referral",label:"Referral teman"},
   {value:"Lainnya",label:"Lainnya"}
 ],"Web",null,"Sumber Buyer","Buat analitik seller: order ini datang dari mana.");
 
@@ -11150,13 +10598,12 @@ document.body.classList.add("wb-live");
 sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
 var pill=document.querySelector(".demo-pill");
 if(pill)pill.textContent="LIVE";
-var badge=el("wbModeBadge"); if(badge){badge.textContent="MODE LIVE SUPABASE";badge.className="badge ok";}
 var infoLive=el("wbModeInfo");
 if(infoLive)infoLive.innerHTML="Mode <b>live Supabase</b> — katalog, order/rekapan, member/stamp/voucher, klaim garansi, rekap akun, testi, setting/wording, dan audit tersimpan permanen. Buyer hanya lewat jalur aman server; menu admin wajib login Auth asli.";
 var loginBox=el("wbLoginBox"); if(loginBox)loginBox.hidden=false;
-if(CFG.adminEmail&&el("wbLoginEmail"))el("wbLoginEmail").value=CFG.adminEmail;
+if(el("wbLoginEmail"))el("wbLoginEmail").value="";
 setSync("Tersambung ke Supabase — memuat data publik toko…","ok");
-document.title="wibuyyyy store — by WIbuyyyy";
+document.title="wibuyyyy store";
 
 /* teks demo -> teks live (hanya text node, bukan kode) */
 (function gantiTeksDemo(){
@@ -11337,6 +10784,7 @@ if(el("wbLogoutBtn"))el("wbLogoutBtn").addEventListener("click",function(){
     sb.auth.signOut().then(function(){
       adminUser=null;adminRole="";dataSiap=false;baseline={};
       kunciAdmin(true);loginMsg("Sudah logout. Menu admin terkunci lagi.");
+      if(typeof tutupAdmin==="function")tutupAdmin();
       setSync("Logout — mode buyer live tetap jalan.","ok");
       muatPublik();
     });
@@ -11665,7 +11113,7 @@ tangkap("checkoutBtn",function(){
     payment:el("coPayment").value||"",
     memberKode:(typeof checkoutMemberKode==="function"?checkoutMemberKode():""),
     sumber:(el("coSumber")&&el("coSumber").value)||"Web",
-    referral:(el("coReferral")?el("coReferral").value.trim().toUpperCase():"")
+    referral:""
   };
   hasilBox("checkoutMsg","");
   if(buyer.nama.length<2)return checkoutError("Nama / username checkout diisi dulu ya.",el("coNama"));
@@ -11711,7 +11159,7 @@ tangkap("checkoutBtn",function(){
       voucherState:r.voucherKode?"reserved":"",voucherPenanda:"",
       total:r.total,stempelDiberi:false,waktu:new Date().toISOString(),
       tahap:"Menunggu Bayar",sumber:buyer.sumber,
-      referralKode:buyer.referral,pembawaKode:"",
+      referralKode:"",pembawaKode:"",
       renewalKode:(snapshot.find(function(c){return c.renewalKode})||{}).renewalKode||"",
       renewals:snapshot.filter(function(c){return c.renewalKode}).map(function(c){
         return{akunKode:c.renewalKode,pid:c.pid,vi:c.vi,qty:c.qty,varian:c.varian,nama:c.nama};
