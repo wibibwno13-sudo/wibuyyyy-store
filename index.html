@@ -571,7 +571,7 @@ button.bidang-chip.btn-gold{background:linear-gradient(160deg,var(--gold2),var(-
   display:flex;padding:7px;border-radius:26px;border:1px solid rgba(243,217,139,.4);
   background:linear-gradient(165deg,rgba(255,255,255,.16),rgba(16,24,64,.72) 55%);
   backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 22px 50px rgba(0,0,0,.6)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .nav-blob{position:absolute;top:7px;bottom:7px;border-radius:20px;z-index:0;
   background:linear-gradient(150deg,#f6e2a0,#d4af5a 55%,#a97f2f);
   box-shadow:0 10px 24px rgba(212,175,90,.45),inset 0 1px 0 #fff8dd;
@@ -589,11 +589,14 @@ body.admin-mode .nav-btn[data-view="admin"]{display:flex}
 .scrim{position:fixed;inset:0;background:rgba(3,5,18,.72);backdrop-filter:blur(6px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
 .scrim.show{opacity:1;pointer-events:auto}
 .drawer{position:fixed;left:50%;bottom:0;z-index:90;width:min(620px,100%);max-height:88dvh;overflow-y:auto;
-  transform:translate(-50%,105%);transition:transform .5s cubic-bezier(.22,1,.36,1);
+  transform:translate(-50%,105%);
+  transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .35s ease;
   background:linear-gradient(180deg,#141f52,#0a1030);border:1px solid var(--line);border-bottom:0;
   border-radius:28px 28px 0 0;padding:14px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  box-shadow:0 -24px 60px rgba(0,0,0,.65)}
-.drawer.show{transform:translate(-50%,0)}
+  /* bayangan hanya saat terbuka: drawer tertutup di bawah layar, bayangannya
+     naik menimpa menu bar bawah jadi noda hitam */
+  box-shadow:none}
+.drawer.show{transform:translate(-50%,0);box-shadow:0 -24px 60px rgba(0,0,0,.65)}
 .grab{width:52px;height:5px;border-radius:99px;background:rgba(243,217,139,.55);margin:2px auto 16px}
 .cart-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:13px 0;border-bottom:1px dashed rgba(212,175,90,.25)}
 .cart-item .grow{flex:1 1 150px;min-width:min(150px,60%)}
@@ -923,7 +926,7 @@ html[data-light] .badge.ok{color:#0b5c3a}html[data-light] .badge.warn{color:#7a5
 html[data-light] .badge.bad{color:#a51e3a}html[data-light] .badge.info{color:#175a8a}
 html[data-light] .switch{background:rgba(0,0,0,.13)}
 html[data-light] .bottomnav{background:linear-gradient(165deg,rgba(255,255,255,.92),rgba(255,255,255,.74));
-  box-shadow:inset 0 1px 0 #fff,0 22px 50px rgba(80,55,25,.28)}
+  box-shadow:inset 0 1px 0 #fff}
 html[data-light] .drawer{background:linear-gradient(180deg,#fff,var(--navy2));color:var(--ink)}
 html[data-light] .grab{background:rgba(154,116,31,.55)}
 html[data-light] .stepper{background:rgba(255,255,255,.75)}
