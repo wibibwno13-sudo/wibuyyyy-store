@@ -26,8 +26,8 @@
   "name": "Admin WIbuyyyy — by WIbuyyyy",
   "short_name": "Admin WB",
   "description": "Panel admin WIbuyyyy — katalog, rekapan, promo, musik, member, voucher. Ikon logo WB, langsung buka admin.",
-  "id": "./?admin=1",
-  "scope": "./",
-  "start_url": "./?admin=1",
+  "id": "../?admin=1",
+  "scope": "../",
+  "start_url": "../?admin=1",
   "prefer_related_applications": false
 }

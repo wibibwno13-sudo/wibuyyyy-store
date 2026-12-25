@@ -2366,7 +2366,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <div class="cta-row">
       <button class="btn btn-gold" data-goto="katalog" data-sound="cta">Jelajahi Produk ✦</button>
       <button class="btn btn-maroon" data-goto="jasa" data-sound="scramble"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16M4.5 16L3 7.5l5.5 3.5L12 5l3.5 6L21 7.5 19.5 16z"/></svg> Jasa Web WIbuyyyy</button>
-      <button class="btn" id="tutorialBtn" data-sound="tutorialBuka">✦ Tutorial Spotlight</button>
+      <button class="btn" id="tutorialBtn" data-sound="tutorialBuka">✦ Tutorial Order</button>
       <button class="btn" id="pwaInstallBtnDepan" data-sound="pwaInstallDepan"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Pasang Aplikasi</button>
     </div>
     <div class="row" style="justify-content:center;margin-top:18px">
@@ -2855,6 +2855,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <div class="cta-row jasa-cta">
       <button class="btn btn-gold jelly-btn" id="jasaLihatPaketBtn" data-sound="boing">Lihat Paket ✦</button>
       <button class="btn btn-maroon" id="jasaKonsulBtn" data-sound="wa">Konsultasi via WA</button>
+      <button class="btn" id="tutorialJasaBtn" data-sound="tutorialBuka">✦ Tutorial Order Jasa Web</button>
     </div>
     <div class="pills" id="jasaPills" role="tablist" aria-label="Menu jasa web" style="max-width:640px;margin:20px auto 0"></div>
   </section>
@@ -9985,7 +9986,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
- ["Promo, Musik, Tutorial & Testi Moderasi","Menu admin baru sendiri-sendiri: Promo (promo aktif tampil di beranda, Hapus promo 2x tap langsung turun, notif order popup + badge + tes demo) dan Musik (playlist owner upload file / tambah link, buyer putar dari beranda tanpa autoplay). Voucher sekarang ada tanggal mulai–selesai + status Belum Mulai/Aktif/Expired/Kuota Habis + sisa kuota. Upload testi ada kategori/app/varian + blur usap bebas di foto (kuas bottom sheet, undo/reset, watermark logo WB tetap nempel, hasil ikut download PNG). All Testimonials tampil di beranda dengan filter kategori; buyer bisa kirim testimoni masuk moderasi admin dengan rate limit 1x per menit. Tutorial spotlight buat buyer, tombol Pasang Aplikasi di depan + Pasang Aplikasi Admin (?admin=1, ikon logo WB), template chat klaim bisa diedit di Wording, Salin Kode Akses/Member, dan Salin SQL Lengkap isinya sama persis dengan Download SQL (aditif wb2_, tidak hapus data, tidak seed katalog lagi)."],
+ ["Promo, Musik, Tutorial & Testi Moderasi","Menu admin baru sendiri-sendiri: Promo (promo aktif tampil di beranda, Hapus promo 2x tap langsung turun, notif order popup + badge + tes demo) dan Musik (playlist owner upload file / tambah link, buyer putar dari beranda tanpa autoplay). Voucher sekarang ada tanggal mulai–selesai + status Belum Mulai/Aktif/Expired/Kuota Habis + sisa kuota. Upload testi ada kategori/app/varian + blur usap bebas di foto (kuas bottom sheet, undo/reset, watermark logo WB tetap nempel, hasil ikut download PNG). All Testimonials tampil di beranda dengan filter kategori; buyer bisa kirim testimoni masuk moderasi admin dengan rate limit 1x per menit. Tutorial Order buat buyer (7 langkah belanja menyorot tombol aslinya: pilih app, varian, keranjang, checkout, WA konfirmasi stok, bayar, akun+garansi) dan Tutorial Order Jasa Web di menu Jasa Web (pilih level, form intake, kirim WA, konsultasi, preview tanpa DP, bayar setelah setuju, serah terima+ganti password), tombol Pasang Aplikasi di depan + Pasang Aplikasi Admin (?admin=1, ikon logo WB), template chat klaim bisa diedit di Wording, Salin Kode Akses/Member, dan Salin SQL Lengkap isinya sama persis dengan Download SQL (aditif wb2_, tidak hapus data, tidak seed katalog lagi)."],
  ["Audit Total Menu Buyer + Admin","Semua menu buyer (Beranda, Katalog, Loyalty + 6 sub-menu, Jasa Web) dan 15 menu admin diklik satu-satu: panel kosong/dobel/salah tempat diperbaiki. Pengelompokan panel admin sekarang bisa memperbaiki diri sendiri kalau sempat berhenti di tengah — Wording/Payment tidak akan tampil kosong lagi, panel tidak dibuat dobel. Footer buyer (logo + Info Toko) tidak lagi muncul di Admin. Simpan Produk dengan nama kosong sekarang memberi pesan, bukan error diam. Mode live belum login Auth: menu admin terkunci total, ?admin=1 saja tidak cukup."],
  ["Kategori Tinggal Klik, Wording Tampil, Font Sendiri","Form tambah produk: kategori sekarang ada chip pilihannya (Streaming, Musik, Editing, AI & Lainnya) plus dropdown — tinggal klik, nggak usah nulis, labelnya tidak pernah kosong. Panel Wording dipastikan selalu menampilkan form wording lengkap. Font dikeluarkan dari Setting, hanya ada di menu Font sendiri."],
  ["Menu Admin Bisa Diklik, Panel Lama Sembunyi","Perbaikan: panel admin lama tidak lagi muncul semua di bawah daftar menu — disembunyikan total sejak awal, klik satu menu baru panel menu itu saja yang tampil, tombol Kembali balik ke daftar bersih. Pengelompokan panel jalan lebih dini dan diulang otomatis saat menu diklik, jadi klik menu tidak bisa macet."],
@@ -15703,7 +15704,7 @@ sb.auth.onAuthStateChange(function(event,sesi){
  box-shadow:0 22px 54px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35);padding:16px 18px;transition:transform .38s cubic-bezier(.2,.9,.25,1.15)}
 .notif-popup.show{transform:translate(-50%,0)}
 .notif-popup b{color:#ffe9ae}
-.tut-scrim{position:fixed;inset:0;z-index:135;background:transparent}
+.tut-scrim{position:fixed;inset:0;z-index:1100;background:transparent}
 /* bintang + centang testimoni: state terpilih JELAS (tema terang
    menimpa aturan .on lama, jadi ditegaskan di sini) */
 .star-btn{opacity:.38;filter:grayscale(1);transition:all .15s ease}
@@ -15744,16 +15745,21 @@ sb.auth.onAuthStateChange(function(event,sesi){
 .tut-hole{opacity:0}
 .tut-hole.on{opacity:1}
 .tut-card.atas{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
-.tut-hole{position:fixed;z-index:136;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,0,4,.72),0 0 0 3px #ffe9ae,0 0 34px rgba(243,217,139,.75);pointer-events:none;transition:all .35s ease}
-.tut-card{position:fixed;z-index:137;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));
+.tut-hole{position:fixed;z-index:1101;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,0,4,.72),0 0 0 3px #ffe9ae,0 0 34px rgba(243,217,139,.75);pointer-events:none;transition:all .35s ease}
+.tut-card{position:fixed;z-index:1102;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));
  background:linear-gradient(160deg,#fff8ec,#f7e7c8);color:#33150b;border:1px solid #e8c87e;border-radius:22px;padding:18px;
  box-shadow:0 24px 60px rgba(0,0,0,.55);bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 96px)}
 .tut-card h3{font-family:inherit;font-weight:800;font-size:1.08rem}
 .tut-card p{margin-top:7px;line-height:1.65;font-size:.93rem}
+.tut-card button{position:relative;z-index:1;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;user-select:none;-webkit-user-select:none}
+.tut-langkah{font-size:.78rem;font-weight:800;letter-spacing:.04em;opacity:.75;margin-top:8px}
 .tut-dots{display:flex;gap:6px;margin-top:12px}.tut-dots i{width:8px;height:8px;border-radius:99px;background:#d9b978}.tut-dots i.on{background:#8a1830;width:22px}
 #blurUsapCanvas.on{cursor:crosshair}
 .testi-photo-wrap{position:relative}
 #hero .cta-row{flex-wrap:wrap;row-gap:10px}
+.jasa-cta{flex-wrap:wrap;row-gap:10px}
+.jasa-cta .btn{flex:1 1 150px;white-space:normal;text-align:center}
+#tutorialJasaBtn{flex:1 1 100%}
 #hero .cta-row .btn{flex:1 1 200px;white-space:normal;text-align:center}
 #hero{padding-bottom:34px;padding-top:18px}
 #hero .logo-stage{width:min(188px,46vw)}
@@ -15775,7 +15781,7 @@ sb.auth.onAuthStateChange(function(event,sesi){
 /* ==========================================================================
    Tambahan samain Qaika+Haechi+Keilyn+Aleyara — yang sudah ada tidak didobel:
    promo aktif+hapus, notif order popup/badge, musik playlist owner,
-   tutorial spotlight, blur usap bebas, testi kategori/app/varian +
+   tutorial order + tutorial jasa web, blur usap bebas, testi kategori/app/varian +
    All Testimonials filter + kiriman buyer moderasi rate-limit,
    SQL copy=download, PWA depan/admin. Maroon glossy + warna per menu tetap.
    ========================================================================== */
@@ -16373,21 +16379,122 @@ window.wbBlurFotoFinal=function(){
   return out.toDataURL("image/jpeg",0.88);
 };
 
-/* ---------------- TUTORIAL SPOTLIGHT ----------------
-   Lubang terang beneran menyorot elemen yang dijelaskan: sekelilingnya
-   gelap (box-shadow raksasa), elemen target tetap terang di dalam
-   lubang + ring gold. Posisi diukur SETELAH scroll selesai dan
-   dihitung ulang saat scroll/resize, kartu penjelasan pindah ke sisi
-   berlawanan biar tidak menutupi elemen yang disorot. */
-var tutLangkah=[
- {view:"home",sel:"#hero .cta-row",judul:"Selamat datang di WIbuyyyy ✦",isi:"Ini beranda toko. Jelajahi Produk buat lihat katalog, atau Jasa Web kalau kamu seller yang mau web sendiri."},
- {view:"katalog",sel:"#katFolderGrid .kat-item:first-child",judul:"Katalog + folder kategori",isi:"Filter pakai folder kategori ini (Semua, Best Seller, Streaming, Musik, Editing, AI & Lainnya, Favoritku), cari app-nya, sentuh kartu produk — varian + beda tiap varian muncul di bottom sheet."},
- {view:"home",sel:"#cartBtn",judul:"Keranjang + checkout WA",isi:"Masukkan varian ke keranjang, pakai voucher kalau punya, isi nama/WA/device/lokasi, lalu checkout — bill tersusun otomatis ke WhatsApp. Pilihan payment tidak tampil di web: admin konfirmasi stok dulu, baru kirim detail bayar di WA."},
- {view:"loyalty",sel:"#view-loyalty .lh-card",judul:"WB Club Rewards",isi:"Belanja min. Rp20rb dapat 1 stamp (maks. 1 per transaksi), masuk setelah admin tandai lunas. Kartu member berlaku selamanya, stamp berlaku 8 bulan. 4 stamp tukar langsung voucher 10%, 8 stamp gratis app pilihanmu sendiri."},
- {view:"home",sel:"#layananHome .home-menu",judul:"Cek akun, order & klaim",isi:"Cek masa aktif akun pakai kode akses, lacak status order, dan klaim garansi — dibantu sampai beres, paling lama 1–3 hari, penggantian akun."},
- {view:"home",sel:"#testiFilterChips",judul:"All Testimonials",isi:"Kata buyer tampil di sini lengkap kategori/app/varian, bisa difilter pakai chip ini. Kamu juga bisa kirim testimoni — masuk moderasi admin dulu biar aman."},
- {view:"home",sel:"#pwaInstallBtnDepan",judul:"Pasang aplikasinya",isi:"Sentuh tombol ini, prompt pasang dari browser langsung muncul — tinggal OK, ikon WB ada di layar utama. Selesai — selamat belanja, Kak ♡ by WIbuyyyy"}
-];
+/* ---------------- TUTORIAL ORDER (app premium + jasa web) ----------------
+   Bukan keliling menu: tiap langkah menyorot tombol/elemen ASLI yang
+   dipakai buyer di langkah itu, dan UI aslinya dibuka beneran (panel
+   varian, keranjang, preview WA, alur jasa) biar buyer lihat persis
+   yang nanti dia klik. Tutorial tidak pernah menambah keranjang,
+   checkout, atau mengirim WA — contoh pesan WA dipulihkan sesudahnya.
+   Lubang terang: sekeliling gelap (box-shadow raksasa), target terang
+   di dalam lubang + ring gold, kartu penjelasan di sisi berlawanan. */
+function tutTutupLapisan(){
+  if(window.__tutupPanelVarian)try{window.__tutupPanelVarian(false);}catch(e){}
+  if(typeof closeDrawers==="function")try{closeDrawers();}catch(e){}
+}
+var tutWaAsli=null;
+function tutContohWa(judul,teks){
+  var t=q("#waTitle"),b=q("#waText"),l=q("#waOpenLink");
+  if(!tutWaAsli)tutWaAsli={judul:t?t.textContent:"",teks:b?b.textContent:"",
+    href:l?l.getAttribute("href"):""};
+  if(t)t.textContent=judul;
+  if(b)b.textContent=teks;
+  if(typeof openDrawer==="function")openDrawer("#waDrawer");
+}
+function tutPulihWa(){
+  if(!tutWaAsli)return;
+  var t=q("#waTitle"),b=q("#waText"),l=q("#waOpenLink");
+  if(t)t.textContent=tutWaAsli.judul;
+  if(b)b.textContent=tutWaAsli.teks;
+  if(l&&tutWaAsli.href)l.setAttribute("href",tutWaAsli.href);
+  tutWaAsli=null;
+}
+function tutSubJasa(nama){
+  if(typeof setJasaSub==="function")try{setJasaSub(nama);}catch(e){}
+}
+var tutDaftar={
+ order:{label:"TUTORIAL ORDER",
+  selesai:"Tutorial order selesai ✦ Selamat belanja, Kak",
+  dilewati:"Tutorial dilewati — tombol Tutorial Order ada di beranda kapan pun",
+  langkah:[
+  {view:"katalog",sel:"#prodGrid .prod [data-var-cta],#prodGrid .prod",
+   judul:"1. Pilih app di katalog",
+   isi:"Cari app yang kamu mau di Katalog, lalu sentuh tombol Pilih Varian di kartunya — contohnya tombol yang lagi disorot ini.",
+   siap:function(){tutTutupLapisan();}},
+  {view:"katalog",sel:"#vpAdd",
+   judul:"2. Pilih varian, tambah ke keranjang",
+   isi:"Panel varian kebuka kayak gini. Baca beda tiap varian dulu (sharing/private, durasi, profil), sentuh varian pilihanmu, atur jumlah, lalu klik tombol Masukkan Keranjang yang disorot ini.",
+   siap:function(){tutTutupLapisan();
+     var kartu=q("#prodGrid .prod");
+     if(kartu&&window.__bukaPanelVarian)
+       window.__bukaPanelVarian(kartu.getAttribute("data-open-var"),kartu);}},
+  {view:"katalog",sel:"#cartBtn",
+   judul:"3. Buka keranjang, cek pesanan",
+   isi:"Klik ikon keranjang di kanan atas ini. Cek lagi app, varian, jumlah, dan totalnya. Punya kode voucher? Masukkan di keranjang sebelum checkout.",
+   siap:function(){tutTutupLapisan();}},
+  {view:"katalog",sel:"#checkoutBtn",
+   judul:"4. Isi nama + nomor WA, klik checkout",
+   isi:"Di keranjang, isi nama dan nomor WhatsApp aktifmu (plus device & lokasi) di form di atas tombol ini, lalu klik Lanjutkan Checkout via WhatsApp. Member dikenali otomatis dari nomor WA-mu, buyer baru langsung terdaftar.",
+   siap:function(){tutTutupLapisan();
+     if(typeof updateCartUI==="function")try{updateCartUI();}catch(e){}
+     /* keranjang kosong: label tombolnya lagi "Keranjang Kosong" —
+        selama tutorial tampilkan label checkout aslinya, dipulihkan
+        updateCartUI() di tutBersih; keranjang buyer tidak diubah */
+     var cb=q("#checkoutBtn");
+     if(cb&&cb.disabled&&/Keranjang Kosong/.test(cb.textContent)){
+       cb.disabled=false;cb.textContent="Lanjutkan Checkout via WhatsApp →";}
+     if(typeof openDrawer==="function")openDrawer("#cartDrawer");}},
+  {view:"katalog",sel:"#waOpenLink",
+   judul:"5. Ke WA, konfirmasi stok dulu",
+   isi:"Preview bill-nya muncul kayak contoh ini. Klik Buka WA, kirim pesannya, lalu tunggu admin konfirmasi stok dulu. Jangan bayar sebelum stok dikonfirmasi ya.",
+   siap:function(){tutTutupLapisan();
+     tutContohWa("Preview Bill Checkout WA (contoh tutorial)",
+       "Halo WIbuyyyy, aku mau order:\n\n• Contoh app — varian pilihanmu x1\n"
+       +"Total: sesuai bill checkout\n\nNama: Kak Contoh\nWhatsApp: 08xxxxxxxxxx\n\n"
+       +"Ditunggu konfirmasi stoknya ya kak.");}},
+  {view:"home",sel:'[data-info-tab="payment"]',
+   judul:"6. Bayar setelah stok dikonfirmasi",
+   isi:"Stok aman, admin kirim detail bayar di WhatsApp toko 085716410123 — pilihan payment memang tidak tampil di web. Bayar, lalu kirim buktinya di WA. Aturan payment bisa dibaca lewat tombol Payment yang disorot ini.",
+   siap:function(){tutTutupLapisan();}},
+  {view:"home",sel:'[data-home-open="klaim"]',
+   judul:"7. Akun dikirim, garansi dibantu sampai selesai",
+   isi:"Akun dikirim admin di WA dan dibantu sampai bisa login. Ada kendala selama masa aktif? Klik Klaim Garansi ini — dibantu sampai selesai, bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun. Selamat belanja, Kak ♡",
+   siap:function(){tutTutupLapisan();}}
+ ]},
+ jasa:{label:"TUTORIAL ORDER JASA WEB",
+  selesai:"Tutorial jasa web selesai ✦ Ditunggu konsultasinya, Kak",
+  dilewati:"Tutorial dilewati — tombol Tutorial Order Jasa Web ada di menu Jasa Web kapan pun",
+  langkah:[
+  {view:"jasa",sel:'#pkgGrid [data-pilih-paket="Premium"],#pkgGrid [data-pilih-paket]',
+   judul:"1. Pilih level paket",
+   isi:"Bandingkan levelnya (Basic sampai Sultan/Custom), lalu klik tombol Pilih di level yang cocok sama kebutuhan & budgetmu — contohnya tombol yang disorot ini. Level pilihanmu otomatis keisi di form intake. Budget di bawah level itu? Level & fiturnya yang disesuaikan, bukan harga level yang sama diturunkan.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Paket");}},
+  {view:"jasa",sel:"#jasa-paket section.blk:has(#inNama) .card,#inNama",
+   judul:"2. Isi form intake",
+   isi:"Isi nama toko/usaha, jenis web, level/budget, dan nomor WhatsApp aktifmu di form ini. Jumlah produk, tema & warna, dan fitur yang diinginkan juga bisa ditulis sekalian biar admin langsung paham kebutuhanmu.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Paket");}},
+  {view:"jasa",sel:"#intakeBtn",
+   judul:"3. Kirim ke WA",
+   isi:"Klik tombol Susun & Preview ke WA yang disorot ini. Isi formmu tersusun rapi jadi pesan, tinggal klik Buka WA dan kirim — tidak ada yang terkirim sebelum kamu klik sendiri.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Paket");}},
+  {view:"jasa",sel:"#jasaKonsulBtn",
+   judul:"4. Konsultasi kebutuhan + warna/gaya",
+   isi:"Di WA kita bahas kebutuhan tokomu, warna & gaya maunya, logo/maskot kalau punya. Belum yakin levelnya? Tombol Konsultasi via WA ini juga boleh diklik kapan pun — dibantu pilihkan yang masuk akal buat budgetmu, gratis.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Paket");}},
+  {view:"jasa",sel:"#alurList .step:nth-child(3)",
+   judul:"5. Preview dulu, tanpa DP",
+   isi:"Web-nya dibuat, kamu lihat dan coba sendiri dulu. Paket standar tanpa DP — belum bayar apa-apa di tahap ini. Revisi minor sesuai level: Basic 1x, Standar/Medium 2x, Premium ke atas 3x.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Cara Order");}},
+  {view:"jasa",sel:"#alurList .step:nth-child(5)",
+   judul:"6. Bayar setelah setuju",
+   isi:"Puas sama preview-nya baru bayar, lalu serah terima final. Harga selalu disetujui dulu sebelum dikerjakan — tidak ada tagihan kejutan.",
+   siap:function(){tutTutupLapisan();tutSubJasa("Cara Order");}},
+  {view:"jasa",sel:"#alurList .step:nth-child(6)",
+   judul:"7. Serah terima + ganti password",
+   isi:"Akun hosting & data toko atas namamu sendiri. Selesai setup kamu ganti password — kami tidak pegang password, OTP, atau kunci rahasia kamu. Garansi bug fitur yang disepakati 30 hari. ♡",
+   siap:function(){tutTutupLapisan();tutSubJasa("Cara Order");}}
+ ]}
+};
+var tutLangkah=[], tutJenis="", tutDef=null;
 var tutIdx=-1, tutEls=null, tutTarget=null, tutRaf=0;
 function tutPosisi(){
   if(!tutEls||!tutTarget||!document.contains(tutTarget))return;
@@ -16425,6 +16532,12 @@ function tutBersih(){
   tutIdx=-1; tutTarget=null;
   window.removeEventListener("scroll",tutJadwalPosisi,true);
   window.removeEventListener("resize",tutJadwalPosisi);
+  /* lapisan yang dibuka tutorial ditutup lagi, contoh WA dipulihkan,
+     subtab jasa balik ke Paket — keranjang & form buyer tidak diubah */
+  tutTutupLapisan(); tutPulihWa();
+  if(typeof updateCartUI==="function")try{updateCartUI();}catch(e){}
+  if(tutJenis==="jasa")tutSubJasa("Paket");
+  tutJenis=""; tutDef=null; tutLangkah=[];
 }
 function tutTampil(i){
   tutIdx=i;
@@ -16433,13 +16546,15 @@ function tutTampil(i){
   var nav=q('[data-view="'+langkah.view+'"]');
   var viewAktif=q(".view.active");
   if(nav&&(!viewAktif||viewAktif.id!=="view-"+langkah.view))nav.click();
+  if(langkah.siap)try{langkah.siap();}catch(e){}
   if(tutEls)tutEls[1].classList.remove("on");
   setTimeout(function(){
     if(!tutEls||tutIdx!==i)return;
     var target=null;
     langkah.sel.split(",").forEach(function(sel){
       if(!target){
-        var el=q(sel.trim());
+        var el=null;
+        try{el=q(sel.trim());}catch(e){}
         if(el&&el.getClientRects().length&&el.offsetHeight>0)target=el;
       }
     });
@@ -16447,12 +16562,14 @@ function tutTampil(i){
     tutTarget=target;
     q("#tutJudul").textContent=langkah.judul;
     q("#tutIsi").textContent=langkah.isi;
+    q("#tutLangkahKe").textContent="Langkah "+(i+1)+" dari "+tutLangkah.length;
     q("#tutDots").innerHTML=tutLangkah.map(function(_,j){
       return '<i class="'+(j===i?"on":"")+'"></i>';}).join("");
     q("#tutPrev").disabled=i===0;
     q("#tutNext").textContent=i===tutLangkah.length-1?"Selesai ✦":"Berikutnya ›";
     /* scroll target, lalu geser biar target + kartu penjelasan muat
-       se layar tanpa saling menutupi; baru ukur setelah scroll diam */
+       se layar tanpa saling menutupi; baru ukur setelah scroll diam.
+       Target di dalam drawer/panel: scrollIntoView menggulir drawer-nya. */
     target.scrollIntoView({behavior:"auto",block:"center"});
     (function(){
       var card=tutEls&&tutEls[2]; if(!card)return;
@@ -16473,17 +16590,24 @@ function tutTampil(i){
       });
     });
     setTimeout(function(){if(tutEls&&tutIdx===i)tutPosisi();},350);
+    /* drawer/panel transisinya 0,5 dtk: ukur ulang setelah diam */
+    setTimeout(function(){if(tutEls&&tutIdx===i)tutPosisi();},620);
   },160);
 }
-function tutMulai(){
+function tutMulai(jenis){
+  var def=tutDaftar[jenis]||tutDaftar.order;
   tutBersih();
+  tutJenis=jenis; tutDef=def; tutLangkah=def.langkah;
   var scrim=document.createElement("div"); scrim.className="tut-scrim";
   var hole=document.createElement("div"); hole.className="tut-hole";
   hole.setAttribute("aria-hidden","true");
   var card=document.createElement("div"); card.className="tut-card";
-  card.setAttribute("role","dialog"); card.setAttribute("aria-label","Tutorial WIbuyyyy");
-  card.innerHTML='<span class="chip maroon">TUTORIAL SPOTLIGHT</span>'
-    +'<h3 id="tutJudul" style="margin-top:10px"></h3><p id="tutIsi"></p>'
+  card.setAttribute("role","dialog");
+  card.setAttribute("aria-label",def.label==="TUTORIAL ORDER"
+    ?"Tutorial order WIbuyyyy":"Tutorial order jasa web WIbuyyyy");
+  card.innerHTML='<span class="chip maroon">'+def.label+'</span>'
+    +'<p class="tut-langkah" id="tutLangkahKe"></p>'
+    +'<h3 id="tutJudul" style="margin-top:4px"></h3><p id="tutIsi"></p>'
     +'<div class="tut-dots" id="tutDots"></div>'
     +'<div class="adm-actions" style="margin-top:14px">'
     +'<button type="button" class="btn btn-sm" id="tutPrev" data-sound="tutorialPrev">‹ Sebelumnya</button>'
@@ -16494,16 +16618,22 @@ function tutMulai(){
   window.addEventListener("scroll",tutJadwalPosisi,true);
   window.addEventListener("resize",tutJadwalPosisi);
   scrim.addEventListener("click",tutBersih);
-  q("#tutSkip").addEventListener("click",function(){tutBersih();toast2("Tutorial dilewati — tombolnya ada di beranda kapan pun");});
+  q("#tutSkip").addEventListener("click",function(){
+    var pesan=tutDef?tutDef.dilewati:"Tutorial dilewati";
+    tutBersih();toast2(pesan);});
   q("#tutPrev").addEventListener("click",function(){if(tutIdx>0)tutTampil(tutIdx-1);});
   q("#tutNext").addEventListener("click",function(){
-    if(tutIdx>=tutLangkah.length-1){tutBersih();bunyi("tutorialSelesai");toast2("Tutorial selesai ✦ Selamat belanja, Kak");}
+    if(tutIdx>=tutLangkah.length-1){
+      var pesan=tutDef?tutDef.selesai:"Tutorial selesai ✦";
+      tutBersih();bunyi("tutorialSelesai");toast2(pesan);}
     else tutTampil(tutIdx+1);
   });
   tutTampil(0);
 }
 document.addEventListener("click",function(e){
-  if(e.target.closest&&e.target.closest("#tutorialBtn"))tutMulai();
+  if(!e.target.closest)return;
+  if(e.target.closest("#tutorialBtn"))tutMulai("order");
+  else if(e.target.closest("#tutorialJasaBtn"))tutMulai("jasa");
 });
 document.addEventListener("keydown",function(e){
   if(tutEls&&e.key==="Escape")tutBersih();
