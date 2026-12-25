@@ -1,16 +1,20 @@
 /* wibuyyyy store — service worker PWA
-   Di zip/GitHub file ini ditaruh di ROOT repo (sejajar index.html)
-   biar scope-nya mencakup seluruh web. Cache HANYA file yang benar-benar
-   ada di dalam zip wibuyyyy-store.zip (index.html, manifest buyer+admin
-   di root & assets/, logo WB, ikon PWA). Data Supabase tidak di-cache.
-   Install per-file (allSettled): satu file gagal tidak menggagalkan
-   service worker seluruhnya. */
-var WB_CACHE = "wibuyyyy-store-v5";
+   File di GitHub/zip RATA di root: sw.js sejajar index.html,
+   manifest.webmanifest, manifest-admin.webmanifest, icon-192.png,
+   icon-512.png, logo-wb.webp — scope-nya mencakup seluruh web biar
+   prompt Pasang Aplikasi langsung muncul. Daftar cache memuat nama
+   rata root dulu, nama folder assets/ cuma cadangan preview; install
+   per-file (allSettled): satu file gagal tidak menggagalkan SW.
+   Data Supabase tidak di-cache. */
+var WB_CACHE = "wibuyyyy-store-v7";
 var WB_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./manifest-admin.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./logo-wb.webp",
   "./assets/manifest.webmanifest",
   "./assets/manifest-admin.webmanifest",
   "./assets/logo-wb.webp",

@@ -10,9 +10,48 @@
 <meta property="og:description" content="Premium Made Simple ✦ App premium & jasa pembuatan web, garansi dibantu sampai beres, WB Club Rewards. ୨୧ WIbuyyyy ✦ PALU GADA ♡">
 <meta name="twitter:card" content="summary">
 <link rel="icon" id="wbFavicon" type="image/webp">
-<link rel="manifest" id="wbManifest" href="assets/manifest.webmanifest">
-<script>/* Manifest buyer vs admin: ?admin=1 = aplikasi Admin (start_url ./?admin=1 di zip root), tanpa parameter = aplikasi buyer (start_url ./). Ikon sama-sama logo WB. */
-if(/[?&]admin=1(?:&|$)/.test(location.search)){var _m=document.getElementById("wbManifest");if(_m)_m.href="assets/manifest-admin.webmanifest";document.title="Admin WIbuyyyy";}</script>
+<link rel="manifest" id="wbManifest" href="manifest.webmanifest">
+<script>/* PWA buyer vs admin terpisah. File di GitHub/zip RATA di root
+   (index.html, manifest.webmanifest, manifest-admin.webmanifest, sw.js,
+   icon-192.png, icon-512.png sejajar) — manifest root yang dipakai duluan
+   biar prompt instal langsung ketemu. Kalau root tidak ada (preview
+   folder assets/), baru pindah ke assets/. ?admin=1 = aplikasi Admin
+   (start_url ./?admin=1), tanpa parameter = aplikasi buyer (./). */
+(function(){
+  var admin=/[?&]admin=1(?:&|$)/.test(location.search);
+  var m=document.getElementById("wbManifest");
+  var flat=admin?"manifest-admin.webmanifest":"manifest.webmanifest";
+  var folder=admin?"assets/manifest-admin.webmanifest":"assets/manifest.webmanifest";
+  if(m)m.href=flat;
+  if(admin)document.title="Admin WIbuyyyy";
+  window.__wbManifestFlat=flat; window.__wbManifestFolder=folder;
+  if(/^https?:$/.test(location.protocol)&&window.fetch){
+    fetch(flat,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("manifest root tidak ada");
+      return r.json();
+    }).then(function(j){
+      if(!j||!j.name)throw new Error("manifest root tidak valid");
+      window.__wbFileRata=true;
+      /* link download SQL/zip/panduan ikut rata di root */
+      document.querySelectorAll('a[href^="assets/"]').forEach(function(a){
+        a.setAttribute("href",a.getAttribute("href").slice(7));
+      });
+    }).catch(function(){
+      window.__wbFileRata=false;
+      if(m)m.href=folder;
+    });
+  }
+  /* service worker dari root (scope seluruh web) sedini mungkin biar
+     browser cepat menawarkan prompt instal; folder assets cuma cadangan */
+  try{
+    if("serviceWorker" in navigator&&window.self===window.top
+       &&/^https?:$/.test(location.protocol)){
+      navigator.serviceWorker.register("sw.js").catch(function(){
+        return navigator.serviceWorker.register("assets/sw.js");
+      }).catch(function(){});
+    }
+  }catch(e){}
+})();</script>
 <meta name="theme-color" content="#4a000d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1535,6 +1574,8 @@ body.wb-live .demo-only-note{display:none}
   border:1px solid var(--line);box-shadow:0 10px 26px rgba(var(--shadow-rgb),.12);min-width:0}
 .free-app-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
   font-weight:900;font-size:1.18rem;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px rgba(var(--shadow-rgb),.25)}
+.free8-opt{font:inherit;text-align:left;cursor:pointer;width:100%}
+.free8-opt[aria-checked="true"]{outline:3px solid var(--gold2);outline-offset:2px}
 .free-app b{display:block;font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}
 .free-app small{display:block;margin-top:2px;color:var(--dim);font-size:.8rem;font-weight:700}
 .stamp-info .si-note{margin-top:14px;color:var(--mut);font-size:.86rem;line-height:1.65}
@@ -2335,10 +2376,10 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <p class="wb-support">Belanja lebih praktis <i>✦</i> Pilihan beragam <i>✦</i> Support ramah</p>
   </div>
 
-  <div class="marquee" role="img" aria-label="Promo: loyalty WB, belanja Rp20rb dapat 1 stamp, 4 stamp voucher 10 persen, 8 stamp gratis random premium, garansi dibantu sampai beres">
+  <div class="marquee" role="img" aria-label="Promo: loyalty WB, belanja Rp20rb dapat 1 stamp, 4 stamp voucher 10 persen, 8 stamp gratis app pilihanmu sendiri, garansi dibantu sampai beres">
     <div class="mq-track" aria-hidden="true">
-      <span class="mq-group">PREMIUM MADE SIMPLE <i>✦</i> WB CLUB REWARDS <i>✦</i> BELANJA Rp20RB = 1 STAMP <i>✦</i> 4 STAMP = VOUCHER 10% <i>✦</i> 8 STAMP = FREE RANDOM PREMIUM <i>✦</i> GARANSI DIBANTU SAMPAI BERES <i>✦</i> SHOP SMART · ENJOY MORE · STAY PREMIUM <i>✦</i> PALU GADA <i>♡</i></span>
-      <span class="mq-group">PREMIUM MADE SIMPLE <i>✦</i> WB CLUB REWARDS <i>✦</i> BELANJA Rp20RB = 1 STAMP <i>✦</i> 4 STAMP = VOUCHER 10% <i>✦</i> 8 STAMP = FREE RANDOM PREMIUM <i>✦</i> GARANSI DIBANTU SAMPAI BERES <i>✦</i> SHOP SMART · ENJOY MORE · STAY PREMIUM <i>✦</i> PALU GADA <i>♡</i></span>
+      <span class="mq-group">PREMIUM MADE SIMPLE <i>✦</i> WB CLUB REWARDS <i>✦</i> BELANJA Rp20RB = 1 STAMP <i>✦</i> 4 STAMP = VOUCHER 10% <i>✦</i> 8 STAMP = GRATIS APP PILIHANMU <i>✦</i> GARANSI DIBANTU SAMPAI BERES <i>✦</i> SHOP SMART · ENJOY MORE · STAY PREMIUM <i>✦</i> PALU GADA <i>♡</i></span>
+      <span class="mq-group">PREMIUM MADE SIMPLE <i>✦</i> WB CLUB REWARDS <i>✦</i> BELANJA Rp20RB = 1 STAMP <i>✦</i> 4 STAMP = VOUCHER 10% <i>✦</i> 8 STAMP = GRATIS APP PILIHANMU <i>✦</i> GARANSI DIBANTU SAMPAI BERES <i>✦</i> SHOP SMART · ENJOY MORE · STAY PREMIUM <i>✦</i> PALU GADA <i>♡</i></span>
     </div>
   </div>
 
@@ -2388,12 +2429,19 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <div class="form-grid" style="margin-top:12px">
         <div class="field"><label for="buyerTestiNama">Nama / username *</label><input id="buyerTestiNama" placeholder="Contoh: Kak Rara" maxlength="24"></div>
         <div class="field"><label for="buyerTestiKat">Kategori</label>
-          <button type="button" class="glass-sel" id="buyerTestiKat" aria-label="Kategori testimoni" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"></button></div>
-        <div class="field"><label for="buyerTestiApp">App / produk *</label><input id="buyerTestiApp" placeholder="Contoh: Netflix" maxlength="40"></div>
-        <div class="field"><label for="buyerTestiVarian">Varian</label><input id="buyerTestiVarian" placeholder="Contoh: 1P1U 1 Bulan" maxlength="48"></div>
+          <button type="button" class="glass-sel is-placeholder" id="buyerTestiKat" aria-label="Kategori testimoni" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Pilih kategori</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></button></div>
+        <div class="field"><label for="buyerTestiAppBtn">App / produk *</label>
+          <button type="button" class="glass-sel is-placeholder" id="buyerTestiAppBtn" aria-label="Pilih app testimoni" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Pilih app</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
+          <input id="buyerTestiApp" placeholder="Ketik manual app-nya, contoh: Netflix" maxlength="40" hidden style="margin-top:8px"></div>
+        <div class="field"><label for="buyerTestiVarianBtn">Varian</label>
+          <button type="button" class="glass-sel is-placeholder" id="buyerTestiVarianBtn" aria-label="Pilih varian testimoni" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Pilih varian</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
+          <input id="buyerTestiVarian" placeholder="Ketik manual variannya, contoh: 1P1U 1 Bulan" maxlength="48" hidden style="margin-top:8px"></div>
+        <div class="field span2" id="buyerTestiLinkWrap" hidden><label for="buyerTestiLinkWeb">Link Web (opsional)</label>
+          <input id="buyerTestiLinkWeb" type="url" inputmode="url" placeholder="https://webtokomu.github.io/order" maxlength="200" autocomplete="url" spellcheck="false">
+          <p class="tiny mut" style="margin-top:6px;line-height:1.6">Paste link web yang dibuatkan WIbuyyyy — tampil di testimonimu sebagai tombol Kunjungi Web.</p></div>
         <div class="field span2"><label for="buyerTestiIsi">Isi testimoni *</label><textarea id="buyerTestiIsi" placeholder="Akunnya aman, adminnya fast respon…" maxlength="160"></textarea></div>
       </div>
-      <div class="field"><label>Bintang</label><div class="star-row" id="buyerTestiStars" role="radiogroup" aria-label="Pilih bintang testimoni buyer"></div></div>
+      <div class="field"><label>Bintang <span id="buyerTestiStarLbl" style="font-weight:800">— 5 dari 5</span></label><div class="star-row" id="buyerTestiStars" role="radiogroup" aria-label="Pilih bintang testimoni buyer"><button type="button" class="star-btn on" data-buyer-star="1" data-sound="fav" role="radio" aria-checked="false" aria-label="1 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="2" data-sound="fav" role="radio" aria-checked="false" aria-label="2 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="3" data-sound="fav" role="radio" aria-checked="false" aria-label="3 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="4" data-sound="fav" role="radio" aria-checked="false" aria-label="4 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="5" data-sound="fav" role="radio" aria-checked="true" aria-label="5 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div></div>
       <button type="button" class="check-toggle" id="buyerTestiIzin" data-sound="centang" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>Aku izin testimoniku ditampilkan di web WIbuyyyy setelah dicek admin.</span></button>
       <div class="adm-actions"><button type="button" class="btn btn-gold btn-sm" id="buyerTestiKirimBtn" data-sound="testiBuyerKirim">Kirim ke Moderasi Admin</button></div>
       <div id="buyerTestiResult" aria-live="polite"></div>
@@ -2416,21 +2464,12 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <span class="wb-logo wb-logo-bg" role="img" aria-label="Logo WB wibuyyyy" style="width:56px;flex:none"></span>
         <div class="grow">
           <h3 style="font-family:inherit;font-weight:800;font-size:1.12rem">Pasang <span data-store-name>wibuyyyy store</span> ke Layar Utama</h3>
-          <p class="small mut" style="margin-top:7px;line-height:1.65">Biar buka toko tinggal sentuh ikon WB, kayak aplikasi. Sentuh tombol di bawah buat memasangnya; kalau tidak muncul, pakai cara manualnya.</p>
+          <p class="small mut" style="margin-top:7px;line-height:1.65">Biar buka toko tinggal sentuh ikon WB, kayak aplikasi. Sentuh tombol di bawah — prompt pasang dari browser langsung muncul, tinggal sentuh Pasang/OK.</p>
           <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
             <button type="button" class="btn btn-gold btn-sm" id="pwaInstallBtn" data-sound="pwaInstall"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Pasang ke Layar Utama</button>
           </div>
           <p class="small" id="pwaStatus" style="margin-top:12px;line-height:1.65;color:var(--gold2)" aria-live="polite">Belum terpasang di perangkat ini.</p>
-          <details class="pwa-manual" id="pwaManual">
-            <summary>Cara manual Android &amp; iPhone</summary>
-            <div class="grid g2" style="align-items:start;margin-top:12px">
-              <div><p style="font-weight:800;margin-bottom:8px">Android (Chrome)</p>
-                <ol class="pwa-steps"><li>Buka menu ⋮ di pojok kanan atas Chrome.</li><li>Pilih <b>Tambahkan ke Layar utama</b> / <b>Instal aplikasi</b>.</li><li>Sentuh <b>Pasang</b>, ikon WB muncul di layar utama.</li></ol></div>
-              <div><p style="font-weight:800;margin-bottom:8px">iPhone (Safari)</p>
-                <ol class="pwa-steps"><li>Sentuh tombol <b>Bagikan</b> (kotak + panah ke atas).</li><li>Pilih <b>Tambahkan ke Layar Utama</b>.</li><li>Sentuh <b>Tambah</b>, ikon WB muncul di layar utama.</li></ol></div>
-            </div>
-          </details>
-          <p class="tiny" style="margin-top:12px;line-height:1.65">Tampilan tombol pasang bisa beda-beda tiap browser. Kalau tombolnya tidak muncul, cara manual di atas tetap bisa dipakai.</p>
+          <p class="tiny" style="margin-top:12px;line-height:1.65">Satu sentuhan di tombol Pasang, lalu OK di prompt browser — ikon WB langsung ada di layar utama.</p>
         </div>
       </div>
       </div>
@@ -2449,13 +2488,13 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       /* isi info sekarang tinggal di bottom sheet #infoSheet (di bawah
          script ini), jadi body dicari saat tap, bukan saat script jalan */
       function ambilBody(){return document.getElementById("infoTokoBody");}
-      var isiAwal='<ol class="info-steps"><li><span class="no">1</span><span><b>Pilih produk di Katalog.</b> Baca beda tiap varian dulu (sharing/private, durasi, profil) biar tidak salah pilih.</span></li><li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi, payment pilihan.</span></li><li><span class="no">3</span><span><b>Checkout via WhatsApp.</b> Bill order tersusun otomatis, kamu tinggal kirim. Simpan <b>kode order</b>-nya buat cek status.</span></li><li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li><li><span class="no">5</span><span><b>Bayar, kirim bukti di WA,</b> akun dikirim admin + dibantu sampai bisa login.</span></li><li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi) setelah pembayaran dikonfirmasi admin / scan QR member.</span></li></ol><p style="margin-top:15px">Jam operasional: <b>24 jam</b> · WhatsApp toko: <b>085716410123</b>.</p>';
+      var isiAwal='<ol class="info-steps"><li><span class="no">1</span><span><b>Pilih produk di Katalog.</b> Baca beda tiap varian dulu (sharing/private, durasi, profil) biar tidak salah pilih.</span></li><li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi. Member dikenali otomatis dari nomor WhatsApp — buyer baru langsung terdaftar jadi member.</span></li><li><span class="no">3</span><span><b>Checkout via WhatsApp.</b> Bill order tersusun otomatis, kamu tinggal kirim. Simpan <b>kode order</b>-nya buat cek status.</span></li><li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li><li><span class="no">5</span><span><b>Bayar, kirim bukti di WA,</b> akun dikirim admin + dibantu sampai bisa login.</span></li><li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi, tidak kelipatan) setelah admin tandai lunas. Kartu member berlaku selamanya, stamp berlaku 8 bulan.</span></li></ol><p style="margin-top:15px">Jam operasional: <b>24 jam</b> · WhatsApp toko: <b>085716410123</b>.</p>';
       var cadangan={
         cara:isiAwal,
         aturan:'<ul class="info-list"><li>Harga di katalog jelas di awal, tidak ada biaya kejutan.</li><li><b>Jangan transfer sebelum stok dikonfirmasi admin</b> dan detail payment dikirim dari WhatsApp toko <b>085716410123</b>.</li><li>Isi data checkout yang benar (nama, WA aktif, device, lokasi) biar akun + garansi gampang dibantu.</li><li><b>Kode akses &amp; kode member jangan dibagikan</b> ke siapa pun.</li><li>Klaim garansi <b>jangan pernah isi password, PIN, atau OTP</b>. Admin tidak akan minta itu.</li></ul>',
         garansi:'<p>Garansi dibantu sampai beres, bisa cepat bisa lambat, <b>paling lama 1–3 hari</b>, bentuknya <b>penggantian akun</b>.</p><ul class="info-list" style="margin-top:13px"><li>Cara klaim: di Beranda pencet menu <b>Klaim Garansi</b>, isi nama, WA aktif, kode order, produk, dan kendalanya. Kamu dapat <b>kode klaim</b> buat cek status.</li><li>Admin update berkala di WhatsApp sampai beres, bukan digantung.</li></ul>',
-        payment:'<p>Payment resmi <b>QRIS, DANA, dan GoPay</b> atas nama pemilik toko. Detailnya dikirim admin di WhatsApp setelah stok dikonfirmasi — QRIS <b>tidak ditampilkan di web</b>, biar tidak ada yang bayar buat stok kosong.</p><p style="margin-top:13px">Kalau ada yang minta transfer ke nama lain mengatasnamakan wibuyyyy store, jangan bayar — konfirmasi ke WhatsApp toko <b>085716410123</b> dulu.</p>',
-        faq:'<ul class="info-list"><li><b>Stoknya ready kak?</b> Stok dicek admin saat checkout masuk, payment baru dikirim setelah stok dikonfirmasi.</li><li><b>Garansinya gimana?</b> Dibantu sampai beres, paling lama 1–3 hari, bentuknya penggantian akun.</li><li><b>Bayarnya aman? QRIS-nya mana?</b> Detail payment dikirim admin dari WhatsApp toko 085716410123 setelah stok dikonfirmasi. QRIS sengaja tidak tampil di web.</li><li><b>Toko buka jam berapa?</b> 24 jam via WhatsApp.</li></ul>'
+        payment:'<p>Pilihan payment <b>tidak ditampilkan di web</b>. Detailnya dikirim admin di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong. Jangan bayar sebelum stok aman.</p><p style="margin-top:13px">Kalau ada yang minta transfer ke nama lain mengatasnamakan wibuyyyy store, jangan bayar — konfirmasi ke WhatsApp toko <b>085716410123</b> dulu.</p>',
+        faq:'<ul class="info-list"><li><b>Stoknya ready kak?</b> Stok dicek admin saat checkout masuk, payment baru dikirim setelah stok dikonfirmasi.</li><li><b>Garansinya gimana?</b> Dibantu sampai beres, paling lama 1–3 hari, bentuknya penggantian akun.</li><li><b>Bayarnya aman? QRIS-nya mana?</b> Pilihan payment tidak tampil di web. Detail bayar dikirim admin dari WhatsApp toko 085716410123 setelah stok dikonfirmasi — jangan bayar sebelum stok aman.</li><li><b>Toko buka jam berapa?</b> 24 jam via WhatsApp.</li></ul>'
       };
       window.__infoCadangan=cadangan;
       function sorot(tab){
@@ -2618,7 +2657,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <p style="font-weight:800;margin-top:8px" id="prodEmptyTitle">Belum menemukan yang kamu cari?</p>
       <p class="mut small" style="margin-top:6px;line-height:1.6" id="prodEmptySub">Coba kata kunci lain, atau tanya admin soal ketersediaannya, Kak. PALU GADA — apa lu mau, gua ada ♡</p>
     </div>
-    <p class="tiny" style="margin-top:16px;line-height:1.7">Pembayaran tidak ditampilkan di web. QRIS / DANA / GoPay dikirim di WhatsApp setelah stok dikonfirmasi. Garansi: dibantu sampai beres, bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun.</p>
+    <p class="tiny" style="margin-top:16px;line-height:1.7">Pilihan payment tidak ditampilkan di web. Detail bayar dikirim admin di WhatsApp setelah stok dikonfirmasi. Garansi: dibantu sampai beres, bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun.</p>
     <div class="cta-row" style="justify-content:flex-start;margin-top:14px"><button type="button" class="btn btn-sm" data-info-open="cara" data-sound="infoTab"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg> Cara Order &amp; Info Toko</button></div>
   </section>
 </div>
@@ -2693,22 +2732,22 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       </div>
       <div class="stamp-info" data-fitur="loyalty">
         <h3>Info Stamp Loyalty</h3>
-        <p class="si-sub">Belanja <b>min. Rp20.000 dapat 1 stamp</b> (maks. 1 stamp per transaksi), masuk setelah pembayaran dikonfirmasi admin / QR member di-scan. Kumpulkan, lalu tukar:</p>
+        <p class="si-sub">Belanja <b>min. Rp20.000 dapat 1 stamp</b> (maks. 1 stamp per transaksi, tidak kelipatan — belanja Rp60.000 tetap 1 stamp), masuk otomatis setelah admin tandai lunas. <b>Kartu member berlaku selamanya</b>, stamp berlaku <b>8 bulan</b>. Kumpulkan, lalu tukar:</p>
         <div class="stamp-rules">
           <div class="stamp-rule"><span class="sr-no" aria-hidden="true">1</span><span><b>1 Stamp</b><span>Tiap belanja min. Rp20.000, maks. 1 stamp per transaksi.</span></span></div>
           <div class="stamp-rule"><span class="sr-no" aria-hidden="true">4</span><span><b>4 Stamp = Diskon 10%</b><span>Tukar jadi voucher diskon 10% (maks. Rp15.000, berlaku 30 hari).</span></span></div>
-          <div class="stamp-rule"><span class="sr-no" aria-hidden="true">8</span><span><b>8 Stamp = Gratis App Premium</b><span>Tukar jadi 1 app premium gratis dari daftar di bawah ini.</span></span></div>
+          <div class="stamp-rule"><span class="sr-no" aria-hidden="true">8</span><span><b>8 Stamp = Gratis App Pilihanmu</b><span>Kamu pilih sendiri 1 app dari daftar di bawah. Batas tukar 30 hari sejak stamp ke-8 masuk.</span></span></div>
         </div>
         <h4>App Premium Gratis di 8 Stamp</h4>
-        <p class="si-sub">Hadiahnya salah satu dari daftar ini (random), disetujui dan dikirim admin setelah kamu minta tukar.</p>
+        <p class="si-sub">Kamu <b>pilih sendiri</b> 1 dari daftar ini — bukan random. App pilihanmu dikirim admin lewat WhatsApp setelah kamu tukar.</p>
         <div class="free-app-grid">
-          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#e50914,#7d060d)" aria-hidden="true">N</span><span><b>Netflix Sharing</b><small>Gratis 7 hari</small></span></div>
-          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#1ed760,#0f7a38)" aria-hidden="true">S</span><span><b>Spotify Indplan</b><small>Gratis 1 bulan</small></span></div>
-          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#7b3fe4,#00a8c5)" aria-hidden="true">C</span><span><b>Canva Pro</b><small>Gratis 1 bulan</small></span></div>
+          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#7b3fe4,#00a8c5)" aria-hidden="true">C</span><span><b>Canva</b><small>Gratis 1 bulan</small></span></div>
           <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#f5c518,#c98f04);color:#2a1e04" aria-hidden="true">V</span><span><b>Viu</b><small>Gratis 1 bulan</small></span></div>
-          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#ff3b30,#a50e0e)" aria-hidden="true">Y</span><span><b>YouTube Premium</b><small>Gratis 1 bulan</small></span></div>
+          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#00c2a8,#0077b6)" aria-hidden="true">W</span><span><b>WeTV</b><small>Gratis 1 bulan</small></span></div>
+          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#00d26a,#0a7a42)" aria-hidden="true">i</span><span><b>iQIYI</b><small>Gratis 1 bulan</small></span></div>
+          <div class="free-app"><span class="free-app-ic" style="background:linear-gradient(150deg,#e50914,#7d060d)" aria-hidden="true">N</span><span><b>Netflix Sharing</b><small>Gratis 7 hari</small></span></div>
         </div>
-        <p class="si-note">Stamp sudah cukup? Pencet tombol <b>Tukar Stamp</b> di atas info ini. Permintaan tukar disetujui admin dulu, stamp berkurang sesuai yang ditukar (4 atau 8) dan sisanya tetap tersimpan di kartumu.</p>
+        <p class="si-note">Stamp sudah cukup? Pencet tombol <b>Tukar Stamp</b> di atas info ini. Tukar 4 stamp langsung jadi voucher diskon 10% (maks. Rp15.000) yang bisa kamu salin. Tukar 8 stamp: pilih app-nya sendiri, batas tukar <b>30 hari</b> sejak stamp ke-8 — hitung mundurnya tampil di kartumu.</p>
       </div>
     </div>
     <div class="loyalty-bar" id="loyaltyBar" hidden>
@@ -2753,12 +2792,27 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <div class="loyalty-panel" data-loyalty-panel="tukar">
       <div class="card">
         <h3 style="font-family:inherit;font-weight:800"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13.5 4.5L17 8l-3.5 3.5M20 16H7M10.5 12.5L7 16l3.5 3.5"/></svg> Tukar Stamp</h3>
-        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Stamp cukup? Tukar jadi voucher diskon atau free random premium. Belanja min. Rp20.000 = 1 stamp, maksimal 1 stamp per transaksi.</p>
+        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Stamp cukup? Tukar langsung di sini — tidak nunggu persetujuan. Belanja min. Rp20.000 = 1 stamp, maksimal 1 stamp per transaksi (tidak kelipatan). Kartu member berlaku selamanya, stamp berlaku 8 bulan.</p>
       <div class="cta-row" style="justify-content:flex-start;margin-top:16px">
-        <button class="btn btn-gold btn-sm" id="tukar4Btn" data-sound="tukarMinta">Minta Tukar 4 Stamp → Voucher 10%</button>
-        <button class="btn btn-maroon btn-sm" id="tukar8Btn" data-sound="tukarMinta8">Minta Tukar 8 Stamp → Free Random Premium</button>
+        <button class="btn btn-gold btn-sm" id="tukar4Btn" data-sound="tukarMinta">Tukar 4 Stamp → Voucher 10%</button>
       </div>
-      <p class="tiny" style="margin-top:11px;line-height:1.65">Permintaan tukar disetujui admin dulu. Setelah disetujui stamp berkurang sesuai yang ditukar (4 atau 8) — sisanya tetap tersimpan. Voucher tukar berlaku 30 hari, sekali pakai, maks diskon Rp15.000.</p>
+      <p class="tiny" style="margin-top:11px;line-height:1.65">Tukar 4 stamp: voucher diskon 10% maks. Rp15.000 langsung kebentuk, ada tombol <b>Salin</b> buat kamu pakai di checkout. Voucher berlaku 30 hari, sekali pakai.</p>
+      <div id="tukarHasil" aria-live="polite"></div>
+      <div class="set-group" style="margin-top:18px">
+        <div class="set-head"><span class="chip">8 STAMP</span><h4>Pilih Sendiri App Gratismu</h4></div>
+        <p class="small mut" style="line-height:1.65">Pilih 1 app di bawah ini, lalu pencet tombol tukar. Bukan random — yang kamu pilih, itu yang dikirim admin lewat WhatsApp. Batas tukar <b>30 hari</b> sejak stamp ke-8 masuk; hitung mundurnya tampil di kartumu.</p>
+        <div class="free-app-grid" id="free8Pilihan" role="radiogroup" aria-label="Pilihan app gratis 8 stamp" style="margin-top:13px">
+          <button type="button" class="free-app free8-opt" data-free8-pilih="Canva 1 Bulan" role="radio" aria-checked="false" data-sound="tab"><span class="free-app-ic" style="background:linear-gradient(150deg,#7b3fe4,#00a8c5)" aria-hidden="true">C</span><span><b>Canva</b><small>Gratis 1 bulan</small></span></button>
+          <button type="button" class="free-app free8-opt" data-free8-pilih="Viu 1 Bulan" role="radio" aria-checked="false" data-sound="tab"><span class="free-app-ic" style="background:linear-gradient(150deg,#f5c518,#c98f04);color:#2a1e04" aria-hidden="true">V</span><span><b>Viu</b><small>Gratis 1 bulan</small></span></button>
+          <button type="button" class="free-app free8-opt" data-free8-pilih="WeTV 1 Bulan" role="radio" aria-checked="false" data-sound="tab"><span class="free-app-ic" style="background:linear-gradient(150deg,#00c2a8,#0077b6)" aria-hidden="true">W</span><span><b>WeTV</b><small>Gratis 1 bulan</small></span></button>
+          <button type="button" class="free-app free8-opt" data-free8-pilih="iQIYI 1 Bulan" role="radio" aria-checked="false" data-sound="tab"><span class="free-app-ic" style="background:linear-gradient(150deg,#00d26a,#0a7a42)" aria-hidden="true">i</span><span><b>iQIYI</b><small>Gratis 1 bulan</small></span></button>
+          <button type="button" class="free-app free8-opt" data-free8-pilih="Netflix Sharing 7 Hari" role="radio" aria-checked="false" data-sound="tab"><span class="free-app-ic" style="background:linear-gradient(150deg,#e50914,#7d060d)" aria-hidden="true">N</span><span><b>Netflix Sharing</b><small>Gratis 7 hari</small></span></button>
+        </div>
+        <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
+          <button class="btn btn-maroon btn-sm" id="tukar8Btn" data-sound="tukarMinta8">Tukar 8 Stamp → App Pilihanku</button>
+        </div>
+        <div id="tukar8Hasil" aria-live="polite"></div>
+      </div>
         <div class="cta-row" style="justify-content:flex-start;margin-top:14px">
           <button type="button" class="btn btn-sm" data-loyalty-open="kartu" data-sound="folderKartu"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16M4.5 16L3 7.5l5.5 3.5L12 5l3.5 6L21 7.5 19.5 16z"/></svg> Lihat Kartu + Stampku ›</button>
           <button type="button" class="btn btn-sm" data-loyalty-open="voucher" data-sound="folderVoucher"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg> Voucher Saya ›</button>
@@ -2902,7 +2956,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <div class="card"><h3 style="font-family:inherit;font-weight:800">Kepemilikan &amp; Keamanan</h3>
           <div class="small mut" style="margin-top:10px;line-height:1.8">
             <p>✦ Hosting, data toko, dan domain atas akun kamu sendiri. Selesai setup, kamu ganti password — kami tidak pegang password, OTP, atau kunci rahasia kamu.</p>
-            <p style="margin-top:9px">✦ QRIS tidak ditampilkan di web; dikirim di WhatsApp setelah stok dikonfirmasi. Pembayaran otomatis hanya memakai akun seller sendiri.</p>
+            <p style="margin-top:9px">✦ Pilihan payment tidak ditampilkan di web; checkout langsung WhatsApp, admin konfirmasi stok dulu, baru kirim detail bayar di WA.</p>
             <p style="margin-top:9px">✦ Hasil web tidak boleh dijual ulang sebagai template. Portofolio kami tampilkan kecuali kamu minta privasi sebelum pengerjaan.</p>
           </div></div>
       </div>
@@ -2943,7 +2997,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <li>Buka proyek Supabase <b>wibuyyyy store yang lama</b> (limit Free 2 proyek sudah tercapai — tidak perlu proyek baru). SQL ini <b>aditif</b>: semua tabel/fungsi baru berprefix <code>wb2_</code>, tabel lama tidak di-drop/ditimpa, data lama aman. <b>SQL Editor</b> → paste isi <code>assets/supabase-setup.sql</code> (ganti email admin di dalamnya) → <b>Run</b>.</li>
         <li><b>Authentication → Users → Add user</b>: email + password admin Wibi (email sama seperti di SQL).</li>
         <li>Isi <code>supabaseUrl</code> + <code>supabaseAnonKey</code> di <code>WB_CONFIG</code> paling atas <code>index.html</code> (Project Settings → API). Jangan pakai service_role key.</li>
-        <li>Upload isi zip ke repo GitHub <b>wibuyyyy-store</b> (index.html di root), buka webnya, login admin di kartu ini.</li>
+        <li>Upload isi zip ke repo GitHub <b>wibuyyyy-store</b> — semua file <b>rata di root</b> (index.html, manifest, sw.js, ikon sejajar, tanpa folder assets), buka webnya, login admin di kartu ini.</li>
         <li>Klik <b>Upload Katalog Bawaan</b> <b>sekali saja</b> — sesudah itu jangan klik lagi, katalog dikelola dari Admin.</li>
       </ol>
       <div class="adm-actions wb-tech" style="margin-top:14px">
@@ -2951,10 +3005,12 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <button type="button" class="btn btn-sm btn-gold" id="sqlCopyBtn" data-sound="admSqlCopy">Salin SQL Lengkap</button>
         <a class="btn btn-sm" href="assets/patch-qaika-wah.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Promo/Musik/Testi</a>
         <button type="button" class="btn btn-sm" id="sqlPatchCopyBtn" data-sound="admSqlCopy">Salin Patch SQL</button>
+        <a class="btn btn-sm btn-gold" href="assets/patch-loyalty-checkout-26des.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Loyalty/Checkout 26 Des</a>
+        <button type="button" class="btn btn-sm btn-gold" id="sqlPatchLoyaltyCopyBtn" data-sound="admSqlCopy">Salin Patch Loyalty/Checkout</button>
         <a class="btn btn-sm" href="assets/patch-font-permanen.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Font Permanen</a>
         <a class="btn btn-sm" href="assets/patch-warna-tema.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Warna Tema</a>
         <a class="btn btn-sm" href="assets/patch-warna-per-menu.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Warna Per Menu</a>
-        <span class="tiny" style="flex-basis:100%;line-height:1.65">SQL lengkap di tombol Salin dan Download isinya sama persis, aditif <code>wb2_</code> — tidak menghapus data, tidak seed katalog lagi. Database yang sudah jalan cukup jalankan Patch SQL Promo/Musik/Testi sekali.</span>
+        <span class="tiny" style="flex-basis:100%;line-height:1.65">SQL lengkap di tombol Salin dan Download isinya sama persis, aditif <code>wb2_</code> — tidak menghapus data, tidak seed katalog lagi. Database yang sudah jalan: jalankan Patch SQL Promo/Musik/Testi sekali, lalu Patch SQL Loyalty/Checkout 26 Des sekali (checkout WA tanpa payment di web, kartu selamanya, tukar stamp pilihan buyer, member otomatis dari nomor WA).</span>
         <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Download Zip Web Asli</a>
         <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Panduan Setup</a>
       </div>
@@ -3693,7 +3749,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <button type="button" class="lh-item" style="--i:4" data-admin-open="voucher" data-sound="admMenuVoucher"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg></span><span class="lh-txt"><span class="lh-name">Voucher</span><span class="lh-desc">Promo, giveaway &amp; kuota</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button type="button" class="lh-item" style="--i:5" data-admin-open="klaim" data-sound="admMenuKlaim"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.6v5.6c0 4.6-3 7.7-7 9.8-4-2.1-7-5.2-7-9.8V5.6z"/><path d="M9 11.8l2.2 2.2L15.4 9.6"/></svg></span><span class="lh-txt"><span class="lh-name">Klaim Garansi</span><span class="lh-desc">Antrian klaim &amp; tracker SLA</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button type="button" class="lh-item" style="--i:6" data-admin-open="testi" data-sound="admMenuTesti"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5h16v11.5H9.5L4 20z"/><path d="M12 14.2s-3-1.8-3-3.5c0-.9.7-1.6 1.6-1.6.6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8.9 0 1.6.7 1.6 1.6 0 1.7-3 3.5-3 3.5z"/></svg></span><span class="lh-txt"><span class="lh-name">Testi</span><span class="lh-desc">Upload &amp; kelola testimoni</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
-      <button type="button" class="lh-item" style="--i:7" data-admin-open="payment" data-sound="admMenuPayment"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.8" r="1.2"/></svg></span><span class="lh-txt"><span class="lh-name">Payment</span><span class="lh-desc">QRIS, DANA, GoPay &amp; gateway</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
+      <button type="button" class="lh-item" style="--i:7" data-admin-open="payment" data-sound="admMenuPayment"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.8" r="1.2"/></svg></span><span class="lh-txt"><span class="lh-name">Payment</span><span class="lh-desc">QRIS, DANA &amp; GoPay via WA</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button type="button" class="lh-item" style="--i:8" data-admin-open="poster" data-sound="admMenuPoster"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4.5"/></svg></span><span class="lh-txt"><span class="lh-name">Poster</span><span class="lh-desc">Pricelist otomatis siap download</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button type="button" class="lh-item" style="--i:9" data-admin-open="blacklist" data-sound="admMenuBlacklist"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></span><span class="lh-txt"><span class="lh-name">Blacklist</span><span class="lh-desc">Catatan buyer bermasalah</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
       <button type="button" class="lh-item" style="--i:10" data-admin-open="font" data-sound="admMenuFont"><span class="lh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 19.5L12 4.5l6.5 15M8.2 14.5h7.6"/></svg></span><span class="lh-txt"><span class="lh-name">Font</span><span class="lh-desc">Preview &amp; terapkan font gemes</span></span><span class="lh-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></button>
@@ -3883,7 +3939,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     taruh("klaim",bungkusKartu(kartuTracker));
     taruh("testi",bungkusKartu(kartuTesti));
     taruh("payment",kartuPayment);
-    taruh("payment",document.getElementById("secGatewayAdm"));
+    taruh("payment",document.getElementById("secGatewayAdm")); /* section gateway sudah dihapus, taruh() aman kalau null */
     taruh("poster",document.getElementById("secPoster"));
     taruh("blacklist",document.getElementById("secBlacklist"));
     taruh("font",document.getElementById("fontGemesSection"));
@@ -4298,7 +4354,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <div id="adminVoucherList" style="margin-top:6px"></div>
         </div></div>
       <div class="card"><h3 style="font-family:inherit;font-weight:800">Member &amp; Stamp Loyalty</h3>
-        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Aturan: min. Rp20.000 = 1 stamp, maks. 1 per transaksi, kartu 8 stamp berlaku 4 bulan. Perubahan admin langsung terlihat di kartu buyer yang sama.</p>
+        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Aturan: min. Rp20.000 = 1 stamp, maks. 1 per transaksi (tidak kelipatan), kartu member berlaku selamanya, stamp berlaku 8 bulan, batas tukar 8 stamp 30 hari. Perubahan admin langsung terlihat di kartu buyer yang sama.</p>
         <div class="form-grid" style="margin-top:12px">
           <div class="field"><label for="admMemberNama">Nama member baru</label><input id="admMemberNama" placeholder="Contoh: Kak Sinta" maxlength="40"></div>
           <div class="field"><label for="admMemberWa">WhatsApp member</label><input id="admMemberWa" inputmode="tel" placeholder="0812xxxxxxx" maxlength="20"></div>
@@ -4369,9 +4425,9 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       </div>
 
       <div class="set-group" id="grupPayment">
-        <div class="set-head"><span class="chip">PAYMENT</span><h4>Metode Pembayaran yang Ditampilkan</h4></div>
+        <div class="set-head"><span class="chip">PAYMENT</span><h4>Metode Pembayaran di WhatsApp</h4></div>
         <div id="paymentToggles" style="margin-top:4px"></div>
-        <p class="tiny" style="margin-top:9px;line-height:1.65">Toggle di atas menentukan pilihan payment di checkout buyer. QRIS tidak ditampilkan di web/keranjang — dikirim di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong. Payment gateway hanya memakai akun seller sendiri.</p>
+        <p class="tiny" style="margin-top:9px;line-height:1.65">Pilihan payment TIDAK tampil di web buyer. Toggle di atas menentukan metode yang admin tawarkan di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong. Checkout buyer langsung ke WA.</p>
         <div class="set-grid" style="margin-top:14px">
           <div class="field"><label for="payDanaNomor">Nomor DANA</label><input id="payDanaNomor" inputmode="tel" placeholder="Contoh: 0857xxxxxxx"></div>
           <div class="field"><label for="payDanaNama">Nama DANA</label><input id="payDanaNama" value="WIBI BUWONO"></div>
@@ -4403,12 +4459,11 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <div class="set-grid">
           <div class="field"><label for="setWordingHome">Wording beranda / sambutan</label>
           <textarea id="setWordingHome">Upgrade digitalmu, nikmati lebih banyak, Kak ♡ App premium & jasa pembuatan web — pilih sesuai kebutuhan, pesan dengan mudah, garansi dibantu sampai beres.</textarea></div>
-          <div class="field"><label for="setWordingCheckout">Wording checkout WA — kode {nama} {pesanan} {total} jangan dihapus</label>
+          <div class="field"><label for="setWordingCheckout">Wording checkout WA — kode {nama} {pesanan} jangan dihapus (total sudah ada di dalam {pesanan}, tidak dobel)</label>
           <textarea id="setWordingCheckout">୨୧ WIbuyyyy ✦ PALU GADA ♡
 Halo kak, aku {nama} mau order:
 
 {pesanan}
-Total: {total}
 
 Stoknya ready kak? Ditunggu info pembayarannya ya. Makasih!</textarea></div>
           <div class="field"><label for="setWordingLogin">Wording login / cek akun — kode {nama} {kode} jangan dihapus</label>
@@ -4691,12 +4746,6 @@ Terima kasih sudah percaya ✦</div></div>
     </div>
   </section>
 
-  <section class="blk" id="secGatewayAdm">
-    <div class="card"><h3 style="font-family:inherit;font-weight:800">Payment Otomatis — Simulasi Gateway Demo</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Buyer yang memilih <b style="color:var(--gold2)">QRIS Gateway (Simulasi)</b> saat checkout membuat order berstatus Menunggu Bayar. Tombol simulasi berhasil/gagal/kedaluwarsa mengubah rekapan + antrian otomatis, persis alur gateway asli — tapi <b style="color:var(--gold2)">tidak ada uang yang bergerak</b>. QRIS manual via WA tetap jadi pilihan utama. Versi asli butuh akun gateway atas nama seller sendiri + biaya gateway; secret key tidak pernah ditaruh di web.</p>
-      <div id="gatewayAdmList"></div>
-    </div>
-  </section>
 
   <section class="blk" id="secPoster">
     <div class="card"><h3 style="font-family:inherit;font-weight:800">Poster / Pricelist Otomatis</h3>
@@ -4765,7 +4814,7 @@ Terima kasih sudah percaya ✦</div></div>
         <li><b>Database permanen</b> — data demo hilang saat refresh; versi asli order/member/voucher/akun tersimpan di database seller.</li>
         <li><b>Login admin server per peran</b> — peran di demo cuma simulasi; versi asli Owner/Admin/Kasir login akun sendiri, audit log tercatat di server.</li>
         <li><b>Verifikasi WA member (OTP/kode dari WA buyer)</b> — buka kartu &amp; cek order/klaim di demo baru gerbang nama/kode + masking; versi asli verifikasi nomor WA asli.</li>
-        <li><b>Payment gateway asli + webhook</b> — QRIS Gateway di demo cuma simulasi; versi asli memakai akun gateway seller sendiri, secret key di server (tidak pernah di HTML statis), status bayar berubah dari webhook.</li>
+        <li><b>Payment tetap di WhatsApp</b> — pilihan payment tidak tampil di web; admin konfirmasi stok dulu, baru kirim detail bayar di WA. Tidak ada pembayaran otomatis di web ini.</li>
         <li><b>Push notification HP</b> — pengingat expired/klaim di demo berupa draft WA manual; versi asli bisa push + WA terjadwal dari server.</li>
         <li><b>Service worker / offline PWA</b> — demo statis ini tidak memasang service worker (scope file demo tidak bisa mengontrol halaman utama); di hosting asli seller, service worker + offline dipasang dan diuji install di HP.</li>
         <li><b>Backup/restore database terjadwal</b> — demo hanya backup/restore JSON manual di halaman ini.</li>
@@ -4826,15 +4875,13 @@ Terima kasih sudah percaya ✦</div></div>
   <div id="cartSummary" style="margin-top:16px"></div>
   <div class="checkout-box">
     <h4>Data Checkout</h4>
-    <p class="tiny" style="line-height:1.65;margin-bottom:13px">Semua data ini masuk ke bill WA + Rekapan Admin. Kode member opsional, tapi wajib kalau vouchernya khusus member / sekali pakai per member.</p>
+    <p class="tiny" style="line-height:1.65;margin-bottom:13px">Semua data ini masuk ke bill WA + Rekapan Admin. Member dikenali otomatis dari nomor WhatsApp checkout — tidak usah ketik kode member / scan. Buyer baru otomatis terdaftar jadi member dari checkout pertama. Pilihan payment tidak tampil di web: admin konfirmasi stok dulu di WhatsApp, baru kirim detail bayarnya di sana.</p>
     <div class="form-grid">
       <div class="field"><label for="coNama">Nama / username *</label><input id="coNama" placeholder="Contoh: Kak Rara" maxlength="48" autocomplete="name"></div>
       <div class="field"><label for="coWa">Nomor WhatsApp *</label><input id="coWa" inputmode="tel" placeholder="0812xxxxxxx" maxlength="20" autocomplete="tel"></div>
       <div class="field"><label for="coDevice">Merek device *</label><input id="coDevice" placeholder="Contoh: Samsung Galaxy A52" maxlength="48"></div>
       <div class="field"><label for="coLokasi">Lokasi *</label><input id="coLokasi" placeholder="Contoh: Jakarta Selatan" maxlength="64"></div>
-      <div class="field"><label for="coPayment">Payment pilihan *</label>
-        <button type="button" class="glass-sel" id="coPayment" aria-label="Payment pilihan" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"></button></div>
-      <div class="field"><label for="coMember">Kode member (opsional)</label><input id="coMember" placeholder="Contoh: WB-XXXX-001" maxlength="24" autocomplete="off" style="text-transform:uppercase"></div>
+      <div class="field span2"><div id="coMemberInfo" class="result" aria-live="polite" style="margin:0">Isi nomor WhatsApp di atas — membermu dikenali otomatis dari nomor itu. Belum member? Checkout pertama ini langsung mendaftarkanmu, kode membernya dikasih tahu di pesan WA.</div></div>
       <div class="field"><label for="coSumber">Tahu wibuyyyy dari mana?</label>
         <button type="button" class="glass-sel" id="coSumber" aria-label="Sumber buyer" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"></button></div>
       <div class="field span2"><label for="coCatatan">Catatan (opsional)</label><textarea id="coCatatan" placeholder="Contoh: profil atas nama Rara, tolong dibantu login" maxlength="240"></textarea></div>
@@ -4843,7 +4890,7 @@ Terima kasih sudah percaya ✦</div></div>
   </div>
   <div id="checkoutStoreNotice"></div>
   <button class="btn btn-gold" id="checkoutBtn" data-sound="checkout" style="width:100%;margin-top:16px;padding:16px">Lanjutkan Checkout via WhatsApp →</button>
-  <p class="tiny" style="margin-top:11px;line-height:1.7;text-align:center">Checkout membuat order <b>Belum Bayar</b>; keranjang baru dikosongkan setelah kamu klik Buka WA / konfirmasi terkirim. Preview WA tidak mengirim apa pun — pesan baru jalan kalau kamu klik tombol Buka WA sendiri.<br>QRIS dikirim di WhatsApp setelah stok dikonfirmasi, tidak tampil di web.</p>
+  <p class="tiny" style="margin-top:11px;line-height:1.7;text-align:center">Checkout membuat order <b>Belum Bayar</b>; keranjang baru dikosongkan setelah kamu klik Buka WA / konfirmasi terkirim. Preview WA tidak mengirim apa pun — pesan baru jalan kalau kamu klik tombol Buka WA sendiri.<br>Detail payment dikirim admin di WhatsApp setelah stok dikonfirmasi — jangan bayar sebelum stok aman.</p>
 </div>
 
 <!-- WA preview drawer -->
@@ -4862,11 +4909,6 @@ Terima kasih sudah percaya ✦</div></div>
   <div class="row" style="margin-top:10px">
     <button type="button" class="btn btn-gold grow" id="waSentBtn" data-sound="success" hidden>✓ Sudah Terkirim — Kosongkan Keranjang</button>
     <button type="button" class="btn grow" id="waBackCartBtn" data-sound="cart" hidden><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H15a5 5 0 0 1 0 10h-3"/></svg> Kembali ke Keranjang (Belum Terkirim)</button>
-  </div>
-  <div class="gw-panel" id="gwSimPanel" hidden>
-    <p style="font-weight:800"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg> QRIS Otomatis</p>
-    <p class="small mut" style="margin-top:7px;line-height:1.65" id="gwSimInfo">Order ini menunggu pembayaran QRIS Otomatis.</p>
-    <p class="tiny" style="margin-top:10px;line-height:1.65">Selesaikan pembayaran QRIS-nya, lalu status ordermu berubah mengikuti hasil pembayaran.</p>
   </div>
   <p class="tiny" style="margin-top:11px;line-height:1.7">Preview saja tidak mengirim apa pun. Pesan baru benar-benar terkirim kalau kamu klik <b>Buka WA</b> lalu kirim sendiri di WhatsApp.</p>
 </div>
@@ -4978,7 +5020,7 @@ Terima kasih sudah percaya ✦</div></div>
     <h3 id="infoSheetTitle" style="font-size:1.35rem">Cara Order</h3>
     <button type="button" class="icon-btn" id="infoSheetCloseBtn" data-sound="close" aria-label="Tutup info toko" onclick="window.__infoSheetClose&&window.__infoSheetClose()">✕</button>
   </div>
-      <div class="info-body" id="infoTokoBody" aria-live="polite"><ol class="info-steps"><li><span class="no">1</span><span><b>Pilih produk di Katalog.</b> Baca beda tiap varian dulu (sharing/private, durasi, profil) biar tidak salah pilih.</span></li><li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi, payment pilihan.</span></li><li><span class="no">3</span><span><b>Checkout via WhatsApp.</b> Bill order tersusun otomatis, kamu tinggal kirim. Simpan <b>kode order</b>-nya buat cek status.</span></li><li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li><li><span class="no">5</span><span><b>Bayar, kirim bukti di WA,</b> akun dikirim admin + dibantu sampai bisa login.</span></li><li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi) setelah pembayaran dikonfirmasi admin / scan QR member.</span></li></ol><p style="margin-top:15px">Jam operasional: <b>24 jam</b> · WhatsApp toko: <b>085716410123</b>.</p></div>
+      <div class="info-body" id="infoTokoBody" aria-live="polite"><ol class="info-steps"><li><span class="no">1</span><span><b>Pilih produk di Katalog.</b> Baca beda tiap varian dulu (sharing/private, durasi, profil) biar tidak salah pilih.</span></li><li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi. Member dikenali otomatis dari nomor WhatsApp, buyer baru langsung terdaftar jadi member.</span></li><li><span class="no">3</span><span><b>Checkout via WhatsApp.</b> Bill order tersusun otomatis, kamu tinggal kirim. Simpan <b>kode order</b>-nya buat cek status.</span></li><li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li><li><span class="no">5</span><span><b>Bayar, kirim bukti di WA,</b> akun dikirim admin + dibantu sampai bisa login.</span></li><li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi, tidak kelipatan) setelah admin tandai lunas. Kartu berlaku selamanya, stamp berlaku 8 bulan.</span></li></ol><p style="margin-top:15px">Jam operasional: <b>24 jam</b> · WhatsApp toko: <b>085716410123</b>.</p></div>
       <div class="cta-row" style="justify-content:flex-start;margin-top:18px" id="infoWaRow"><a class="btn btn-gold btn-sm" style="text-decoration:none;display:inline-flex;align-items:center" target="_blank" rel="noopener" data-sound="wa" href="https://wa.me/6285716410123?text=Halo%20wibuyyyy%20store%2C%20aku%20mau%20tanya-tanya%20dulu%20ya%20kak.">Chat WA Toko 085716410123 <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg></a></div>
 </div>
 
@@ -5776,6 +5818,7 @@ function glassSelect(el,options,initial,onPick,title,sub){
     var o=el._opts.filter(function(x){return String(x.value)===String(el._val)})[0]||el._opts[0];
     if(!o)return;
     var lbl=el.querySelector(".gs-label"); if(lbl)lbl.textContent=o.label;
+    el.classList.toggle("is-placeholder",!el._val);
     var pr=el.querySelector(".gs-price");
     if(pr){pr.textContent=o.price||""; pr.style.display=o.price?"":"none";}
   }
@@ -6234,10 +6277,12 @@ window.renderLoyaltyHome=function(){
     return '<span class="lh-stamp'+(i<n?" full":"")+'">'
       +(i<n?'<span class="wb-logo-bg" aria-hidden="true"></span>':star)+"</span>";}).join("");
   $("#loyaltyHomeCount").textContent=n+" / 8 stamp";
-  $("#loyaltyHomeNext").textContent=n>=8?"Penuh! Gratis app menunggumu":(8-n)+" lagi gratis app";
+  $("#loyaltyHomeNext").textContent=n>=8
+    ?("Penuh! Pilih app gratismu"+(m&&m.tukar8Deadline?" · sisa "+Math.max(0,sisaHari(m.tukar8Deadline))+" hari lagi":""))
+    :(8-n)+" lagi gratis app pilihanmu";
   $("#loyaltyHomeStore").textContent=m?m.nama+" \u00b7 "+m.kode:"wibuyyyy store \u00b7 daftar / cek member dulu";
   var t=$("#loyaltyHomeTukar");
-  if(t)t.textContent=n>=8?"Tukar 8 Stamp \u00b7 Gratis App Premium":"Tukar 4 Stamp \u00b7 Diskon 10%";
+  if(t)t.textContent=n>=8?"Tukar 8 Stamp \u00b7 Pilih App Gratismu":"Tukar 4 Stamp \u00b7 Diskon 10%";
 };
 window.bukaLoyaltyPanel=bukaLoyaltyPanel;
 window.tutupLoyaltyPanel=tutupLoyaltyPanel;
@@ -6769,18 +6814,18 @@ function riwayatAwal(delta,alasan,hariLalu){
 }
 var members=[
   {id:"m-rara",nama:"Rara (contoh)",wa:"081200000001",kode:"WB-DEMO-001",stamps:5,level:"Member",refKode:"RARA-WB",
-   mulai:tanggalPlusBulan(-1),berlakuSampai:tanggalPlusBulan(3),stampOrders:{"ORD-DEMO":true},
+   mulai:tanggalPlusBulan(-1),berlakuSampai:"",stampBerlakuSampai:tanggalPlusBulan(7),tukar8Deadline:"",stampOrders:{"ORD-DEMO":true},
    history:[riwayatAwal(1,"Stamp dari order ORD-DEMO",6),riwayatAwal(1,"Transaksi min. Rp20.000 (contoh)",13),riwayatAwal(3,"Saldo stamp contoh awal demo",30)],
    hadiah:[]},
   {id:"m-bimo",nama:"Bimo (contoh)",wa:"081200000002",kode:"WB-DEMO-002",stamps:8,level:"Member",refKode:"BIMO-WB",
-   mulai:tanggalPlusBulan(-2),berlakuSampai:tanggalPlusBulan(2),stampOrders:{},
+   mulai:tanggalPlusBulan(-2),berlakuSampai:"",stampBerlakuSampai:tanggalPlusBulan(6),tukar8Deadline:tanggalPlusHari(25),stampOrders:{},
    history:[riwayatAwal(8,"Saldo stamp contoh awal demo",20)],
-   hadiah:[{id:"r-bimo-8",jenis:"free8",label:"Tukar 8 stamp → free random premium",status:"Menunggu Persetujuan",waktu:tanggalPlusHari(-1),voucherKode:"",hadiah:""}]},
+   hadiah:[]},
   {id:"m-sinta",nama:"Sinta (contoh)",wa:"081200000003",kode:"WB-DEMO-003",stamps:3,level:"Biasa",refKode:"SINTA-WB",
-   mulai:tanggalPlusBulan(-1),berlakuSampai:tanggalPlusBulan(3),stampOrders:{},
+   mulai:tanggalPlusBulan(-1),berlakuSampai:"",stampBerlakuSampai:tanggalPlusBulan(7),tukar8Deadline:"",stampOrders:{},
    history:[riwayatAwal(3,"Saldo stamp contoh awal demo",15)],hadiah:[]},
   {id:"m-dimas",nama:"Dimas (contoh)",wa:"081200000004",kode:"WB-DEMO-004",stamps:6,level:"Reseller",refKode:"DIMAS-WB",
-   mulai:tanggalPlusBulan(-3),berlakuSampai:tanggalPlusBulan(1),stampOrders:{"ORD-004":true},
+   mulai:tanggalPlusBulan(-3),berlakuSampai:"",stampBerlakuSampai:tanggalPlusBulan(5),tukar8Deadline:"",stampOrders:{"ORD-004":true},
    history:[riwayatAwal(1,"Stamp dari order ORD-004",4),riwayatAwal(5,"Saldo stamp contoh awal demo",40)],hadiah:[]}
 ];
 var activeMemberKode=""; /* publik default: tidak ada kartu aktif */
@@ -6799,19 +6844,53 @@ function selectedMember(){return memberByKode(selectedMemberKode)||members[0]||n
 function tambahRiwayat(member,delta,alasan,order){
   member.history.unshift({waktu:isoDateOnly(new Date()),delta:delta,alasan:alasan,order:order||""});
 }
-function kartuExpired(member){return sisaHari(member.berlakuSampai)<0}
-function perbaruiKartuJikaExpired(member){
-  if(!kartuExpired(member))return false;
-  var lama=member.stamps;
-  member.stamps=0; member.mulai=isoDateOnly(new Date());
-  member.berlakuSampai=tanggalPlusBulan(4);
-  tambahRiwayat(member,-lama,"Kartu lewat 4 bulan — stamp lama hangus, kartu diperpanjang 4 bulan","");
-  return true;
+/* Aturan loyalty terkunci: kartu member berlaku SELAMANYA (tidak ada
+   expired kartu), stamp berlaku 8 bulan sejak stamp pertama di kartu,
+   stamp ke-8 memberi batas tukar 30 hari (hitung mundur di kartu). */
+var FREE8_PILIHAN=["Canva 1 Bulan","Viu 1 Bulan","WeTV 1 Bulan","iQIYI 1 Bulan","Netflix Sharing 7 Hari"];
+var free8PilihanTerpilih="";
+function kartuExpired(member){return false;}
+function cekMasaStamp(member){
+  if(!member||!(member.stamps>0))return "";
+  if(member.stamps>=8&&member.tukar8Deadline&&sisaHari(member.tukar8Deadline)<0){
+    var lama8=member.stamps;
+    member.stamps=0; member.tukar8Deadline=""; member.stampBerlakuSampai="";
+    tambahRiwayat(member,-lama8,"Batas tukar 30 hari sejak stamp ke-8 lewat — stamp hangus, kartu tetap berlaku selamanya","");
+    return "Batas tukar 30 hari sudah lewat, stamp hangus. Kartumu tetap berlaku selamanya, kumpulkan lagi ya.";
+  }
+  if(member.stamps<8&&member.stampBerlakuSampai&&sisaHari(member.stampBerlakuSampai)<0){
+    var lama=member.stamps;
+    member.stamps=0; member.stampBerlakuSampai=""; member.tukar8Deadline="";
+    tambahRiwayat(member,-lama,"Stamp lewat masa berlaku 8 bulan — stamp hangus, kartu tetap berlaku selamanya","");
+    return "Stamp lewat masa berlaku 8 bulan jadi hangus. Kartumu tetap berlaku selamanya, kumpulkan lagi ya.";
+  }
+  return "";
+}
+function perbaruiKartuJikaExpired(member){cekMasaStamp(member);return false;}
+function catatMasaStamp(member){
+  if(member.stamps>0&&!member.stampBerlakuSampai)
+    member.stampBerlakuSampai=tanggalPlusBulan(8);
+  if(member.stamps>=8&&!member.tukar8Deadline)
+    member.tukar8Deadline=tanggalPlusHari(30);
+  if(member.stamps<8)member.tukar8Deadline="";
+  if(member.stamps<=0){member.stampBerlakuSampai="";member.tukar8Deadline="";}
+}
+function teksMasaStamp(member){
+  if(!member)return "";
+  if(member.stamps>=8&&member.tukar8Deadline)
+    return "Batas tukar 8 stamp: "+formatTanggal(member.tukar8Deadline)
+      +" · hitung mundur: sisa "+Math.max(0,sisaHari(member.tukar8Deadline))+" hari lagi";
+  if(member.stamps>0&&member.stampBerlakuSampai)
+    return "Stamp berlaku s.d. "+formatTanggal(member.stampBerlakuSampai)
+      +" (8 bulan · sisa "+Math.max(0,sisaHari(member.stampBerlakuSampai))+" hari)";
+  return "Stamp berlaku 8 bulan sejak stamp pertama masuk";
 }
 function setStampMember(member,target,alasan,order){
   target=Math.max(0,Math.min(8,Math.round(+target||0)));
   var delta=target-member.stamps;
   member.stamps=target;
+  if(delta>0&&target>=8)member.tukar8Deadline=tanggalPlusHari(30);
+  catatMasaStamp(member);
   tambahRiwayat(member,delta,alasan||"Koreksi stamp admin",order||"");
   if(delta!==0&&typeof logAudit==="function")
     logAudit("Stamp member",member.nama+" "+(delta>0?"+":"")+delta+" stamp → "+target+"/8 ("+(alasan||"koreksi admin")+")");
@@ -6840,16 +6919,20 @@ function tambahStampTransaksi(member,nominal,orderKode,sumber){
     ||(ord.wa&&normalizeWa(ord.wa)===normalizeWa(member.wa));
   if(!milik)return{ok:false,msg:"Ditolak: order "+orderKode+" bukan milik member "+member.kode+" (kode member/WA order tidak cocok)."};
   if(ord.stempelDiberi)return{ok:false,msg:"Ditolak: order "+orderKode+" sudah pernah dapat stamp. Maks. 1 per transaksi."};
-  var diperpanjang=perbaruiKartuJikaExpired(member);
-  if(member.stamps>=8)return{ok:false,msg:"Kartu "+member.nama+" sudah penuh 8 stamp. Tukar dulu hadiahnya, baru stamp baru bisa masuk."};
+  cekMasaStamp(member);
+  if(member.stamps>=8)return{ok:false,msg:"Kartu "+member.nama+" sudah penuh 8 stamp. Tukar dulu app pilihanmu (batas 30 hari), baru stamp baru bisa masuk."};
   member.stampOrders[orderKode]=true;
   if(ord)ord.stempelDiberi=true;
   member.stamps+=1;
+  if(member.stamps>=8)member.tukar8Deadline=tanggalPlusHari(30);
+  catatMasaStamp(member);
   tambahRiwayat(member,1,(sumber||"Stamp transaksi")+" · nominal "+rp(nominal),orderKode);
   if(typeof logAudit==="function")
     logAudit("Stamp transaksi","+1 stamp "+member.nama+" dari order "+orderKode+" ("+(sumber||"transaksi")+")");
   renderMemberCard(); renderMembers();
-  return{ok:true,msg:"+1 stamp masuk ke "+member.nama+" ("+member.kode+") dari order "+orderKode+". Sekarang "+member.stamps+" dari 8."+(diperpanjang?" Kartu lama sudah diperpanjang 4 bulan.":"")};
+  return{ok:true,msg:"+1 stamp masuk ke "+member.nama+" ("+member.kode+") dari order "+orderKode+". Sekarang "+member.stamps+" dari 8."
+    +(member.stamps>=8?" Penuh! Pilih sendiri app gratismu, batas tukar 30 hari s.d. "+formatTanggal(member.tukar8Deadline)+"."
+      :" "+teksMasaStamp(member)+".")};
 }
 
 var vouchers=[
@@ -6913,9 +6996,9 @@ function validasiVoucher(v,sub,memberKode,excludeKode){
   if(voucherSisa(v)<=0)return{ok:false,msg:"Kuota voucher "+v.kode+" sudah habis.",disc:0};
   if(sub<(v.minBelanja||0))return{ok:false,msg:"Voucher "+v.kode+" butuh min. belanja "+rp(v.minBelanja)+". Subtotal kamu "+rp(sub)+".",disc:0};
   if(v.memberKode&&memberKode!==v.memberKode)
-    return{ok:false,msg:"Voucher "+v.kode+" khusus member "+v.memberKode+". Isi kode member itu di checkout.",disc:0};
+    return{ok:false,msg:"Voucher "+v.kode+" khusus member "+v.memberKode+". Isi nomor WhatsApp member itu di checkout — web mengenali member otomatis dari nomor WA.",disc:0};
   if(v.sekaliPer==="member"){
-    if(!memberKode)return{ok:false,msg:"Voucher "+v.kode+" sekali pakai per member — isi kode member di checkout dulu.",disc:0};
+    if(!memberKode)return{ok:false,msg:"Voucher "+v.kode+" sekali pakai per member — isi nomor WhatsApp checkout dulu, member dikenali otomatis dari nomor itu.",disc:0};
     if(v.usedBy.indexOf(memberKode)>-1)
       return{ok:false,msg:"Member "+memberKode+" sudah pernah memakai voucher "+v.kode+".",disc:0};
     var reservasiMember=(typeof orders!=="undefined")&&orders.some(function(o){
@@ -7044,7 +7127,7 @@ function setMemberQrUi(m){
   $$("[data-copy-member],[data-download-qr]").forEach(function(b){b.disabled=!m;});
   $$("[data-member-qr-text]").forEach(function(el){
     el.textContent=m
-      ?"Tunjukkan QR ini pas order. Admin scan setelah transaksi min. Rp20.000 buat kasih +1 stamp."
+      ?"QR ini buat cek stamp di WB Club. Pas checkout tidak usah scan/ketik kode — member dikenali otomatis dari nomor WA, stamp +1 masuk setelah admin tandai lunas (min. Rp20.000)."
       :"QR muncul otomatis setelah daftar, masukin no. member, atau scan QR.";
   });
   if(m&&typeof drawMemberQr==="function")drawMemberQr(m.kode);
@@ -7059,10 +7142,10 @@ function renderMemberCard(popLast){
     $("#stamps").innerHTML=Array.from({length:8},function(){
       return '<span class="stamp">✦</span>';}).join("");
     $("#stampBar").style.width="0%";
-    $("#stampInfo").innerHTML="Belum ada kartu aktif. Min. belanja <b style='color:var(--gold2)'>Rp20.000</b> (total bayar setelah voucher) = 1 stamp, maks. 1 per transaksi.";
+    $("#stampInfo").innerHTML="Belum ada kartu aktif. Min. belanja <b style='color:var(--gold2)'>Rp20.000</b> (total bayar setelah voucher) = 1 stamp, maks. 1 per transaksi, tidak kelipatan. Kartu member berlaku selamanya, stamp berlaku 8 bulan.";
     $("#tukar4Btn").disabled=true; $("#tukar8Btn").disabled=true;
-    $("#tukar4Btn").textContent="Minta Tukar 4 Stamp → Voucher 10%";
-    $("#tukar8Btn").textContent="Minta Tukar 8 Stamp → Free Random Premium";
+    $("#tukar4Btn").textContent="Tukar 4 Stamp → Voucher 10%";
+    $("#tukar8Btn").textContent="Tukar 8 Stamp → App Pilihanku";
     var rb0=$("#memberRewardInfo"); if(rb0)rb0.innerHTML="";
     $("#memberHistory").innerHTML='<p class="small mut">Buka kartumu dulu buat lihat riwayat stamp.</p>';
     setMemberQrUi(null);
@@ -7074,8 +7157,9 @@ function renderMemberCard(popLast){
   }
   $("#memberName").textContent=m.nama;
   $("#memberBadge").textContent=m.kode;
-  $("#memberExpiry").textContent="Kartu berlaku s.d. "+formatTanggal(m.berlakuSampai)
-    +" · sisa "+Math.max(0,sisaHari(m.berlakuSampai))+" hari · WA "+maskWa(m.wa);
+  cekMasaStamp(m);
+  $("#memberExpiry").textContent="Kartu member berlaku selamanya · WA "+maskWa(m.wa)
+    +" · "+teksMasaStamp(m);
   $("#stamps").innerHTML=Array.from({length:8},function(_,i){
     return '<span class="stamp'+(i<m.stamps?" full":"")+(popLast&&i===m.stamps-1?" pop":"")+'">'
       +(i<m.stamps?'<span class="wb-logo-bg" aria-hidden="true"></span>':'<svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>')+"</span>";
@@ -7083,25 +7167,23 @@ function renderMemberCard(popLast){
   $("#stampBar").style.width=(m.stamps/8*100)+"%";
   var pending=m.hadiah.filter(function(r){return r.status==="Menunggu Persetujuan"});
   $("#stampInfo").innerHTML="Stamp kamu <b style='color:var(--gold2)'>"+m.stamps+" dari 8</b>. "
-    +(m.stamps>=8?"Penuh! Minta tukar free random premium, admin yang menyetujui. ✦"
-      :m.stamps>=4?"Sudah bisa minta tukar voucher 10%, atau kumpulkan sampai 8 buat free random premium."
+    +(m.stamps>=8?"Penuh! Pilih sendiri app gratismu di menu Tukar Stamp — bukan random. <b>"+escT2(teksMasaStamp(m))+"</b> ✦"
+      :m.stamps>=4?"Sudah bisa tukar langsung jadi voucher diskon 10%, atau kumpulkan sampai 8 buat gratis app pilihanmu sendiri."
       :"Kurang "+(4-m.stamps)+" stamp lagi buat voucher diskon 10%.")
-    +" Min. belanja Rp20.000 = 1 stamp, maks. 1 per transaksi.";
-  var kartuHabis=kartuExpired(m);
-  if(kartuHabis)$("#stampInfo").innerHTML+=' <b style="color:var(--bad)">Kartu ini sudah expired — tukar stamp ditahan. Buka ulang kartumu buat perbarui (stamp lama hangus, kartu baru 4 bulan).</b>';
-  $("#tukar4Btn").disabled=kartuHabis||m.stamps<4||pending.some(function(r){return r.jenis==="voucher4"});
-  $("#tukar8Btn").disabled=kartuHabis||m.stamps<8||pending.some(function(r){return r.jenis==="free8"});
-  $("#tukar4Btn").textContent=pending.some(function(r){return r.jenis==="voucher4"})
-    ?"Tukar 4 Stamp Menunggu Admin":"Minta Tukar 4 Stamp → Voucher 10%";
-  $("#tukar8Btn").textContent=pending.some(function(r){return r.jenis==="free8"})
-    ?"Tukar 8 Stamp Menunggu Admin":"Minta Tukar 8 Stamp → Free Random Premium";
+    +" Min. belanja Rp20.000 = 1 stamp, maks. 1 per transaksi (tidak kelipatan), masuk setelah admin tandai lunas."
+    +" Kartu berlaku selamanya · "+escT2(teksMasaStamp(m))+".";
+  $("#tukar4Btn").disabled=m.stamps<4;
+  $("#tukar8Btn").disabled=m.stamps<8||!free8PilihanTerpilih;
+  $("#tukar4Btn").textContent="Tukar 4 Stamp → Voucher 10%";
+  $("#tukar8Btn").textContent=m.stamps>=8&&!free8PilihanTerpilih
+    ?"Pilih App-nya Dulu di Atas":"Tukar 8 Stamp → App Pilihanku";
   var rewardBox=$("#memberRewardInfo");
   if(rewardBox){
     var rewards=m.hadiah.slice(0,4);
     rewardBox.innerHTML=rewards.length?'<div class="history-list">'+rewards.map(function(r){
       return '<div class="history-row"><span class="delta">✦</span><div class="grow"><b>'+escT2(r.label)+"</b>"
         +(r.hadiah?'<br><span class="tiny">Hadiah: '+escT2(r.hadiah)+"</span>":"")
-        +(r.voucherKode?'<br><span class="tiny">Kode voucher: <code style="color:var(--gold2);font-weight:800">'+escT2(r.voucherKode)+"</code></span>":"")
+        +(r.voucherKode?'<br><span class="tiny">Kode voucher: <code style="color:var(--gold2);font-weight:800">'+escT2(r.voucherKode)+'</code></span> <button type="button" class="btn btn-xs" data-copy-voucher="'+escT2(r.voucherKode)+'" data-sound="copy">Salin</button> <button type="button" class="btn btn-xs btn-gold" data-use-voucher="'+escT2(r.voucherKode)+'" data-sound="voucher">Pakai di Checkout</button>':"")
         +'<br><span class="tiny">'+formatTanggal(r.waktu)+"</span></div>"
         +'<span class="badge '+(r.status==="Terpakai"?"bad":r.status==="Menunggu Persetujuan"?"warn":"ok")+'">'+escT2(r.status)+"</span></div>";
     }).join("")+"</div>":"";
@@ -7170,7 +7252,7 @@ function renderMembers(){
       +(pending?' <span class="badge warn">'+pending+" tukar menunggu</span>":"")
       +' <span class="badge '+(m.level==="Reseller"?"gold":m.level==="Member"?"info":"warn")+'">Level '+escT2(m.level||"Biasa")+"</span></p>"
       +'<p class="tiny" style="margin-top:3px"><code style="color:var(--gold2);font-weight:800">'+escT2(m.kode)+"</code> · WA "+escT2(maskWa(m.wa))
-      +" · berlaku s.d. "+formatTanggal(m.berlakuSampai)+"</p></div>"
+      +" · kartu selamanya · "+escT2(teksMasaStamp(m))+"</p></div>"
       +'<span class="badge gold">'+m.stamps+" / 8 stamp</span></div>"
       +'<div class="adm-actions">'
       +'<button type="button" class="btn btn-xs" data-member-detail="'+m.kode+'" data-sound="admMemberDetail">Detail &amp; Kelola</button>'
@@ -7191,7 +7273,7 @@ function renderMemberDetail(){
   box.innerHTML='<div class="member-detail">'
     +'<div class="adm-item-head"><div class="grow"><p style="font-weight:800;font-size:1.02rem">Detail '+escT2(m.nama)+"</p>"
     +'<p class="tiny" style="margin-top:3px"><code style="color:var(--gold2);font-weight:800">'+escT2(m.kode)+"</code> · WA "+escT2(waTampil(m.wa))
-    +" · mulai "+formatTanggal(m.mulai)+" · berlaku s.d. "+formatTanggal(m.berlakuSampai)+"</p></div>"
+    +" · mulai "+formatTanggal(m.mulai)+" · kartu berlaku selamanya · "+escT2(teksMasaStamp(m))+"</p></div>"
     +'<span class="badge gold">'+m.stamps+" / 8 stamp</span></div>"
     +'<div class="form-grid" style="margin-top:14px">'
     +'<div class="field"><label for="koreksiStampInput">Koreksi jadi berapa stamp? (0–8)</label>'
@@ -7216,17 +7298,17 @@ function renderMemberDetail(){
           +((m.level||"Biasa")===lv?" disabled":"")+">Jadikan "+lv+"</button>";
       }).join("")
     +"</div></div>"
-    +'<div class="set-group"><div class="set-head"><span class="chip">TUKAR STAMP</span><h4>Persetujuan Admin</h4></div>'
+    +'<div class="set-group"><div class="set-head"><span class="chip">TUKAR STAMP</span><h4>Tukar Langsung / Pilihan Buyer</h4></div>'
     +(pending.length?pending.map(function(r){
         return '<div class="history-row"><span class="delta">✦</span><div class="grow"><b>'+escT2(r.label)+"</b>"
           +'<br><span class="tiny">Diminta '+formatTanggal(r.waktu)+" · stamp sekarang "+m.stamps+"</span></div>"
           +'<button type="button" class="btn btn-xs btn-gold" data-reward-approve="'+r.id+'" data-sound="admRewardApprove">Setujui</button>'
           +'<button type="button" class="btn btn-xs" data-reward-reject="'+r.id+'" data-sound="admRewardReject">Tolak</button></div>';
       }).join("")
-      :'<p class="small mut" style="line-height:1.65">Belum ada permintaan tukar menunggu. Admin juga bisa menyetujui langsung kalau buyer minta lewat WA:</p>')
+      :'<p class="small mut" style="line-height:1.65">Tukar 4 stamp langsung jadi voucher oleh buyer sendiri. Tukar 8 stamp buyer pilih sendiri app-nya di web (bukan random) — admin tinggal kirim app pilihan itu lewat WA. Permintaan lama yang menunggu:</p>')
     +'<div class="adm-actions">'
-    +'<button type="button" class="btn btn-xs" data-reward-direct="voucher4" data-sound="admRewardApprove"'+(m.stamps<4?" disabled":"")+">Setujui Tukar 4 → Voucher 10%</button>"
-    +'<button type="button" class="btn btn-xs" data-reward-direct="free8" data-sound="admRewardApprove"'+(m.stamps<8?" disabled":"")+">Setujui Tukar 8 → Free Random</button></div></div>"
+    +'<button type="button" class="btn btn-xs" data-reward-direct="voucher4" data-sound="admRewardApprove"'+(m.stamps<4?" disabled":"")+">Tukar 4 → Voucher 10% Langsung</button>"
+    +'<button type="button" class="btn btn-xs" data-reward-direct="free8" data-sound="admRewardApprove"'+(m.stamps<8?" disabled":"")+">Tukar 8 → App Pilihan Buyer</button></div></div>"
     +'<div class="set-group"><div class="set-head"><span class="chip">HADIAH</span><h4>Status Hadiah Member</h4></div>'
     +(m.hadiah.length?'<div class="history-list">'+m.hadiah.map(function(r){
         return '<div class="history-row"><span class="delta"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18.5h16M4.5 16L3 7.5l5.5 3.5L12 5l3.5 6L21 7.5 19.5 16z"/></svg></span><div class="grow"><b>'+escT2(r.label)+"</b>"
@@ -7267,61 +7349,62 @@ function renderMemberDetail(){
     toastDemo("Stamp "+m.nama+" direset ke 0");
   });
 }
-function mintaTukar(jenis){
-  var m=activeMember();
-  if(!m){toastDemo("Buka kartumu dulu ya, baru bisa minta tukar stamp");playSound("error");return null;}
-  if(kartuExpired(m)){
-    perbaruiKartuJikaExpired(m);
-    renderMemberCard(); renderMembers();
-    toastDemo("Kartumu sudah expired — stamp lama hangus, kartu diperbarui 4 bulan. Kumpulkan stamp lagi ya");
-    playSound("error"); return null;
-  }
+function prosesTukar(member,jenis,pilihan,rewardLama){
+  cekMasaStamp(member);
   var perlu=jenis==="free8"?8:4;
-  if(m.stamps<perlu){
-    toastDemo("Stamp kamu baru "+m.stamps+", butuh "+perlu+" buat tukar ini");
-    playSound("error"); return null;
-  }
-  if(m.hadiah.some(function(r){return r.jenis===jenis&&r.status==="Menunggu Persetujuan"})){
-    toastDemo("Permintaan tukar ini sudah menunggu persetujuan admin");
-    playSound("error"); return null;
-  }
-  var reward={id:"r"+(rewardSeq++)+"-"+Date.now().toString(36),jenis:jenis,
-    label:jenis==="free8"?"Tukar 8 stamp → free random premium":"Tukar 4 stamp → voucher diskon 10%",
-    status:"Menunggu Persetujuan",waktu:isoDateOnly(new Date()),voucherKode:"",hadiah:""};
-  m.hadiah.unshift(reward);
-  if(typeof logAudit==="function")logAudit("Minta tukar stamp",m.nama+" minta tukar "+perlu+" stamp ("+jenis+")");
-  selectedMemberKode=m.kode;
-  renderMemberCard(); renderMembers();
-  return reward;
-}
-function setujuiTukar(member,reward){
-  var perlu=reward.jenis==="free8"?8:4;
-  if(reward.status!=="Menunggu Persetujuan")
-    return{ok:false,msg:"Permintaan tukar ini sudah "+reward.status+" — tidak bisa disetujui dua kali."};
-  if(kartuExpired(member))
-    return{ok:false,msg:"Kartu "+member.nama+" sudah expired — tukar ditahan. Perbarui kartunya dulu (stamp lama hangus)."};
-  if(member.stamps<perlu)return{ok:false,msg:"Stamp "+member.nama+" baru "+member.stamps+", belum cukup buat tukar "+perlu+"."};
+  if(member.stamps<perlu)
+    return{ok:false,msg:"Stamp "+member.nama+" baru "+member.stamps+", belum cukup buat tukar "+perlu+"." };
+  if(jenis==="free8"&&FREE8_PILIHAN.indexOf(pilihan)<0)
+    return{ok:false,msg:"Pilih dulu app gratismu sendiri (Canva / Viu / WeTV / iQIYI 1 bulan, atau Netflix Sharing 7 hari) — hadiahnya bukan random."};
   member.stamps-=perlu;
-  tambahRiwayat(member,-perlu,"Tukar "+perlu+" stamp disetujui admin — sisa "+member.stamps+" stamp tetap aman","");
-  if(reward.jenis==="voucher4"){
+  if(member.stamps<=0){member.stampBerlakuSampai="";member.tukar8Deadline="";}
+  else catatMasaStamp(member);
+  tambahRiwayat(member,-perlu,"Tukar "+perlu+" stamp langsung"
+    +(jenis==="free8"?" → "+pilihan+" (pilihan buyer sendiri)":" → voucher diskon 10%")
+    +" — sisa "+member.stamps+" stamp tetap aman","");
+  var reward=rewardLama||{id:"r"+(rewardSeq++)+"-"+Date.now().toString(36),jenis:jenis,
+    label:"",status:"",waktu:isoDateOnly(new Date()),voucherKode:"",hadiah:""};
+  reward.jenis=jenis;
+  if(jenis==="voucher4"){
     var kode;
     do{kode="WB10-"+kodeAcak(6);}while(voucherByKode(kode));
     vouchers.unshift({id:"v"+(voucherSeq++)+"-"+Date.now().toString(36),kode:kode,tipe:"persen",nilai:10,
       kuota:1,terpakaiCount:0,mulai:tanggalPlusHari(0),expiry:tanggalPlusHari(30),minBelanja:0,maksDiskon:15000,aktif:true,
       sekaliPer:"member",memberKode:member.kode,sumber:"Tukar 4 stamp "+member.nama,usedBy:[]});
-    reward.voucherKode=kode;
-    reward.status="Disetujui — Voucher Aktif";
+    reward.label="Tukar 4 stamp → voucher diskon 10%";
+    reward.voucherKode=kode; reward.hadiah="";
+    reward.status="Voucher Aktif";
   }else{
-    var hadiah=["Netflix Sharing 7 Hari","Spotify Indplan 1 Bulan","Canva Pro 1 Bulan","Viu 1 Bulan","YouTube Premium 1 Bulan"];
-    reward.hadiah=hadiah[Math.floor(Math.random()*hadiah.length)];
-    reward.status="Disetujui — Menunggu Dikirim";
+    reward.label="Tukar 8 stamp → "+pilihan;
+    reward.hadiah=pilihan; reward.voucherKode="";
+    reward.status="Menunggu Dikirim Admin";
   }
+  if(!rewardLama)member.hadiah.unshift(reward);
+  selectedMemberKode=member.kode;
   renderMemberCard(); renderMembers(); renderVouchers();
-  if(typeof logAudit==="function")logAudit("Setujui tukar stamp",member.nama+" tukar "+perlu+" stamp disetujui, sisa "+member.stamps);
-  var dasar=reward.jenis==="voucher4"
-    ?"Tukar 4 stamp "+member.nama+" disetujui. Voucher "+reward.voucherKode+" diskon 10% maks. Rp15.000 aktif 30 hari, sisa stamp "+member.stamps+"."
-    :"Tukar 8 stamp "+member.nama+" disetujui. Hadiah: "+reward.hadiah+". Sisa stamp "+member.stamps+".";
-  return{ok:true,msg:dasar+((typeof wordingTukarText==="function")?" "+wordingTukarText(member,reward):"")};
+  if(typeof logAudit==="function")logAudit("Tukar stamp langsung",
+    member.nama+" tukar "+perlu+" stamp"+(jenis==="free8"?" → "+pilihan:" → voucher "+reward.voucherKode)+", sisa "+member.stamps);
+  var dasar=jenis==="voucher4"
+    ?"Voucher "+reward.voucherKode+" diskon 10% maks. Rp15.000 langsung aktif 30 hari. Sisa stamp "+member.stamps+"."
+    :"App pilihanmu: "+pilihan+". Admin kirim lewat WhatsApp. Sisa stamp "+member.stamps+".";
+  return{ok:true,reward:reward,msg:dasar+((typeof wordingTukarText==="function")?" "+wordingTukarText(member,reward):"")};
+}
+function tukarLangsung(jenis,pilihan){
+  var m=activeMember();
+  if(!m){toastDemo("Buka kartumu dulu ya, baru bisa tukar stamp");playSound("error");return null;}
+  var hasil=prosesTukar(m,jenis,pilihan,null);
+  if(!hasil.ok){toastDemo(hasil.msg);playSound("error");renderMemberCard();return null;}
+  return hasil;
+}
+function mintaTukar(jenis){return tukarLangsung(jenis,free8PilihanTerpilih);}
+function setujuiTukar(member,reward){
+  if(reward.status!=="Menunggu Persetujuan")
+    return{ok:false,msg:"Permintaan tukar ini sudah "+reward.status+" — tidak bisa diproses dua kali."};
+  /* permintaan lama: hadiah tidak boleh di-random admin */
+  var pilihan=reward.hadiah&&FREE8_PILIHAN.indexOf(reward.hadiah)>-1?reward.hadiah:"";
+  if(reward.jenis==="free8"&&!pilihan)
+    return{ok:false,msg:"Buyer belum memilih app-nya. Minta buyer pilih sendiri di menu Loyalty → Tukar Stamp (Canva/Viu/WeTV/iQIYI 1 bulan atau Netflix Sharing 7 hari) — jangan di-random."};
+  return prosesTukar(member,reward.jenis,pilihan,reward);
 }
 function renderExpiredAkun(){
   var box=$("#expiredList"); if(!box)return;
@@ -7545,9 +7628,51 @@ function addToCart(pid,btn,qty,vi,quiet,renewalKode){
     +(hl.hemat>0?" · harga "+hl.level:""));
   return true;
 }
+/* Member checkout dikenali OTOMATIS dari nomor WhatsApp — buyer tidak
+   ketik kode member, tidak scan. Kartu yang lagi dibuka hanya dipakai
+   sebagai petunjuk voucher sebelum nomor WA diisi; penentu akhir tetap
+   nomor WA checkout. */
+function memberCheckoutDariWa(){
+  var el=$("#coWa");
+  if(!el||normalizeWa(el.value).length<9)return null;
+  return memberByWa(el.value);
+}
 function checkoutMemberKode(){
-  var el=$("#coMember");
-  return el?el.value.trim().toUpperCase():"";
+  var m=memberCheckoutDariWa();
+  if(m)return m.kode;
+  var el=$("#coWa");
+  if(el&&normalizeWa(el.value).length>=9)return "";
+  return activeMemberKode||"";
+}
+function renderCoMemberInfo(){
+  var box=$("#coMemberInfo"); if(!box)return;
+  var el=$("#coWa"), wa=el?el.value.trim():"";
+  if(normalizeWa(wa).length<9){
+    box.innerHTML="Isi nomor WhatsApp di atas — membermu dikenali otomatis dari nomor itu. Belum member? Checkout pertama ini langsung mendaftarkanmu, kode membernya dikasih tahu di pesan WA.";
+    return;
+  }
+  var m=memberByWa(wa);
+  if(m){
+    cekMasaStamp(m);
+    /* jangan tampilkan nama/kode penuh cuma dari nomor WA yang diketik:
+       cukup tanda dikenali + stamp; kode member hanya di pesan WA buyer */
+    box.innerHTML="<b>Member dikenali otomatis ✦</b> Nomor WA ini terdaftar member · stamp "+m.stamps+" dari 8. Voucher milikmu bisa dipakai di checkout ini, stamp +1 masuk setelah admin tandai lunas.";
+  }else{
+    box.innerHTML="<b>Nomor ini belum terdaftar member.</b> Checkout pertama ini otomatis mendaftarkanmu jadi member pakai nama + nomor WA ini — kode membernya dikasih tahu di pesan WA, stamp +1 masuk setelah admin tandai lunas (min. Rp20.000).";
+  }
+}
+function pastikanMemberCheckout(nama,wa){
+  var m=memberByWa(wa);
+  if(m){cekMasaStamp(m);return{member:m,baru:false};}
+  m={id:"m"+(memberSeq++)+"-"+Date.now().toString(36),nama:nama,wa:normalizeWa(wa),
+    kode:buatKodeMember(),stamps:0,level:"Biasa",
+    refKode:(typeof buatRefKode==="function"?buatRefKode(nama):"WB-"+kodeAcak(5)),
+    mulai:isoDateOnly(new Date()),berlakuSampai:"",stampBerlakuSampai:"",tukar8Deadline:"",
+    stampOrders:{},history:[],hadiah:[]};
+  tambahRiwayat(m,0,"Terdaftar otomatis dari checkout pertama — kartu berlaku selamanya, stamp berlaku 8 bulan","");
+  members.unshift(m);
+  if(typeof logAudit==="function")logAudit("Member otomatis checkout",m.nama+" ("+m.kode+") terdaftar dari checkout pertama");
+  return{member:m,baru:true};
 }
 function cartTotals(){
   /* Harga publik = snapshot saat masuk keranjang. Kalau admin mengubah
@@ -7634,8 +7759,8 @@ function updateCartUI(){
   var stampNote=(typeof settingOn==="function"&&!settingOn("Loyalty stamp"))
     ?"Loyalty stamp lagi dimatikan admin — transaksi ini tidak menambah stamp."
     :t.total>=20000
-    ?"Transaksi ini berhak <b>1 stamp</b> loyalty setelah admin konfirmasi pembayaran / scan QR member (maks. 1 per transaksi)."
-    :"Belanja min. Rp20.000 buat dapat 1 stamp loyalty.";
+    ?"Transaksi ini berhak <b>1 stamp</b> loyalty setelah admin tandai lunas (maks. 1 per transaksi, tidak kelipatan — total berapa pun tetap 1 stamp). Member dikenali otomatis dari nomor WA checkout."
+    :"Belanja min. Rp20.000 buat dapat 1 stamp loyalty. Member tetap dikenali / terdaftar otomatis dari nomor WA checkout.";
   var voucherRow="";
   if(kuponAktif&&t.voucher){
     voucherRow=t.disc
@@ -7816,10 +7941,10 @@ $("#kuponRemoveBtn").addEventListener("click",function(){
   toastDemo("Voucher dilepas");
   updateCartUI();
 });
-["coNama","coWa","coMember"].forEach(function(id){
+["coNama","coWa"].forEach(function(id){
   document.getElementById(id).addEventListener("input",function(){
     this.dataset.auto="0";
-    if(id==="coMember")updateCartUI();
+    if(id==="coWa"){renderCoMemberInfo();updateCartUI();}
   });
 });
 function checkoutError(msg,el){
@@ -7839,16 +7964,19 @@ function billCheckoutText(order,buyer,snapshot,t){
     +"\nWhatsApp      : "+buyer.wa
     +"\nDevice        : "+buyer.device
     +"\nLokasi        : "+buyer.lokasi
-    +"\nMember        : "+(buyer.memberKode||"-")
+    +"\nMember        : "+(buyer.memberKode||"-")+(buyer.memberBaru?" (baru terdaftar otomatis dari checkout ini)":"")
     +"\nSumber        : "+(buyer.sumber||"Web")
-    +"\nPayment       : "+buyer.payment+(buyer.payment==="QRIS"?" (dikirim di WA setelah stok dikonfirmasi)"
-      :buyer.payment.indexOf("Otomatis")>-1?" (bayar QRIS otomatis)":"")
+    +"\nPayment       : di WhatsApp setelah stok dikonfirmasi admin — jangan bayar sebelum stok aman"
     +(buyer.catatan?"\nCatatan       : "+buyer.catatan:"");
   var hitung="Subtotal      : "+rp(t.sub)
     +(t.voucher&&t.disc?"\nVoucher "+t.voucher.kode+" ("+voucherLabel(t.voucher)+") : −"+rp(t.disc):"")
     +"\nTOTAL BAYAR   : "+rp(t.total);
   var pesanan=itemLines+"\n———————————————\n"+detail+"\n———————————————\n"+hitung;
-  var tpl=settingVal("setWordingCheckout")||"Halo wibuyyyy store, aku {nama} mau order:\n\n{pesanan}\nTotal: {total}\n\nStoknya ready kak? Ditunggu info pembayarannya ya. Makasih!";
+  var tpl=settingVal("setWordingCheckout")||"Halo wibuyyyy store, aku {nama} mau order:\n\n{pesanan}\n\nStoknya ready kak? Ditunggu info pembayarannya ya. Makasih!";
+  /* total sudah ada sekali di dalam {pesanan} (TOTAL BAYAR) — baris
+     Total: {total} dari wording lama dibuang biar tidak dobel */
+  if(tpl.indexOf("{pesanan}")>-1)
+    tpl=tpl.replace(/^[^\n]*\{total\}[^\n]*\n?/gm,"");
   var body=tpl.split("{nama}").join(buyer.nama)
     .split("{pesanan}").join(pesanan)
     .split("{total}").join(rp(t.total))
@@ -7867,8 +7995,8 @@ function billCheckoutText(order,buyer,snapshot,t){
     +((typeof settingOn==="function"&&!settingOn("Loyalty stamp"))
       ?"Loyalty    : lagi dimatikan admin, transaksi ini tidak menambah stamp.\n"
       :t.total>=20000
-      ?"Loyalty    : transaksi ini berhak 1 stamp (maks. 1 per transaksi) setelah admin konfirmasi pembayaran / scan QR member.\n"
-      :"Loyalty    : belum dapat stamp karena total di bawah Rp20.000.\n")
+      ?"Loyalty    : transaksi ini berhak 1 stamp (maks. 1 per transaksi, tidak kelipatan) setelah admin tandai lunas. Kode member kamu: "+(buyer.memberKode||"-")+(buyer.memberBaru?" — kamu baru terdaftar otomatis jadi member dari checkout ini, kartu berlaku selamanya.":".")+"\n"
+      :"Loyalty    : belum dapat stamp karena total di bawah Rp20.000. Kode member kamu: "+(buyer.memberKode||"-")+(buyer.memberBaru?" — kamu baru terdaftar otomatis jadi member dari checkout ini, kartu berlaku selamanya.":".")+"\n")
     +"\n(Order "+order.kode+" tercatat sebagai Belum Bayar. Pesan ini baru terkirim kalau tombol Buka WA diklik.)";
 }
 $("#checkoutBtn").addEventListener("click",function(){
@@ -7880,8 +8008,9 @@ $("#checkoutBtn").addEventListener("click",function(){
     device:$("#coDevice").value.trim(),
     lokasi:$("#coLokasi").value.trim(),
     catatan:$("#coCatatan").value.trim(),
-    payment:$("#coPayment").value||"",
-    memberKode:checkoutMemberKode(),
+    payment:"Via WA",
+    memberKode:(memberCheckoutDariWa()||{}).kode||"",
+    memberBaru:false,
     sumber:($("#coSumber")&&$("#coSumber").value)||"Web",
     referral:"",
     renewalKode:"" /* renewal terikat item keranjang, bukan pending global */
@@ -7891,20 +8020,10 @@ $("#checkoutBtn").addEventListener("click",function(){
   if(normalizeWa(buyer.wa).length<9)return checkoutError("Nomor WhatsApp checkout belum pas — admin butuh nomor aktif buat kirim payment + akun.",$("#coWa"));
   if(buyer.device.length<2)return checkoutError("Merek device diisi dulu ya, biar admin bisa cek kompatibilitas akunnya.",$("#coDevice"));
   if(buyer.lokasi.length<2)return checkoutError("Lokasi diisi dulu ya.",$("#coLokasi"));
-  if(typeof PAYMENTS!=="undefined"){
-    if(!PAYMENTS.some(function(p){return p[1]}))
-      return checkoutError("Semua metode payment lagi dimatikan admin — checkout ditahan. Chat admin di WhatsApp dulu ya, keranjangmu tidak hilang.",$("#coPayment"));
-    var paymentAktif=PAYMENTS.some(function(p){return p[0]===buyer.payment&&p[1]});
-    if(!paymentAktif)return checkoutError("Payment "+(buyer.payment||"(belum dipilih)")+" lagi tidak ditampilkan admin. Pilih payment lain ya.",$("#coPayment"));
-  }
-  if(buyer.memberKode&&!memberByKode(buyer.memberKode))
-    return checkoutError("Kode member "+buyer.memberKode+" tidak ditemukan. Kosongkan kalau belum jadi member, atau daftar dulu di tab Loyalty.",$("#coMember"));
-  if(buyer.memberKode&&kartuExpired(memberByKode(buyer.memberKode)))
-    return checkoutError("Kartu member "+buyer.memberKode+" sudah expired — harga level + voucher khusus member ditahan. Buka ulang kartumu di tab Loyalty buat perbarui, atau kosongkan kode membernya.",$("#coMember"));
-  if(buyer.memberKode&&buyer.memberKode!==activeMemberKode&&kuponAktif){
+  if(kuponAktif){
     var vCek=voucherById(kuponAktif.id);
     if(vCek&&vCek.memberKode&&vCek.memberKode!==buyer.memberKode)
-      return checkoutError("Voucher ini khusus member "+vCek.memberKode+", tidak cocok dengan kode checkout "+buyer.memberKode+".",$("#coMember"));
+      return checkoutError("Voucher ini khusus member "+vCek.memberKode+" — nomor WA checkout ini belum cocok dengan member itu. Pakai nomor WA yang terdaftar ya.",$("#coWa"));
   }
   if(typeof cekBlacklistCheckout==="function"){
     var bl=cekBlacklistCheckout(buyer);
@@ -7939,7 +8058,7 @@ $("#checkoutBtn").addEventListener("click",function(){
     cart:snapshot.map(function(c){return[c.pid,c.vi,c.nama,c.varian,c.qty,c.harga,c.hargaPublik,c.level||"",c.renewalKode||"",c.tanyaStok?1:0]}),
     kupon:kuponAktif?kuponAktif.kode:"",sub:t.sub,disc:t.disc,total:t.total,
     nama:buyer.nama,wa:normalizeWa(buyer.wa),device:buyer.device,lokasi:buyer.lokasi,
-    catatan:buyer.catatan,payment:buyer.payment,member:buyer.memberKode,
+    catatan:buyer.catatan,memberWa:normalizeWa(buyer.wa),
     sumber:buyer.sumber,referral:"",pembawa:""});
   if(pendingCheckout&&pendingCheckout.signature===signature){
     var orderLama=orders.find(function(o){return o.kode===pendingCheckout.orderKode});
@@ -7956,13 +8075,13 @@ $("#checkoutBtn").addEventListener("click",function(){
     t.disc=cek.disc; t.total=t.sub-t.disc;
   }
   showLoader("Menyiapkan bill checkout…",750,function(){
+    /* buyer baru otomatis terdaftar member dari nama + nomor WA ini */
+    var reg=pastikanMemberCheckout(buyer.nama,buyer.wa);
+    buyer.memberKode=reg.member.kode; buyer.memberBaru=reg.baru;
+    activeMemberKode=reg.member.kode; selectedMemberKode=reg.member.kode;
     var order=(typeof buatOrderDemo==="function")?buatOrderDemo(snapshot,t,buyer):null;
     if(!order){checkoutError("Checkout gagal dibuat. Coba lagi ya.",null);return;}
     if(t.voucher&&t.disc)reservasiVoucherCheckout(t.voucher,buyer.memberKode,order);
-    if(buyer.payment.indexOf("Otomatis")>-1){
-      order.gateway={status:"Menunggu Bayar",dibuat:new Date().toISOString(),
-        kedaluwarsa:new Date(Date.now()+15*60000).toISOString()};
-    }
     if(typeof analitikCheckout==="function")analitikCheckout(snapshot,buyer,order);
     if(typeof logAudit==="function")logAudit("Checkout buyer","Order "+order.kode+" · "+rp(order.total)+" · sumber "+buyer.sumber);
     var txt=billCheckoutText(order,buyer,snapshot,t);
@@ -7978,7 +8097,6 @@ $("#checkoutBtn").addEventListener("click",function(){
     showWa("Preview Bill Checkout WA",txt);
     var sentBtn=$("#waSentBtn"); if(sentBtn)sentBtn.hidden=false;
     var backBtn=$("#waBackCartBtn"); if(backBtn)backBtn.hidden=false;
-    if(order.gateway&&typeof tampilSimulasiGateway==="function")tampilSimulasiGateway(order);
     toastDemo("Order "+order.kode+" dibuat: Belum Bayar (belum masuk antrian proses). Keranjang kosong setelah kamu klik Buka WA.");
   });
 });
@@ -8312,7 +8430,7 @@ $("#memberDaftarBtn").addEventListener("click",function(e){
     tampilkanMemberTerbuka(existing,"memberDaftarResult","Kartu membermu kebuka");
     box.innerHTML='<div class="result"><b>Kartu membermu kebuka ✦</b><br>'
       +escT2(existing.nama)+" · WA "+escT2(maskWa(existing.wa))+' · no. member <code style="font-weight:800;color:var(--gold2)">'+escT2(existing.kode)+"</code>"
-      +"<br>Stamp sekarang <b>"+existing.stamps+" dari 8</b>, berlaku s.d. "+formatTanggal(existing.berlakuSampai)
+      +"<br>Stamp sekarang <b>"+existing.stamps+" dari 8</b> · kartu berlaku selamanya · "+escT2(teksMasaStamp(existing))
       +". QR membermu sudah tampil di kartu bawah.</div>";
     playSound("memberBuka");
     toastDemo("Kartu "+existing.kode+" kebuka — QR tampil di kartu");
@@ -8322,41 +8440,77 @@ $("#memberDaftarBtn").addEventListener("click",function(e){
     kode:buatKodeMember(),stamps:0,level:"Biasa",
     refKode:(typeof buatRefKode==="function"?buatRefKode(nama):"WB-"+kodeAcak(5)),
     mulai:isoDateOnly(new Date()),
-    berlakuSampai:tanggalPlusBulan(4),stampOrders:{},history:[],hadiah:[]};
-  tambahRiwayat(member,0,"Kartu member dibuat — berlaku 4 bulan","");
+    berlakuSampai:"",stampBerlakuSampai:"",tukar8Deadline:"",stampOrders:{},history:[],hadiah:[]};
+  tambahRiwayat(member,0,"Kartu member dibuat — berlaku selamanya, stamp berlaku 8 bulan","");
   members.unshift(member);
   tampilkanMemberTerbuka(member,"memberDaftarResult","Member baru jadi");
   sparklesAt(e.clientX,e.clientY,12);
   box.innerHTML='<div class="result"><b>Member baru jadi ✦</b><br>'
     +escT2(member.nama)+' · no. membermu <code style="font-weight:800;color:var(--gold2)">'+escT2(member.kode)+"</code>"
-    +"<br>Kartu berlaku 4 bulan s.d. "+formatTanggal(member.berlakuSampai)
-    +". QR membermu sudah tampil di kartu bawah — tunjukin setelah transaksi min. Rp20.000 biar admin bisa kasih +1 stamp.</div>";
+    +"<br>Kartu member berlaku <b>selamanya</b>, stamp berlaku 8 bulan."
+    +". QR membermu sudah tampil di kartu bawah. Checkout pakai nomor WA ini dikenali otomatis — stamp +1 masuk setelah admin tandai lunas (min. Rp20.000, maks. 1 per transaksi).</div>";
   toastDemo("No. member "+member.kode+" jadi — QR tampil di kartu");
+});
+document.addEventListener("click",function(e){
+  var opt=e.target.closest&&e.target.closest("[data-free8-pilih]");
+  if(!opt)return;
+  free8PilihanTerpilih=opt.getAttribute("data-free8-pilih");
+  $$("[data-free8-pilih]").forEach(function(b){
+    b.setAttribute("aria-checked",b===opt?"true":"false");
+  });
+  playSound("tab");
+  renderMemberCard();
+  var hasil=$("#tukar8Hasil");
+  if(hasil)hasil.innerHTML='<div class="result" style="margin-top:12px">Pilihanmu: <b>'+escT2(free8PilihanTerpilih)+'</b>. Pencet tombol tukar di atas buat menukarkan 8 stamp jadi app ini.</div>';
 });
 $("#tukar4Btn").addEventListener("click",function(e){
   if(typeof tahap3Guard==="function"&&!tahap3Guard("loyalty"))return;
-  var reward=mintaTukar("voucher4");
-  if(!reward)return;
+  if(typeof window.wbTukarLive==="function"){window.wbTukarLive("voucher4","");return;}
+  var hasil=tukarLangsung("voucher4","");
+  if(!hasil)return;
   confettiBurst(e.clientX,e.clientY);
-  toastDemo("Permintaan tukar 4 stamp terkirim ke Admin — tunggu disetujui ya");
-  showWa("Minta Tukar 4 Stamp",
-    "Halo wibuyyyy store, aku "+activeMember().nama+" ("+activeMember().kode+") mau tukar 4 stamp jadi voucher diskon 10%.\n\n"
-    +"Stampku sekarang "+activeMember().stamps+" dari 8. Setelah admin setujui, stamp berkurang 4 (sisanya tetap) dan voucher unikku berlaku 30 hari, sekali pakai, maks diskon Rp15.000.\n\n"
-    +((typeof wordingTukarText==="function")?wordingTukarText(activeMember(),reward)+"\n\n":"")
-    +"(Permintaan ini sudah masuk ke Admin. Pesan WA baru terkirim kalau tombol Buka WA diklik.)");
+  var kode=hasil.reward.voucherKode;
+  var box=$("#tukarHasil");
+  if(box)box.innerHTML='<div class="result" style="margin-top:14px"><b>Voucher kamu langsung jadi ✦</b><br>'
+    +'Kode: <code style="font-weight:800;color:var(--gold2);font-size:1.1rem">'+escT2(kode)+'</code>'
+    +'<br>Diskon 10% maks. Rp15.000, berlaku 30 hari, sekali pakai. Sisa stamp '+activeMember().stamps+' dari 8.'
+    +'<div class="adm-actions"><button type="button" class="btn btn-gold btn-sm" data-copy-voucher="'+escT2(kode)+'" data-sound="copy">Salin Kode Voucher</button>'
+    +'<button type="button" class="btn btn-sm" data-use-voucher="'+escT2(kode)+'" data-sound="voucher">Pakai di Checkout</button></div></div>';
+  toastDemo("Voucher "+kode+" langsung aktif — salin kodenya buat checkout ✦");
 });
 $("#tukar8Btn").addEventListener("click",function(e){
   if(typeof tahap3Guard==="function"&&!tahap3Guard("loyalty"))return;
-  var reward=mintaTukar("free8");
-  if(!reward)return;
+  if(!free8PilihanTerpilih){
+    toastDemo("Pilih dulu app gratismu sendiri di atas — bukan random");
+    playSound("error");
+    var grid=$("#free8Pilihan");
+    if(grid)grid.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+    return;
+  }
+  if(typeof window.wbTukarLive==="function"){window.wbTukarLive("free8",free8PilihanTerpilih);return;}
+  var pilihan=free8PilihanTerpilih;
+  var hasil=tukarLangsung("free8",pilihan);
+  if(!hasil)return;
   confettiBurst(e.clientX,e.clientY); sparklesAt(e.clientX,e.clientY,16);
-  toastDemo("Permintaan tukar 8 stamp terkirim ke Admin — tunggu disetujui ya");
-  showWa("Minta Tukar 8 Stamp",
-    "Halo wibuyyyy store, aku "+activeMember().nama+" ("+activeMember().kode+") mau tukar 8 stamp jadi free random premium.\n\n"
-    +"Stampku penuh 8 dari 8. Setelah admin setujui, stamp berkurang 8 (sisanya tetap) dan hadiahnya dikirim admin lewat WhatsApp.\n\n"
-    +((typeof wordingTukarText==="function")?wordingTukarText(activeMember(),reward)+"\n\n":"")
-    +"(Permintaan ini sudah masuk ke Admin. Pesan WA baru terkirim kalau tombol Buka WA diklik.)");
+  var box=$("#tukar8Hasil");
+  if(box)box.innerHTML='<div class="result" style="margin-top:14px"><b>8 stamp tertukar jadi '+escT2(pilihan)+' ✦</b><br>'
+    +'App pilihanmu sendiri ini dikirim admin lewat WhatsApp. Sisa stamp '+activeMember().stamps+' dari 8.'
+    +'<div class="adm-actions"><button type="button" class="btn btn-gold btn-sm" id="tukar8WaBtn" data-sound="wa">Kirim Pilihan ke WA Admin</button></div></div>';
+  var waBtn=$("#tukar8WaBtn");
+  if(waBtn)waBtn.addEventListener("click",function(){
+    showWa("Tukar 8 Stamp — App Pilihanku",
+      "Halo wibuyyyy store, aku "+activeMember().nama+" ("+activeMember().kode+") sudah tukar 8 stamp di web.\n\n"
+      +"App gratis pilihanku sendiri: "+pilihan+".\n"
+      +"Ditunggu kirimnya di WhatsApp ini ya kak. Makasih!\n\n"
+      +"(Pesan WA baru terkirim kalau tombol Buka WA diklik.)");
+  });
+  toastDemo("8 stamp tertukar jadi "+pilihan+" — pilihanmu sendiri ✦");
 });
+/* hitung mundur batas tukar 8 stamp ikut bergerak */
+setInterval(function(){
+  var m=(typeof activeMember==="function")?activeMember():null;
+  if(m&&m.stamps>=8&&m.tukar8Deadline)renderMemberCard();
+},60000);
 document.addEventListener("click",function(e){
   if(!e.target.closest("[data-copy-member]"))return;
   var mAktif=activeMember();
@@ -8391,7 +8545,7 @@ document.addEventListener("click",function(e){
   ctx.fillStyle="#f3d98b"; ctx.font="800 40px ui-monospace,monospace";
   ctx.fillText(m.kode,450,960);
   ctx.fillStyle="#b9bed6"; ctx.font="600 27px 'Plus Jakarta Sans',sans-serif";
-  ctx.fillText("Berlaku s.d. "+formatTanggal(m.berlakuSampai)+" · "+m.stamps+" dari 8 stamp",450,1025);
+  ctx.fillText("Kartu berlaku selamanya · "+m.stamps+" dari 8 stamp",450,1025);
   if(typeof unduhCanvas==="function")unduhCanvas(canvas,"qr-member-"+m.kode+".png");
   else{
     var a=document.createElement("a");
@@ -8993,7 +9147,7 @@ $("#alurList").innerHTML=ALUR.map(function(a,i){
     +'</p><p class="small mut" style="margin-top:5px;line-height:1.65">'+a[1]+"</p></div></div>";
 }).join("");
 $("#checklistData").innerHTML=["Nama toko & nomor WhatsApp order","Daftar produk, varian & harga (format contoh disediakan)",
- "Logo / maskot kalau punya (apa adanya, tidak kami edit)","Warna & tema maunya","Metode pembayaran yang dipakai (QRIS/DANA/GoPay — dikirim di WA)",
+ "Logo / maskot kalau punya (apa adanya, tidak kami edit)","Warna & tema maunya","Metode pembayaran yang dipakai tokomu (detailnya dikirim di WA, tidak tampil di web)",
  "Aturan loyalty/voucher kalau mau pakai"].map(function(x){
   return '<div class="list-row"><span style="color:var(--gold2)">✦</span><span class="grow">'+x+"</span></div>";
 }).join("");
@@ -9016,7 +9170,7 @@ var FAQ=[
  ["Berapa lama pengerjaannya?","Tergantung kelengkapan data & levelnya, jadi tidak kami janjikan sebelum datamu jelas. Yang pasti: preview dulu sebelum bayar."],
  ["Kalau nanti mau nambah fitur?","Bisa. Tambah fitur mulai Rp50rb, fitur besar Rp150–300rb, harga disetujui dulu. Upgrade level cukup bayar selisih, data lama aman."],
  ["Web-nya butuh perawatan bulanan?","Tidak wajib, web tetap jalan. Perawatan opsional Rp30–50rb/bln buat yang mau terima beres."],
- ["Pembayaran buyer gimana? QRIS tampil di web?","QRIS tidak ditampilkan di web — dikirim di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong. Pembayaran otomatis hanya memakai akun seller sendiri."]
+ ["Pembayaran buyer gimana? Tampil di web?","Pilihan payment tidak ditampilkan di web — detail bayar dikirim admin di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong."]
 ];
 $("#faqList").innerHTML=FAQ.map(function(f){
   return '<details class="faq"><summary>'+f[0]+'</summary><p class="ans">'+f[1]+"</p></details>";
@@ -9470,14 +9624,16 @@ $("#admMemberAddBtn").addEventListener("click",function(e){
   var member={id:"m"+(memberSeq++)+"-"+Date.now().toString(36),nama:nama,wa:normalizeWa(wa),
     kode:buatKodeMember(),stamps:stampAwal,level:"Biasa",
     refKode:(typeof buatRefKode==="function"?buatRefKode(nama):"WB-"+kodeAcak(5)),mulai:isoDateOnly(new Date()),
-    berlakuSampai:tanggalPlusBulan(4),stampOrders:{},history:[],hadiah:[]};
-  tambahRiwayat(member,stampAwal,"Kartu dibuat admin"+(stampAwal?" dengan stamp awal":""),"");
+    berlakuSampai:"",stampBerlakuSampai:"",tukar8Deadline:"",stampOrders:{},history:[],hadiah:[]};
+  if(stampAwal>=8)member.tukar8Deadline=tanggalPlusHari(30);
+  catatMasaStamp(member);
+  tambahRiwayat(member,stampAwal,"Kartu dibuat admin — berlaku selamanya"+(stampAwal?" dengan stamp awal":""),"");
   members.unshift(member);
   selectedMemberKode=member.kode;
   $("#admMemberNama").value=""; $("#admMemberWa").value=""; $("#admMemberStamp").value=0;
   box.innerHTML='<div class="result"><b>Member baru jadi:</b> '+escT2(member.nama)
     +' · kode <code style="font-weight:800;color:var(--gold2)">'+escT2(member.kode)+"</code>"
-    +" · "+member.stamps+" stamp · berlaku s.d. "+formatTanggal(member.berlakuSampai)+".</div>";
+    +" · "+member.stamps+" stamp · kartu berlaku selamanya · "+escT2(teksMasaStamp(member))+".</div>";
   renderMembers(); renderMemberCard();
   confettiBurst(e.clientX,e.clientY);
   if(typeof logAudit==="function")logAudit("Buat member","Member "+member.kode+" ("+member.nama+") dibuat");
@@ -9561,7 +9717,7 @@ document.addEventListener("click",function(e){
     var m3=selectedMember(), jenis=direct.getAttribute("data-reward-direct");
     var pending=m3.hadiah.find(function(r){return r.jenis===jenis&&r.status==="Menunggu Persetujuan"});
     var reward3=pending||{id:"r"+(rewardSeq++)+"-"+Date.now().toString(36),jenis:jenis,
-      label:jenis==="free8"?"Tukar 8 stamp → free random premium":"Tukar 4 stamp → voucher diskon 10%",
+      label:jenis==="free8"?"Tukar 8 stamp → app pilihan buyer":"Tukar 4 stamp → voucher diskon 10%",
       status:"Menunggu Persetujuan",waktu:isoDateOnly(new Date()),voucherKode:"",hadiah:""};
     if(!pending)m3.hadiah.unshift(reward3);
     var hasil3=setujuiTukar(m3,reward3);
@@ -9705,23 +9861,9 @@ $("#scanConfirmBtn").addEventListener("click",function(e){
 });
 
 function renderPaymentOptions(){
-  var el=$("#coPayment"); if(!el)return;
-  var aktif=(typeof PAYMENTS!=="undefined"?PAYMENTS:[["QRIS",true,""],["DANA",true,""],["GoPay",true,""]])
-    .filter(function(p){return p[1]});
-  if(!aktif.length){
-    glassSelect(el,[{value:"",label:"Semua payment dimatikan admin",price:"checkout ditahan"}],
-      "",null,"Payment Pilihan",
-      "Admin mematikan semua metode payment — checkout ditahan sampai ada yang aktif. Chat admin di WA kalau butuh bantuan.");
-    return;
-  }
-  var current=el.value||"QRIS";
-  if(!aktif.some(function(p){return p[0]===current}))current=aktif[0][0];
-  glassSelect(el,aktif.map(function(p){ /* opsi gateway = simulasi demo */
-    var namaPay=settingVal(p[0]==="QRIS"?"payQrisNama":p[0]==="DANA"?"payDanaNama":"payGopayNama").trim();
-    var an=namaPay?"a.n. "+namaPay:"";
-    return{value:p[0],label:p[0],price:p[0]==="QRIS"?("via WA"+(an?" · "+an:""))
-      :p[0].indexOf("Otomatis")>-1?"simulasi demo":an};
-  }),current,null,"Payment Pilihan","QRIS dikirim di WhatsApp setelah stok dikonfirmasi — tidak tampil di web.");
+  /* Pilihan payment tidak tampil di web buyer — checkout langsung WA,
+     admin konfirmasi stok dulu baru kirim detail bayar di WhatsApp. */
+  if(typeof renderCoMemberInfo==="function")renderCoMemberInfo();
 }
 resetAkunForm(); renderAkun();
 resetVoucherForm(); renderVouchers();
@@ -9755,11 +9897,16 @@ document.addEventListener("click",function(e){
   if(typeof tandaiDraftSetting==="function")tandaiDraftSetting();
   toastDemo(SETTINGS_DRAFT[i][0]+": "+(on?"nyala":"mati")+" (draft) — klik Simpan Setting biar buyer melihatnya");
 });
-var PAYMENTS=[["QRIS",true,"dikirim di WA setelah stok dikonfirmasi"],
- ["QRIS Otomatis",true,"bayar QRIS otomatis — status terkonfirmasi sendiri"],
- ["DANA",true,""],["GoPay",true,""]];
+var PAYMENTS=[["QRIS",true,"dikirim admin di WA setelah stok dikonfirmasi"],
+ ["DANA",true,"diberikan admin di WA setelah stok dikonfirmasi"],
+ ["GoPay",true,"diberikan admin di WA setelah stok dikonfirmasi"]];
 var PAYMENTS_DRAFT=JSON.parse(JSON.stringify(PAYMENTS));
 function renderPaymentToggles(){
+  /* buang QRIS Otomatis/gateway dari setting lama yang tersimpan */
+  [PAYMENTS,PAYMENTS_DRAFT].forEach(function(list){
+    for(var i=list.length-1;i>=0;i--)
+      if(/otomatis|gateway/i.test(String(list[i][0])))list.splice(i,1);
+  });
   $("#paymentToggles").innerHTML=PAYMENTS_DRAFT.map(function(pay,i){
     return '<div class="list-row"><span class="grow" style="font-weight:700">'+pay[0]
       +(pay[2]?'<span class="tiny" style="display:block;font-weight:600">'+pay[2]+"</span>":"")
@@ -9773,8 +9920,8 @@ document.addEventListener("click",function(e){
   var on=sw.classList.toggle("on"); sw.setAttribute("aria-checked",on);
   PAYMENTS_DRAFT[i][1]=on; playSound(on?"admToggleOn":"admToggleOff");
   if(typeof tandaiDraftSetting==="function")tandaiDraftSetting();
-  toastDemo("Payment "+PAYMENTS_DRAFT[i][0]+": "+(on?"akan ditampilkan":"akan disembunyikan")+" (draft) — klik Simpan Setting dulu"
-    +(PAYMENTS_DRAFT.every(function(x){return !x[1]})?". Hati-hati: semua payment mati = checkout buyer ditahan":""));
+  toastDemo("Payment "+PAYMENTS_DRAFT[i][0]+": "+(on?"akan ditawarkan admin di WA":"tidak ditawarkan di WA")+" (draft) — klik Simpan Setting dulu"
+    +(PAYMENTS_DRAFT.every(function(x){return !x[1]})?". Hati-hati: semua payment mati, admin tidak punya metode buat dikirim di WA":""));
 });
 function fillWording(tpl){
   var data={"{nama}":"Kak Rara","{kode}":"WB-DEMO-1234","{total}":"Rp45.000",
@@ -9844,13 +9991,13 @@ var CHANGELOG=[
  ["Menu Admin Bisa Diklik, Panel Lama Sembunyi","Perbaikan: panel admin lama tidak lagi muncul semua di bawah daftar menu — disembunyikan total sejak awal, klik satu menu baru panel menu itu saja yang tampil, tombol Kembali balik ke daftar bersih. Pengelompokan panel jalan lebih dini dan diulang otomatis saat menu diklik, jadi klik menu tidak bisa macet."],
  ["Menu Admin Sendiri-Sendiri","Daftar menu admin ala Loyalty: Katalog, Rekapan, Rekap Akun, Member, Voucher, Klaim, Testi, Payment, Poster, Blacklist, Font, Warna, Wording, Setting, Backup — tiap menu ikon custom + suara khas, klik menu panelnya saja yang tampil, tombol Kembali balik ke daftar. Payment dan Wording pisah dari Setting, Warna tema bisa di-preview dan diterapkan."],
  ["Kategori Admin + Wording Bersih","Menu admin jadi 6 kategori sticky (Ringkasan, Operasional, Customer, Keuangan, Konten, Sistem) — klik kategori cuma menampilkan section itu, kategori terakhir diingat. Database, login, dan upload katalog ada di Sistem setelah login. Sisi buyer + footer bersih dari tulisan internal demo/Supabase/zip."],
- ["Fitur Seller Lengkap","Stok per varian, antrian order, renewal 1 klik, pengingat expired, garansi tracker SLA, harga level, link produk, analitik, profit privat, blacklist, impor/ekspor, poster otomatis, multi-admin + audit log, simulasi gateway — demo lokal, tanpa bundle/flash sale."],
+ ["Fitur Seller Lengkap","Stok per varian, antrian order, renewal 1 klik, pengingat expired, garansi tracker SLA, harga level, link produk, analitik, profit privat, blacklist, impor/ekspor, poster otomatis, multi-admin + audit log, checkout WA tanpa payment di web — demo lokal, tanpa bundle/flash sale."],
  ["Awal","Logo WB hidup, liquid glass nav, simulator kebutuhan per jenis web, admin dashboard."],
  ["Update Keilyn","Voucher, tukar stamp otomatis, rekap akun + kode akses, setting & wording lengkap."],
  ["Tahap 1 Pasangan Admin","Kelola katalog, admin testi, klaim garansi, kelola rekapan, struk order + stamp — demo lokal."],
  ["Tahap 2 Loyalty & Checkout","Member/stamp + QR asli & scan admin, voucher lengkap, rekap akun CRUD + kode akses, checkout lengkap masuk bill WA + rekapan — demo lokal."],
  ["Tahap 3 Info, Payment & Setting Hidup","Info toko buyer, footer sosmed dari setting, payment admin + QRIS khusus admin, toggle toko/loyalty/voucher/klaim/maintenance berpengaruh beneran, PWA pasang ke layar utama — demo lokal."],
- ["Loyalty WB","8 stamp, tukar 4 voucher 10%, penuh free random premium."]
+ ["Loyalty WB","Kartu selamanya, stamp 8 bulan, tukar 4 voucher 10% langsung, 8 stamp gratis app pilihan buyer sendiri."]
 ];
 $("#changelogList").innerHTML=CHANGELOG.map(function(c){
   return '<div class="list-row"><span class="badge gold">'+c[0]+'</span><span class="grow small mut" style="line-height:1.6">'+c[1]+"</span></div>";
@@ -10062,7 +10209,7 @@ function renderRekapan(){
       o.memberKode?"Member "+o.memberKode:"",o.voucherKode?"Voucher "+o.voucherKode+" −"+rp(o.disc||0):"",
       o.sumber?"Sumber "+o.sumber:"",
       o.renewalKode?"Renewal "+o.renewalKode:"",
-      o.gateway?"Gateway simulasi: "+o.gateway.status:"",
+
       o.waktu?waktuWIB(new Date(o.waktu)):""].filter(Boolean).join(" · ");
     return '<div class="adm-item"><div class="adm-item-head"><div class="grow">'
       +'<p style="font-weight:800">'+esc(pesananTeks(o))+'</p>'
@@ -10082,12 +10229,6 @@ function renderRekapan(){
       +'<button type="button" class="btn btn-xs" data-order-struk="'+o.kode+'" data-sound="admReceipt"'
       +(bisaStruk?"":' disabled title="Struk cuma buat order Dibayar/Selesai"')+">Struk</button>"
       +'<button type="button" class="btn btn-xs btn-maroon" data-order-del="'+o.kode+'" data-sound="admOrderDelete">Hapus</button>'
-      +(o.gateway&&o.gateway.status==="Menunggu Bayar"&&o.status==="Belum Bayar"
-        ?'<button type="button" class="btn btn-xs btn-gold" data-gw-sim="'+o.kode+':ok" data-sound="admGatewayOk"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg> Simulasi Bayar Berhasil</button>'
-         +'<button type="button" class="btn btn-xs" data-gw-sim="'+o.kode+':gagal" data-sound="admGatewayFail">Simulasi Gagal</button>'
-         +'<button type="button" class="btn btn-xs" data-gw-sim="'+o.kode+':kedaluwarsa" data-sound="admGatewayExpire">Simulasi Kedaluwarsa</button>'
-        :"")
-      +"</div></div>";
   }).join(""):'<p class="small mut" style="margin-top:14px;line-height:1.65">Tidak ada order yang cocok. Coba ganti filter/kata kunci, atau checkout dari Katalog buat bikin order demo baru.</p>';
 }
 $("#rekapSearch").addEventListener("input",renderRekapan);
@@ -10134,7 +10275,7 @@ function buatOrderDemo(snapshot,totals,buyer){
   var order={
     kode:kodeUnik("ORD",function(k){return orders.some(function(o){return o.kode===k})}),
     nama:buyer.nama||"Buyer Demo",wa:buyer.wa||"",device:buyer.device||"",
-    lokasi:buyer.lokasi||"",payment:buyer.payment||"QRIS",
+    lokasi:buyer.lokasi||"",payment:buyer.payment||"Via WA",
     memberKode:buyer.memberKode||"",status:"Belum Bayar",
     subtotal:totals.sub,disc:totals.disc||0,
     voucherKode:voucher&&totals.disc?voucher.kode:"",
@@ -10284,8 +10425,7 @@ function cekStatusDemo(kode,box){
       +(typeof antrianHtml==="function"?antrianHtml(o):"")
       +'<br><span class="small mut">'
       +(o.status==="Belum Bayar"
-        ?(o.gateway?"Menunggu pembayaran gateway simulasi (demo) — tombol simulasinya ada di preview checkout / admin. QRIS manual tetap bisa lewat WA."
-          :"Menunggu pembayaran — QRIS dikirim admin di WhatsApp setelah stok dikonfirmasi.")
+        ?"Menunggu pembayaran di WhatsApp — admin konfirmasi stok dulu, baru kirim detail bayarnya. Jangan bayar sebelum stok aman."
         :o.status==="Batal"?"Order ini dibatalkan. Mau order lagi? Chat admin di WhatsApp ya."
         :"Garansi dibantu sampai beres, paling lama 1–3 hari bila ada kendala.")
       +"</span>"
@@ -10294,12 +10434,6 @@ function cekStatusDemo(kode,box){
         +o.kode+'" data-sound="strukBuka">Lihat Struk Order</button>':"")
       +(o.status!=="Batal"?'<button type="button" class="btn btn-sm" data-order-lagi="'+o.kode
         +'" data-sound="renewal"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5"/></svg> Perpanjang / Order Lagi 1 Klik</button>':"")
-      +(o.gateway&&o.gateway.status==="Menunggu Bayar"
-        ?'<button type="button" class="btn btn-sm btn-gold" data-gw-sim="'+o.kode+':ok" data-sound="gatewayOk"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg> Simulasi Bayar Berhasil</button>'
-         +'<button type="button" class="btn btn-sm" data-gw-sim="'+o.kode+':gagal" data-sound="gatewayFail">Simulasi Gagal</button>'
-         +'<button type="button" class="btn btn-sm" data-gw-sim="'+o.kode+':kedaluwarsa" data-sound="gatewayExpire">Simulasi Kedaluwarsa</button>'
-        :"")
-      +"</div></div>";
     playSound("success"); return true;
   }
   var k=klaims.find(function(x){return x.kode===kode});
@@ -10469,7 +10603,7 @@ function testiPakaiFoto(url){return testis.some(function(t){return t.foto===url}
 function kirimTestiDemo(nama,isi,foto,bintang,izin,blur,extra){
   extra=extra||{};
   var t={id:"t"+(testiSeq++),nama:nama,isi:isi,foto:foto||null,status:"Menunggu",contoh:false,
-    kategori:extra.kategori||"",app:extra.app||"",varian:extra.varian||"",sumber:extra.sumber||"admin",
+    kategori:extra.kategori||"",app:extra.app||"",varian:extra.varian||"",linkWeb:extra.linkWeb||"",sumber:extra.sumber||"admin",
     bintang:Math.max(1,Math.min(5,bintang||5)),izin:!!izin,blur:!!blur,cekIzin:!!izin,cekBlur:!!blur};
   if(typeof logAudit==="function")logAudit("Testimoni ditambah admin","Testi "+nama+" ("+t.bintang+" bintang) tersimpan, menunggu approve");
   testis.unshift(t); renderAdminTesti();
@@ -10516,6 +10650,7 @@ function renderAdminTesti(){
       +badgeStatus(t.status)+"</div>"
       +'<p class="tiny" style="margin-top:9px;line-height:1.6">Bintang: '+(t.bintang||5)+'/5 · izin tampil buyer: '+(t.izin?"ada ✓":"belum ada")+' · konfirmasi blur foto: '+(t.blur?"sudah ✓":"belum")
       +((t.kategori||t.app||t.varian)?'<br>'+esc([t.kategori,t.app,t.varian].filter(Boolean).join(" · ")):"")
+      +(t.linkWeb?'<br>Link web: <a href="'+esc(t.linkWeb)+'" target="_blank" rel="noopener noreferrer">'+esc(t.linkWeb)+'</a>':"")
       +(t.sumber==="buyer"?'<br><span class="badge warn">KIRIMAN BUYER — MODERASI</span>':"")+'</p>'
       +'<button type="button" class="check-toggle'+(t.cekIzin?" on":"")+'" data-testi-cek="'+t.id+':izin" data-sound="centang" aria-pressed="'+!!t.cekIzin+'"><span class="box" aria-hidden="true">✓</span><span>Admin: izin tampil pemilik sudah terkonfirmasi</span></button>'
       +'<button type="button" class="check-toggle'+(t.cekBlur?" on":"")+'" data-testi-cek="'+t.id+':blur" data-sound="centang" aria-pressed="'+!!t.cekBlur+'"><span class="box" aria-hidden="true">✓</span><span>Admin: foto aman — data pribadi sudah di-blur / tidak ada foto</span></button>'
@@ -10947,7 +11082,7 @@ function wordingGaransiText(nama,produk){
 }
 function wordingTukarText(member,reward){
   var kode=reward&&reward.voucherKode?reward.voucherKode
-    :(reward&&reward.hadiah?reward.hadiah:"menunggu persetujuan admin");
+    :(reward&&reward.hadiah?reward.hadiah:"app pilihanmu");
   return fillTpl(wordingVal("setWordingTukar","Yeay! Reward berhasil ditukarkan, {nama}! ♡ Kode voucher kamu: {kode}."),
     {"{nama}":member?member.nama.replace(/\s*\(contoh\)\s*$/i,""):"kak","{kode}":kode});
 }
@@ -10963,7 +11098,8 @@ function paymentInfo(nama){
 }
 function paymentAktif(){
   if(typeof PAYMENTS==="undefined")return["QRIS","DANA","GoPay"];
-  return PAYMENTS.filter(function(x){return Array.isArray(x)&&x[0]&&x[1]}).map(function(x){return String(x[0]).replace("QRIS Gateway","QRIS Otomatis")});
+  return PAYMENTS.filter(function(x){return Array.isArray(x)&&x[0]&&x[1]
+    &&!/otomatis|gateway/i.test(String(x[0]))}).map(function(x){return String(x[0])});
 }
 function paymentText(){
   var aktif=paymentAktif();
@@ -10971,7 +11107,6 @@ function paymentText(){
   return aktif.map(function(n){
     var i=paymentInfo(n);
     if(n==="QRIS")return "• QRIS a.n. "+i.an+" — gambar QRIS dikirim admin di WhatsApp setelah stok dikonfirmasi (tidak tampil di web).";
-    if(n.indexOf("Otomatis")>-1)return "• QRIS Otomatis — bayar QRIS, status pembayaran terkonfirmasi otomatis setelah berhasil.";
     return "• "+n+(i.nomor?" "+i.nomor:" (nomor diberikan admin di WhatsApp)")+" a.n. "+i.an;
   }).join("\n");
 }
@@ -11011,8 +11146,6 @@ function tahap3CartBtn(co){
   if(settingOn("Mode maintenance"))co.textContent="Mode Maintenance — Checkout Ditahan";
   else if(!settingOn("Status toko buka"))co.textContent="Toko Tutup — Checkout Ditahan";
   else if(!settingOn("Checkout WhatsApp"))co.textContent="Checkout WA Dimatikan Admin";
-  else if(typeof paymentAktif==="function"&&!paymentAktif().length)
-    co.textContent="Checkout Ditahan — Semua Payment Mati";
   else co.textContent="Checkout via WhatsApp →";
 }
 
@@ -11066,35 +11199,26 @@ function renderInfoToko(){
 }
 function renderInfoTokoIsi(body){
   var wa=waDisplay(waUtamaDigits()), jam=jamToko(), toko=namaToko();
-  var aktif=paymentAktif();
-  var payNamaResmi=aktif.length?aktif.map(function(n){return n+' a.n. '+paymentInfo(n).an}).join(' · '):'belum ada payment aktif';
-  var payRows=aktif.length?aktif.map(function(n){
-    var i=paymentInfo(n);
-    var detail=n==="QRIS"
-      ?"Gambar QRIS dikirim admin di WhatsApp setelah stok dikonfirmasi — tidak tampil di web/keranjang."
-      :n.indexOf("Otomatis")>-1
-      ?"Bayar QRIS, status pembayaran terkonfirmasi otomatis setelah berhasil."
-      :(i.nomor?esc(i.nomor):"Nomor diberikan admin di WhatsApp setelah stok dikonfirmasi.");
-    return '<div class="pay-row"><span class="chip">'+esc(n)+'</span><div class="grow"><b>a.n. '+esc(i.an)+"</b><br>"
-      +'<span class="small mut">'+detail+"</span></div></div>";
-  }).join(""):'<p>Semua metode payment lagi dimatikan admin. Konfirmasi dulu ke admin di WhatsApp sebelum transfer ke mana pun.</p>';
+  /* pilihan payment TIDAK tampil di web — detailnya hanya di WA admin */
+  var payNamaResmi="detail payment resmi yang dikirim admin dari WhatsApp toko "+wa;
+  var payRows='<p>Pilihan payment sengaja <b>tidak ditampilkan di web</b>. Checkout langsung ke WhatsApp, admin konfirmasi stok dulu, baru kirim detail bayarnya di chat itu. <b>Jangan bayar sebelum stok dikonfirmasi.</b></p>';
   var konten={
   cara:'<ol class="info-steps">'
     +'<li><span class="no">1</span><span><b>Pilih produk di Katalog.</b> Baca beda tiap varian dulu (sharing/private, durasi, profil) biar tidak salah pilih.</span></li>'
-    +'<li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi, payment pilihan.</span></li>'
+    +'<li><span class="no">2</span><span><b>Masukkan ke keranjang,</b> pakai voucher kalau punya, lalu isi data checkout: nama, WhatsApp aktif, device, lokasi. Member dikenali otomatis dari nomor WhatsApp, buyer baru langsung terdaftar jadi member.</span></li>'
     +'<li><span class="no">3</span><span><b>Checkout via WhatsApp.</b> Bill order tersusun otomatis, kamu tinggal kirim. Simpan <b>kode order</b>-nya buat cek status.</span></li>'
-    +'<li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment ('+'<b>'+esc(payNamaResmi)+'</b>'+') di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li>'
+    +'<li><span class="no">4</span><span><b>Tunggu admin konfirmasi stok.</b> Setelah stok aman, admin kirim detail payment di WhatsApp. <b>Jangan bayar sebelum stok dikonfirmasi.</b></span></li>'
     +'<li><span class="no">5</span><span><b>Bayar, kirim bukti di WA,</b> akun dikirim admin + dibantu sampai bisa login.</span></li>'
-    +'<li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi) setelah pembayaran dikonfirmasi admin / scan QR member.</span></li></ol>'
+    +'<li><span class="no">6</span><span><b>Stamp loyalty:</b> belanja min. Rp20.000 dapat 1 stamp (maks. 1 per transaksi) otomatis setelah admin tandai lunas — member dikenali dari nomor WhatsApp checkout, tanpa ketik kode/scan.</span></li></ol>'
     +'<p style="margin-top:15px">Jam operasional: <b>'+esc(jam)+'</b> · WhatsApp toko: <b>'+esc(wa)+'</b>. Status toko sekarang: <b>'
     +(settingOn("Status toko buka")?"Buka":"Tutup sementara — chat tetap dibalas")+"</b>.</p>",
   aturan:'<ul class="info-list">'
     +'<li>Harga di katalog jelas di awal, tidak ada biaya kejutan.</li>'
     +'<li><b>Jangan transfer sebelum stok dikonfirmasi admin</b> dan detail payment dikirim dari WhatsApp toko <b>'+esc(wa)+'</b>.</li>'
-    +'<li>Payment resmi hanya <b>'+esc(payNamaResmi)+'</b>. Di luar nama itu, jangan bayar — konfirmasi dulu ke admin.</li>'
+    +'<li>Payment resmi hanya <b>'+esc(payNamaResmi)+'</b> setelah stok dikonfirmasi. Di luar itu, jangan bayar — konfirmasi dulu ke admin.</li>'
     +'<li>Isi data checkout yang benar (nama, WA aktif, device, lokasi) biar akun + garansi gampang dibantu.</li>'
     +'<li><b>Kode akses & kode member jangan dibagikan</b> ke siapa pun — kode itu cuma membuka data akunmu sendiri.</li>'
-    +'<li><b>Loyalty WB:</b> min. Rp20.000 = 1 stamp, maks. 1 stamp per transaksi. 4 stamp tukar voucher diskon 10%, 8 stamp gratis random premium. Kartu berlaku 4 bulan.</li>'
+    +'<li><b>Loyalty WB:</b> min. Rp20.000 = 1 stamp, maks. 1 stamp per transaksi. 4 stamp tukar langsung voucher diskon 10% maks. Rp15.000, 8 stamp gratis app pilihanmu sendiri (Canva/Viu/WeTV/iQIYI 1 bulan atau Netflix Sharing 7 hari, batas tukar 30 hari). Kartu berlaku selamanya, stamp berlaku 8 bulan.</li>'
     +'<li>Voucher mengikuti syaratnya masing-masing (min. belanja, kuota, masa berlaku, khusus member) — syarat tampil apa adanya di web.</li>'
     +'<li>Klaim garansi <b>jangan pernah isi password, PIN, atau OTP</b>. Admin tidak akan minta itu.</li>'
     +'<li>Jam operasional <b>'+esc(jam)+'</b>. Di luar jam itu chat tetap boleh masuk, dibalas saat admin online.</li></ul>',
@@ -11105,15 +11229,14 @@ function renderInfoTokoIsi(body){
     +'<li>Cara klaim: di Beranda pencet menu <b>Klaim Garansi</b>, isi nama, WA aktif, kode order, produk, dan kendalanya. Kamu dapat <b>kode klaim</b> buat cek status.</li>'
     +'<li>Selama garansi jalan, durasi akun tidak dipotong diam-diam — admin info perkembangannya sampai beres.</li></ul>',
   payment:payRows
-    +'<p style="margin-top:13px">Payment resmi: <b>'+esc(payNamaResmi)+'</b>. QRIS <b>tidak ditampilkan di web</b> — dikirim di WhatsApp setelah stok dikonfirmasi, biar tidak ada yang bayar buat stok kosong. '
-    +'Kalau ada yang minta transfer ke nama lain mengatasnamakan '+esc(toko)+', jangan bayar — konfirmasi ke WhatsApp toko <b>'+esc(wa)+"</b> dulu.</p>",
+    +'<p style="margin-top:13px">Kalau ada yang minta transfer mengatasnamakan '+esc(toko)+' di luar chat WhatsApp toko <b>'+esc(wa)+'</b>, jangan bayar — konfirmasi ke nomor itu dulu.</p>',
   faq:[
     ["Stoknya ready kak?","Stok dicek admin saat checkout masuk. Makanya payment baru dikirim setelah stok dikonfirmasi — kamu tidak bayar buat stok kosong."],
     ["Berapa lama akun dikirim setelah bayar?","Setelah bukti bayar masuk dan stok aman, admin kirim akun + bantu login di WhatsApp. Jam operasional toko "+jam+"."],
     ["Garansinya gimana?","Garansi dibantu sampai beres, paling lama 1–3 hari, bentuknya penggantian akun. Admin update berkala di WhatsApp."],
-    ["Stamp loyalty masuknya kapan?","Setelah pembayaran dikonfirmasi admin / QR member di-scan. Min. Rp20.000 = 1 stamp, maks. 1 per transaksi. 4 stamp = voucher 10%, 8 stamp = free random premium, kartu berlaku 4 bulan."],
+    ["Stamp loyalty masuknya kapan?","Otomatis setelah admin tandai lunas. Member dikenali dari nomor WhatsApp checkout, buyer baru langsung terdaftar. Min. Rp20.000 = 1 stamp, maks. 1 per transaksi, tidak kelipatan. 4 stamp = voucher diskon 10% langsung, 8 stamp = gratis app pilihanmu sendiri (batas tukar 30 hari). Kartu berlaku selamanya, stamp berlaku 8 bulan."],
     ["Kode akses itu buat apa?","Buat cek rekap akunmu sendiri (produk, email ter-masking, expired) di Beranda → menu Cek Akun Saya. Tanpa password, dan jangan dibagikan ke siapa pun."],
-    ["Bayarnya aman? QRIS-nya mana?","Payment resmi ("+payNamaResmi+") dan detailnya dikirim admin dari WhatsApp toko "+wa+" setelah stok dikonfirmasi. QRIS sengaja tidak tampil di web."],
+    ["Bayarnya gimana? Aman?","Pilihan payment tidak tampil di web. Detail bayar dikirim admin dari WhatsApp toko "+wa+" setelah stok dikonfirmasi — jangan bayar sebelum stok aman."],
     ["Toko buka jam berapa?","Jam operasional: "+jam+". Chat WhatsApp "+wa+" — di luar jam itu tetap boleh chat, dibalas saat admin online."]
   ].map(function(f){
     return '<details class="faq"><summary>'+esc(f[0])+'</summary><p class="ans">'+esc(f[1])+"</p></details>";
@@ -11262,7 +11385,7 @@ function tandaiDraftSetting(){
   if(bar)bar.hidden=!settingDirty();
 }
 var PLACEHOLDER_WAJIB={
-  setWordingCheckout:["{nama}","{pesanan}","{total}"],
+  setWordingCheckout:["{nama}","{pesanan}"],
   setWordingLogin:["{nama}","{kode}"],
   setWordingLoyalty:["{nama}","{stamp}"],
   setWordingTukar:["{nama}","{kode}"],
@@ -11465,7 +11588,7 @@ if(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches){
 }
 window.addEventListener("beforeinstallprompt",function(e){
   e.preventDefault(); pwaPrompt=e;
-  if(!pwaTerpasang)pwaStatus("Browser siap memasang — sentuh tombol Pasang ke Layar Utama.");
+  if(!pwaTerpasang)pwaStatus("Browser siap memasang — sentuh tombol Pasang, prompt-nya langsung muncul.");
 });
 window.addEventListener("appinstalled",function(){
   pwaTerpasang=true; pwaPrompt=null;
@@ -11476,25 +11599,22 @@ function pwaInstall(){
   if(pwaTerpasang){toastDemo("Sudah terpasang — buka dari ikon WB di layar utama ya");return;}
   if(pwaPrompt){
     var pr=pwaPrompt; pwaPrompt=null;
-    pr["prompt"](); /* prompt pasang PWA dari browser, bukan dialog */
+    pr["prompt"](); /* prompt pasang PWA dari browser, langsung OK */
     if(pr.userChoice)pr.userChoice.then(function(c){
       if(c&&c.outcome==="accepted")
-        pwaStatus("Permintaan pasang diterima browser — cek layar utama. Status terpasang hanya diklaim setelah browser selesai memasang.");
-      else pwaStatus("Pemasangan dibatalkan — belum terpasang. Bisa coba lagi kapan aja, atau pakai cara manual di bawah.");
+        pwaStatus("Permintaan pasang diterima browser — cek layar utama, ikon WB lagi dipasang.");
+      else pwaStatus("Pemasangan dibatalkan — belum terpasang. Sentuh tombol Pasang lagi kapan aja.");
     });
     return;
   }
-  var manual=$("#pwaManual");
-  if(manual){manual.open=true;
-    manual.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});}
+  /* Tidak ada tutor manual: kalau prompt belum dikasih browser, bilang
+     apa adanya. Di hosting asli (file rata root + manifest + sw.js)
+     browser menawarkan prompt-nya; di preview/iframe memang tidak. */
   playSound("pwaManual");
-  pwaStatus("Tombol pasang otomatis belum tersedia di browser ini. Pakai cara manual Android/iPhone di bawah ya.");
-  toastDemo("Prompt pasang belum tersedia — cara manualnya dibuka di bawah");
+  pwaStatus("Prompt pasang belum dikasih browser ini. Buka web toko aslinya di Chrome, tunggu sebentar, lalu sentuh Pasang Aplikasi lagi — prompt-nya langsung muncul, tinggal OK.");
+  toastDemo("Prompt pasang belum muncul dari browser — coba lagi sebentar lagi ya");
 }
 $("#pwaInstallBtn").addEventListener("click",pwaInstall);
-$("#pwaManual").addEventListener("toggle",function(){
-  if(this.open)playSound("pwaManual");
-});
 
 /* ---------- init tahap 3 ---------- */
 applyAllSettings();
@@ -11855,6 +11975,17 @@ function ubahStatusOrder(o,status,sumberAksi){
   else if(status==="Dibayar"){
     o.tahap="Diproses";
     konsumsiVoucherOrder(o);
+    /* stamp +1 otomatis begitu admin tandai lunas: member dari kode
+       order / nomor WA, min. Rp20.000, maks. 1 per transaksi */
+    if(!o.stempelDiberi&&o.total>=20000
+       &&(typeof settingOn!=="function"||settingOn("Loyalty stamp"))){
+      var mStamp=(o.memberKode&&memberByKode(o.memberKode))||memberByWa(o.wa);
+      if(mStamp){
+        if(!o.memberKode)o.memberKode=mStamp.kode;
+        var hasilStamp=tambahStampTransaksi(mStamp,o.total,o.kode,"Stamp otomatis — admin tandai lunas");
+        if(hasilStamp.ok)logAudit("Stamp otomatis lunas",hasilStamp.msg);
+      }
+    }
   }
   else if(status==="Selesai"){
     o.tahap="Selesai";
@@ -11916,7 +12047,7 @@ function renderAntrian(){
       +'<p class="tiny" style="margin-top:3px;line-height:1.65"><code style="color:var(--gold2);font-weight:800">'
       +esc(o.kode)+"</code> · "+esc(o.nama)+" · "+esc(o.payment||"")
       +(o.sumber?" · sumber "+esc(o.sumber):"")
-      +(o.gateway?" · gateway simulasi: "+esc(o.gateway.status):"")
+
       +"<br>"+esc(waktuWIB(new Date(o.waktu)))+"</p></div>"
       +'<b style="color:var(--gold2)">'+rp(o.total)+"</b>"+badgeStatus(o.status)+tahapBadge(o)+"</div>"
       +antrianHtml(o)
@@ -11929,68 +12060,11 @@ function renderAntrian(){
   +menungguHtml;
 }
 
-/* ---------- simulasi gateway ---------- */
-function tampilSimulasiGateway(o){
-  if(o.status!=="Belum Bayar"||!o.gateway||o.gateway.status!=="Menunggu Bayar")return;
-  gwOrderKode=o.kode;
-  var panel=$("#gwSimPanel"); if(!panel)return;
-  panel.hidden=false;
-  $("#gwSimInfo").innerHTML="Order <b>"+esc(o.kode)+"</b> · "+rp(o.total)
-    +" · status <b>Menunggu Bayar</b>. Selesaikan pembayaran sebelum "
-    +esc(waktuWIB(new Date(o.gateway.kedaluwarsa)))+".";
-}
-function simulasiGateway(kode,hasil){
-  var o=orders.find(function(x){return x.kode===kode});
-  if(!o||!o.gateway)return;
-  if(o.status!=="Belum Bayar"){
-    if(o.gateway.status==="Menunggu Bayar")
-      o.gateway.status=o.status==="Batal"?"Dibatalkan (manual)":"Berhasil (manual)";
-    toastDemo("Order "+kode+" sudah "+o.status+" (manual) — simulasi gateway tidak mengubahnya");
-    playSound("error");
-    if(gwOrderKode===kode){var panel0=$("#gwSimPanel");if(panel0)panel0.hidden=true;gwOrderKode="";}
-    renderSellerAdmin(); renderRekapan();
-    return;
-  }
-  if(o.gateway.status!=="Menunggu Bayar"){
-    toastDemo("Pembayaran order "+kode+" sudah "+o.gateway.status+" — simulasi cuma sekali");
-    playSound("error"); return;
-  }
-  if(hasil==="ok"){
-    if(!ubahStatusOrder(o,"Dibayar","simulasi gateway: pembayaran berhasil"))return;
-    o.gateway.status="Berhasil";
-    toastDemo("Pembayaran QRIS Otomatis berhasil — order "+kode+" Dibayar, antrian Diproses");
-  }else if(hasil==="gagal"){
-    if(!ubahStatusOrder(o,"Batal","simulasi gateway: pembayaran gagal"))return;
-    o.gateway.status="Gagal";
-    toastDemo("Pembayaran QRIS Otomatis gagal — order "+kode+" dibatalkan. Kamu bisa order ulang / bayar manual via WA.");
-  }else{
-    if(!ubahStatusOrder(o,"Batal","simulasi gateway: pembayaran kedaluwarsa"))return;
-    o.gateway.status="Kedaluwarsa";
-    toastDemo("Pembayaran QRIS Otomatis kedaluwarsa — order "+kode+" dibatalkan otomatis.");
-  }
-  renderSellerAdmin(); renderRekapan();
-  if(gwOrderKode===kode){var panel=$("#gwSimPanel"); if(panel)panel.hidden=true; gwOrderKode="";}
-  var box=$("#statusResult"), inp=$("#statusInput");
-  if(box&&inp&&inp.value.trim().toUpperCase()===kode)cekStatusDemo(kode,box);
-}
-function renderGatewayAdm(){
-  var box=$("#gatewayAdmList"); if(!box)return;
-  var list=orders.filter(function(o){return o.gateway});
-  box.innerHTML=list.length?list.map(function(o){
-    return '<div class="adm-item"><div class="adm-item-head"><div class="grow">'
-      +'<p style="font-weight:800">'+esc(pesananTeks(o))+"</p>"
-      +'<p class="tiny" style="margin-top:3px"><code style="color:var(--gold2);font-weight:800">'+esc(o.kode)
-      +"</code> · "+esc(o.nama)+" · gateway simulasi: <b>"+esc(o.gateway.status)+"</b></p></div>"
-      +'<b style="color:var(--gold2)">'+rp(o.total)+"</b>"+badgeStatus(o.status)+tahapBadge(o)+"</div>"
-      +(o.gateway.status==="Menunggu Bayar"&&o.status==="Belum Bayar"
-        ?'<div class="adm-actions">'
-         +'<button type="button" class="btn btn-xs btn-gold" data-gw-sim="'+o.kode+':ok" data-sound="admGatewayOk"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg> Simulasi Berhasil</button>'
-         +'<button type="button" class="btn btn-xs" data-gw-sim="'+o.kode+':gagal" data-sound="admGatewayFail">Simulasi Gagal</button>'
-         +'<button type="button" class="btn btn-xs" data-gw-sim="'+o.kode+':kedaluwarsa" data-sound="admGatewayExpire">Simulasi Kedaluwarsa</button></div>'
-        :"")
-      +"</div>";
-  }).join(""):'<p class="small mut" style="margin-top:12px;line-height:1.65">Belum ada order gateway simulasi. Coba checkout dari Katalog dan pilih payment <b>QRIS Gateway</b>.</p>';
-}
+/* QRIS Otomatis / simulasi gateway sudah dihapus: checkout langsung WA,
+   admin konfirmasi stok dulu, baru kirim detail payment di WhatsApp. */
+function tampilSimulasiGateway(o){}
+function simulasiGateway(kode,hasil){}
+function renderGatewayAdm(){}
 
 /* ---------- renewal 1 klik ---------- */
 function durasiDariVarian(label,fallback){
@@ -12284,14 +12358,14 @@ function renderLevelHargaInfo(){
 }
 function renderMemberLevelInfo(m){
   var box=$("#memberLevelInfo"); if(!box)return;
-  if(!m){box.innerHTML='<p class="small mut" style="margin-top:10px;line-height:1.65">Harga level Member/Reseller bersifat privat — hanya tampil setelah kartumu dibuka dan kode member yang sama diisi di checkout.</p>';return;}
+  if(!m){box.innerHTML='<p class="small mut" style="margin-top:10px;line-height:1.65">Harga level Member/Reseller bersifat privat — tampil setelah kartumu dibuka, dan di checkout member dikenali otomatis dari nomor WhatsApp terdaftar (tanpa ketik kode/scan). Kode member cuma buat cek stamp di WB Club.</p>';return;}
   var lvl=m.level||"Biasa";
   box.innerHTML='<p class="small" style="margin-top:10px;line-height:1.65">Level harga: <b style="color:var(--gold2)">'
     +lvl+"</b>"
     +(lvl==="Member"?" · diskon ±"+levelHarga.Member+"% dari harga publik (dibulatkan ke Rp500 terdekat)."
       :lvl==="Reseller"?" · diskon ±"+levelHarga.Reseller+"% dari harga publik (dibulatkan ke Rp500 terdekat)."
       :" · harga publik katalog. Naik level diatur admin.")
-    +(lvl!=="Biasa"?' Harga privat ini tampil berlabel di katalog hanya bila kode <b>'+esc(m.kode)+'</b> diisi di checkout. <button type="button" class="btn btn-xs btn-gold" data-pakai-kode-member="'+esc(m.kode)+'" data-sound="voucher">Pakai Kode Ini di Checkout</button>':"")
+    +(lvl!=="Biasa"?' Harga privat ini tampil berlabel di katalog buat member ini. Checkout pakai nomor WhatsApp terdaftar dikenali otomatis — tidak usah ketik kode. <button type="button" class="btn btn-xs btn-gold" data-pakai-kode-member="'+esc(m.kode)+'" data-sound="voucher">Isi Checkout Pakai Member Ini</button>':"")
     +"</p>";
 }
 function simpanLevelHarga(memberPersen,resellerPersen){
@@ -13892,7 +13966,7 @@ WPM_SLOT.forEach(function(slot){
 syncWarnaPerMenuUI();
 var PERAN_INFO={
   "Owner":"Owner: akses semua menu, termasuk payment, setting, wording, font, backup, dan audit log.",
-  "Admin":"Admin: semua menu kecuali Setting, Wording, Font, dan Backup. Di menu Payment hanya simulasi gateway yang tampil.",
+  "Admin":"Admin: semua menu kecuali Setting, Wording, Font, dan Backup. Di menu Payment hanya detail payment buat dikirim di WA yang tampil.",
   "Kasir-Viewer":"Kasir-Viewer: hanya lihat Rekapan, Rekap Akun, Member, Voucher, Klaim, dan Blacklist. Tombol aksi mati, WA buyer ter-mask, profit/modal disembunyikan."
 };
 function terapkanPeran(peran,beriTahu){
@@ -14009,10 +14083,14 @@ document.addEventListener("click",function(e){
   el=e.target.closest("[data-pakai-kode-member]");
   if(el){
     var kodePakai=el.getAttribute("data-pakai-kode-member");
-    var inpKode=$("#coMember");
-    if(inpKode){inpKode.value=kodePakai;}
+    var mPakai=memberByKode(kodePakai);
+    if(mPakai&&normalizeWa(mPakai.wa).length>=9&&mPakai.wa.indexOf("•")<0){
+      $("#coWa").value=mPakai.wa;
+      if(!$("#coNama").value)$("#coNama").value=mPakai.nama.replace(/\s*\(contoh\)\s*$/i,"");
+    }
+    renderCoMemberInfo();
     renderKatalog(); renderBest(); updateCartUI();
-    toastDemo("Kode "+kodePakai+" terpasang di checkout — harga privat levelmu tampil berlabel di katalog");
+    toastDemo("Member "+kodePakai+" dikenali otomatis dari nomor WhatsApp checkout — tidak usah ketik kode");
     return;
   }
   el=e.target.closest("[data-pengingat-copy]");
@@ -14322,7 +14400,9 @@ function sanitasiMembers(list){
       wa:normalizeWa(m.wa),kode:kode,stamps:Math.min(8,sanAngka(m.stamps,8)),
       level:sanEnum(m.level,["Biasa","Member","Reseller"],"Biasa"),
       refKode:sanTeks(m.refKode,40),
-      mulai:sanTanggal(m.mulai),berlakuSampai:sanTanggal(m.berlakuSampai,tanggalPlusBulan(4)),
+      mulai:sanTanggal(m.mulai),berlakuSampai:"",
+      stampBerlakuSampai:/^\d{4}-\d{2}-\d{2}$/.test(String(m.stampBerlakuSampai||"").slice(0,10))?String(m.stampBerlakuSampai).slice(0,10):"",
+      tukar8Deadline:/^\d{4}-\d{2}-\d{2}$/.test(String(m.tukar8Deadline||"").slice(0,10))?String(m.tukar8Deadline).slice(0,10):"",
       stampOrders:stampOrders,
       history:(Array.isArray(m.history)?m.history:[]).slice(0,100).map(function(h){
         h=h||{};return{waktu:sanTanggal(h.waktu),
@@ -15011,6 +15091,13 @@ function bersihTesti(t){
   if(c.foto&&String(c.foto).indexOf("blob:")===0)c.foto=null;
   return c;
 }
+/* wa_norm di database format 628... (sama kayak wb2_norm_wa server),
+   bukan 08... — biar member dikenali otomatis dari nomor WA checkout */
+function waNorm62(wa){
+  var d=String(wa||"").replace(/\D/g,"");
+  if(d.indexOf("0")===0)d="62"+d.slice(1);
+  return d;
+}
 function snapshotEntitas(){
   var wording={};
   (typeof SETTING_IDS!=="undefined"?SETTING_IDS:[]).forEach(function(id){
@@ -15024,12 +15111,12 @@ function snapshotEntitas(){
     })},
     order:{tabel:"wb2_orders",pk:"kode",aktif:true,rows:orders.map(function(o){
       return{kode:o.kode,status:o.status,total:Math.round(o.total||0),
-        wa_norm:(typeof normalizeWa==="function"?normalizeWa(o.wa):""),
+        wa_norm:waNorm62(o.wa),
         member_kode:o.memberKode||"",
         voucher_kode:o.voucherKode||"",data:clone(o)};
     })},
     member:{tabel:"wb2_members",pk:"kode",aktif:true,rows:members.map(function(m){
-      return{kode:m.kode,wa_norm:(typeof normalizeWa==="function"?normalizeWa(m.wa):""),
+      return{kode:m.kode,wa_norm:waNorm62(m.wa),
         nama:m.nama||"",stamps:m.stamps||0,level:m.level||"Biasa",data:clone(m)};
     })},
     voucher:{tabel:"wb2_vouchers",pk:"kode",aktif:true,rows:vouchers.map(function(v){
@@ -15040,7 +15127,7 @@ function snapshotEntitas(){
     })},
     klaim:{tabel:"wb2_klaim",pk:"kode",aktif:true,rows:klaims.map(function(k){
       return{kode:k.kode,status:k.status,
-        wa_norm:(typeof normalizeWa==="function"?normalizeWa(k.wa):""),
+        wa_norm:waNorm62(k.wa),
         order_kode:k.order||"",data:clone(k)};
     })},
     testi:{tabel:"wb2_testi",pk:"id",aktif:true,rows:testis.map(function(t){
@@ -15048,7 +15135,7 @@ function snapshotEntitas(){
       return{id:t.id,status:t.status,data:c};
     })},
     blacklist:{tabel:"wb2_blacklist",pk:"id",aktif:true,rows:blacklist.map(function(b){
-      return{id:b.id,wa_norm:(typeof normalizeWa==="function"?normalizeWa(b.wa):""),
+      return{id:b.id,wa_norm:waNorm62(b.wa),
         status:b.status||"Peringatan",data:clone(b)};
     })},
     setting:{tabel:"wb2_settings",pk:"key",aktif:true,rows:[
@@ -15208,7 +15295,8 @@ tangkap("kuponBtn",function(){
   }
   var sub=cart.reduce(function(s,c){return s+c.harga*c.qty},0);
   rpc("wb2_voucher_cek",{p_kode:kode,p_subtotal:sub,
-    p_member:(typeof checkoutMemberKode==="function"?checkoutMemberKode():"")})
+    p_member:(typeof checkoutMemberKode==="function"?checkoutMemberKode():""),
+    p_wa:(el("coWa")?el("coWa").value.trim():"")})
   .then(function(r){
     if(!r.ok){
       hasilBox("kuponStatus","<b>Ditolak:</b> "+esc(r.msg));
@@ -15241,8 +15329,9 @@ tangkap("checkoutBtn",function(){
     nama:el("coNama").value.trim(),wa:el("coWa").value.trim(),
     device:el("coDevice").value.trim(),lokasi:el("coLokasi").value.trim(),
     catatan:el("coCatatan").value.trim(),
-    payment:el("coPayment").value||"",
-    memberKode:(typeof checkoutMemberKode==="function"?checkoutMemberKode():""),
+    payment:"Via WA",
+    memberKode:(typeof memberCheckoutDariWa==="function"?(memberCheckoutDariWa()||{}).kode||"":""),
+    memberBaru:false,
     sumber:(el("coSumber")&&el("coSumber").value)||"Web",
     referral:""
   };
@@ -15251,12 +15340,6 @@ tangkap("checkoutBtn",function(){
   if(normalizeWa(buyer.wa).length<9)return checkoutError("Nomor WhatsApp checkout belum pas — admin butuh nomor aktif buat kirim payment + akun.",el("coWa"));
   if(buyer.device.length<2)return checkoutError("Merek device diisi dulu ya, biar admin bisa cek kompatibilitas akunnya.",el("coDevice"));
   if(buyer.lokasi.length<2)return checkoutError("Lokasi diisi dulu ya.",el("coLokasi"));
-  if(typeof PAYMENTS!=="undefined"){
-    if(!PAYMENTS.some(function(p){return p[1]}))
-      return checkoutError("Semua metode payment lagi dimatikan admin — checkout ditahan. Chat admin di WhatsApp dulu ya, keranjangmu tidak hilang.",el("coPayment"));
-    if(!PAYMENTS.some(function(p){return p[0]===buyer.payment&&p[1]}))
-      return checkoutError("Payment "+(buyer.payment||"(belum dipilih)")+" lagi tidak ditampilkan admin. Pilih payment lain ya.",el("coPayment"));
-  }
   var t=cartTotals(),snapshot=clone(cart);
   if(cart.some(function(c){return c.hargaBerubah})){
     updateCartUI();
@@ -15281,6 +15364,13 @@ tangkap("checkoutBtn",function(){
     })
   }}).then(function(r){
     btn.disabled=false;
+    /* member dikenali / terdaftar otomatis server dari nomor WA */
+    if(r.memberKode){buyer.memberKode=r.memberKode;buyer.memberBaru=!!r.memberBaru;}
+    if(r.member&&r.member.kode){
+      var adaM=memberByKode(r.member.kode);
+      if(adaM)Object.assign(adaM,r.member); else members.unshift(r.member);
+      activeMemberKode=r.member.kode; selectedMemberKode=r.member.kode;
+    }
     var order={
       kode:r.kode,nama:buyer.nama,wa:buyer.wa,device:buyer.device,
       lokasi:buyer.lokasi,payment:buyer.payment,memberKode:buyer.memberKode,
@@ -15318,6 +15408,7 @@ tangkap("checkoutBtn",function(){
       pendingCheckout={orderKode:order.kode,signature:signature};
     if(typeof cartBackupTerakhir!=="undefined")cartBackupTerakhir=clone(snapshot);
     if(typeof renderRekapan==="function")renderRekapan();
+    renderMemberCard(); renderMembers(); renderVouchers();
     updateCartUI();
     showWa("Preview Bill Checkout WA",txt);
     var sent=el("waSentBtn"); if(sent)sent.hidden=false;
@@ -15340,7 +15431,6 @@ window.wbCekMemberLive=function(kode,hasilId){
     }
     var m=r.member,ada=memberByKode(m.kode);
     if(ada)Object.assign(ada,m); else members.unshift(m);
-    if(el("coMember"))el("coMember").value=m.kode;
     if(typeof window.tampilkanMemberTerbuka==="function")
       window.tampilkanMemberTerbuka(m,hasilId,"Kartu membermu kebuka");
     else{
@@ -15364,13 +15454,12 @@ tangkap("memberDaftarBtn",function(){
     var ada=memberByKode(m.kode);
     if(ada)Object.assign(ada,m); else members.unshift(m);
     activeMemberKode=m.kode; selectedMemberKode=m.kode;
-    if(el("coMember"))el("coMember").value=m.kode;
     if(el("memberKodeInput"))el("memberKodeInput").value=m.kode;
     renderMemberCard(); renderMembers(); renderVouchers(); updateCartUI();
     hasilBox("memberDaftarResult",'<div class="result">'
       +(r.baru?"Kartu member baru jadi ✦ No. member kamu: ":"Kartu kamu kebuka lagi ✦ No. member: ")
       +'<code style="font-weight:800;color:var(--gold2)">'+esc(m.kode)+"</code>"
-      +"<br>Stamp "+m.stamps+" dari 8 · kartu berlaku s.d. "+esc(formatTanggal(m.berlakuSampai))
+      +"<br>Stamp "+m.stamps+" dari 8 · kartu berlaku selamanya · "+esc(teksMasaStamp(m))
       +". QR membermu sudah tampil di kartu bawah.</div>");
     if(typeof scrollKeKartuMember==="function")scrollKeKartuMember();
     toastDemo(r.baru?"Kartu member "+m.kode+" jadi — QR tampil di kartu":"Kartu "+m.kode+" kebuka — QR tampil di kartu");
@@ -15380,19 +15469,44 @@ tangkap("memberDaftarBtn",function(){
     playSound("checkoutError");
   });
 });
-function tukarLive(jenis){
+function tukarLive(jenis,pilihan){
   if(typeof tahap3Guard==="function"&&!tahap3Guard("loyalty"))return;
   if(!activeMemberKode){toastDemo("Buka kartumu dulu ya.");return;}
-  rpc("wb2_member_tukar",{p_kode:activeMemberKode,p_jenis:jenis}).then(function(r){
+  if(jenis==="free8"&&!pilihan){
+    toastDemo("Pilih dulu app gratismu sendiri — bukan random");playSound("error");return;
+  }
+  rpc("wb2_member_tukar",{p_kode:activeMemberKode,p_jenis:jenis,p_pilihan:pilihan||""}).then(function(r){
     var ada=memberByKode(r.member.kode);
     if(ada)Object.assign(ada,r.member); else members.unshift(r.member);
-    renderMemberCard(); renderMembers();
-    toastDemo("Permintaan tukar terkirim ke Admin — tunggu disetujui ya");
+    if(r.voucher&&r.voucher.kode&&!voucherByKode(r.voucher.kode))vouchers.unshift(r.voucher);
+    renderMemberCard(); renderMembers(); renderVouchers();
+    if(jenis==="voucher4"&&r.voucherKode){
+      var box=el("tukarHasil");
+      if(box)box.innerHTML='<div class="result" style="margin-top:14px"><b>Voucher kamu langsung jadi ✦</b><br>'
+        +'Kode: <code style="font-weight:800;color:var(--gold2);font-size:1.1rem">'+esc(r.voucherKode)+'</code>'
+        +'<br>Diskon 10% maks. Rp15.000, berlaku 30 hari, sekali pakai.'
+        +'<div class="adm-actions"><button type="button" class="btn btn-gold btn-sm" data-copy-voucher="'+esc(r.voucherKode)+'" data-sound="copy">Salin Kode Voucher</button>'
+        +'<button type="button" class="btn btn-sm" data-use-voucher="'+esc(r.voucherKode)+'" data-sound="voucher">Pakai di Checkout</button></div></div>';
+      toastDemo("Voucher "+r.voucherKode+" langsung aktif — salin kodenya buat checkout ✦");
+    }else{
+      var box8=el("tukar8Hasil");
+      if(box8)box8.innerHTML='<div class="result" style="margin-top:14px"><b>8 stamp tertukar jadi '+esc(pilihan)+' ✦</b><br>'
+        +'App pilihanmu sendiri ini dikirim admin lewat WhatsApp.</div>';
+      toastDemo("8 stamp tertukar jadi "+pilihan+" — pilihanmu sendiri ✦");
+      showWa("Tukar 8 Stamp — App Pilihanku",
+        "Halo wibuyyyy store, aku "+r.member.nama+" ("+r.member.kode+") sudah tukar 8 stamp di web.\n\n"
+        +"App gratis pilihanku sendiri: "+pilihan+".\n"
+        +"Ditunggu kirimnya di WhatsApp ini ya kak. Makasih!\n\n"
+        +"(Pesan WA baru terkirim kalau tombol Buka WA diklik.)");
+    }
     jadwalSync(600);
   }).catch(function(err){toastDemo(err.message);playSound("checkoutError")});
 }
-tangkap("tukar4Btn",function(){tukarLive("voucher4")});
-tangkap("tukar8Btn",function(){tukarLive("free8")});
+window.wbTukarLive=tukarLive;
+tangkap("tukar4Btn",function(){tukarLive("voucher4","")});
+tangkap("tukar8Btn",function(){
+  tukarLive("free8",(typeof free8PilihanTerpilih!=="undefined"?free8PilihanTerpilih:""));
+});
 
 /* cek akun pakai kode akses (hash di server) */
 tangkap("cekAkunBtn",function(){
@@ -15449,7 +15563,7 @@ tangkap("cekStatusBtn",function(){
         +(r.tahap?' <span class="badge warn">'+esc(r.tahap)+"</span>":"")
         +"<br>"+items+"<br>Total: <b>"+esc(rp(r.total))+"</b>"
         +(r.payment?" · Payment "+esc(r.payment):"")
-        +'<br><span class="small mut">QRIS/payment dikirim di WhatsApp setelah stok dikonfirmasi — tidak tampil di web. Garansi dibantu sampai beres, 1–3 hari.</span></div>');
+        +'<br><span class="small mut">Detail payment dikirim admin di WhatsApp setelah stok dikonfirmasi — pilihan payment tidak tampil di web. Garansi dibantu sampai beres, 1–3 hari.</span></div>');
       playSound("akunCek");
     }else if(r.jenis==="klaim"){
       hasilBox("statusResult",'<div class="result"><b>Klaim '+esc(r.kode)+"</b> "
@@ -15590,6 +15704,46 @@ sb.auth.onAuthStateChange(function(event,sesi){
 .notif-popup.show{transform:translate(-50%,0)}
 .notif-popup b{color:#ffe9ae}
 .tut-scrim{position:fixed;inset:0;z-index:135;background:transparent}
+/* bintang + centang testimoni: state terpilih JELAS (tema terang
+   menimpa aturan .on lama, jadi ditegaskan di sini) */
+.star-btn{opacity:.38;filter:grayscale(1);transition:all .15s ease}
+.star-btn.on{opacity:1;filter:none;color:#b8860b!important;
+  background:linear-gradient(160deg,#ffe9ae,#f3d98b)!important;
+  border:2px solid #b8860b!important;box-shadow:0 4px 14px rgba(184,134,11,.45);
+  transform:scale(1.08)}
+.glass-sel.is-placeholder .gs-label{color:var(--dim);font-weight:600}
+#buyerTestiStars .star-btn{min-width:48px;min-height:48px;display:grid;place-items:center;
+  opacity:1;filter:none;color:#9a7b24;background:#fff;border:1.5px solid #d8c690}
+#buyerTestiStars .star-btn svg{width:26px;height:26px;fill:currentColor}
+#buyerTestiStars .star-btn.on{color:#b8860b!important;
+  background:linear-gradient(160deg,#ffe9ae,#f3d98b)!important;
+  border:2px solid #b8860b!important;box-shadow:0 4px 14px rgba(184,134,11,.45)}
+.check-toggle .box{color:transparent!important;background:transparent!important;font-size:17px;line-height:1}
+.check-toggle.on{border:2px solid #b8860b!important;
+  background:linear-gradient(160deg,rgba(243,217,139,.35),rgba(243,217,139,.12))!important}
+.check-toggle.on .box{background:linear-gradient(160deg,#a30d24,#7a0016)!important;
+  color:#fff!important;border-color:#7a0016!important;
+  box-shadow:0 3px 10px rgba(122,0,22,.45)}
+/* Form Kirim Testimoni anti klik-mati di HP/webview (pola sama kayak
+   tab Info + menu Admin): tombolnya sendiri yang menerima sentuhan,
+   anak-anaknya (label/chevron/ikon bintang/kotak centang) tidak
+   menghalangi hit-test. */
+#buyerTestiKat,#buyerTestiAppBtn,#buyerTestiVarianBtn,#buyerTestiIzin,
+#buyerTestiStars .star-btn{position:relative;z-index:1;pointer-events:auto;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#buyerTestiKat>*,#buyerTestiAppBtn>*,#buyerTestiVarianBtn>*,#buyerTestiIzin>*,
+#buyerTestiStars .star-btn>*{pointer-events:none}
+/* Lapisan tertutup tidak boleh menangkap sentuhan sama sekali:
+   drawer/sheet/popup yang lagi sembunyi di bawah layar tidak boleh
+   jadi dinding transparan di atas form (di sebagian webview Android
+   transform+visibility saja tidak cukup buat hit-test). */
+.drawer:not(.show){pointer-events:none}
+.pick-sheet:not(.show){pointer-events:none}
+.notif-popup:not(.show){pointer-events:none}
+.tut-hole{opacity:0}
+.tut-hole.on{opacity:1}
+.tut-card.atas{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 14px)}
 .tut-hole{position:fixed;z-index:136;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,0,4,.72),0 0 0 3px #ffe9ae,0 0 34px rgba(243,217,139,.75);pointer-events:none;transition:all .35s ease}
 .tut-card{position:fixed;z-index:137;left:50%;transform:translateX(-50%);width:min(430px,calc(100vw - 28px));
  background:linear-gradient(160deg,#fff8ec,#f7e7c8);color:#33150b;border:1px solid #e8c87e;border-radius:22px;padding:18px;
@@ -15866,8 +16020,10 @@ try{
   if(typeof glassSelect==="function"){
     if(q("#testiKat"))glassSelect(q("#testiKat"),KAT_TESTI.map(function(k){return{value:k,label:k}}),
       "Streaming",null,"Kategori Testimoni","Kategori app yang ditestimonikan buyer.");
-    if(q("#buyerTestiKat"))glassSelect(q("#buyerTestiKat"),KAT_TESTI.map(function(k){return{value:k,label:k}}),
-      "Streaming",null,"Kategori Testimoni","Pilih kategori app yang kamu order.");
+    if(q("#buyerTestiKat"))glassSelect(q("#buyerTestiKat"),
+      [{value:"",label:"Pilih kategori"}].concat(KAT_TESTI.map(function(k){return{value:k,label:k}})),
+      "",function(kat){refreshBuyerTestiApp(kat);},
+      "Kategori Testimoni","Pilih kategori app yang kamu order.");
     if(q("#blurKuas"))glassSelect(q("#blurKuas"),
       [{value:"18",label:"Kecil — detail sempit"},{value:"34",label:"Sedang — nama/nomor"},{value:"56",label:"Besar — area luas"}],
       "34",null,"Ukuran Kuas Blur","Makin besar kuas, makin luas area yang ter-blur sekali usap.");
@@ -15901,6 +16057,7 @@ window.renderKataBuyer=function(){
       +'<p style="margin-top:10px;line-height:1.65">“'+esc2(t.isi)+'”</p>'
       +'<p class="tiny" style="margin-top:12px">'+esc2(String(t.nama).toUpperCase())+" · TESTIMONI BUYER</p>"
       +((t.kategori||t.app||t.varian)?'<p class="tiny" style="margin-top:6px;line-height:1.6">'+esc2([t.kategori,t.app,t.varian].filter(Boolean).join(" · "))+"</p>":"")
+      +(typeof tombolLinkWeb==="function"?tombolLinkWeb(t,esc2):"")
       +"</div>";
   }).join("");
 };
@@ -15908,21 +16065,152 @@ document.addEventListener("click",function(e){
   var f=e.target.closest&&e.target.closest("[data-testi-filter]");
   if(f){testiFilterKat=f.getAttribute("data-testi-filter");window.renderTestiFilter();window.renderKataBuyer();}
 });
+/* app + varian testimoni buyer: pilihan bottom sheet dari katalog
+   kategori terpilih; ketik manual tetap ada sebagai cadangan
+   (dipilih dari sheet, atau langsung tampil bila katalog kosong) */
+function normalisasiLinkWeb(v){
+  v=String(v||"").trim();
+  if(!v)return "";
+  if(!/^https?:\/\//i.test(v))v="https://"+v;
+  try{
+    var u=new URL(v);
+    if(u.protocol!=="http:"&&u.protocol!=="https:")return null;
+    if(u.hostname.indexOf(".")<0)return null;
+    return u.href;
+  }catch(e){return null;}
+}
+function tombolLinkWeb(t,escFn){
+  if(!t||t.kategori!=="Jasa Web")return "";
+  var href=normalisasiLinkWeb(t.linkWeb);
+  if(!href)return "";
+  return '<p style="margin-top:11px"><a class="btn btn-sm btn-gold" href="'+escFn(href)
+    +'" target="_blank" rel="noopener noreferrer">Kunjungi Web ↗</a></p>';
+}
+var TESTI_JENIS_WEB=["Web Order App Premium","Web Usaha/Toko","Web Rekapan",
+  "Web POS Kasir","Web Katalog","Lainnya"];
+var TESTI_LEVEL_WEB=["Basic","Standar","Medium","Premium","Deluxe","Bisnis","Sultan/Custom"];
+function testiProdukKategori(kat){
+  if(kat==="Jasa Web"){
+    /* Jasa Web: pilihannya jenis web, variannya level paket */
+    return TESTI_JENIS_WEB.map(function(nama){
+      return{nama:nama,kat:kat,hidden:false,
+        v:TESTI_LEVEL_WEB.map(function(l){return[l,0];})};
+    });
+  }
+  return (typeof katalog!=="undefined"?katalog:[]).filter(function(p){
+    return p&&!p.hidden&&p.kat===kat;
+  });
+}
+function refreshBuyerTestiVarian(appNama){
+  var btn=q("#buyerTestiVarianBtn"), manual=q("#buyerTestiVarian");
+  if(!btn||!manual||typeof glassSelect!=="function")return;
+  var produk=testiProdukKategori((q("#buyerTestiKat")||{}).value||"")
+    .filter(function(p){return p.nama===appNama;})[0];
+  var varian=(produk&&Array.isArray(produk.v))?produk.v.map(function(v){return v[0];}):[];
+  manual.value="";
+  if(!appNama){
+    btn.hidden=false; manual.hidden=true;
+    glassSelect(btn,[{value:"",label:"Pilih varian"},
+      {value:"__manual",label:"Ketik manual (cadangan)"}],
+      "",function(v){
+        if(v==="__manual"){manual.hidden=false;manual.value="";manual.focus();}
+      },"Varian","Pilih app-nya dulu, variannya muncul dari katalog app itu.");
+    return;
+  }
+  if(!varian.length){
+    btn.hidden=true; manual.hidden=false;
+    manual.placeholder="Ketik manual variannya";
+    return;
+  }
+  btn.hidden=false; manual.hidden=true;
+  glassSelect(btn,[{value:"",label:"Pilih varian"}]
+    .concat(varian.map(function(v){return{value:v,label:v};}))
+    .concat([{value:"__manual",label:"Ketik manual (cadangan)"}]),
+    "",function(v){
+      if(v==="__manual"){manual.hidden=false;manual.value="";manual.focus();}
+      else{manual.hidden=true;manual.value=v;}
+    },((q("#buyerTestiKat")||{}).value==="Jasa Web"?"Level Paket ":"Varian ")+appNama,
+      (q("#buyerTestiKat")||{}).value==="Jasa Web"
+        ?"Pilih level paket web yang kamu order."
+        :"Pilih varian yang kamu order.");
+}
+function refreshBuyerTestiApp(kat){
+  var wrapLink=q("#buyerTestiLinkWrap");
+  if(wrapLink){
+    wrapLink.hidden=kat!=="Jasa Web";
+    if(kat!=="Jasa Web"&&q("#buyerTestiLinkWeb"))q("#buyerTestiLinkWeb").value="";
+  }
+  var btn=q("#buyerTestiAppBtn"), manual=q("#buyerTestiApp");
+  if(!btn||!manual||typeof glassSelect!=="function")return;
+  if(!kat){
+    btn.hidden=false; manual.hidden=true; manual.value="";
+    glassSelect(btn,[{value:"",label:"Pilih app"},
+      {value:"__kat",label:"Pilih kategori dulu ya",disabled:true}],
+      "",null,"App / Produk","Pilih kategorinya dulu, app-nya muncul dari katalog kategori itu.");
+    refreshBuyerTestiVarian("");
+    return;
+  }
+  var produk=testiProdukKategori(kat);
+  manual.value="";
+  if(!produk.length){
+    /* katalog kategori ini kosong: ketik manual langsung */
+    btn.hidden=true; manual.hidden=false;
+    refreshBuyerTestiVarian("");
+    return;
+  }
+  btn.hidden=false; manual.hidden=true;
+  glassSelect(btn,[{value:"",label:"Pilih app"}]
+    .concat(produk.map(function(p){return{value:p.nama,label:p.nama};}))
+    .concat([{value:"__manual",label:"Ketik manual (cadangan)"}]),
+    "",function(v){
+      if(v==="__manual"){
+        manual.hidden=false;manual.value="";manual.focus();
+        refreshBuyerTestiVarian("");
+      }else{
+        manual.hidden=true;manual.value=v;
+        refreshBuyerTestiVarian(v);
+      }
+    },kat==="Jasa Web"?"Jenis Web":"App / Produk "+kat,
+      kat==="Jasa Web"?"Pilih jenis web yang kamu order."
+        :"Pilih app yang kamu order dari katalog toko.");
+  refreshBuyerTestiVarian("");
+}
+refreshBuyerTestiApp("");
+/* katalog live bisa berubah sesudah halaman dibuka: segarkan pilihan
+   app tepat sebelum sheet dibuka (capture, sebelum handler glass) */
+document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#buyerTestiAppBtn")){
+    var kat=(q("#buyerTestiKat")||{}).value||"";
+    if(!kat)return;
+    var btn=q("#buyerTestiAppBtn");
+    var namaBaru=testiProdukKategori(kat).map(function(p){return p.nama;}).join("|");
+    var namaLama=(btn._opts||[]).map(function(o){return o.value;})
+      .filter(function(v){return v&&v!=="__manual";}).join("|");
+    if(namaBaru!==namaLama){
+      var terpilih=q("#buyerTestiApp").value;
+      refreshBuyerTestiApp(kat);
+      if(terpilih&&testiProdukKategori(kat).some(function(p){return p.nama===terpilih;})){
+        btn.value=terpilih;
+        q("#buyerTestiApp").value=terpilih;
+        q("#buyerTestiApp").hidden=true;
+        refreshBuyerTestiVarian(terpilih);
+      }
+    }
+  }
+},true);
 /* bintang buyer */
 var buyerBintang=5;
 function renderBuyerStars(){
+  window.__wbBuyerBintang=buyerBintang;
   var row=q("#buyerTestiStars"); if(!row)return;
+  var lbl=q("#buyerTestiStarLbl");
+  if(lbl)lbl.textContent="— "+buyerBintang+" dari 5";
   row.innerHTML=[1,2,3,4,5].map(function(n){
     return '<button type="button" class="star-btn'+(n<=buyerBintang?" on":"")+'" data-buyer-star="'+n
       +'" data-sound="fav" role="radio" aria-checked="'+(n===buyerBintang)+'" aria-label="'+n+' bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>';
   }).join("");
 }
-document.addEventListener("click",function(e){
-  var st=e.target.closest&&e.target.closest("[data-buyer-star]");
-  if(st){buyerBintang=+st.getAttribute("data-buyer-star");renderBuyerStars();return;}
-  var izin=e.target.closest&&e.target.closest("#buyerTestiIzin");
-  if(izin){var on=!izin.classList.contains("on");izin.classList.toggle("on",on);izin.setAttribute("aria-pressed",on);}
-});
+window.__wbRenderBuyerStars=function(n){buyerBintang=n;renderBuyerStars();};
 renderBuyerStars();
 /* rate limit + moderasi kiriman buyer */
 var testiTerakhir=0, testiJumlahSesi=0;
@@ -15937,8 +16225,12 @@ document.addEventListener("click",function(e){
     return gagal("Batas 3 testimoni per sesi sudah tercapai. Makasih banyak ya kak ✦");
   var nama=q("#buyerTestiNama").value.trim(), app=q("#buyerTestiApp").value.trim(),
       varian=q("#buyerTestiVarian").value.trim(), isi=q("#buyerTestiIsi").value.trim(),
-      kat=(q("#buyerTestiKat")&&q("#buyerTestiKat").value)||"";
+      kat=(q("#buyerTestiKat")&&q("#buyerTestiKat").value)||"",
+      linkWeb=kat==="Jasa Web"?normalisasiLinkWeb((q("#buyerTestiLinkWeb")||{}).value):"";
+  if(linkWeb===null)
+    return gagal("Link Web-nya belum valid — contoh: https://webtokomu.github.io/order (atau kosongkan saja, opsional).");
   if(nama.length<2)return gagal("Nama / username diisi dulu ya.");
+  if(!kat)return gagal("Kategorinya dipilih dulu ya.");
   if(!app)return gagal("App / produknya diisi dulu ya, biar testimoninya jelas.");
   if(isi.length<8)return gagal("Isi testimoninya agak panjang dikit ya, minimal 8 karakter.");
   if(!q("#buyerTestiIzin").classList.contains("on"))
@@ -15951,12 +16243,13 @@ document.addEventListener("click",function(e){
   function selesai(){
     box.innerHTML='<div class="result"><b>Makasih, '+esc2(nama)+' ✦</b><br><span class="small mut">Testimonimu masuk moderasi admin. Setelah di-approve, tampil di All Testimonials di atas.</span></div>';
     q("#buyerTestiIsi").value="";
+    if(q("#buyerTestiLinkWeb"))q("#buyerTestiLinkWeb").value="";
     toast2("Testimoni masuk moderasi admin ✦");
   }
   var cfg=window.WB_CONFIG||{};
   if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase){
     var sb2=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-    sb2.rpc("wb2_kirim_testi_buyer",{p:{nama:nama,isi:isi,kategori:kat,app:app,varian:varian,bintang:buyerBintang,izin:true}})
+    sb2.rpc("wb2_kirim_testi_buyer",{p:{nama:nama,isi:isi,kategori:kat,app:app,varian:varian,linkWeb:linkWeb,bintang:(window.__wbBuyerBintang||buyerBintang),izin:true}})
       .then(function(r){
         if(r.error){testiTerakhir=0;testiJumlahSesi--;gagal(r.error.message);return;}
         selesai();
@@ -15964,8 +16257,8 @@ document.addEventListener("click",function(e){
     return;
   }
   if(typeof kirimTestiDemo==="function"){
-    var t=kirimTestiDemo(nama,isi,null,buyerBintang,true,true,
-      {kategori:kat,app:app,varian:varian,sumber:"buyer"});
+    var t=kirimTestiDemo(nama,isi,null,(window.__wbBuyerBintang||buyerBintang),true,true,
+      {kategori:kat,app:app,varian:varian,linkWeb:linkWeb,sumber:"buyer"});
     t.cekIzin=false; t.cekBlur=true; /* admin verifikasi izin dulu sebelum approve */
     if(typeof renderAdminTesti==="function")renderAdminTesti();
   }
@@ -16080,20 +16373,58 @@ window.wbBlurFotoFinal=function(){
   return out.toDataURL("image/jpeg",0.88);
 };
 
-/* ---------------- TUTORIAL SPOTLIGHT ---------------- */
+/* ---------------- TUTORIAL SPOTLIGHT ----------------
+   Lubang terang beneran menyorot elemen yang dijelaskan: sekelilingnya
+   gelap (box-shadow raksasa), elemen target tetap terang di dalam
+   lubang + ring gold. Posisi diukur SETELAH scroll selesai dan
+   dihitung ulang saat scroll/resize, kartu penjelasan pindah ke sisi
+   berlawanan biar tidak menutupi elemen yang disorot. */
 var tutLangkah=[
  {view:"home",sel:"#hero .cta-row",judul:"Selamat datang di WIbuyyyy ✦",isi:"Ini beranda toko. Jelajahi Produk buat lihat katalog, atau Jasa Web kalau kamu seller yang mau web sendiri."},
- {view:"katalog",sel:"#katPills, #prodGrid",judul:"Katalog + kategori chip",isi:"Filter pakai chip kategori, cari app-nya, sentuh kartu produk — varian + beda tiap varian muncul di bottom sheet. Kartunya ringkas, detailnya tinggal sentuh."},
- {view:"home",sel:"#cartBtn",judul:"Keranjang + checkout WA",isi:"Masukkan varian ke keranjang, pakai voucher kalau punya, isi nama/WA/device/lokasi, lalu checkout — bill tersusun otomatis ke WhatsApp. QRIS dikirim admin setelah stok dikonfirmasi."},
- {view:"loyalty",sel:"#view-loyalty .lh-menu, #stampCard",judul:"WB Club Rewards",isi:"Belanja min. Rp20rb dapat 1 stamp. Daftar member, QR loyalty bisa di-download + di-scan admin, 4 stamp tukar voucher 10%, 8 stamp free random premium."},
+ {view:"katalog",sel:"#katFolderGrid .kat-item:first-child",judul:"Katalog + folder kategori",isi:"Filter pakai folder kategori ini (Semua, Best Seller, Streaming, Musik, Editing, AI & Lainnya, Favoritku), cari app-nya, sentuh kartu produk — varian + beda tiap varian muncul di bottom sheet."},
+ {view:"home",sel:"#cartBtn",judul:"Keranjang + checkout WA",isi:"Masukkan varian ke keranjang, pakai voucher kalau punya, isi nama/WA/device/lokasi, lalu checkout — bill tersusun otomatis ke WhatsApp. Pilihan payment tidak tampil di web: admin konfirmasi stok dulu, baru kirim detail bayar di WA."},
+ {view:"loyalty",sel:"#view-loyalty .lh-card",judul:"WB Club Rewards",isi:"Belanja min. Rp20rb dapat 1 stamp (maks. 1 per transaksi), masuk setelah admin tandai lunas. Kartu member berlaku selamanya, stamp berlaku 8 bulan. 4 stamp tukar langsung voucher 10%, 8 stamp gratis app pilihanmu sendiri."},
  {view:"home",sel:"#layananHome .home-menu",judul:"Cek akun, order & klaim",isi:"Cek masa aktif akun pakai kode akses, lacak status order, dan klaim garansi — dibantu sampai beres, paling lama 1–3 hari, penggantian akun."},
- {view:"home",sel:"#allTesti",judul:"All Testimonials",isi:"Kata buyer tampil di sini lengkap kategori/app/varian. Kamu juga bisa kirim testimoni — masuk moderasi admin dulu biar aman."},
- {view:"home",sel:"#pwaInstallBtnDepan",judul:"Pasang aplikasinya",isi:"Pasang WIbuyyyy ke layar utama biar buka toko tinggal sentuh ikon WB. Selesai — selamat belanja, Kak ♡ by WIbuyyyy"}
+ {view:"home",sel:"#testiFilterChips",judul:"All Testimonials",isi:"Kata buyer tampil di sini lengkap kategori/app/varian, bisa difilter pakai chip ini. Kamu juga bisa kirim testimoni — masuk moderasi admin dulu biar aman."},
+ {view:"home",sel:"#pwaInstallBtnDepan",judul:"Pasang aplikasinya",isi:"Sentuh tombol ini, prompt pasang dari browser langsung muncul — tinggal OK, ikon WB ada di layar utama. Selesai — selamat belanja, Kak ♡ by WIbuyyyy"}
 ];
-var tutIdx=-1, tutEls=null;
+var tutIdx=-1, tutEls=null, tutTarget=null, tutRaf=0;
+function tutPosisi(){
+  if(!tutEls||!tutTarget||!document.contains(tutTarget))return;
+  var hole=tutEls[1], card=tutEls[2];
+  var r=tutTarget.getBoundingClientRect(), pad=8;
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var left=Math.max(6,r.left-pad), top=Math.max(6,r.top-pad);
+  var width=Math.min(r.width+pad*2,vw-12);
+  var height=Math.min(r.height+pad*2,Math.round(vh*0.52));
+  if(top+height>vh-6)top=Math.max(6,vh-6-height);
+  hole.style.left=left+"px"; hole.style.top=top+"px";
+  hole.style.width=width+"px"; hole.style.height=height+"px";
+  hole.classList.add("on");
+  /* kartu penjelasan TIDAK menutupi target: di bawah lubang kalau
+     muat, di atas lubang kalau tidak, terakhir sisi yang overlap-nya
+     paling kecil */
+  var ch=card.offsetHeight||300, gap=12;
+  card.classList.remove("atas");
+  if(top+height+gap+ch<=vh-10){
+    card.style.top=(top+height+gap)+"px"; card.style.bottom="auto";
+  }else if(top-gap-ch>=10){
+    card.style.top=(top-gap-ch)+"px"; card.style.bottom="auto";
+  }else if(top+height/2>vh/2){
+    card.style.top="14px"; card.style.bottom="auto";
+  }else{
+    card.style.top="auto"; card.style.bottom="14px";
+  }
+}
+function tutJadwalPosisi(){
+  if(tutRaf)return;
+  tutRaf=requestAnimationFrame(function(){tutRaf=0;tutPosisi();});
+}
 function tutBersih(){
   if(tutEls){tutEls.forEach(function(el){el.remove()});tutEls=null;}
-  tutIdx=-1;
+  tutIdx=-1; tutTarget=null;
+  window.removeEventListener("scroll",tutJadwalPosisi,true);
+  window.removeEventListener("resize",tutJadwalPosisi);
 }
 function tutTampil(i){
   tutIdx=i;
@@ -16102,32 +16433,53 @@ function tutTampil(i){
   var nav=q('[data-view="'+langkah.view+'"]');
   var viewAktif=q(".view.active");
   if(nav&&(!viewAktif||viewAktif.id!=="view-"+langkah.view))nav.click();
+  if(tutEls)tutEls[1].classList.remove("on");
   setTimeout(function(){
+    if(!tutEls||tutIdx!==i)return;
     var target=null;
     langkah.sel.split(",").forEach(function(sel){
-      if(!target){var el=q(sel.trim()); if(el&&el.offsetParent!==null)target=el;}
+      if(!target){
+        var el=q(sel.trim());
+        if(el&&el.getClientRects().length&&el.offsetHeight>0)target=el;
+      }
     });
     if(!target)target=q("#hero")||document.body;
-    target.scrollIntoView({behavior:"smooth",block:"center"});
-    setTimeout(function(){
-      if(!tutEls)return;
-      var r=target.getBoundingClientRect(), pad=8;
-      var hole=tutEls[1];
-      hole.style.left=(r.left-pad)+"px"; hole.style.top=(r.top-pad)+"px";
-      hole.style.width=(r.width+pad*2)+"px"; hole.style.height=(r.height+pad*2)+"px";
-      q("#tutJudul").textContent=langkah.judul;
-      q("#tutIsi").textContent=langkah.isi;
-      q("#tutDots").innerHTML=tutLangkah.map(function(_,j){
-        return '<i class="'+(j===i?"on":"")+'"></i>';}).join("");
-      q("#tutPrev").disabled=i===0;
-      q("#tutNext").textContent=i===tutLangkah.length-1?"Selesai ✦":"Berikutnya ›";
-    },380);
-  },120);
+    tutTarget=target;
+    q("#tutJudul").textContent=langkah.judul;
+    q("#tutIsi").textContent=langkah.isi;
+    q("#tutDots").innerHTML=tutLangkah.map(function(_,j){
+      return '<i class="'+(j===i?"on":"")+'"></i>';}).join("");
+    q("#tutPrev").disabled=i===0;
+    q("#tutNext").textContent=i===tutLangkah.length-1?"Selesai ✦":"Berikutnya ›";
+    /* scroll target, lalu geser biar target + kartu penjelasan muat
+       se layar tanpa saling menutupi; baru ukur setelah scroll diam */
+    target.scrollIntoView({behavior:"auto",block:"center"});
+    (function(){
+      var card=tutEls&&tutEls[2]; if(!card)return;
+      var r=target.getBoundingClientRect(), vh=window.innerHeight;
+      var ch=card.offsetHeight||300, gap=12, pad=8;
+      var hh=Math.min(r.height+pad*2,Math.round(vh*0.52));
+      if(hh+ch+gap+20>vh)return;
+      var topSekarang=r.top-pad;
+      var topKartuBawah=vh-10-ch-gap-hh;
+      var topKartuAtas=10+ch+gap;
+      var tujuan=Math.abs(topSekarang-topKartuBawah)<=Math.abs(topSekarang-topKartuAtas)
+        ?topKartuBawah:topKartuAtas;
+      window.scrollBy(0,topSekarang-tujuan);
+    })();
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        if(tutEls&&tutIdx===i)tutPosisi();
+      });
+    });
+    setTimeout(function(){if(tutEls&&tutIdx===i)tutPosisi();},350);
+  },160);
 }
 function tutMulai(){
   tutBersih();
   var scrim=document.createElement("div"); scrim.className="tut-scrim";
   var hole=document.createElement("div"); hole.className="tut-hole";
+  hole.setAttribute("aria-hidden","true");
   var card=document.createElement("div"); card.className="tut-card";
   card.setAttribute("role","dialog"); card.setAttribute("aria-label","Tutorial WIbuyyyy");
   card.innerHTML='<span class="chip maroon">TUTORIAL SPOTLIGHT</span>'
@@ -16139,6 +16491,8 @@ function tutMulai(){
     +'<button type="button" class="btn btn-sm" id="tutSkip" data-sound="close">Lewati</button></div>';
   document.body.appendChild(scrim); document.body.appendChild(hole); document.body.appendChild(card);
   tutEls=[scrim,hole,card];
+  window.addEventListener("scroll",tutJadwalPosisi,true);
+  window.addEventListener("resize",tutJadwalPosisi);
   scrim.addEventListener("click",tutBersih);
   q("#tutSkip").addEventListener("click",function(){tutBersih();toast2("Tutorial dilewati — tombolnya ada di beranda kapan pun");});
   q("#tutPrev").addEventListener("click",function(){if(tutIdx>0)tutTampil(tutIdx-1);});
@@ -16158,8 +16512,12 @@ document.addEventListener("keydown",function(e){
 /* ---------------- SQL COPY = DOWNLOAD ---------------- */
 function salinFileSql(path,nama){
   fetch(path).then(function(r){
-    if(!r.ok)throw new Error("file tidak ketemu");
-    return r.text();
+    if(r.ok)return r.text();
+    /* file rata di root GitHub: assets/x.sql -> x.sql */
+    return fetch(path.replace(/^assets\//,"")).then(function(r2){
+      if(!r2.ok)throw new Error("file tidak ketemu");
+      return r2.text();
+    });
   }).then(function(teks){
     if(navigator.clipboard&&navigator.clipboard.writeText)
       return navigator.clipboard.writeText(teks).then(function(){
@@ -16175,6 +16533,7 @@ function salinFileSql(path,nama){
 document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("#sqlCopyBtn"))salinFileSql("assets/supabase-setup.sql","SQL lengkap wb2_");
   if(e.target.closest&&e.target.closest("#sqlPatchCopyBtn"))salinFileSql("assets/patch-qaika-wah.sql","Patch SQL promo/musik/testi");
+  if(e.target.closest&&e.target.closest("#sqlPatchLoyaltyCopyBtn"))salinFileSql("assets/patch-loyalty-checkout-26des.sql","Patch SQL loyalty/checkout 26 Des");
 });
 
 /* ---------------- PWA DEPAN + ADMIN ---------------- */
@@ -16198,6 +16557,237 @@ document.addEventListener("click",function(e){
 /* init */
 window.renderPromoAdmin(); window.renderMusikAdmin();
 window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
+})();
+</script>
+
+<script>
+/* Form Kirim Testimoni — pengaman terpisah: bintang, centang izin, dan
+   placeholder Kategori/App/Varian tetap jalan walau script utama gagal
+   di tengah (di HP Wibi tombolnya sempat kosong + bintang hilang).
+   Jalur tap HP di bawah: di webview HP Wibi klik polos pada tombol
+   form ini tidak sampai ke handler (gejala sama kayak tab Info +
+   menu Admin dulu, yang sembuh lewat pointerup/touchend), jadi tap
+   ditangkap di pointerup/touchend fase capture + hit-test koordinat
+   tombolnya sendiri — overlay transparan apa pun di atas form tidak
+   bisa menelan tap-nya. Klik susulan dari tap yang sama ditekan
+   biar tidak dobel (centang izin tidak balik mati, kirim tidak dobel). */
+(function(){
+  function el(id){return document.getElementById(id)}
+  var row=el("buyerTestiStars");
+  if(row&&!row._wbBound){
+    row._wbBound=true;
+    row.addEventListener("click",function(e){
+      var st=e.target.closest&&e.target.closest("[data-buyer-star]");
+      if(!st)return;
+      var n=+st.getAttribute("data-buyer-star")||5;
+      window.__wbBuyerBintang=n;
+      if(typeof window.__wbRenderBuyerStars==="function"){window.__wbRenderBuyerStars(n);return;}
+      var lbl=el("buyerTestiStarLbl");
+      if(lbl)lbl.textContent="— "+n+" dari 5";
+      Array.prototype.forEach.call(row.querySelectorAll("[data-buyer-star]"),function(b){
+        var v=+b.getAttribute("data-buyer-star");
+        b.classList.toggle("on",v<=n);
+        b.setAttribute("aria-checked",v===n?"true":"false");
+      });
+    });
+  }
+  var izin=el("buyerTestiIzin");
+  if(izin&&!izin._wbBound){
+    izin._wbBound=true;
+    izin.addEventListener("click",function(){
+      var on=!izin.classList.contains("on");
+      izin.classList.toggle("on",on);
+      izin.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  /* Pilihan Kategori/App/Varian: hanya bila script utama belum mengikatnya */
+  var katBtn=el("buyerTestiKat"), appBtn=el("buyerTestiAppBtn"), varBtn=el("buyerTestiVarianBtn");
+  if(katBtn&&!katBtn._glassBound&&typeof glassSelect==="function"){
+    var KAT=["Streaming","Musik","Editing","AI & Lainnya","Jasa Web"];
+    var JENIS=["Web Order App Premium","Web Usaha/Toko","Web Rekapan","Web POS Kasir","Web Katalog","Lainnya"];
+    var LEVEL=["Basic","Standar","Medium","Premium","Deluxe","Bisnis","Sultan/Custom"];
+    function produkKat(kat){
+      if(kat==="Jasa Web")return JENIS.map(function(nama){
+        return{nama:nama,v:LEVEL.map(function(l){return[l,0]})};});
+      return (window.katalog||[]).filter(function(p){return p&&!p.hidden&&p.kat===kat;});
+    }
+    function refreshVarian(appNama){
+      var manual=el("buyerTestiVarian"); if(!varBtn||!manual)return;
+      var kat=katBtn.value||"";
+      var produk=produkKat(kat).filter(function(p){return p.nama===appNama;})[0];
+      var varian=(produk&&produk.v)?produk.v.map(function(v){return v[0];}):[];
+      manual.value="";
+      if(!appNama||!varian.length){
+        if(appNama&&!varian.length){varBtn.hidden=true;manual.hidden=false;return;}
+        varBtn.hidden=false;manual.hidden=true;
+        glassSelect(varBtn,[{value:"",label:"Pilih varian"},
+          {value:"__manual",label:"Ketik manual (cadangan)"}],"",function(v){
+            if(v==="__manual"){manual.hidden=false;manual.value="";manual.focus();}
+          },"Varian","Pilih app-nya dulu, variannya muncul dari katalog app itu.");
+        return;
+      }
+      varBtn.hidden=false;manual.hidden=true;
+      glassSelect(varBtn,[{value:"",label:"Pilih varian"}]
+        .concat(varian.map(function(v){return{value:v,label:v};}))
+        .concat([{value:"__manual",label:"Ketik manual (cadangan)"}]),"",function(v){
+          if(v==="__manual"){manual.hidden=false;manual.value="";manual.focus();}
+          else{manual.hidden=true;manual.value=v;}
+        },(kat==="Jasa Web"?"Level Paket ":"Varian ")+appNama,
+          kat==="Jasa Web"?"Pilih level paket web yang kamu order.":"Pilih varian yang kamu order.");
+    }
+    function refreshApp(kat){
+      var manual=el("buyerTestiApp"); if(!appBtn||!manual)return;
+      var wrap=el("buyerTestiLinkWrap");
+      if(wrap)wrap.hidden=kat!=="Jasa Web";
+      manual.value="";
+      if(!kat){
+        appBtn.hidden=false;manual.hidden=true;
+        glassSelect(appBtn,[{value:"",label:"Pilih app"},
+          {value:"__kat",label:"Pilih kategori dulu ya",disabled:true}],"",null,
+          "App / Produk","Pilih kategorinya dulu, app-nya muncul dari katalog kategori itu.");
+        refreshVarian("");return;
+      }
+      var produk=produkKat(kat);
+      if(!produk.length){appBtn.hidden=true;manual.hidden=false;refreshVarian("");return;}
+      appBtn.hidden=false;manual.hidden=true;
+      glassSelect(appBtn,[{value:"",label:"Pilih app"}]
+        .concat(produk.map(function(p){return{value:p.nama,label:p.nama};}))
+        .concat([{value:"__manual",label:"Ketik manual (cadangan)"}]),"",function(v){
+          if(v==="__manual"){manual.hidden=false;manual.value="";manual.focus();refreshVarian("");}
+          else{manual.hidden=true;manual.value=v;refreshVarian(v);}
+        },kat==="Jasa Web"?"Jenis Web":"App / Produk "+kat,
+          kat==="Jasa Web"?"Pilih jenis web yang kamu order.":"Pilih app yang kamu order dari katalog toko.");
+      refreshVarian("");
+    }
+    glassSelect(katBtn,[{value:"",label:"Pilih kategori"}]
+      .concat(KAT.map(function(k){return{value:k,label:k};})),"",
+      function(kat){refreshApp(kat);},
+      "Kategori Testimoni","Pilih kategori app yang kamu order.");
+    refreshApp("");
+  }
+
+  /* ---- jalur tap HP form testimoni (pointerup/touchend + koordinat) ---- */
+  var tapAwal=null, tapTerakhir={id:"",waktu:0}, tapJalan=false;
+  function kontrolTesti(){
+    var daftar=[];
+    ["buyerTestiKat","buyerTestiAppBtn","buyerTestiVarianBtn",
+     "buyerTestiIzin","buyerTestiKirimBtn"].forEach(function(id){
+      var b=el(id); if(b)daftar.push(b);
+    });
+    Array.prototype.forEach.call(
+      document.querySelectorAll("#buyerTestiStars [data-buyer-star]"),
+      function(b){daftar.push(b);});
+    return daftar;
+  }
+  function lapisanTerbuka(){
+    /* sheet/drawer/tutorial lagi terbuka: tap memang buat lapisan itu,
+       jangan curi buat form di belakangnya */
+    return !!document.querySelector(
+      ".drawer.show,#pickSheet.show,.loader.show,.tut-scrim,.wpm-detail.show");
+  }
+  function kontrolDiTitik(x,y){
+    if(lapisanTerbuka())return null;
+    var nav=document.querySelector(".bottomnav");
+    if(nav){var nr=nav.getBoundingClientRect();
+      if(x>=nr.left&&x<=nr.right&&y>=nr.top&&y<=nr.bottom)return null;}
+    var bar=document.querySelector(".topbar");
+    if(bar){var br=bar.getBoundingClientRect();
+      if(x>=br.left&&x<=br.right&&y>=br.top&&y<=br.bottom)return null;}
+    var hasil=null;
+    kontrolTesti().forEach(function(b){
+      if(hasil||b.hidden||b.disabled)return;
+      var r=b.getBoundingClientRect();
+      if(r.width<8||r.height<8)return;
+      if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom){hasil=b;return;}
+      /* label di atas tombol pilihan ikut jadi area tap tombolnya */
+      if(b.id){
+        var lab=document.querySelector('label[for="'+b.id+'"]');
+        if(lab){var lr=lab.getBoundingClientRect();
+          if(x>=lr.left&&x<=lr.right&&y>=lr.top&&y<=lr.bottom)hasil=b;}
+      }
+    });
+    return hasil;
+  }
+  function jalankanTap(b){
+    var kunci=b.id||("star"+b.getAttribute("data-buyer-star"));
+    var sekarang=Date.now();
+    /* pointerup + touchend + click dari satu tap yang sama: sekali saja */
+    if(tapTerakhir.id===kunci&&sekarang-tapTerakhir.waktu<600)return;
+    tapTerakhir={id:kunci,waktu:sekarang};
+    /* klik programatis ini yang menjalankan handler aslinya; penekan
+       klik susulan di bawah tidak boleh menekan klik kita sendiri */
+    tapJalan=true;
+    try{b.click();}catch(e){}
+    tapJalan=false;
+    /* sheet pilihan harus benar-benar kebuka; kalau handler kliknya
+       gagal di tengah, buka picker langsung dari opsi tombolnya */
+    if((b.id==="buyerTestiKat"||b.id==="buyerTestiAppBtn"||b.id==="buyerTestiVarianBtn")
+       &&!b.hidden){
+      var sheet=el("pickSheet");
+      if(sheet&&!sheet.classList.contains("show")
+         &&b._opts&&typeof openPicker==="function"){
+        try{
+          openPicker({title:b._pickTitle||"Pilih",sub:b._pickSub||"",
+            options:b._opts,value:b._val,trigger:b,
+            onPick:function(v){b.value=v;if(b._onPick)b._onPick(v);}});
+        }catch(e){}
+      }
+      if(sheet&&!sheet.classList.contains("show")){
+        /* jalan terakhir: paksa sheet tampil, jangan diam saja */
+        var scrim=el("scrim"); if(scrim)scrim.classList.add("show");
+        sheet.setAttribute("aria-hidden","false");
+        sheet.classList.add("show","pick-fallback");
+      }
+    }
+  }
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"){tapAwal=null;return;}
+    var b=kontrolDiTitik(e.clientX,e.clientY);
+    tapAwal=b?{x:e.clientX,y:e.clientY,waktu:Date.now(),btn:b}:null;
+  },true);
+  document.addEventListener("pointerup",function(e){
+    if(e.pointerType==="mouse"||!tapAwal)return;
+    var awal=tapAwal; tapAwal=null;
+    if(Date.now()-awal.waktu>700)return;
+    if(Math.abs(e.clientX-awal.x)>14||Math.abs(e.clientY-awal.y)>14)return;
+    if(kontrolDiTitik(e.clientX,e.clientY)!==awal.btn)return;
+    jalankanTap(awal.btn);
+  },true);
+  document.addEventListener("pointercancel",function(){tapAwal=null;},true);
+  /* cadangan webview tanpa pointer events */
+  var sentuhAwal=null;
+  document.addEventListener("touchstart",function(e){
+    var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+    var b=kontrolDiTitik(t.clientX,t.clientY);
+    sentuhAwal=b?{x:t.clientX,y:t.clientY,waktu:Date.now(),btn:b}:null;
+  },{capture:true,passive:true});
+  document.addEventListener("touchend",function(e){
+    var t=e.changedTouches&&e.changedTouches[0];
+    if(!t||!sentuhAwal)return;
+    var awal=sentuhAwal; sentuhAwal=null;
+    if(Date.now()-awal.waktu>700)return;
+    if(Math.abs(t.clientX-awal.x)>14||Math.abs(t.clientY-awal.y)>14)return;
+    if(kontrolDiTitik(t.clientX,t.clientY)!==awal.btn)return;
+    jalankanTap(awal.btn);
+  },{capture:true,passive:true});
+  document.addEventListener("touchcancel",function(){sentuhAwal=null;},
+    {capture:true,passive:true});
+  /* klik susulan dari tap yang sudah dijalankan di atas ditekan di
+     fase capture: tanpa ini centang izin toggle dua kali (balik mati)
+     dan tombol kirim kena rate-limit dobel. Klik beneran berikutnya
+     (>600ms / tombol lain) tidak disentuh. */
+  document.addEventListener("click",function(e){
+    if(tapJalan)return;
+    if(!tapTerakhir.id||Date.now()-tapTerakhir.waktu>=600)return;
+    var t=e.target;
+    if(t&&t.id==="scrim"){e.preventDefault();e.stopPropagation();return;}
+    if(!t||!t.closest)return;
+    var b=t.closest("#buyerTestiKat,#buyerTestiAppBtn,#buyerTestiVarianBtn,"
+      +"#buyerTestiIzin,#buyerTestiKirimBtn,#buyerTestiStars [data-buyer-star]");
+    if(!b)return;
+    var kunci=b.id||("star"+b.getAttribute("data-buyer-star"));
+    if(kunci===tapTerakhir.id){e.preventDefault();e.stopPropagation();}
+  },true);
 })();
 </script>
 

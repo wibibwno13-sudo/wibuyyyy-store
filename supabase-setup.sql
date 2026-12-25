@@ -267,6 +267,43 @@ insert into public.wb2_settings(key, value) values
   ('musikPlaylist', '[]'::jsonb)
 on conflict (key) do nothing;
 
+
+-- Loyalty terkunci: kartu member berlaku SELAMANYA, stamp berlaku 8 bulan,
+-- stamp ke-8 batas tukar 30 hari. Fungsi ini membersihkan stamp yang
+-- sudah lewat masa/batasnya (kartunya sendiri tidak pernah expired).
+create or replace function public.wb2_stamp_bersih(p_kode text)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare m public.wb2_members%rowtype; v_stamps int; v_reset boolean := false;
+begin
+  select * into m from public.wb2_members
+   where kode = upper(trim(coalesce(p_kode,''))) for update;
+  if not found then return null; end if;
+  v_stamps := coalesce((m.data->>'stamps')::int, m.stamps, 0);
+  if v_stamps >= 8
+     and coalesce(m.data->>'tukar8Deadline','') ~ '^\d{4}-\d{2}-\d{2}$'
+     and (m.data->>'tukar8Deadline')::date < current_date then
+    v_reset := true;
+  elsif v_stamps < 8 and v_stamps > 0
+     and coalesce(m.data->>'stampBerlakuSampai','') ~ '^\d{4}-\d{2}-\d{2}$'
+     and (m.data->>'stampBerlakuSampai')::date < current_date then
+    v_reset := true;
+  end if;
+  if v_reset then
+    update public.wb2_members
+       set stamps = 0,
+           data = m.data || jsonb_build_object(
+             'stamps', 0, 'berlakuSampai', '',
+             'stampBerlakuSampai', '', 'tukar8Deadline', '')
+     where kode = m.kode returning * into m;
+  elsif coalesce(m.data->>'berlakuSampai','') <> '' then
+    update public.wb2_members
+       set data = jsonb_set(m.data, '{berlakuSampai}', '""'::jsonb)
+     where kode = m.kode returning * into m;
+  end if;
+  return m.data;
+end $$;
+
 -- ----------------------------------------------------------------------------
 -- RPC publik (buyer) — security definer, output disanitasi.
 -- Modal/harga level mentah, WA/device buyer lain, nomor payment,
@@ -396,12 +433,12 @@ begin
   if coalesce(v.data->>'memberKode','') <> ''
      and upper(trim(coalesce(p_member,''))) <> upper(v.data->>'memberKode') then
     return jsonb_build_object('ok',false,'disc',0,
-      'msg','Voucher ini khusus member tertentu. Isi kode member itu di checkout.');
+      'msg','Voucher ini khusus member tertentu. Pakai nomor WhatsApp member itu di checkout — member dikenali otomatis dari nomor WA.');
   end if;
   if coalesce(v.data->>'sekaliPer','') = 'member' then
     if trim(coalesce(p_member,'')) = '' then
       return jsonb_build_object('ok',false,'disc',0,
-        'msg','Voucher '||v.kode||' sekali pakai per member — isi kode member di checkout dulu.');
+        'msg','Voucher '||v.kode||' sekali pakai per member — isi nomor WhatsApp checkout dulu, member dikenali otomatis dari nomor itu.');
     end if;
     if coalesce(v.data->'usedBy','[]'::jsonb) ? upper(trim(p_member)) then
       return jsonb_build_object('ok',false,'disc',0,
@@ -436,11 +473,19 @@ begin
 end $$;
 
 create or replace function public.wb2_voucher_cek(
-  p_kode text, p_subtotal bigint, p_member text default '')
-returns jsonb language sql stable security definer
+  p_kode text, p_subtotal bigint, p_member text default '', p_wa text default '')
+returns jsonb language plpgsql volatile security definer
 set search_path = public as $$
-  select public.wb2_voucher_hitung(p_kode, p_subtotal, p_member, '')
-$$;
+declare v_member text := upper(trim(coalesce(p_member,'')));
+begin
+  -- member dikenali otomatis dari nomor WhatsApp checkout
+  if public.wb2_norm_wa(p_wa) ~ '^628[0-9]{8,12}$' then
+    select kode into v_member from public.wb2_members
+     where wa_norm = public.wb2_norm_wa(p_wa);
+    v_member := coalesce(v_member, '');
+  end if;
+  return public.wb2_voucher_hitung(p_kode, p_subtotal, v_member, '');
+end $$;
 
 -- Checkout buyer: harga dihitung ulang dari katalog server (anti utak-atik),
 -- stok + voucher + blacklist divalidasi server. Order masuk Belum Bayar.
@@ -458,6 +503,7 @@ declare
   v_kode text; it jsonb; prod public.wb2_products%rowtype;
   v_var jsonb; v_vs jsonb; v_publik bigint; v_final bigint; v_qty int;
   v_member public.wb2_members%rowtype; v_level text := 'Biasa';
+  v_member_baru boolean := false; v_data_member jsonb;
   v_level_persen numeric := 0; v_khusus bigint; v_modal bigint;
   v_voucher jsonb; v_order jsonb; v_terpakai int;
 begin
@@ -476,20 +522,43 @@ begin
     raise exception 'Checkout ditahan. Chat admin di WhatsApp dulu ya, keranjangmu tidak hilang.';
   end if;
 
-  if v_member_kode <> '' then
+  -- Member dikenali OTOMATIS dari nomor WhatsApp checkout (buyer tidak
+  -- ketik kode/scan). Buyer baru langsung terdaftar jadi member dari
+  -- nama + nomor WA checkout pertama; kode member dikembalikan ke web
+  -- buat diberitahu di pesan WA. Kartu berlaku selamanya.
+  select * into v_member from public.wb2_members where wa_norm = v_wa_norm;
+  if not found then
+    loop
+      v_member_kode := 'WB-MBR-' || public.wb2_kode_baru('', 6);
+      exit when not exists (select 1 from public.wb2_members where kode = v_member_kode);
+    end loop;
+    v_data_member := jsonb_build_object(
+      'id', 'm-' || lower(v_member_kode), 'nama', v_nama, 'wa', v_wa,
+      'kode', v_member_kode, 'stamps', 0, 'level', 'Biasa',
+      'refKode', upper(regexp_replace(split_part(v_nama,' ',1),
+                                     '[^A-Za-z0-9]','','g'))
+                 || '-' || public.wb2_kode_baru('', 4),
+      'mulai', to_char(current_date,'YYYY-MM-DD'),
+      'berlakuSampai', '', 'stampBerlakuSampai', '', 'tukar8Deadline', '',
+      'stampOrders', '{}'::jsonb,
+      'history', jsonb_build_array(jsonb_build_object(
+        'waktu', to_char(current_date,'YYYY-MM-DD'), 'delta', 0,
+        'alasan', 'Terdaftar otomatis dari checkout pertama — kartu berlaku selamanya, stamp berlaku 8 bulan',
+        'order', '')),
+      'hadiah', '[]'::jsonb);
+    insert into public.wb2_members(kode, wa_norm, nama, stamps, level, data)
+    values (v_member_kode, v_wa_norm, v_nama, 0, 'Biasa', v_data_member);
     select * into v_member from public.wb2_members where kode = v_member_kode;
-    if not found then
-      raise exception 'Kode member % tidak ditemukan. Kosongkan kalau belum jadi member, atau daftar dulu di tab Loyalty.', v_member_kode;
-    end if;
-    if coalesce(v_member.data->>'berlakuSampai','') <> ''
-       and (v_member.data->>'berlakuSampai')::date < current_date then
-      raise exception 'Kartu member % sudah expired — buka ulang kartumu di tab Loyalty, atau kosongkan kode membernya.', v_member_kode;
-    end if;
-    if v_member.level in ('Member','Reseller') then
-      v_level := v_member.level;
-      select coalesce((value->>v_level)::numeric,0) into v_level_persen
-        from public.wb2_settings where key = 'levelHarga';
-    end if;
+    v_member_baru := true;
+  else
+    perform public.wb2_stamp_bersih(v_member.kode);
+    select * into v_member from public.wb2_members where kode = v_member.kode;
+    v_member_kode := v_member.kode;
+  end if;
+  if v_member.level in ('Member','Reseller') then
+    v_level := v_member.level;
+    select coalesce((value->>v_level)::numeric,0) into v_level_persen
+      from public.wb2_settings where key = 'levelHarga';
   end if;
 
   for it in select * from jsonb_array_elements(p->'items') loop
@@ -565,7 +634,7 @@ begin
     'kode', v_kode, 'nama', v_nama, 'wa', v_wa,
     'device', trim(coalesce(p->>'device','')),
     'lokasi', trim(coalesce(p->>'lokasi','')),
-    'payment', coalesce(nullif(trim(coalesce(p->>'payment','')),''),'QRIS'),
+    'payment', 'Via WA',
     'memberKode', v_member_kode, 'status', 'Belum Bayar',
     'subtotal', v_sub, 'disc', v_disc,
     'voucherKode', case when v_disc > 0 then v_voucher_kode else '' end,
@@ -603,6 +672,8 @@ begin
   return jsonb_build_object('ok', true, 'kode', v_kode,
     'subtotal', v_sub, 'disc', v_disc, 'total', v_sub - v_disc,
     'hematLevel', v_hemat, 'items', v_items,
+    'memberKode', v_member_kode, 'memberBaru', v_member_baru,
+    'member', (select data from public.wb2_members where kode = v_member_kode),
     'voucherKode', case when v_disc > 0 then v_voucher_kode else '' end);
 end $$;
 
@@ -726,8 +797,12 @@ begin
       'stamps', coalesce((m.data->>'stamps')::int, m.stamps, 0),
       'level', coalesce(m.data->>'level', m.level, 'Biasa'), 'refKode', '',
       'mulai', coalesce(m.data->>'mulai',''),
-      'berlakuSampai', coalesce(m.data->>'berlakuSampai',''),
-      'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb)
+      'berlakuSampai', '',
+      'stampBerlakuSampai', coalesce(m.data->>'stampBerlakuSampai',''),
+      'tukar8Deadline', coalesce(m.data->>'tukar8Deadline',''),
+      'stampOrders', coalesce(m.data->'stampOrders','{}'::jsonb),
+      'history', coalesce(m.data->'history','[]'::jsonb),
+      'hadiah', coalesce(m.data->'hadiah','[]'::jsonb))
     end);
 end $$;
 
@@ -748,10 +823,11 @@ begin
   end if;
   select * into m from public.wb2_members where wa_norm = v_wa_norm;
   if found then
-    return jsonb_build_object('ok', true, 'baru', false, 'member', m.data);
+    return jsonb_build_object('ok', true, 'baru', false,
+      'member', public.wb2_stamp_bersih(m.kode));
   end if;
   loop
-    v_kode := public.wb2_kode_baru('WB-', 6);
+    v_kode := 'WB-MBR-' || public.wb2_kode_baru('', 6);
     exit when not exists (select 1 from public.wb2_members where kode = v_kode);
   end loop;
   v_data := jsonb_build_object(
@@ -761,7 +837,7 @@ begin
                                    '[^A-Za-z0-9]','','g'))
                || '-' || public.wb2_kode_baru('', 4),
     'mulai', to_char(current_date,'YYYY-MM-DD'),
-    'berlakuSampai', to_char(current_date + interval '4 months','YYYY-MM-DD'),
+    'berlakuSampai', '', 'stampBerlakuSampai', '', 'tukar8Deadline', '',
     'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb
   );
   insert into public.wb2_members(kode, wa_norm, nama, stamps, level, data)
@@ -771,62 +847,124 @@ end $$;
 
 -- Cek kartu member pakai no. member / hasil scan QR (kode member = kunci kartu)
 create or replace function public.wb2_member_cek_kode(p_kode text)
-returns jsonb language plpgsql stable security definer
+returns jsonb language plpgsql volatile security definer
 set search_path = public as $$
-declare m public.wb2_members%rowtype;
+declare m public.wb2_members%rowtype; v_data jsonb;
 begin
   select * into m from public.wb2_members
    where kode = upper(trim(coalesce(p_kode,'')));
   if not found then return jsonb_build_object('ok', false); end if;
+  v_data := public.wb2_stamp_bersih(m.kode);
   return jsonb_build_object('ok', true, 'member', jsonb_build_object(
-    'id', 'm-' || lower(m.kode), 'nama', coalesce(m.data->>'nama',''),
-    'wa', public.wb2_mask_wa(m.data->>'wa'), 'kode', m.kode,
-    'stamps', coalesce((m.data->>'stamps')::int, m.stamps, 0),
-    'level', coalesce(m.data->>'level', m.level, 'Biasa'), 'refKode', '',
-    'mulai', coalesce(m.data->>'mulai',''),
-    'berlakuSampai', coalesce(m.data->>'berlakuSampai',''),
-    'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb));
+    'id', 'm-' || lower(m.kode), 'nama', coalesce(v_data->>'nama',''),
+    'wa', public.wb2_mask_wa(v_data->>'wa'), 'kode', m.kode,
+    'stamps', coalesce((v_data->>'stamps')::int, 0),
+    'level', coalesce(v_data->>'level', m.level, 'Biasa'), 'refKode', '',
+    'mulai', coalesce(v_data->>'mulai',''),
+    'berlakuSampai', '',
+    'stampBerlakuSampai', coalesce(v_data->>'stampBerlakuSampai',''),
+    'tukar8Deadline', coalesce(v_data->>'tukar8Deadline',''),
+    'stampOrders', coalesce(v_data->'stampOrders','{}'::jsonb),
+    'history', coalesce(v_data->'history','[]'::jsonb),
+    'hadiah', coalesce(v_data->'hadiah','[]'::jsonb)));
 end $$;
 
--- Minta tukar stamp (persetujuan tetap di admin)
-create or replace function public.wb2_member_tukar(p_kode text, p_jenis text)
+-- Tukar stamp LANGSUNG (tanpa persetujuan admin):
+-- 4 stamp -> voucher diskon 10% maks. Rp15.000 langsung kebentuk.
+-- 8 stamp -> buyer pilih sendiri 1 app (bukan random), admin kirim via WA.
+create or replace function public.wb2_member_tukar(
+  p_kode text, p_jenis text, p_pilihan text default '')
 returns jsonb language plpgsql volatile security definer
 set search_path = public as $$
 declare
-  m public.wb2_members%rowtype; v_butuh int; v_label text; v_reward jsonb;
+  m public.wb2_members%rowtype; v_butuh int; v_stamps int;
+  v_reward jsonb; v_voucher jsonb := null; v_voucher_kode text := '';
+  v_hadiah jsonb; v_history jsonb; v_pending_id text;
 begin
   if p_jenis = 'voucher4' then v_butuh := 4;
-    v_label := 'Tukar 4 stamp → voucher 10%';
   elsif p_jenis = 'free8' then v_butuh := 8;
-    v_label := 'Tukar 8 stamp → free random premium';
+    if coalesce(p_pilihan,'') not in
+       ('Canva 1 Bulan','Viu 1 Bulan','WeTV 1 Bulan','iQIYI 1 Bulan',
+        'Netflix Sharing 7 Hari') then
+      raise exception 'Pilih dulu app gratismu sendiri (Canva / Viu / WeTV / iQIYI 1 bulan, atau Netflix Sharing 7 hari) — hadiahnya bukan random.';
+    end if;
   else raise exception 'Jenis tukar tidak dikenal.';
   end if;
+  perform public.wb2_stamp_bersih(p_kode);
   select * into m from public.wb2_members
    where kode = upper(trim(coalesce(p_kode,''))) for update;
   if not found then raise exception 'Kartu member tidak ditemukan.'; end if;
-  if coalesce(m.data->>'berlakuSampai','') <> ''
-     and (m.data->>'berlakuSampai')::date < current_date then
-    raise exception 'Kartu ini sudah expired — buka ulang kartumu buat perbarui.';
+  v_stamps := coalesce((m.data->>'stamps')::int, m.stamps, 0);
+  if v_stamps < v_butuh then
+    raise exception 'Stamp kamu % dari % — belum cukup buat tukar ini.', v_stamps, v_butuh;
   end if;
-  if m.stamps < v_butuh then
-    raise exception 'Stamp kamu % dari % — belum cukup buat tukar ini.', m.stamps, v_butuh;
+  v_stamps := v_stamps - v_butuh;
+  -- permintaan lama yang menunggu jenis yang sama ikut terselesaikan
+  select r->>'id' into v_pending_id
+    from jsonb_array_elements(coalesce(m.data->'hadiah','[]'::jsonb)) r
+   where r->>'jenis' = p_jenis and r->>'status' = 'Menunggu Persetujuan'
+   limit 1;
+  select coalesce(jsonb_agg(r), '[]'::jsonb) into v_hadiah
+    from jsonb_array_elements(coalesce(m.data->'hadiah','[]'::jsonb)) r
+   where not (r->>'jenis' = p_jenis and r->>'status' = 'Menunggu Persetujuan');
+  if p_jenis = 'voucher4' then
+    loop
+      v_voucher_kode := 'WB10-' || public.wb2_kode_baru('', 6);
+      exit when not exists (select 1 from public.wb2_vouchers where kode = v_voucher_kode);
+    end loop;
+    v_voucher := jsonb_build_object(
+      'id', 'v-' || lower(v_voucher_kode), 'kode', v_voucher_kode,
+      'tipe', 'persen', 'nilai', 10, 'kuota', 1, 'terpakaiCount', 0,
+      'mulai', to_char(current_date,'YYYY-MM-DD'),
+      'expiry', to_char(current_date + interval '30 days','YYYY-MM-DD'),
+      'minBelanja', 0, 'maksDiskon', 15000, 'aktif', true,
+      'sekaliPer', 'member', 'memberKode', m.kode,
+      'sumber', 'Tukar 4 stamp ' || coalesce(m.data->>'nama',''),
+      'usedBy', '[]'::jsonb);
+    insert into public.wb2_vouchers(kode, aktif, expiry, data)
+    values (v_voucher_kode, true, current_date + interval '30 days', v_voucher);
+    v_reward := jsonb_build_object(
+      'id', coalesce(v_pending_id, 'r-' || public.wb2_kode_baru('', 8)),
+      'jenis', 'voucher4', 'label', 'Tukar 4 stamp → voucher diskon 10%',
+      'status', 'Voucher Aktif',
+      'waktu', to_char(current_date,'YYYY-MM-DD'),
+      'voucherKode', v_voucher_kode, 'hadiah', '');
+  else
+    v_reward := jsonb_build_object(
+      'id', coalesce(v_pending_id, 'r-' || public.wb2_kode_baru('', 8)),
+      'jenis', 'free8', 'label', 'Tukar 8 stamp → ' || p_pilihan,
+      'status', 'Menunggu Dikirim Admin',
+      'waktu', to_char(current_date,'YYYY-MM-DD'),
+      'voucherKode', '', 'hadiah', p_pilihan);
   end if;
-  if exists (select 1 from jsonb_array_elements(coalesce(m.data->'hadiah','[]'::jsonb)) r
-              where r->>'jenis' = p_jenis
-                and r->>'status' = 'Menunggu Persetujuan') then
-    raise exception 'Permintaan tukar ini sudah menunggu persetujuan admin.';
-  end if;
-  v_reward := jsonb_build_object(
-    'id', 'r-' || public.wb2_kode_baru('', 8), 'jenis', p_jenis,
-    'label', v_label, 'status', 'Menunggu Persetujuan',
-    'waktu', to_char(current_date,'YYYY-MM-DD'),
-    'voucherKode', '', 'hadiah', '');
+  v_history := jsonb_build_array(jsonb_build_object(
+      'waktu', to_char(current_date,'YYYY-MM-DD'), 'delta', -v_butuh,
+      'alasan', 'Tukar ' || v_butuh || ' stamp langsung'
+        || case when p_jenis = 'free8'
+             then ' → ' || p_pilihan || ' (pilihan buyer sendiri)'
+             else ' → voucher diskon 10%' end
+        || ' — sisa ' || v_stamps || ' stamp tetap aman',
+      'order', ''))
+    || coalesce(m.data->'history','[]'::jsonb);
   update public.wb2_members
-     set data = jsonb_set(m.data, '{hadiah}',
-           jsonb_build_array(v_reward) || coalesce(m.data->'hadiah','[]'::jsonb))
+     set stamps = v_stamps,
+         data = m.data || jsonb_build_object(
+           'stamps', v_stamps, 'berlakuSampai', '',
+           'stampBerlakuSampai',
+             case when v_stamps <= 0 then ''
+                  else coalesce(m.data->>'stampBerlakuSampai','') end,
+           'tukar8Deadline',
+             case when v_stamps >= 8
+                  then coalesce(nullif(m.data->>'tukar8Deadline',''),
+                                to_char(current_date + interval '30 days','YYYY-MM-DD'))
+                  else '' end,
+           'hadiah', jsonb_build_array(v_reward) || v_hadiah,
+           'history', v_history)
    where kode = m.kode
    returning * into m;
-  return jsonb_build_object('ok', true, 'member', m.data);
+  return jsonb_build_object('ok', true, 'member', m.data,
+    'voucherKode', v_voucher_kode, 'voucher', v_voucher,
+    'hadiah', case when p_jenis = 'free8' then p_pilihan else '' end);
 end $$;
 
 -- Upload testimoni KHUSUS ADMIN (buyer tidak bisa kirim testi dari web;
@@ -920,6 +1058,9 @@ begin
       'kategori', v_kat,
       'app', left(trim(p->>'app'),40),
       'varian', left(trim(coalesce(p->>'varian','')),48),
+      'linkWeb', case when v_kat = 'Jasa Web'
+                       and trim(coalesce(p->>'linkWeb','')) ~* '^https?://[^[:space:]]+\.[^[:space:]]+$'
+                      then left(trim(p->>'linkWeb'),200) else '' end,
       'sumber', 'buyer',
       'bintang', least(5, greatest(1, coalesce((p->>'bintang')::int,5))),
       'izin', true, 'blur', true, 'cekIzin', false, 'cekBlur', true));
@@ -964,10 +1105,10 @@ declare f text;
 begin
   foreach f in array array[
     'wb2_katalog_publik()','wb2_setting_publik()','wb2_testi_publik()',
-    'wb2_voucher_publik()','wb2_voucher_cek(text,bigint,text)',
+    'wb2_voucher_publik()','wb2_voucher_cek(text,bigint,text,text)',
     'wb2_buat_order(jsonb)','wb2_cek_status(text)','wb2_buat_klaim(jsonb)',
     'wb2_cek_akun(text)','wb2_member_buka(text,text)','wb2_member_cek_kode(text)',
-    'wb2_member_tukar(text,text)','wb2_is_admin()','wb2_kirim_testi_buyer(jsonb)']
+    'wb2_member_tukar(text,text,text)','wb2_is_admin()','wb2_kirim_testi_buyer(jsonb)']
   loop
     execute format('revoke all on function public.%s from public', f);
     execute format('grant execute on function public.%s to anon, authenticated', f);
@@ -982,6 +1123,7 @@ begin
   end loop;
   -- helper internal tidak dibuka ke publik
   execute 'revoke all on function public.wb2_voucher_hitung(text,bigint,text,text) from public, anon, authenticated';
+  execute 'revoke all on function public.wb2_stamp_bersih(text) from public, anon, authenticated';
 end $$;
 
 -- Selesai. Lanjut panduan: assets/PANDUAN-SETUP.md

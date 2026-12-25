@@ -19,18 +19,24 @@ lolos di HP Wibi.
 
 | File | Buat apa |
 |---|---|
+Semua file di zip **rata di root** (tanpa folder `assets/`) biar upload
+dari HP ke GitHub tidak nyangkut folder:
+
+| File | Buat apa |
+|---|---|
 | `index.html` | Web toko (root repo GitHub) |
-| `assets/logo-wb.webp`, `assets/icon-192.png`, `assets/icon-512.png` | Logo + ikon PWA |
-| `manifest.webmanifest` (root zip) + `assets/manifest.webmanifest` | PWA buyer: pasang ke layar utama, ikon logo WB, start dari beranda (`./`) |
-| `manifest-admin.webmanifest` (root zip) + `assets/manifest-admin.webmanifest` | PWA admin: ikon logo WB terpisah, langsung buka panel admin (`./?admin=1`) |
-| `sw.js` | Service worker PWA (di zip sudah di root, sejajar index.html) |
-| `assets/supabase-setup.sql` | SQL lengkap: tabel, RLS, RPC buyer aman |
-| `assets/patch-font-permanen.sql` | Patch kecil font permanen (database yang sudah jalan) |
-| `assets/patch-warna-tema.sql` | Patch kecil warna tema permanen (database yang sudah jalan) |
-| `assets/patch-warna-per-menu.sql` | Patch kecil warna per menu permanen (database yang sudah jalan) |
-| `assets/patch-testi-admin.sql` | Patch upload testi admin (database lama yang belum punya tabel testi; database baru sudah termasuk di SQL lengkap) |
-| `assets/patch-qaika-wah.sql` | Patch Promo/Musik/Testi moderasi/voucher kuota-tanggal (database yang sudah jalan: jalankan sekali, aditif, tidak hapus data) |
-| `assets/PANDUAN-SETUP.md` | Panduan ini |
+| `logo-wb.webp`, `icon-192.png`, `icon-512.png` | Logo + ikon PWA (rata root) |
+| `manifest.webmanifest` | PWA buyer: pasang ke layar utama, ikon logo WB, start dari beranda (`./`) |
+| `manifest-admin.webmanifest` | PWA admin: ikon logo WB terpisah, langsung buka panel admin (`./?admin=1`) |
+| `sw.js` | Service worker PWA (rata root, sejajar index.html — scope seluruh web) |
+| `supabase-setup.sql` | SQL lengkap: tabel, RLS, RPC buyer aman |
+| `patch-loyalty-checkout-26des.sql` | Patch checkout WA + loyalty pilihan buyer (database yang sudah jalan: jalankan sekali) |
+| `patch-font-permanen.sql` | Patch kecil font permanen (database yang sudah jalan) |
+| `patch-warna-tema.sql` | Patch kecil warna tema permanen (database yang sudah jalan) |
+| `patch-warna-per-menu.sql` | Patch kecil warna per menu permanen (database yang sudah jalan) |
+| `patch-testi-admin.sql` | Patch upload testi admin (database lama yang belum punya tabel testi; database baru sudah termasuk di SQL lengkap) |
+| `patch-qaika-wah.sql` | Patch Promo/Musik/Testi moderasi/voucher kuota-tanggal (database yang sudah jalan: jalankan sekali, aditif, tidak hapus data) |
+| `PANDUAN-SETUP.md` | Panduan ini |
 
 ## Langkah 1 — Pakai proyek Supabase wibuyyyy store yang LAMA
 
@@ -50,7 +56,7 @@ dibuat **aditif** buat jalan di proyek lama:
 
 ## Langkah 2 — Jalankan SQL
 
-1. Buka `assets/supabase-setup.sql`, cari bagian **SEED ADMIN**, ganti
+1. Buka `supabase-setup.sql`, cari bagian **SEED ADMIN**, ganti
    `ganti-email-admin@contoh.com` dengan email admin Wibi.
 2. Supabase Dashboard → **SQL Editor** → New query → paste seluruh isi SQL
    → **Run**. Harus sukses tanpa error.
@@ -100,7 +106,9 @@ Anon key memang aman dipasang di web karena dijaga RLS + RPC.
    web demo (atau pakai file yang dikirim pak wi).
 2. Isi `WB_CONFIG` di `index.html` di dalam zip (langkah 4).
 3. Repo GitHub **wibuyyyy-store** → Upload files → pilih **semua isi zip**
-   (`index.html` + `sw.js` di root, folder `assets/` ikut) → Commit.
+   (semua file rata di root: `index.html`, `manifest.webmanifest`,
+   `manifest-admin.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`,
+   `logo-wb.webp`, file SQL + panduan — tidak ada folder) → Commit.
    Jangan upload file zip-nya itu sendiri, dan jangan upload zip GitHub
    ke Netlify.
 4. Settings → Pages → branch `main`, folder `/ (root)` kalau belum aktif.
@@ -124,20 +132,29 @@ Anon key memang aman dipasang di web karena dijaga RLS + RPC.
 
 ## Tes wajib setelah live (HP Wibi)
 
-1. Buyer: pilih varian → keranjang → voucher → checkout → bill WA muncul,
+1. Buyer: pilih varian → keranjang → voucher → checkout (TIDAK ada pilihan
+   payment / kode member di web) → bill WA muncul, total bayar cuma sekali,
+   kode member diberitahu di pesan WA (buyer baru otomatis terdaftar),
    order masuk Rekapan Admin sebagai Belum Bayar, keranjang kosong setelah
-   klik Buka WA.
+   klik Buka WA. Admin konfirmasi stok dulu di WA, baru kirim detail bayar.
 2. Cek status pakai kode order; klaim garansi pakai order yang sudah
    Dibayar + WA yang sama.
-3. Daftar member → stamp dari admin (+1, maks 1 per transaksi min
-   Rp20.000) → minta tukar 4/8 → admin setujui.
+3. Member otomatis dari nomor WA checkout → admin tandai order lunas
+   (Dibayar) → stamp +1 otomatis (min Rp20.000, maks 1 per transaksi,
+   tidak kelipatan). Kartu berlaku selamanya, stamp 8 bulan. Tukar 4
+   langsung jadi voucher 10% maks Rp15.000 + tombol Salin; tukar 8 buyer
+   pilih sendiri app-nya (Canva/Viu/WeTV/iQIYI 1 bulan / Netflix Sharing
+   7 hari), batas 30 hari ada hitung mundur di kartu.
 4. Rekap akun: admin tambah akun → buyer cek pakai kode akses
    (email ter-masking, tanpa password).
 5. Admin upload testi sendiri (Admin → Testi, ada kategori/app/varian + blur usap) → approve → tampil di All Testimonials Beranda. Buyer juga bisa kirim testimoni dari All Testimonials — masuk moderasi admin, baru tampil setelah di-approve.
 6. Logout admin → menu admin terkunci; login lagi → data tetap ada
    setelah refresh.
 7. Bunyi khas tiap tombol + speaker mati = diam; tema terang/font gemes.
-8. Pasang ke layar utama (PWA) dari browser HP.
+8. Pasang Aplikasi: sentuh tombolnya → prompt instal browser langsung
+   muncul → OK → ikon WB di layar utama (buyer start beranda, admin
+   `?admin=1` start panel admin, dua ikon terpisah). Tutorial Spotlight:
+   lubang terang menyorot elemen yang dijelaskan, sekelilingnya gelap.
 
 ## Update: font admin permanen (database sudah jalan)
 
@@ -238,6 +255,45 @@ Buat database yang sudah jalan:
   semua patch di atas sudah termasuk di dalamnya.
 - PWA dua ikon: buyer dari `manifest.webmanifest`, admin dari
   `manifest-admin.webmanifest` (tombol **Pasang Aplikasi Admin** di Admin,
-  start `./?admin=1`). Keduanya ada di root zip **dan** `assets/` —
-  upload semua isi zip apa adanya, jangan pisah-pisah. `sw.js` hanya
-  meng-cache file yang ada di zip ini.
+  start `./?admin=1`). Semua file zip **rata di root** — upload semua isi
+  zip apa adanya, jangan pisah-pisah. `sw.js` hanya meng-cache file yang
+  ada di zip ini.
+
+## Update Checkout WA + Loyalty Pilihan Buyer (26 Dec 2026)
+
+Aturan terkunci Wibi:
+
+1. Pilihan payment **tidak tampil di web**. Checkout langsung WhatsApp,
+   admin konfirmasi stok dulu, baru kirim detail bayar di WA. QRIS
+   Otomatis simulasi sudah dihapus dari buyer + admin.
+2. Total bayar di pesan WA **tidak dobel** (wording lama yang masih ada
+   baris `Total: {total}` dibersihkan patch + diabaikan web).
+3. **Pasang Aplikasi** klik langsung prompt instal browser (OK), tanpa
+   tutor manual. Manifest/ikon/`sw.js` rata di root GitHub; buyer dan
+   admin dua aplikasi terpisah.
+4. **Tutorial Spotlight** lubang terang menyorot elemen yang dijelaskan,
+   sekeliling gelap, kartu penjelasan pindah sisi biar tidak menutupi.
+5. Loyalty: kartu member **selamanya**, stamp **8 bulan**, min Rp20.000
+   = 1 stamp maks 1 per transaksi tidak kelipatan (Rp60.000 tetap 1).
+6. Stamp 4: tukar langsung, voucher diskon 10% maks Rp15.000 otomatis
+   kebentuk + tombol **Salin** buat buyer, bisa dipakai checkout.
+7. Stamp 8: buyer **pilih sendiri** 1 dari Canva 1bln / Viu 1bln /
+   WeTV 1bln / iQIYI 1bln / Netflix Sharing 7 hari (bukan random,
+   Spotify/YouTube keluar). Batas tukar 30 hari sejak stamp ke-8,
+   hitung mundur tampil di kartu.
+8. Checkout member otomatis dari nomor WA (tidak ketik kode/scan).
+   Buyer baru otomatis terdaftar dari nama + nomor WA checkout pertama,
+   stamp +1 setelah admin tandai lunas, kode member diberitahu di
+   pesan WA.
+
+Form Kirim Testimoni buyer: bintang + centang izin state-nya jelas,
+app/varian dipilih dari bottom sheet katalog kategori itu (ketik manual
+cadangan bila katalog kosong); kategori Jasa Web pilihannya jenis web +
+level paket, plus kolom Link Web opsional yang tampil publik sebagai
+tombol Kunjungi Web setelah di-approve.
+
+Database yang sudah jalan: jalankan `patch-loyalty-checkout-26des.sql`
+**sekali** di SQL Editor (aditif, tidak hapus data), lalu upload isi
+zip terbaru rata root. Database baru: SQL lengkap sudah termasuk semua
+ini. **Belum live / belum terbukti sebelum tes HP Wibi** (prompt instal
+PWA dan checkout live hanya bisa dibuktikan di HP + hosting asli).

@@ -215,6 +215,9 @@ begin
       'kategori', v_kat,
       'app', left(trim(p->>'app'),40),
       'varian', left(trim(coalesce(p->>'varian','')),48),
+      'linkWeb', case when v_kat = 'Jasa Web'
+                       and trim(coalesce(p->>'linkWeb','')) ~* '^https?://[^[:space:]]+\.[^[:space:]]+$'
+                      then left(trim(p->>'linkWeb'),200) else '' end,
       'sumber', 'buyer',
       'bintang', least(5, greatest(1, coalesce((p->>'bintang')::int,5))),
       'izin', true, 'blur', true, 'cekIzin', false, 'cekBlur', true));
