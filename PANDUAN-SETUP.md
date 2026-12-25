@@ -1,0 +1,243 @@
+# Panduan Setup wibuyyyy Store Versi Asli (SQL + Zip)
+
+Urutan ini yang benar: **SQL dulu, baru zip**. Web demo yang sekarang tetap
+jalan sebagai demo lokal selama `WB_CONFIG` di `index.html` masih kosong.
+Begitu URL + anon key diisi, web yang sama berubah jadi toko live permanen
+— semua fitur demo (katalog/varian/keranjang, loyalty/stamp/voucher, klaim
+garansi, rekap akun kode akses, testi, setting/wording, suara khas per
+tombol, preview tema/font, jasa web) tetap ada, datanya pindah ke Supabase.
+
+## Status jujur (26 Des 2026)
+
+Paket ini **demo lokal + paket zip siap upload** — **belum live** dan
+**belum dites di HP Wibi**. Promo, musik, dan testimoni masih kosong
+sampai owner mengisinya di Admin setelah live. Jangan klaim live
+sebelum: SQL di-Run, zip ter-upload ke GitHub, dan tes wajib di bawah
+lolos di HP Wibi.
+
+## Isi paket
+
+| File | Buat apa |
+|---|---|
+| `index.html` | Web toko (root repo GitHub) |
+| `assets/logo-wb.webp`, `assets/icon-192.png`, `assets/icon-512.png` | Logo + ikon PWA |
+| `manifest.webmanifest` (root zip) + `assets/manifest.webmanifest` | PWA buyer: pasang ke layar utama, ikon logo WB, start dari beranda (`./`) |
+| `manifest-admin.webmanifest` (root zip) + `assets/manifest-admin.webmanifest` | PWA admin: ikon logo WB terpisah, langsung buka panel admin (`./?admin=1`) |
+| `sw.js` | Service worker PWA (di zip sudah di root, sejajar index.html) |
+| `assets/supabase-setup.sql` | SQL lengkap: tabel, RLS, RPC buyer aman |
+| `assets/patch-font-permanen.sql` | Patch kecil font permanen (database yang sudah jalan) |
+| `assets/patch-warna-tema.sql` | Patch kecil warna tema permanen (database yang sudah jalan) |
+| `assets/patch-warna-per-menu.sql` | Patch kecil warna per menu permanen (database yang sudah jalan) |
+| `assets/patch-testi-admin.sql` | Patch upload testi admin (database lama yang belum punya tabel testi; database baru sudah termasuk di SQL lengkap) |
+| `assets/patch-qaika-wah.sql` | Patch Promo/Musik/Testi moderasi/voucher kuota-tanggal (database yang sudah jalan: jalankan sekali, aditif, tidak hapus data) |
+| `assets/PANDUAN-SETUP.md` | Panduan ini |
+
+## Langkah 1 — Pakai proyek Supabase wibuyyyy store yang LAMA
+
+Limit Free Plan **2 proyek sudah tercapai** (proyek wibuyyyy store lama +
+`katalog-animasi`), jadi **jangan buat proyek baru** — SQL versi ini memang
+dibuat **aditif** buat jalan di proyek lama:
+
+- Semua tabel, fungsi, policy, dan RPC baru berprefix **`wb2_`**
+  (`wb2_products`, `wb2_orders`, `wb2_members`, dst) — tidak tabrakan
+  dengan tabel toko lama.
+- **Tidak ada** perintah drop/timpa tabel lama. Data lama aman, dan web
+  toko lama tetap jalan seperti biasa sampai zip baru diupload.
+- Idempoten: SQL aman di-Run ulang, tidak menggandakan data.
+
+1. supabase.com → buka proyek **wibuyyyy store lama** (bukan
+   `katalog-animasi`).
+
+## Langkah 2 — Jalankan SQL
+
+1. Buka `assets/supabase-setup.sql`, cari bagian **SEED ADMIN**, ganti
+   `ganti-email-admin@contoh.com` dengan email admin Wibi.
+2. Supabase Dashboard → **SQL Editor** → New query → paste seluruh isi SQL
+   → **Run**. Harus sukses tanpa error.
+3. SQL ini idempoten: aman di-Run ulang kalau perlu, tidak menggandakan data.
+
+Yang dibuat SQL: tabel katalog, order/rekapan, member/stamp, voucher,
+rekap akun (kode akses ter-hash), klaim garansi, testimoni, blacklist,
+setting/wording, audit log, penanda upload katalog sekali, RLS admin-only,
+dan RPC buyer aman (checkout harga dihitung ulang server, cek order/klaim,
+cek akun ter-masking, daftar member, tukar stamp).
+Modal, WA/device buyer lain, nomor payment, dan QRIS tidak pernah keluar
+ke publik. QRIS tetap dikirim di WhatsApp setelah stok dikonfirmasi.
+
+## Langkah 3 — User admin Auth
+
+1. Dashboard → **Authentication → Users → Add user**.
+2. Email = email yang sama seperti di SQL, password bebas yang kuat.
+   Centang auto-confirm kalau ada.
+3. (Opsional multi-admin) Tambah user lain, lalu di SQL Editor:
+   `insert into wb2_admins(email, role) values ('email@lain.com','Admin');`
+   Role yang ada: `Owner`, `Admin`, `Kasir-Viewer`. Peran terikat akun
+   login, tidak bisa diganti sendiri dari web.
+
+## Langkah 4 — Isi WB_CONFIG di index.html
+
+Dashboard proyek **wibuyyyy store lama** → **Project Settings → API**, salin URL + anon key proyek lama itu:
+
+- **Project URL** → `supabaseUrl`
+- **anon public key** → `supabaseAnonKey`
+
+Di paling atas `index.html` ada:
+
+```js
+window.WB_CONFIG = {
+  supabaseUrl: "https://xxxx.supabase.co",
+  supabaseAnonKey: "eyJ...",
+  adminEmail: "email admin kamu"
+};
+```
+
+**Jangan pernah** taruh `service_role` key / secret key di web.
+Anon key memang aman dipasang di web karena dijaga RLS + RPC.
+
+## Langkah 5 — Upload zip ke repo wibuyyyy-store
+
+1. Download zip dari kartu **Database Supabase & Paket Zip** di tab Admin
+   web demo (atau pakai file yang dikirim pak wi).
+2. Isi `WB_CONFIG` di `index.html` di dalam zip (langkah 4).
+3. Repo GitHub **wibuyyyy-store** → Upload files → pilih **semua isi zip**
+   (`index.html` + `sw.js` di root, folder `assets/` ikut) → Commit.
+   Jangan upload file zip-nya itu sendiri, dan jangan upload zip GitHub
+   ke Netlify.
+4. Settings → Pages → branch `main`, folder `/ (root)` kalau belum aktif.
+
+## Langkah 6 — Login + upload katalog bawaan SEKALI
+
+1. Buka web live-nya → tab **Admin** → kartu **Login Admin** →
+   login email + password Auth tadi. Sebelum login yang tampil cuma
+   form login bersih; detail teknis baru muncul setelah login.
+2. Menu admin terbagi 6 kategori nempel di atas: **Ringkasan,
+   Operasional, Customer, Keuangan, Konten, Sistem**. Klik kategori
+   cuma menampilkan section itu, dan kategori terakhir diingat.
+   Kartu **Database Supabase & Paket Zip** ada di kategori **Sistem**.
+3. Di kategori **Sistem**, klik **Upload Katalog Bawaan (Sekali Saja)**
+   satu kali. 24 produk katalog
+   masuk ke Supabase. Sesudah itu tombolnya mati sendiri —
+   **jangan klik lagi** (anti-dobel juga dijaga di server).
+4. Sesudah ini katalog dikelola dari Admin seperti biasa; setiap perubahan
+   admin otomatis tersimpan permanen (indikator "Tersimpan permanen di
+   Supabase" di kartu setup). Ada juga tombol simpan manual + muat ulang.
+
+## Tes wajib setelah live (HP Wibi)
+
+1. Buyer: pilih varian → keranjang → voucher → checkout → bill WA muncul,
+   order masuk Rekapan Admin sebagai Belum Bayar, keranjang kosong setelah
+   klik Buka WA.
+2. Cek status pakai kode order; klaim garansi pakai order yang sudah
+   Dibayar + WA yang sama.
+3. Daftar member → stamp dari admin (+1, maks 1 per transaksi min
+   Rp20.000) → minta tukar 4/8 → admin setujui.
+4. Rekap akun: admin tambah akun → buyer cek pakai kode akses
+   (email ter-masking, tanpa password).
+5. Admin upload testi sendiri (Admin → Testi, ada kategori/app/varian + blur usap) → approve → tampil di All Testimonials Beranda. Buyer juga bisa kirim testimoni dari All Testimonials — masuk moderasi admin, baru tampil setelah di-approve.
+6. Logout admin → menu admin terkunci; login lagi → data tetap ada
+   setelah refresh.
+7. Bunyi khas tiap tombol + speaker mati = diam; tema terang/font gemes.
+8. Pasang ke layar utama (PWA) dari browser HP.
+
+## Update: font admin permanen (database sudah jalan)
+
+Dulu pilihan font di Admin cuma berlaku selama halaman dibuka — keluar web,
+font balik semula. Sekarang Terapkan font menyimpan pilihan permanen ke
+Supabase (`wb2_settings` key `fontPair`) dan font itu dimuat buat admin +
+semua buyer setiap web dibuka. Buat database yang sudah jalan, urutannya:
+
+1. Supabase Dashboard → **SQL Editor** → paste isi
+   `assets/patch-font-permanen.sql` → **Run** (sekali saja, aman, tidak
+   menghapus data, pilihan font yang sudah tersimpan tidak ditimpa).
+2. Upload `index.html` + isi zip terbaru ke repo GitHub **wibuyyyy-store**
+   seperti biasa (WB_CONFIG di index.html tetap yang sudah terisi —
+   jangan ditimpa kosong; salin URL + anon key lama kalau perlu).
+3. Buka web live → login Admin → kategori **Sistem** → Preview Font Gemes →
+   pilih font → **Terapkan ke Seluruh Web** sekali lagi. Pilihan font yang
+   lama memang tidak pernah tersimpan, jadi harus diterapkan ulang sekali.
+4. Cek: keluar web, masuk lagi (dan buka sebagai buyer tanpa login) —
+   font harus tetap yang dipilih, tidak balik ke semula.
+
+## Update: warna tema admin permanen (database sudah jalan)
+
+Warna utama toko **Maroon Racing** (merah crystal Mazda glossy), 8 tema
+cadangan (Royal Purple, Ocean Blue, Neon Black, Sunset Gold, Emerald Green,
+Rose Pink, Midnight Gold, Ice Silver) + Bikin Warna Sendiri ada di
+Admin → Warna, bisa diganti kapan saja. Terapkan warna menyimpan pilihan
+permanen ke Supabase (`wb2_settings` key `warnaTema`) dan warna itu dimuat
+buat admin + semua buyer setiap web dibuka. Buat database yang sudah jalan:
+
+1. Supabase Dashboard → **SQL Editor** → paste isi
+   `assets/patch-warna-tema.sql` → **Run** (sekali saja, aman, tidak
+   menghapus data, pilihan warna yang sudah tersimpan tidak ditimpa).
+2. Upload `index.html` + isi zip terbaru ke repo GitHub **wibuyyyy-store**
+   seperti biasa (WB_CONFIG tetap yang sudah terisi).
+3. Buka web live → login Admin → **Warna** → pilih warna →
+   **Terapkan Warna ke Seluruh Web** sekali.
+4. Cek: keluar web, masuk lagi (dan buka sebagai buyer tanpa login) —
+   warna harus tetap yang dipilih, tidak balik ke Maroon Racing.
+
+## Update: warna per menu permanen (database sudah jalan)
+
+Di Admin → Warna sekarang ada **Warna Per Menu**: Beranda, Katalog,
+WB Club, Jasa Web, Info Toko, dan Admin masing-masing bisa punya warna
+sendiri (background, kartu/bubble teks, teks, tombol/aksen). Klik menu,
+atur 4 warnanya, lihat preview, lalu **Terapkan Warna Menu Ini**;
+**Reset** mengembalikan menu itu ke tema utama. Menu lain tidak ikut
+berubah, dan menu yang tidak diubah tetap ikut tema utama (9 tema
+cadangan / Bikin Warna Sendiri). Pilihan disimpan permanen ke Supabase
+(`wb2_settings` key `warnaPerMenu`) dan dimuat buat admin + semua buyer.
+Buat database yang sudah jalan:
+
+1. Supabase Dashboard → **SQL Editor** → paste isi
+   `assets/patch-warna-per-menu.sql` → **Run** (sekali saja, aman,
+   idempoten, tidak menghapus data, pilihan yang sudah tersimpan
+   tidak ditimpa).
+2. Upload `index.html` + isi zip terbaru ke repo GitHub **wibuyyyy-store**
+   seperti biasa (WB_CONFIG tetap yang sudah terisi).
+3. Buka web live → login Admin → **Warna** → **Warna Per Menu** → klik
+   menu → atur warna → **Terapkan Warna Menu Ini**.
+4. Cek: keluar web, masuk lagi (dan buka sebagai buyer tanpa login) —
+   warna tiap menu harus tetap, menu lain tidak ikut berubah.
+
+## Catatan penting
+
+- Data contoh demo (Rara, ORD-DEMO, WB-DEMO-1234, dll) **tidak** ikut
+  terupload ke Supabase. Toko live mulai bersih; katalog bawaan saja yang
+  diupload sekali.
+- Garansi ke buyer tetap: dibantu sampai beres, bisa cepat bisa lambat,
+  paling lama 1–3 hari, penggantian akun — bukan refund.
+- Jangan simpan password akun buyer di rekap akun. Kode akses hanya
+  membuka rekap buyer itu sendiri.
+- Backup berkala: tombol backup JSON di Admin tetap ada; Supabase juga
+  bisa di-export dari Dashboard.
+- Kalau web masih menampilkan pill **DEMO**, berarti `WB_CONFIG` belum
+  terisi / file lama yang ke-upload. Pill **LIVE** = sudah tersambung.
+
+## Update Promo / Musik / Tutorial / Testi (26 Des 2026)
+
+- Menu admin baru: **Promo** (promo aktif tampil di beranda, Hapus promo 2x tap
+  langsung turun, notif order popup + badge) dan **Musik** (playlist owner:
+  tambah link audio = permanen, upload file = sesi ini saja).
+- Voucher: tanggal **mulai–selesai** + status + sisa kuota.
+- Upload testi: kategori/app/varian + **blur usap bebas** di foto (watermark
+  logo WB tetap nempel). Buyer bisa kirim testimoni masuk **moderasi** admin
+  (rate limit 1x/menit, server maks 3 pending/nama/hari).
+- **All Testimonials** + filter kategori di beranda, **Tutorial Spotlight**,
+  tombol **Pasang Aplikasi** di depan + **Pasang Aplikasi Admin**
+  (`?admin=1`, ikon logo WB, start_url `./` buyer dan `./?admin=1` admin).
+- Database yang sudah jalan: jalankan `assets/patch-qaika-wah.sql` **sekali**
+  (aditif `wb2_`, tidak hapus data, tidak seed katalog lagi), lalu upload
+  isi zip terbaru. Tombol **Salin SQL Lengkap** isinya sama persis dengan
+  **Download SQL Lengkap**.
+- Urutan patch buat database yang sudah jalan (semua aditif, aman di-Run
+  ulang, pilihan tersimpan tidak ditimpa): `patch-font-permanen.sql` →
+  `patch-warna-tema.sql` → `patch-warna-per-menu.sql` →
+  `patch-testi-admin.sql` (kalau tabel testi belum ada) →
+  `patch-qaika-wah.sql`. Database baru cukup SQL lengkap sekali —
+  semua patch di atas sudah termasuk di dalamnya.
+- PWA dua ikon: buyer dari `manifest.webmanifest`, admin dari
+  `manifest-admin.webmanifest` (tombol **Pasang Aplikasi Admin** di Admin,
+  start `./?admin=1`). Keduanya ada di root zip **dan** `assets/` —
+  upload semua isi zip apa adanya, jangan pisah-pisah. `sw.js` hanya
+  meng-cache file yang ada di zip ini.

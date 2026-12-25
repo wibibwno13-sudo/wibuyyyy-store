@@ -1,0 +1,989 @@
+-- ============================================================================
+-- wibuyyyy store — Supabase setup (SQL + zip versi asli)
+-- Jalankan di proyek Supabase wibuyyyy store yang LAMA (limit Free 2 proyek
+-- sudah tercapai: wibuyyyy store lama + katalog-animasi — TIDAK buat proyek
+-- baru). SQL ini ADITIF: semua tabel/fungsi/policy baru berprefix wb2_,
+-- tidak ada drop/timpa tabel lama, data toko lama aman dan web lama tetap
+-- jalan sampai zip baru diupload. Aman dijalankan ulang: semua idempoten
+-- (create if not exists / drop policy if exists hanya policy wb2_ sendiri /
+-- on conflict do nothing).
+--
+-- SEBELUM RUN: ganti email admin di bagian "SEED ADMIN" di bawah dengan
+-- email login admin Wibi (email yang sama dibuat di Authentication > Users).
+-- JANGAN pernah taruh service_role key / secret key di web. Yang dipakai
+-- frontend hanya Project URL + anon public key.
+-- ============================================================================
+
+create extension if not exists pgcrypto;
+
+-- ----------------------------------------------------------------------------
+-- Helper
+-- ----------------------------------------------------------------------------
+create or replace function public.wb2_norm_wa(p text)
+returns text language sql immutable as $$
+  select case
+    when regexp_replace(coalesce(p,''), '\D', '', 'g') like '0%'
+      then '62' || substr(regexp_replace(coalesce(p,''), '\D', '', 'g'), 2)
+    else regexp_replace(coalesce(p,''), '\D', '', 'g')
+  end
+$$;
+
+create or replace function public.wb2_hash_kode(p text)
+returns text language sql immutable as $$
+  select encode(digest(upper(trim(coalesce(p,''))), 'sha256'), 'hex')
+$$;
+
+create or replace function public.wb2_mask_email(p text)
+returns text language sql immutable as $$
+  select case when position('@' in coalesce(p,'')) > 1
+    then left(split_part(p,'@',1),1) || '•••@' || split_part(p,'@',2)
+    else '•••' end
+$$;
+
+create or replace function public.wb2_mask_wa(p text)
+returns text language sql immutable as $$
+  select case when length(public.wb2_norm_wa(p)) >= 8
+    then left(public.wb2_norm_wa(p),4) || '••••' || right(public.wb2_norm_wa(p),3)
+    else '••••' end
+$$;
+
+create or replace function public.wb2_kode_baru(p_prefix text, p_len int default 6)
+returns text language plpgsql volatile as $$
+declare v text; i int;
+begin
+  v := p_prefix;
+  for i in 1..p_len loop
+    v := v || substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789',
+                     1 + floor(random()*32)::int, 1);
+  end loop;
+  return v;
+end $$;
+
+create or replace function public.wb2_touch()
+returns trigger language plpgsql as $$
+begin new.updated_at := now(); return new; end $$;
+
+-- ----------------------------------------------------------------------------
+-- Tabel
+-- data jsonb = objek frontend apa adanya (semua field fitur demo ikut),
+-- kolom kunci di luar jsonb buat filter/RLS/validasi server.
+-- ----------------------------------------------------------------------------
+create table if not exists public.wb2_admins (
+  email text primary key,
+  role  text not null default 'Owner' check (role in ('Owner','Admin','Kasir-Viewer')),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_products (
+  id text primary key,
+  nama text not null default '',
+  kat text not null default '',
+  hidden boolean not null default false,
+  best boolean not null default false,
+  sort int not null default 0,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_settings (
+  key text primary key,
+  value jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_orders (
+  kode text primary key,
+  status text not null default 'Belum Bayar',
+  total bigint not null default 0,
+  wa_norm text not null default '',
+  member_kode text not null default '',
+  voucher_kode text not null default '',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists wb2_orders_wa_idx on public.wb2_orders(wa_norm);
+create index if not exists wb2_orders_status_idx on public.wb2_orders(status);
+
+create table if not exists public.wb2_members (
+  kode text primary key,
+  wa_norm text not null default '',
+  nama text not null default '',
+  stamps int not null default 0,
+  level text not null default 'Biasa',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create unique index if not exists wb2_members_wa_uniq
+  on public.wb2_members(wa_norm) where wa_norm <> '';
+
+create table if not exists public.wb2_vouchers (
+  kode text primary key,
+  aktif boolean not null default true,
+  expiry date,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+-- Rekap akun: kode akses disimpan admin-only + hash buat cek buyer.
+-- JANGAN simpan password akun buyer di tabel ini.
+create table if not exists public.wb2_akun (
+  id text primary key,
+  kode text not null default '',
+  kode_hash text not null default '',
+  wa_norm text not null default '',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create unique index if not exists wb2_akun_hash_uniq
+  on public.wb2_akun(kode_hash) where kode_hash <> '';
+
+create or replace function public.wb2_akun_hash_trigger()
+returns trigger language plpgsql as $$
+begin
+  new.kode_hash := case when trim(coalesce(new.kode,'')) = ''
+    then '' else public.wb2_hash_kode(new.kode) end;
+  new.wa_norm := public.wb2_norm_wa(coalesce(new.data->>'wa',''));
+  new.updated_at := now();
+  return new;
+end $$;
+drop trigger if exists wb2_akun_hash_trg on public.wb2_akun;
+create trigger wb2_akun_hash_trg before insert or update on public.wb2_akun
+  for each row execute function public.wb2_akun_hash_trigger();
+
+create table if not exists public.wb2_klaim (
+  kode text primary key,
+  status text not null default 'Diterima',
+  wa_norm text not null default '',
+  order_kode text not null default '',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_testi (
+  id text primary key,
+  status text not null default 'Menunggu',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_blacklist (
+  id text primary key,
+  wa_norm text not null default '',
+  status text not null default 'Peringatan',
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.wb2_audit (
+  id text primary key,
+  aksi text not null default '',
+  detail text not null default '',
+  peran text not null default '',
+  waktu timestamptz not null default now(),
+  data jsonb not null default '{}'::jsonb
+);
+create index if not exists wb2_audit_waktu_idx on public.wb2_audit(waktu desc);
+
+-- Penanda upload katalog bawaan sekali (anti-dobel)
+create table if not exists public.wb2_seed_marker (
+  marker text primary key,
+  created_at timestamptz not null default now()
+);
+
+-- trigger updated_at
+do $$
+declare t text;
+begin
+  foreach t in array array['wb2_products','wb2_settings','wb2_orders','wb2_members',
+                           'wb2_vouchers','wb2_klaim','wb2_testi','wb2_blacklist']
+  loop
+    execute format('drop trigger if exists %I on public.%I', t||'_touch', t);
+    execute format('create trigger %I before insert or update on public.%I
+                    for each row execute function public.wb2_touch()',
+                   t||'_touch', t);
+  end loop;
+end $$;
+
+-- ----------------------------------------------------------------------------
+-- RLS: hanya admin (email di wb2_admins) yang bisa akses tabel langsung.
+-- Buyer/anon TIDAK punya akses tabel — hanya lewat RPC aman di bawah.
+-- ----------------------------------------------------------------------------
+create or replace function public.wb2_is_admin()
+returns boolean language sql stable security definer
+set search_path = public as $$
+  select exists (
+    select 1 from public.wb2_admins a
+    where lower(a.email) = lower(coalesce(auth.jwt()->>'email',''))
+  )
+$$;
+
+do $$
+declare t text;
+begin
+  foreach t in array array['wb2_admins','wb2_products','wb2_settings','wb2_orders',
+    'wb2_members','wb2_vouchers','wb2_akun','wb2_klaim','wb2_testi','wb2_blacklist',
+    'wb2_audit','wb2_seed_marker']
+  loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_all', t);
+    execute format('create policy %I on public.%I for all to authenticated
+                    using (public.wb2_is_admin())
+                    with check (public.wb2_is_admin())',
+                   t||'_admin_all', t);
+    execute format('revoke all on public.%I from anon', t);
+    execute format('grant select, insert, update, delete on public.%I to authenticated', t);
+  end loop;
+end $$;
+
+-- ----------------------------------------------------------------------------
+-- SEED ADMIN — GANTI EMAIL INI dengan email admin Wibi sebelum RUN.
+-- Email yang sama dibuat di Authentication > Users > Add user.
+-- Tambah admin lain: insert baris baru dengan role Admin / Kasir-Viewer.
+-- ----------------------------------------------------------------------------
+insert into public.wb2_admins(email, role)
+values ('ganti-email-admin@contoh.com', 'Owner')
+on conflict (email) do nothing;
+
+-- Setting awal (frontend juga punya default; ini biar publik langsung benar)
+insert into public.wb2_settings(key, value) values
+  ('toggles', '[["Status toko buka",true],["Checkout WhatsApp",true],
+                ["Loyalty stamp",true],["Voucher & kupon",true],
+                ["Klaim garansi online",true],["Mode maintenance",false]]'::jsonb),
+  ('payments', '[["QRIS",true,"dikirim di WA setelah stok dikonfirmasi"],
+                 ["DANA",true,""],["GoPay",true,""]]'::jsonb),
+  ('levelHarga', '{"Member":5,"Reseller":10}'::jsonb),
+  ('fontPair', '"sekarang"'::jsonb),
+  ('warnaTema', '"maroon"'::jsonb),
+  ('warnaPerMenu', '{}'::jsonb),
+  ('promoAktif', '[]'::jsonb),
+  ('musikPlaylist', '[]'::jsonb)
+on conflict (key) do nothing;
+
+-- ----------------------------------------------------------------------------
+-- RPC publik (buyer) — security definer, output disanitasi.
+-- Modal/harga level mentah, WA/device buyer lain, nomor payment,
+-- dan QRIS TIDAK pernah keluar dari RPC publik.
+-- ----------------------------------------------------------------------------
+
+-- Katalog publik: tanpa modal, tanpa harga khusus level mentah
+create or replace function public.wb2_katalog_publik()
+returns jsonb language sql stable security definer
+set search_path = public as $$
+  select coalesce(jsonb_agg(
+    (p.data || jsonb_build_object(
+      'vs', coalesce((
+        select jsonb_agg(
+          (vs - 'modal' - 'hm' - 'hr' - 'levelOverride')
+          order by ord)
+        from jsonb_array_elements(coalesce(p.data->'vs','[]'::jsonb))
+             with ordinality as e(vs, ord)
+      ), '[]'::jsonb)
+    )) order by p.sort, p.nama
+  ), '[]'::jsonb)
+  from public.wb2_products p
+  where p.hidden = false
+$$;
+
+-- Setting publik: wording/status/payment aktif, TANPA nomor DANA/GoPay/QRIS
+create or replace function public.wb2_setting_publik()
+returns jsonb language sql stable security definer
+set search_path = public as $$
+  select jsonb_build_object(
+    'toggles',    coalesce((select value from public.wb2_settings where key='toggles'), '[]'::jsonb),
+    'payments',   coalesce((select value from public.wb2_settings where key='payments'), '[]'::jsonb),
+    'levelHarga', coalesce((select value from public.wb2_settings where key='levelHarga'), '{}'::jsonb),
+    'wording',    coalesce((select value - 'payDanaNomor' - 'payGopayNomor'
+                            from public.wb2_settings where key='wording'), '{}'::jsonb),
+    'fontPair',   coalesce((select value from public.wb2_settings where key='fontPair'),
+                           '"sekarang"'::jsonb),
+    'warnaTema',  coalesce((select value from public.wb2_settings where key='warnaTema'),
+                           '"maroon"'::jsonb),
+    'warnaPerMenu', coalesce((select value from public.wb2_settings where key='warnaPerMenu'),
+                           '{}'::jsonb),
+    'promoAktif', coalesce((select value from public.wb2_settings where key='promoAktif'),
+                           '[]'::jsonb),
+    'musikPlaylist', coalesce((select value from public.wb2_settings where key='musikPlaylist'),
+                           '[]'::jsonb)
+  )
+$$;
+
+-- Testimoni approved saja
+create or replace function public.wb2_testi_publik()
+returns jsonb language sql stable security definer
+set search_path = public as $$
+  select coalesce(jsonb_agg(
+    (t.data - 'cekIzin' - 'cekBlur') || jsonb_build_object('status','Approved')
+    order by t.created_at desc
+  ), '[]'::jsonb)
+  from public.wb2_testi t where t.status = 'Approved'
+$$;
+
+-- Voucher promo publik (bukan voucher khusus member), tanpa daftar pemakai
+create or replace function public.wb2_voucher_publik()
+returns jsonb language sql stable security definer
+set search_path = public as $$
+  select coalesce(jsonb_agg(
+    (v.data - 'usedBy') || jsonb_build_object(
+      'usedBy', '[]'::jsonb,
+      'reservasi', (
+        select count(*) from public.wb2_orders o
+        where o.voucher_kode = v.kode
+          and o.data->>'voucherState' = 'reserved'
+          and o.status = 'Belum Bayar'
+      )
+    ) order by v.kode
+  ), '[]'::jsonb)
+  from public.wb2_vouchers v
+  where v.aktif = true
+    and (v.expiry is null or v.expiry >= current_date)
+    and coalesce(v.data->>'memberKode','') = ''
+$$;
+
+-- Validasi voucher di server (dipakai cek + checkout)
+create or replace function public.wb2_voucher_hitung(
+  p_kode text, p_subtotal bigint, p_member text, p_exclude_order text default '')
+returns jsonb language plpgsql stable security definer
+set search_path = public as $$
+declare
+  v public.wb2_vouchers%rowtype;
+  v_disc bigint; v_sisa int; v_reservasi int;
+begin
+  select * into v from public.wb2_vouchers
+   where kode = upper(trim(coalesce(p_kode,'')));
+  if not found then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Kode voucher tidak ditemukan.');
+  end if;
+  if not v.aktif then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher '||v.kode||' lagi nonaktif.');
+  end if;
+  if coalesce(v.data->>'mulai','') <> ''
+     and (v.data->>'mulai')::date > current_date then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher '||v.kode||' baru berlaku mulai '
+            || to_char((v.data->>'mulai')::date,'DD Mon YYYY') || '.');
+  end if;
+  if v.expiry is not null and v.expiry < current_date then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher '||v.kode||' sudah expired.');
+  end if;
+  select count(*) into v_reservasi from public.wb2_orders o
+   where o.voucher_kode = v.kode
+     and o.data->>'voucherState' = 'reserved'
+     and o.status = 'Belum Bayar'
+     and o.kode <> coalesce(p_exclude_order,'');
+  v_sisa := greatest(0, coalesce((v.data->>'kuota')::int,0)
+                      - coalesce((v.data->>'terpakaiCount')::int,0)
+                      - v_reservasi);
+  if v_sisa <= 0 then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Kuota voucher '||v.kode||' sudah habis.');
+  end if;
+  if p_subtotal < coalesce((v.data->>'minBelanja')::bigint,0) then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher '||v.kode||' butuh min. belanja Rp'
+            || to_char((v.data->>'minBelanja')::bigint,'FM999G999G999') || '.');
+  end if;
+  if coalesce(v.data->>'memberKode','') <> ''
+     and upper(trim(coalesce(p_member,''))) <> upper(v.data->>'memberKode') then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher ini khusus member tertentu. Isi kode member itu di checkout.');
+  end if;
+  if coalesce(v.data->>'sekaliPer','') = 'member' then
+    if trim(coalesce(p_member,'')) = '' then
+      return jsonb_build_object('ok',false,'disc',0,
+        'msg','Voucher '||v.kode||' sekali pakai per member — isi kode member di checkout dulu.');
+    end if;
+    if coalesce(v.data->'usedBy','[]'::jsonb) ? upper(trim(p_member)) then
+      return jsonb_build_object('ok',false,'disc',0,
+        'msg','Member itu sudah pernah memakai voucher '||v.kode||'.');
+    end if;
+    if exists (select 1 from public.wb2_orders o
+                where o.voucher_kode = v.kode
+                  and o.data->>'voucherState' = 'reserved'
+                  and o.status = 'Belum Bayar'
+                  and upper(o.member_kode) = upper(trim(p_member))
+                  and o.kode <> coalesce(p_exclude_order,'')) then
+      return jsonb_build_object('ok',false,'disc',0,
+        'msg','Voucher '||v.kode||' lagi direservasi order Belum Bayar milik member itu.');
+    end if;
+  end if;
+  if coalesce(v.data->>'tipe','') = 'nominal' then
+    v_disc := least(coalesce((v.data->>'nilai')::bigint,0), p_subtotal);
+  else
+    v_disc := round(p_subtotal * coalesce((v.data->>'nilai')::numeric,0) / 100)::bigint;
+  end if;
+  if coalesce((v.data->>'maksDiskon')::bigint,0) > 0 then
+    v_disc := least(v_disc, (v.data->>'maksDiskon')::bigint);
+  end if;
+  v_disc := greatest(0, least(p_subtotal, v_disc));
+  if v_disc <= 0 then
+    return jsonb_build_object('ok',false,'disc',0,
+      'msg','Voucher '||v.kode||' belum menghasilkan diskon buat keranjang ini.');
+  end if;
+  return jsonb_build_object('ok',true,'disc',v_disc,'kode',v.kode,
+    'msg','Voucher '||v.kode||' kepakai, potongan Rp'
+          || to_char(v_disc,'FM999G999G999') || '.');
+end $$;
+
+create or replace function public.wb2_voucher_cek(
+  p_kode text, p_subtotal bigint, p_member text default '')
+returns jsonb language sql stable security definer
+set search_path = public as $$
+  select public.wb2_voucher_hitung(p_kode, p_subtotal, p_member, '')
+$$;
+
+-- Checkout buyer: harga dihitung ulang dari katalog server (anti utak-atik),
+-- stok + voucher + blacklist divalidasi server. Order masuk Belum Bayar.
+create or replace function public.wb2_buat_order(p jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare
+  v_nama text := trim(coalesce(p->>'nama',''));
+  v_wa text := trim(coalesce(p->>'wa',''));
+  v_wa_norm text := public.wb2_norm_wa(p->>'wa');
+  v_member_kode text := upper(trim(coalesce(p->>'memberKode','')));
+  v_voucher_kode text := upper(trim(coalesce(p->>'voucherKode','')));
+  v_items jsonb := '[]'::jsonb;
+  v_sub bigint := 0; v_disc bigint := 0; v_hemat bigint := 0;
+  v_kode text; it jsonb; prod public.wb2_products%rowtype;
+  v_var jsonb; v_vs jsonb; v_publik bigint; v_final bigint; v_qty int;
+  v_member public.wb2_members%rowtype; v_level text := 'Biasa';
+  v_level_persen numeric := 0; v_khusus bigint; v_modal bigint;
+  v_voucher jsonb; v_order jsonb; v_terpakai int;
+begin
+  if length(v_nama) < 2 then raise exception 'Nama / username checkout diisi dulu ya.'; end if;
+  if v_wa_norm !~ '^628[0-9]{8,12}$' then
+    raise exception 'Nomor WhatsApp checkout belum pas — admin butuh nomor aktif.';
+  end if;
+  if jsonb_typeof(p->'items') <> 'array' or jsonb_array_length(p->'items') = 0 then
+    raise exception 'Keranjangnya masih kosong, kak.';
+  end if;
+  if jsonb_array_length(p->'items') > 30 then
+    raise exception 'Item keranjang kebanyakan, chat admin di WA ya.';
+  end if;
+  if exists (select 1 from public.wb2_blacklist b
+              where b.wa_norm = v_wa_norm and b.status = 'Blacklist') then
+    raise exception 'Checkout ditahan. Chat admin di WhatsApp dulu ya, keranjangmu tidak hilang.';
+  end if;
+
+  if v_member_kode <> '' then
+    select * into v_member from public.wb2_members where kode = v_member_kode;
+    if not found then
+      raise exception 'Kode member % tidak ditemukan. Kosongkan kalau belum jadi member, atau daftar dulu di tab Loyalty.', v_member_kode;
+    end if;
+    if coalesce(v_member.data->>'berlakuSampai','') <> ''
+       and (v_member.data->>'berlakuSampai')::date < current_date then
+      raise exception 'Kartu member % sudah expired — buka ulang kartumu di tab Loyalty, atau kosongkan kode membernya.', v_member_kode;
+    end if;
+    if v_member.level in ('Member','Reseller') then
+      v_level := v_member.level;
+      select coalesce((value->>v_level)::numeric,0) into v_level_persen
+        from public.wb2_settings where key = 'levelHarga';
+    end if;
+  end if;
+
+  for it in select * from jsonb_array_elements(p->'items') loop
+    v_qty := coalesce((it->>'qty')::int, 1);
+    if v_qty < 1 or v_qty > 10 then
+      raise exception 'Jumlah per item harus 1–10 pcs.';
+    end if;
+    select * into prod from public.wb2_products where id = it->>'pid';
+    if not found or prod.hidden then
+      raise exception 'Ada produk di keranjang yang sudah tidak tersedia. Cek keranjang lagi ya.';
+    end if;
+    v_var := prod.data->'v' -> coalesce((it->>'vi')::int, -1);
+    v_vs  := prod.data->'vs' -> coalesce((it->>'vi')::int, -1);
+    if v_var is null then
+      raise exception 'Varian % sudah tidak ada. Hapus & pilih ulang ya.', prod.nama;
+    end if;
+    if coalesce(v_vs->>'stok','tanya') = 'habis' then
+      raise exception 'Stok % % lagi habis.', prod.nama, v_var->>0;
+    end if;
+    if v_vs ? 'jumlah' and v_vs->'jumlah' <> 'null'::jsonb then
+      select coalesce(sum((oi->>'qty')::int),0) into v_terpakai
+        from public.wb2_orders o,
+             jsonb_array_elements(coalesce(o.data->'items','[]'::jsonb)) oi
+       where o.status <> 'Batal'
+         and oi->>'pid' = prod.id
+         and (oi->>'vi')::int = (it->>'vi')::int;
+      if v_qty > greatest(0, (v_vs->>'jumlah')::int - v_terpakai) then
+        raise exception 'Stok tersedia % % tinggal %.', prod.nama, v_var->>0,
+          greatest(0, (v_vs->>'jumlah')::int - v_terpakai);
+      end if;
+    end if;
+    v_publik := (v_var->>1)::bigint;
+    v_final := v_publik;
+    v_modal := coalesce((v_vs->>'modal')::bigint, 0);
+    if v_level <> 'Biasa' then
+      v_khusus := coalesce((v_vs->>(case when v_level='Member' then 'hm' else 'hr' end))::bigint, 0);
+      if v_khusus > 0 and (coalesce((v_vs->>'levelOverride')::boolean,false)
+                           or v_khusus >= v_publik) then
+        v_final := least(v_publik, v_khusus);
+      elsif v_level_persen > 0 then
+        v_final := greatest(1000,
+          (round(v_publik * (100 - v_level_persen) / 100 / 500) * 500)::bigint);
+      end if;
+      if not coalesce((v_vs->>'levelOverride')::boolean,false) and v_modal > 0 then
+        v_final := greatest(v_final, least(v_publik, v_modal));
+      end if;
+      if v_final > v_publik then v_final := v_publik; end if;
+    end if;
+    v_sub := v_sub + v_final * v_qty;
+    v_hemat := v_hemat + (v_publik - v_final) * v_qty;
+    v_items := v_items || jsonb_build_object(
+      'pid', prod.id, 'vi', (it->>'vi')::int,
+      'nama', prod.nama, 'varian', v_var->>0,
+      'qty', v_qty, 'harga', v_final, 'hargaPublik', v_publik,
+      'level', v_level, 'renewalKode', coalesce(it->>'renewalKode',''),
+      'modal', v_modal);
+  end loop;
+
+  if v_voucher_kode <> '' then
+    v_voucher := public.wb2_voucher_hitung(v_voucher_kode, v_sub, v_member_kode, '');
+    if not (v_voucher->>'ok')::boolean then
+      raise exception '%', v_voucher->>'msg';
+    end if;
+    v_disc := (v_voucher->>'disc')::bigint;
+  end if;
+
+  loop
+    v_kode := public.wb2_kode_baru('ORD-', 6);
+    exit when not exists (select 1 from public.wb2_orders where kode = v_kode);
+  end loop;
+
+  v_order := jsonb_build_object(
+    'kode', v_kode, 'nama', v_nama, 'wa', v_wa,
+    'device', trim(coalesce(p->>'device','')),
+    'lokasi', trim(coalesce(p->>'lokasi','')),
+    'payment', coalesce(nullif(trim(coalesce(p->>'payment','')),''),'QRIS'),
+    'memberKode', v_member_kode, 'status', 'Belum Bayar',
+    'subtotal', v_sub, 'disc', v_disc,
+    'voucherKode', case when v_disc > 0 then v_voucher_kode else '' end,
+    'voucherState', case when v_disc > 0 then 'reserved' else '' end,
+    'voucherPenanda', '',
+    'total', v_sub - v_disc, 'stempelDiberi', false,
+    'waktu', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+    'tahap', 'Menunggu Bayar',
+    'sumber', coalesce(nullif(trim(coalesce(p->>'sumber','')),''),'Web'),
+    'referralKode', upper(trim(coalesce(p->>'referral',''))),
+    'pembawaKode', '', 'renewalKode', '', 'renewals', '[]'::jsonb,
+    'renewalApplied', false, 'renewalSnapshots', '[]'::jsonb,
+    'catatanInternal', '', 'refRewardDiberi', false, 'gateway', null,
+    'hematLevel', v_hemat,
+    'modalTotal', (select coalesce(sum((x->>'modal')::bigint * (x->>'qty')::int),0)
+                     from jsonb_array_elements(v_items) x),
+    'riwayatStatus', jsonb_build_array(jsonb_build_object(
+      'waktu', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+      'teks', 'Order dibuat — Menunggu Bayar')),
+    'items', v_items,
+    'catatan', trim(coalesce(p->>'catatan',''))
+  );
+
+  insert into public.wb2_orders(kode, status, total, wa_norm, member_kode,
+                               voucher_kode, data)
+  values (v_kode, 'Belum Bayar', v_sub - v_disc, v_wa_norm, v_member_kode,
+          case when v_disc > 0 then v_voucher_kode else '' end, v_order);
+
+  insert into public.wb2_audit(id, aksi, detail, peran, data)
+  values ('rpc-' || v_kode, 'Checkout buyer',
+          'Order ' || v_kode || ' · Rp' || to_char(v_sub - v_disc,'FM999G999G999'),
+          'Buyer', '{}'::jsonb)
+  on conflict (id) do nothing;
+
+  return jsonb_build_object('ok', true, 'kode', v_kode,
+    'subtotal', v_sub, 'disc', v_disc, 'total', v_sub - v_disc,
+    'hematLevel', v_hemat, 'items', v_items,
+    'voucherKode', case when v_disc > 0 then v_voucher_kode else '' end);
+end $$;
+
+-- Cek status order / klaim pakai kode (tanpa WA/device buyer)
+create or replace function public.wb2_cek_status(p_kode text)
+returns jsonb language plpgsql stable security definer
+set search_path = public as $$
+declare v_kode text := upper(trim(coalesce(p_kode,'')));
+        o public.wb2_orders%rowtype; k public.wb2_klaim%rowtype;
+begin
+  select * into o from public.wb2_orders where kode = v_kode;
+  if found then
+    return jsonb_build_object('jenis','order','kode',o.kode,
+      'status',o.status,'tahap',coalesce(o.data->>'tahap',''),
+      'total',o.total,'waktu',o.data->>'waktu',
+      'payment',coalesce(o.data->>'payment',''),
+      'items', coalesce((
+        select jsonb_agg(jsonb_build_object(
+          'nama', x->>'nama','varian',x->>'varian',
+          'qty',(x->>'qty')::int,'harga',(x->>'harga')::bigint))
+        from jsonb_array_elements(coalesce(o.data->'items','[]'::jsonb)) x
+      ),'[]'::jsonb),
+      'riwayatStatus', coalesce(o.data->'riwayatStatus','[]'::jsonb));
+  end if;
+  select * into k from public.wb2_klaim where kode = v_kode;
+  if found then
+    return jsonb_build_object('jenis','klaim','kode',k.kode,
+      'status',k.status,'produk',coalesce(k.data->>'produk',''),
+      'order',k.order_kode,'catatan',coalesce(k.data->>'catatan',''),
+      'dibuat',coalesce(k.data->>'dibuat',''),
+      'riwayatReplace', coalesce(k.data->'riwayatReplace','[]'::jsonb));
+  end if;
+  return jsonb_build_object('jenis','tidak-ada');
+end $$;
+
+-- Klaim garansi buyer: wajib order ada + WA cocok + order sudah dibayar
+create or replace function public.wb2_buat_klaim(p jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare
+  v_order text := upper(trim(coalesce(p->>'order','')));
+  v_wa_norm text := public.wb2_norm_wa(p->>'wa');
+  o public.wb2_orders%rowtype; v_kode text; v_klaim jsonb;
+begin
+  if length(trim(coalesce(p->>'nama',''))) < 2 then
+    raise exception 'Nama panggilannya diisi dulu ya.';
+  end if;
+  if length(trim(coalesce(p->>'kendala',''))) < 5 then
+    raise exception 'Ceritakan kendalanya sedikit ya, biar admin langsung paham.';
+  end if;
+  select * into o from public.wb2_orders where kode = v_order;
+  if not found then
+    raise exception 'Kode order % tidak ditemukan. Cek lagi kodenya, atau chat admin di WA.', v_order;
+  end if;
+  if o.status not in ('Dibayar','Selesai') then
+    raise exception 'Order % masih % — garansi jalan setelah pembayaran dikonfirmasi & akun dikirim.', v_order, o.status;
+  end if;
+  if o.wa_norm <> v_wa_norm then
+    raise exception 'Data klaim tidak cocok dengan order % (WA beda). Pakai WA yang dipakai saat checkout ya.', v_order;
+  end if;
+  if exists (select 1 from public.wb2_klaim k
+              where k.order_kode = v_order
+                and k.status in ('Diterima','Diproses')) then
+    raise exception 'Klaim buat order % sudah jalan. Cek statusnya pakai kode klaim itu — tidak perlu klaim dobel.', v_order;
+  end if;
+  if (select count(*) from public.wb2_klaim k
+       where k.wa_norm = v_wa_norm and k.created_at > now() - interval '1 hour') >= 3 then
+    raise exception 'Sudah 3 klaim dalam 1 jam terakhir. Tunggu dulu atau chat admin di WA.';
+  end if;
+  loop
+    v_kode := public.wb2_kode_baru('KLM-', 6);
+    exit when not exists (select 1 from public.wb2_klaim where kode = v_kode);
+  end loop;
+  v_klaim := jsonb_build_object(
+    'kode', v_kode, 'nama', trim(p->>'nama'), 'wa', trim(p->>'wa'),
+    'order', v_order,
+    'produk', coalesce(nullif(trim(coalesce(p->>'produk','')),''),
+      (select string_agg(x->>'nama' || ' ' || (x->>'varian'), ', ')
+         from jsonb_array_elements(coalesce(o.data->'items','[]'::jsonb)) x)),
+    'kendala', trim(p->>'kendala'), 'status', 'Diterima',
+    'dibuat', to_char(now() at time zone 'utc','YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+    'targetSelesai', to_char((now() + interval '3 days') at time zone 'utc',
+                             'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+    'riwayatReplace', '[]'::jsonb,
+    'catatan', 'Klaim diterima. Garansi dibantu sampai beres — bisa cepat bisa lambat, paling lama 1–3 hari, bentuknya penggantian akun. Admin akan update berkala di WhatsApp.'
+  );
+  insert into public.wb2_klaim(kode, status, wa_norm, order_kode, data)
+  values (v_kode, 'Diterima', v_wa_norm, v_order, v_klaim);
+  insert into public.wb2_audit(id, aksi, detail, peran, data)
+  values ('rpc-' || v_kode, 'Klaim masuk',
+          'Klaim ' || v_kode || ' dari order ' || v_order, 'Buyer', '{}'::jsonb)
+  on conflict (id) do nothing;
+  return jsonb_build_object('ok', true, 'kode', v_kode, 'klaim', v_klaim);
+end $$;
+
+-- Cek rekap akun pakai kode akses (hash; email/WA ter-masking, tanpa password)
+create or replace function public.wb2_cek_akun(p_kode text)
+returns jsonb language plpgsql stable security definer
+set search_path = public as $$
+declare a public.wb2_akun%rowtype; m public.wb2_members%rowtype;
+begin
+  select * into a from public.wb2_akun
+   where kode_hash = public.wb2_hash_kode(p_kode) and kode_hash <> '';
+  if not found then return jsonb_build_object('ok', false); end if;
+  if coalesce(a.wa_norm,'') <> '' then
+    select * into m from public.wb2_members where wa_norm = a.wa_norm;
+  end if;
+  return jsonb_build_object('ok', true,
+    'nama', coalesce(a.data->>'nama',''),
+    'produk', coalesce(a.data->>'produk',''),
+    'emailMask', public.wb2_mask_email(a.data->>'email'),
+    'waMask', public.wb2_mask_wa(a.data->>'wa'),
+    'mulai', coalesce(a.data->>'mulai',''),
+    'durasiHari', coalesce((a.data->>'durasiHari')::int, 30),
+    'harga', coalesce((a.data->>'harga')::bigint, 0),
+    'kode', upper(trim(p_kode)),
+    'memberKode', coalesce(m.kode,''),
+    'member', case when m.kode is null then null else jsonb_build_object(
+      'id', 'm-' || lower(m.kode), 'nama', coalesce(m.data->>'nama',''),
+      'wa', public.wb2_mask_wa(m.data->>'wa'), 'kode', m.kode,
+      'stamps', coalesce((m.data->>'stamps')::int, m.stamps, 0),
+      'level', coalesce(m.data->>'level', m.level, 'Biasa'), 'refKode', '',
+      'mulai', coalesce(m.data->>'mulai',''),
+      'berlakuSampai', coalesce(m.data->>'berlakuSampai',''),
+      'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb)
+    end);
+end $$;
+
+-- Daftar / buka kartu member pakai nama + WA (identitas = nomor WA buyer,
+-- sama seperti alur demo; stamp hanya bisa ditambah admin)
+create or replace function public.wb2_member_buka(p_nama text, p_wa text)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare
+  v_wa_norm text := public.wb2_norm_wa(p_wa);
+  m public.wb2_members%rowtype; v_kode text; v_data jsonb;
+begin
+  if length(trim(coalesce(p_nama,''))) < 2 then
+    raise exception 'Nama / username diisi dulu ya.';
+  end if;
+  if v_wa_norm !~ '^628[0-9]{8,12}$' then
+    raise exception 'Nomor WhatsApp belum pas — pakai nomor aktif kamu ya.';
+  end if;
+  select * into m from public.wb2_members where wa_norm = v_wa_norm;
+  if found then
+    return jsonb_build_object('ok', true, 'baru', false, 'member', m.data);
+  end if;
+  loop
+    v_kode := public.wb2_kode_baru('WB-', 6);
+    exit when not exists (select 1 from public.wb2_members where kode = v_kode);
+  end loop;
+  v_data := jsonb_build_object(
+    'id', 'm-' || lower(v_kode), 'nama', trim(p_nama), 'wa', trim(p_wa),
+    'kode', v_kode, 'stamps', 0, 'level', 'Biasa',
+    'refKode', upper(regexp_replace(split_part(trim(p_nama),' ',1),
+                                   '[^A-Za-z0-9]','','g'))
+               || '-' || public.wb2_kode_baru('', 4),
+    'mulai', to_char(current_date,'YYYY-MM-DD'),
+    'berlakuSampai', to_char(current_date + interval '4 months','YYYY-MM-DD'),
+    'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb
+  );
+  insert into public.wb2_members(kode, wa_norm, nama, stamps, level, data)
+  values (v_kode, v_wa_norm, trim(p_nama), 0, 'Biasa', v_data);
+  return jsonb_build_object('ok', true, 'baru', true, 'member', v_data);
+end $$;
+
+-- Cek kartu member pakai no. member / hasil scan QR (kode member = kunci kartu)
+create or replace function public.wb2_member_cek_kode(p_kode text)
+returns jsonb language plpgsql stable security definer
+set search_path = public as $$
+declare m public.wb2_members%rowtype;
+begin
+  select * into m from public.wb2_members
+   where kode = upper(trim(coalesce(p_kode,'')));
+  if not found then return jsonb_build_object('ok', false); end if;
+  return jsonb_build_object('ok', true, 'member', jsonb_build_object(
+    'id', 'm-' || lower(m.kode), 'nama', coalesce(m.data->>'nama',''),
+    'wa', public.wb2_mask_wa(m.data->>'wa'), 'kode', m.kode,
+    'stamps', coalesce((m.data->>'stamps')::int, m.stamps, 0),
+    'level', coalesce(m.data->>'level', m.level, 'Biasa'), 'refKode', '',
+    'mulai', coalesce(m.data->>'mulai',''),
+    'berlakuSampai', coalesce(m.data->>'berlakuSampai',''),
+    'stampOrders', '{}'::jsonb, 'history', '[]'::jsonb, 'hadiah', '[]'::jsonb));
+end $$;
+
+-- Minta tukar stamp (persetujuan tetap di admin)
+create or replace function public.wb2_member_tukar(p_kode text, p_jenis text)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare
+  m public.wb2_members%rowtype; v_butuh int; v_label text; v_reward jsonb;
+begin
+  if p_jenis = 'voucher4' then v_butuh := 4;
+    v_label := 'Tukar 4 stamp → voucher 10%';
+  elsif p_jenis = 'free8' then v_butuh := 8;
+    v_label := 'Tukar 8 stamp → free random premium';
+  else raise exception 'Jenis tukar tidak dikenal.';
+  end if;
+  select * into m from public.wb2_members
+   where kode = upper(trim(coalesce(p_kode,''))) for update;
+  if not found then raise exception 'Kartu member tidak ditemukan.'; end if;
+  if coalesce(m.data->>'berlakuSampai','') <> ''
+     and (m.data->>'berlakuSampai')::date < current_date then
+    raise exception 'Kartu ini sudah expired — buka ulang kartumu buat perbarui.';
+  end if;
+  if m.stamps < v_butuh then
+    raise exception 'Stamp kamu % dari % — belum cukup buat tukar ini.', m.stamps, v_butuh;
+  end if;
+  if exists (select 1 from jsonb_array_elements(coalesce(m.data->'hadiah','[]'::jsonb)) r
+              where r->>'jenis' = p_jenis
+                and r->>'status' = 'Menunggu Persetujuan') then
+    raise exception 'Permintaan tukar ini sudah menunggu persetujuan admin.';
+  end if;
+  v_reward := jsonb_build_object(
+    'id', 'r-' || public.wb2_kode_baru('', 8), 'jenis', p_jenis,
+    'label', v_label, 'status', 'Menunggu Persetujuan',
+    'waktu', to_char(current_date,'YYYY-MM-DD'),
+    'voucherKode', '', 'hadiah', '');
+  update public.wb2_members
+     set data = jsonb_set(m.data, '{hadiah}',
+           jsonb_build_array(v_reward) || coalesce(m.data->'hadiah','[]'::jsonb))
+   where kode = m.kode
+   returning * into m;
+  return jsonb_build_object('ok', true, 'member', m.data);
+end $$;
+
+-- Upload testimoni KHUSUS ADMIN (buyer tidak bisa kirim testi dari web;
+-- buyer hanya lihat Kata Buyer. Masuk Menunggu, tampil setelah approve)
+create or replace function public.wb2_kirim_testi(p jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare v_id text; v_data jsonb; v_status text;
+begin
+  if not public.wb2_is_admin() then
+    raise exception 'Hanya admin yang bisa upload testimoni.';
+  end if;
+  if length(trim(coalesce(p->>'isi',''))) < 3 then
+    raise exception 'Isi testimoninya dulu ya.';
+  end if;
+  if coalesce((p->>'izin')::boolean, false) is not true then
+    raise exception 'Centang izin tampil dari buyer dulu ya — testi tidak tampil tanpa izin.';
+  end if;
+  if length(coalesce(p->>'foto','')) > 2000000 then
+    raise exception 'Foto kegedean buat dikirim dari web (maks ±1,5 MB). Kecilkan dulu ya.';
+  end if;
+  if coalesce(p->>'foto','') <> ''
+     and left(p->>'foto', 11) <> 'data:image/' then
+    raise exception 'Format foto tidak didukung.';
+  end if;
+  v_status := case when coalesce((p->>'approve')::boolean, false)
+                   then 'Approved' else 'Menunggu' end;
+  v_id := 't-' || public.wb2_kode_baru('', 8);
+  v_data := jsonb_build_object(
+    'id', v_id,
+    'nama', coalesce(nullif(trim(coalesce(p->>'nama','')),''),'Buyer wibuyyyy'),
+    'isi', left(trim(p->>'isi'), 160),
+    'foto', nullif(p->>'foto',''),
+    'status', v_status, 'contoh', false,
+    'kategori', left(coalesce(p->>'kategori',''),40),
+    'app', left(coalesce(p->>'app',''),40),
+    'varian', left(coalesce(p->>'varian',''),48),
+    'sumber', 'admin',
+    'bintang', least(5, greatest(1, coalesce((p->>'bintang')::int,5))),
+    'izin', true, 'blur', coalesce((p->>'blur')::boolean,false),
+    'cekIzin', true, 'cekBlur', coalesce((p->>'blur')::boolean,false));
+  insert into public.wb2_testi(id, status, data) values (v_id, v_status, v_data);
+  return jsonb_build_object('ok', true, 'id', v_id, 'status', v_status);
+end $$;
+
+-- Kirim testimoni BUYER: masuk moderasi (Menunggu), tampil setelah admin
+-- approve. Rate limit server: nama+isi sama tidak dobel, maks 3 kiriman
+-- pending per nama per hari, antrian moderasi global dibatasi.
+create or replace function public.wb2_kirim_testi_buyer(p jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare v_id text; v_nama text; v_isi text; v_kat text;
+begin
+  v_nama := left(trim(coalesce(p->>'nama','')),24);
+  v_isi := left(trim(coalesce(p->>'isi','')),160);
+  v_kat := coalesce(nullif(trim(coalesce(p->>'kategori','')),''),'Streaming');
+  if length(v_nama) < 2 then
+    raise exception 'Nama / username diisi dulu ya.';
+  end if;
+  if length(trim(coalesce(p->>'app',''))) < 1 then
+    raise exception 'App / produknya diisi dulu ya.';
+  end if;
+  if length(v_isi) < 8 then
+    raise exception 'Isi testimoninya minimal 8 karakter ya.';
+  end if;
+  if coalesce((p->>'izin')::boolean, false) is not true then
+    raise exception 'Centang izin tampil dulu ya — testimoni tidak ditampilkan tanpa izin.';
+  end if;
+  if v_kat not in ('Streaming','Musik','Editing','AI & Lainnya','Jasa Web') then
+    v_kat := 'Streaming';
+  end if;
+  if exists (select 1 from public.wb2_testi t
+             where lower(t.data->>'nama') = lower(v_nama)
+               and lower(t.data->>'isi') = lower(v_isi)) then
+    raise exception 'Testimoni yang sama sudah pernah dikirim — tidak dikirim dobel ya.';
+  end if;
+  if (select count(*) from public.wb2_testi t
+      where lower(t.data->>'nama') = lower(v_nama)
+        and t.status = 'Menunggu'
+        and t.created_at > now() - interval '1 day') >= 3 then
+    raise exception 'Batas kiriman testimoni hari ini sudah tercapai. Makasih banyak ya kak.';
+  end if;
+  if (select count(*) from public.wb2_testi t where t.status = 'Menunggu') >= 50 then
+    raise exception 'Antrian moderasi testimoni lagi penuh. Coba lagi besok ya kak.';
+  end if;
+  v_id := 't-' || public.wb2_kode_baru('', 8);
+  insert into public.wb2_testi(id, status, data) values (v_id, 'Menunggu',
+    jsonb_build_object(
+      'id', v_id, 'nama', v_nama, 'isi', v_isi, 'foto', null,
+      'status', 'Menunggu', 'contoh', false,
+      'kategori', v_kat,
+      'app', left(trim(p->>'app'),40),
+      'varian', left(trim(coalesce(p->>'varian','')),48),
+      'sumber', 'buyer',
+      'bintang', least(5, greatest(1, coalesce((p->>'bintang')::int,5))),
+      'izin', true, 'blur', true, 'cekIzin', false, 'cekBlur', true));
+  return jsonb_build_object('ok', true, 'id', v_id, 'status', 'Menunggu');
+end $$;
+
+-- Upload katalog bawaan SEKALI (admin saja, anti-dobel pakai marker)
+create or replace function public.wb2_upload_katalog_bawaan(p_products jsonb)
+returns jsonb language plpgsql volatile security definer
+set search_path = public as $$
+declare v_jumlah int := 0; pr jsonb; v_sort int := 0;
+begin
+  if not public.wb2_is_admin() then
+    raise exception 'Hanya admin yang bisa upload katalog bawaan.';
+  end if;
+  if exists (select 1 from public.wb2_seed_marker
+              where marker = 'katalog-bawaan-v1') then
+    return jsonb_build_object('ok', true, 'sudahAda', true,
+      'msg', 'Katalog bawaan sudah pernah diupload — tidak diupload ulang biar tidak dobel.');
+  end if;
+  if jsonb_typeof(p_products) <> 'array' or jsonb_array_length(p_products) = 0 then
+    raise exception 'Data katalog bawaan kosong.';
+  end if;
+  for pr in select * from jsonb_array_elements(p_products) loop
+    v_sort := v_sort + 1;
+    insert into public.wb2_products(id, nama, kat, hidden, best, sort, data)
+    values (pr->>'id', coalesce(pr->>'nama',''), coalesce(pr->>'kat',''),
+            coalesce((pr->>'hidden')::boolean,false),
+            coalesce((pr->>'best')::boolean,false), v_sort, pr)
+    on conflict (id) do nothing;
+    if found then v_jumlah := v_jumlah + 1; end if;
+  end loop;
+  insert into public.wb2_seed_marker(marker) values ('katalog-bawaan-v1')
+  on conflict (marker) do nothing;
+  return jsonb_build_object('ok', true, 'sudahAda', false, 'jumlah', v_jumlah,
+    'msg', 'Katalog bawaan terupload ' || v_jumlah || ' produk. Jangan klik lagi.');
+end $$;
+
+-- Hak eksekusi RPC
+do $$
+declare f text;
+begin
+  foreach f in array array[
+    'wb2_katalog_publik()','wb2_setting_publik()','wb2_testi_publik()',
+    'wb2_voucher_publik()','wb2_voucher_cek(text,bigint,text)',
+    'wb2_buat_order(jsonb)','wb2_cek_status(text)','wb2_buat_klaim(jsonb)',
+    'wb2_cek_akun(text)','wb2_member_buka(text,text)','wb2_member_cek_kode(text)',
+    'wb2_member_tukar(text,text)','wb2_is_admin()','wb2_kirim_testi_buyer(jsonb)']
+  loop
+    execute format('revoke all on function public.%s from public', f);
+    execute format('grant execute on function public.%s to anon, authenticated', f);
+  end loop;
+  -- RPC khusus admin: hanya authenticated (dan di dalam fungsi tetap
+  -- dicek wb2_is_admin), anon/customer tidak bisa memanggil sama sekali
+  foreach f in array array['wb2_kirim_testi(jsonb)',
+                           'wb2_upload_katalog_bawaan(jsonb)']
+  loop
+    execute format('revoke all on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated', f);
+  end loop;
+  -- helper internal tidak dibuka ke publik
+  execute 'revoke all on function public.wb2_voucher_hitung(text,bigint,text,text) from public, anon, authenticated';
+end $$;
+
+-- Selesai. Lanjut panduan: assets/PANDUAN-SETUP.md
+-- Urutan: buat user admin Auth -> isi URL+anon di index.html (WB_CONFIG)
+-- -> upload zip ke repo wibuyyyy-store -> login admin -> Upload Katalog Bawaan SEKALI.

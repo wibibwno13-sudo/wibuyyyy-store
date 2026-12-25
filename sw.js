@@ -1,20 +1,27 @@
 /* wibuyyyy store — service worker PWA
    Di zip/GitHub file ini ditaruh di ROOT repo (sejajar index.html)
-   biar scope-nya mencakup seluruh web. Cache hanya file statis toko;
-   data Supabase tidak pernah di-cache. */
-var WB_CACHE = "wibuyyyy-store-v5-folder";
+   biar scope-nya mencakup seluruh web. Cache HANYA file yang benar-benar
+   ada di dalam zip wibuyyyy-store.zip (index.html, manifest buyer+admin
+   di root & assets/, logo WB, ikon PWA). Data Supabase tidak di-cache.
+   Install per-file (allSettled): satu file gagal tidak menggagalkan
+   service worker seluruhnya. */
+var WB_CACHE = "wibuyyyy-store-v5";
 var WB_ASSETS = [
   "./",
   "./index.html",
-  "./logo-wb.webp",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./manifest-admin.webmanifest",
+  "./assets/manifest.webmanifest",
+  "./assets/manifest-admin.webmanifest",
+  "./assets/logo-wb.webp",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
-    caches.open(WB_CACHE).then(function (c) { return c.addAll(WB_ASSETS); })
-      .then(function () { return self.skipWaiting(); })
+    caches.open(WB_CACHE).then(function (c) {
+      return Promise.allSettled(WB_ASSETS.map(function (u) { return c.add(u); }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 self.addEventListener("activate", function (e) {
