@@ -10014,6 +10014,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Blur Screenshot Buyer Bisa Diklik di HP","Perbaikan Admin > Testi: tombol Blur Screenshot Buyer sekarang ditangkap lewat jalur tap HP (pointerup/touchend + hit-test koordinat, sama kayak form testimoni) jadi overlay blur benar-benar kebuka di HP, bukan diam saja. Usap blur langsung nyala begitu overlay kebuka — tinggal usap nama/nomor WA di screenshotnya, tombol toggle/kuas/undo/reset/simpan/batal di overlay juga lewat jalur tap yang sama, dan usapnya ada cadangan sentuhan langsung. Simpan Hasil Blur membuang screenshot mentah, hasil blur jadi foto publik ber-watermark, dan Approve langsung kebuka (setelah checklist izin tercentang)."],
  ["Bukti Testimoni Buyer","Form Kirim Testimoni sekarang ada kolom bukti opsional biar buyer percaya bukan karangan: Order ID (diverifikasi server ke tabel order, tampil di testimoni publik + tombol Cek Status Order) dan upload screenshot chat order. Screenshot mentah khusus admin, tidak pernah tampil publik — admin blur nama/nomor WA lewat tombol Blur Screenshot Buyer di Admin > Testi (approve terkunci sebelum blur), hasil blur ber-watermark logo WB yang tampil setelah approve. Moderasi tetap, kiriman tidak tampil sebelum approve. Database yang sudah jalan: jalankan patch-testi-bukti-26des.sql sekali."],
  ["Promo, Musik, Tutorial & Testi Moderasi","Menu admin baru sendiri-sendiri: Promo (promo aktif tampil di beranda, Hapus promo 2x tap langsung turun, notif order popup + badge + tes demo) dan Musik (playlist owner upload file / tambah link, buyer putar dari beranda tanpa autoplay). Voucher sekarang ada tanggal mulai–selesai + status Belum Mulai/Aktif/Expired/Kuota Habis + sisa kuota. Upload testi ada kategori/app/varian + blur usap bebas di foto (kuas bottom sheet, undo/reset, watermark logo WB tetap nempel, hasil ikut download PNG). All Testimonials tampil di beranda dengan filter kategori; buyer bisa kirim testimoni masuk moderasi admin dengan rate limit 1x per menit. Tutorial Order buat buyer (7 langkah belanja menyorot tombol aslinya: pilih app, varian, keranjang, checkout, WA konfirmasi stok, bayar, akun+garansi) dan Tutorial Order Jasa Web di menu Jasa Web (pilih level, form intake, kirim WA, konsultasi, preview tanpa DP, bayar setelah setuju, serah terima+ganti password), tombol Pasang Aplikasi di depan + Pasang Aplikasi Admin (?admin=1, ikon logo WB), template chat klaim bisa diedit di Wording, Salin Kode Akses/Member, dan Salin SQL Lengkap isinya sama persis dengan Download SQL (aditif wb2_, tidak hapus data, tidak seed katalog lagi)."],
  ["Audit Total Menu Buyer + Admin","Semua menu buyer (Beranda, Katalog, Loyalty + 6 sub-menu, Jasa Web) dan 15 menu admin diklik satu-satu: panel kosong/dobel/salah tempat diperbaiki. Pengelompokan panel admin sekarang bisa memperbaiki diri sendiri kalau sempat berhenti di tengah — Wording/Payment tidak akan tampil kosong lagi, panel tidak dibuat dobel. Footer buyer (logo + Info Toko) tidak lagi muncul di Admin. Simpan Produk dengan nama kosong sekarang memberi pesan, bukan error diam. Mode live belum login Auth: menu admin terkunci total, ?admin=1 saja tidak cukup."],
@@ -16579,15 +16580,18 @@ function blurBuktiTutup(){
 function blurBuktiBuka(id){
   var t=(typeof testis!=="undefined"?testis:[]).filter(function(x){return x.id===id;})[0];
   if(!t||!t.fotoBukti)return;
-  blurBuktiId=id; blurBuktiStrokes=[]; blurBuktiAktif=null; blurBuktiOn=false;
+  blurBuktiId=id; blurBuktiStrokes=[]; blurBuktiAktif=null;
+  /* usap langsung nyala begitu overlay kebuka — admin tinggal usap
+     screenshotnya, tidak perlu pencet toggle dulu */
+  blurBuktiOn=true;
   var wrap=q("#blurBuktiWrap"), img=q("#blurBuktiFoto"), cv=q("#blurBuktiCanvas");
   var judul=q("#blurBuktiJudul");
   if(judul)judul.textContent="Screenshot dari "+t.nama
     +(t.orderId?" · Order "+t.orderId:"")
-    +" — usap area nama, nomor WA, alamat, kode, dan data pribadi lain sampai tertutup blur. Watermark logo WB nempel otomatis di kartu publik. Screenshot mentah tidak tampil ke buyer lain.";
+    +" — usap langsung di screenshotnya, tutupi area nama, nomor WA, alamat, kode, dan data pribadi lain sampai tertutup blur. Mau geser layar ke bawah, matikan dulu tombol Usap Blur. Watermark logo WB nempel otomatis di kartu publik. Screenshot mentah tidak tampil ke buyer lain.";
   var tg=q("#blurBuktiToggle");
-  if(tg){tg.textContent="Usap Blur: Mati"; tg.setAttribute("aria-pressed","false");}
-  if(cv)cv.classList.remove("on");
+  if(tg){tg.textContent="Usap Blur: Nyala — usap screenshotnya"; tg.setAttribute("aria-pressed","true");}
+  if(cv)cv.classList.add("on");
   var simpan=q("#blurBuktiSimpan");
   if(simpan){simpan.dataset.yakin=""; simpan.textContent="Simpan Hasil Blur";}
   if(wrap)wrap.hidden=false;
@@ -16606,10 +16610,18 @@ function blurBuktiBuka(id){
   if(img)img.src=t.fotoBukti;
   if(wrap)wrap.scrollTop=0;
 }
-document.addEventListener("click",function(e){
-  var buka=e.target.closest&&e.target.closest("[data-testi-blur-bukti]");
-  if(buka){blurBuktiBuka(buka.getAttribute("data-testi-blur-bukti")); return;}
-  var t=e.target;
+/* handler blur dipisah dari event klik: jalur tap HP di script paling
+   bawah (pointerup/touchend capture + hit-test) memanggilnya langsung
+   lewat window.__wbBlurBuktiTap kalau klik polosnya tidak sampai —
+   penanda waktu di bawah yang membuktikan handler ini kepanggil */
+function blurBuktiTanganiKlik(t){
+  if(!t||!t.closest)return;
+  var buka=t.closest("[data-testi-blur-bukti]");
+  if(buka){window.__wbBlurBuktiKlikTerakhir=Date.now();
+    blurBuktiBuka(buka.getAttribute("data-testi-blur-bukti")); return;}
+  if(t.closest("#blurBuktiToggle,#blurBuktiUndo,#blurBuktiReset,"
+    +"#blurBuktiBatal,#blurBuktiSimpan,[data-blur-bukti-kuas]"))
+    window.__wbBlurBuktiKlikTerakhir=Date.now();
   if(t.closest&&t.closest("#blurBuktiToggle")){
     blurBuktiOn=!blurBuktiOn;
     var btn=q("#blurBuktiToggle"), cv=q("#blurBuktiCanvas");
@@ -16669,7 +16681,10 @@ document.addEventListener("click",function(e){
     toast2("Hasil blur tersimpan ✦ Cek checklist izin, lalu Approve biar tampil ber-watermark");
     return;
   }
-});
+}
+document.addEventListener("click",function(e){blurBuktiTanganiKlik(e.target);});
+window.__wbBlurBuktiTap=function(b){blurBuktiTanganiKlik(b);};
+window.__wbBlurBuktiBuka=blurBuktiBuka;
 (function(){
   var cv=q("#blurBuktiCanvas"); if(!cv)return;
   function titik(e){
@@ -16678,16 +16693,16 @@ document.addEventListener("click",function(e){
             y:(e.clientY-rect.top)/rect.height*cv.height,
             skala:cv.width/rect.width};
   }
-  cv.addEventListener("pointerdown",function(e){
-    if(!blurBuktiOn||!blurBuktiSumber)return;
-    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  var dariSentuh=false;
+  function mulaiUsap(e){
+    if(!blurBuktiOn||!blurBuktiSumber||blurBuktiAktif)return false;
     var pt=titik(e);
     blurBuktiAktif={r:blurBuktiKuas*pt.skala/2,titik:[pt]};
     blurBuktiStrokes.push(blurBuktiAktif); blurBuktiGambarUlang();
-  });
-  cv.addEventListener("pointermove",function(e){
+    return true;
+  }
+  function geserUsap(e){
     if(!blurBuktiOn||!blurBuktiAktif)return;
-    e.preventDefault();
     var pt=titik(e), last=blurBuktiAktif.titik[blurBuktiAktif.titik.length-1];
     var jarak=Math.hypot(pt.x-last.x,pt.y-last.y),
         langkah=Math.max(4,blurBuktiAktif.r/2);
@@ -16697,12 +16712,38 @@ document.addEventListener("click",function(e){
       blurBuktiAktif.titik.push({x:last.x+(pt.x-last.x)*i/n,
                                  y:last.y+(pt.y-last.y)*i/n});
     blurBuktiGambarUlang();
+  }
+  function selesaiUsap(){
+    if(blurBuktiAktif){blurBuktiAktif=null; dariSentuh=false;
+      toast2("Area ter-blur ✦ Cek lagi, pastikan nama + nomor WA tertutup semua");}
+  }
+  cv.addEventListener("pointerdown",function(e){
+    if(dariSentuh)return;
+    e.preventDefault();
+    try{cv.setPointerCapture(e.pointerId);}catch(err){}
+    mulaiUsap(e);
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(dariSentuh||!blurBuktiAktif)return;
+    e.preventDefault(); geserUsap(e);
   });
   ["pointerup","pointercancel"].forEach(function(ev){
-    cv.addEventListener(ev,function(){
-      if(blurBuktiAktif){blurBuktiAktif=null;
-        toast2("Area ter-blur ✦ Cek lagi, pastikan nama + nomor WA tertutup semua");}
-    });
+    cv.addEventListener(ev,function(){if(!dariSentuh)selesaiUsap();});
+  });
+  /* cadangan webview tanpa pointer events: usap lewat sentuhan langsung.
+     Kalau pointer events jalan, blurBuktiAktif sudah terisi duluan dan
+     jalur sentuh ini tidak dobel menggambar. */
+  cv.addEventListener("touchstart",function(e){
+    var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+    if(mulaiUsap(t)){dariSentuh=true; e.preventDefault();}
+  },{passive:false});
+  cv.addEventListener("touchmove",function(e){
+    if(!dariSentuh)return;
+    var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+    e.preventDefault(); geserUsap(t);
+  },{passive:false});
+  ["touchend","touchcancel"].forEach(function(ev){
+    cv.addEventListener(ev,function(){if(dariSentuh)selesaiUsap();});
   });
   document.addEventListener("keydown",function(e){
     if(e.key==="Escape"&&blurBuktiId)blurBuktiTutup();
@@ -17249,6 +17290,139 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     if(!b)return;
     var kunci=b.id||("star"+b.getAttribute("data-buyer-star"));
     if(kunci===tapTerakhir.id){e.preventDefault();e.stopPropagation();}
+  },true);
+})();
+</script>
+
+<script>
+/* Tombol Blur Screenshot Buyer (Admin > Testi) + kontrol overlay blur +
+   Approve — jalur tap HP sama kayak form testimoni di atas: di webview
+   HP Wibi klik polos tombol Blur tidak sampai ke handler, overlay tidak
+   kebuka dan Approve terkunci terus. Tap ditangkap di
+   pointerup/touchend fase capture + hit-test koordinat tombolnya
+   sendiri, overlay transparan apa pun di atasnya tidak bisa menelan
+   tap. Klik programatis menjalankan handler aslinya (suara + sync
+   ikut jalan); kalau handler blur tetap tidak kepanggil (penanda
+   __wbBlurBuktiKlikTerakhir tidak berubah), jalur langsung
+   window.__wbBlurBuktiTap yang menjalankannya. Klik susulan dari tap
+   yang sama ditekan biar tidak dobel (toggle tidak balik mati, simpan
+   tidak dobel). */
+(function(){
+  function el(id){return document.getElementById(id)}
+  function overlayBuka(){var w=el("blurBuktiWrap");return !!(w&&!w.hidden);}
+  function kontrolBlur(){
+    var daftar=[];
+    if(overlayBuka()){
+      ["blurBuktiToggle","blurBuktiUndo","blurBuktiReset",
+       "blurBuktiSimpan","blurBuktiBatal"].forEach(function(id){
+        var b=el(id); if(b)daftar.push(b);
+      });
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-blur-bukti-kuas]"),
+        function(b){daftar.push(b);});
+    }else{
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-testi-blur-bukti]"),
+        function(b){daftar.push(b);});
+      Array.prototype.forEach.call(
+        document.querySelectorAll("[data-testi-approve]"),
+        function(b){if(!b.disabled)daftar.push(b);});
+    }
+    return daftar;
+  }
+  function kunci(b){
+    if(b.id)return b.id;
+    var blur=b.getAttribute("data-testi-blur-bukti");
+    if(blur)return "blur:"+blur;
+    var approve=b.getAttribute("data-testi-approve");
+    if(approve)return "approve:"+approve;
+    return "kuas:"+b.getAttribute("data-blur-bukti-kuas");
+  }
+  function kontrolDiTitik(x,y){
+    if(!overlayBuka()){
+      /* lapisan lain lagi terbuka: tap memang buat lapisan itu,
+         jangan curi buat tombol di belakangnya. Overlay blur sendiri
+         di atas bottomnav/topbar, jadi kontrolnya tidak dicek ke situ. */
+      if(document.querySelector(
+        ".drawer.show,#pickSheet.show,.loader.show,.tut-scrim,.wpm-detail.show"))
+        return null;
+      var nav=document.querySelector(".bottomnav");
+      if(nav){var nr=nav.getBoundingClientRect();
+        if(x>=nr.left&&x<=nr.right&&y>=nr.top&&y<=nr.bottom)return null;}
+      var bar=document.querySelector(".topbar");
+      if(bar){var br=bar.getBoundingClientRect();
+        if(x>=br.left&&x<=br.right&&y>=br.top&&y<=br.bottom)return null;}
+    }
+    var hasil=null;
+    kontrolBlur().forEach(function(b){
+      if(hasil||b.hidden||b.disabled)return;
+      var r=b.getBoundingClientRect();
+      if(r.width<8||r.height<8)return;
+      if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)hasil=b;
+    });
+    return hasil;
+  }
+  var tapTerakhir={id:"",waktu:0}, tapJalan=false;
+  function jalankanTap(b){
+    var k=kunci(b), sekarang=Date.now();
+    /* pointerup + touchend + click dari satu tap yang sama: sekali saja */
+    if(tapTerakhir.id===k&&sekarang-tapTerakhir.waktu<500)return;
+    tapTerakhir={id:k,waktu:sekarang};
+    var penanda=window.__wbBlurBuktiKlikTerakhir||0;
+    tapJalan=true;
+    try{b.click();}catch(e){}
+    tapJalan=false;
+    if(k.indexOf("approve:")!==0
+       &&(window.__wbBlurBuktiKlikTerakhir||0)===penanda
+       &&typeof window.__wbBlurBuktiTap==="function"){
+      try{window.__wbBlurBuktiTap(b);}catch(e){}
+    }
+  }
+  var tapAwal=null;
+  document.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse"){tapAwal=null;return;}
+    var b=kontrolDiTitik(e.clientX,e.clientY);
+    tapAwal=b?{x:e.clientX,y:e.clientY,waktu:Date.now(),btn:b}:null;
+  },true);
+  document.addEventListener("pointerup",function(e){
+    if(e.pointerType==="mouse"||!tapAwal)return;
+    var awal=tapAwal; tapAwal=null;
+    if(Date.now()-awal.waktu>700)return;
+    if(Math.abs(e.clientX-awal.x)>14||Math.abs(e.clientY-awal.y)>14)return;
+    if(kontrolDiTitik(e.clientX,e.clientY)!==awal.btn)return;
+    jalankanTap(awal.btn);
+  },true);
+  document.addEventListener("pointercancel",function(){tapAwal=null;},true);
+  /* cadangan webview tanpa pointer events */
+  var sentuhAwal=null;
+  document.addEventListener("touchstart",function(e){
+    var t=e.changedTouches&&e.changedTouches[0]; if(!t)return;
+    var b=kontrolDiTitik(t.clientX,t.clientY);
+    sentuhAwal=b?{x:t.clientX,y:t.clientY,waktu:Date.now(),btn:b}:null;
+  },{capture:true,passive:true});
+  document.addEventListener("touchend",function(e){
+    var t=e.changedTouches&&e.changedTouches[0];
+    if(!t||!sentuhAwal)return;
+    var awal=sentuhAwal; sentuhAwal=null;
+    if(Date.now()-awal.waktu>700)return;
+    if(Math.abs(t.clientX-awal.x)>14||Math.abs(t.clientY-awal.y)>14)return;
+    if(kontrolDiTitik(t.clientX,t.clientY)!==awal.btn)return;
+    jalankanTap(awal.btn);
+  },{capture:true,passive:true});
+  document.addEventListener("touchcancel",function(){sentuhAwal=null;},
+    {capture:true,passive:true});
+  /* klik susulan dari tap yang sudah dijalankan di atas ditekan di fase
+     capture: tanpa ini toggle usap balik mati dan simpan kena dobel */
+  document.addEventListener("click",function(e){
+    if(tapJalan)return;
+    if(!tapTerakhir.id||Date.now()-tapTerakhir.waktu>=500)return;
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var b=t.closest("[data-testi-blur-bukti],[data-testi-approve],"
+      +"#blurBuktiToggle,#blurBuktiUndo,#blurBuktiReset,"
+      +"#blurBuktiSimpan,#blurBuktiBatal,[data-blur-bukti-kuas]");
+    if(!b)return;
+    if(kunci(b)===tapTerakhir.id){e.preventDefault();e.stopPropagation();}
   },true);
 })();
 </script>
