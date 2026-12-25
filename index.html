@@ -1201,6 +1201,11 @@ button:disabled{cursor:not-allowed}
 .drawer{z-index:130}.scrim{z-index:125}.pick-sheet{z-index:135}
 .kata-foto-wrap{position:relative;overflow:hidden;border-radius:14px;margin-bottom:12px}
 .kata-foto-wrap img{width:100%;display:block}
+.testi-order-chip{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:11px;line-height:1.55}
+.testi-order-chip code{font-weight:800;letter-spacing:.04em;color:var(--gold2)}
+.testi-bukti-cap{margin-top:7px;line-height:1.55}
+#blurBuktiCanvas{pointer-events:none}
+#blurBuktiCanvas.on{pointer-events:auto;cursor:crosshair}
 .kata-wm{position:absolute;right:8px;bottom:8px;transform:rotate(-6deg);font-weight:800;font-size:.68rem;
   color:var(--acc-pale);text-shadow:0 1px 8px rgba(0,0,0,.65);letter-spacing:.06em;pointer-events:none;z-index:2;
   display:flex;align-items:center;gap:5px;padding:3px 9px 3px 4px;border-radius:999px;
@@ -2425,7 +2430,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <div class="grid g3" id="kataDinamis"></div>
     <div class="card" style="margin-top:20px">
       <h3 style="font-family:inherit;font-weight:800">Kirim Testimoni</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Sudah order? Ceritakan pengalamanmu. Kiriman masuk antrian moderasi admin (tidak langsung tampil) — dibatasi 1 kiriman per menit biar tidak spam.</p>
+      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Sudah order? Ceritakan pengalamanmu. Biar buyer lain percaya ini bukan karangan, kamu bisa cantumkan <b>Order ID</b> dan <b>screenshot chat order</b> (opsional). Kiriman masuk antrian moderasi admin (tidak langsung tampil) — dibatasi 1 kiriman per menit biar tidak spam.</p>
       <div class="form-grid" style="margin-top:12px">
         <div class="field"><label for="buyerTestiNama">Nama / username *</label><input id="buyerTestiNama" placeholder="Contoh: Kak Rara" maxlength="24"></div>
         <div class="field"><label for="buyerTestiKat">Kategori</label>
@@ -2440,6 +2445,18 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <input id="buyerTestiLinkWeb" type="url" inputmode="url" placeholder="https://webtokomu.github.io/order" maxlength="200" autocomplete="url" spellcheck="false">
           <p class="tiny mut" style="margin-top:6px;line-height:1.6">Paste link web yang dibuatkan WIbuyyyy — tampil di testimonimu sebagai tombol Kunjungi Web.</p></div>
         <div class="field span2"><label for="buyerTestiIsi">Isi testimoni *</label><textarea id="buyerTestiIsi" placeholder="Akunnya aman, adminnya fast respon…" maxlength="160"></textarea></div>
+        <div class="field"><label for="buyerTestiOrderId">Order ID (opsional)</label>
+          <input id="buyerTestiOrderId" placeholder="Contoh: ORD-XXXXXX" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <p class="tiny mut" style="margin-top:6px;line-height:1.6">Kode order dari checkout-mu. Tampil di testimonimu dan bisa dicek buyer lain di menu <b>Cek Status Order</b> — bukti ordernya beneran ada.</p></div>
+        <div class="field"><label for="buyerTestiFotoBtn">Screenshot chat order (opsional)</label>
+          <input type="file" id="buyerTestiFotoInput" accept="image/*" hidden>
+          <button type="button" class="testi-photo-btn" id="buyerTestiFotoBtn" data-sound="foto" aria-describedby="buyerTestiFotoStatus"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4.5"/></svg> Pilih Screenshot</button>
+          <p class="testi-photo-name" id="buyerTestiFotoStatus" aria-live="polite">Belum ada screenshot.</p>
+          <div id="buyerTestiFotoPreviewWrap" hidden>
+            <img id="buyerTestiFotoPreview" alt="Screenshot chat order pilihanmu" style="width:100%;max-height:320px;object-fit:contain;border-radius:14px;display:block;background:rgba(0,0,0,.18)">
+            <div class="adm-actions"><button type="button" class="btn btn-sm btn-maroon" id="buyerTestiFotoHapusBtn" data-sound="hapusFoto">Hapus Screenshot</button></div>
+          </div>
+          <p class="tiny mut" style="margin-top:6px;line-height:1.6">Admin blur nama + nomor WA dan kasih watermark logo dulu sebelum tampil. Screenshot <b>tidak tampil publik</b> sebelum di-approve admin.</p></div>
       </div>
       <div class="field"><label>Bintang <span id="buyerTestiStarLbl" style="font-weight:800">— 5 dari 5</span></label><div class="star-row" id="buyerTestiStars" role="radiogroup" aria-label="Pilih bintang testimoni buyer"><button type="button" class="star-btn on" data-buyer-star="1" data-sound="fav" role="radio" aria-checked="false" aria-label="1 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="2" data-sound="fav" role="radio" aria-checked="false" aria-label="2 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="3" data-sound="fav" role="radio" aria-checked="false" aria-label="3 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="4" data-sound="fav" role="radio" aria-checked="false" aria-label="4 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button><button type="button" class="star-btn on" data-buyer-star="5" data-sound="fav" role="radio" aria-checked="true" aria-label="5 bintang"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button></div></div>
       <button type="button" class="check-toggle" id="buyerTestiIzin" data-sound="centang" aria-pressed="false"><span class="box" aria-hidden="true">✓</span><span>Aku izin testimoniku ditampilkan di web WIbuyyyy setelah dicek admin.</span></button>
@@ -4227,7 +4244,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
   <section class="blk">
     <div class="grid g2" style="align-items:start">
       <div class="card" id="adminTestiCard"><h3 style="font-family:inherit;font-weight:800">Upload Testi — Admin</h3>
-        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Admin upload testi di sini: kategori, app, varian, nama, bintang, isi, foto bukti (blur usap bebas, preview ber-watermark logo WB). Buyer juga bisa kirim testimoni sendiri dari <b style="color:var(--gold2)">All Testimonials</b> di Beranda — masuk moderasi admin dulu, baru tampil setelah di-approve. Arsip testi app prem lama tetap di <b style="color:var(--gold2)">Padlet</b> lewat tombol di Katalog.</p>
+        <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Admin upload testi di sini: kategori, app, varian, nama, bintang, isi, foto bukti (blur usap bebas, preview ber-watermark logo WB). Buyer juga bisa kirim testimoni sendiri dari <b style="color:var(--gold2)">All Testimonials</b> di Beranda lengkap dengan Order ID + screenshot chat order (opsional) — masuk moderasi admin dulu. Screenshot buyer <b>wajib di-blur nama/WA-nya</b> lewat tombol Blur Screenshot di daftar bawah sebelum approve; screenshot mentah tidak pernah tampil publik. Arsip testi app prem lama tetap di <b style="color:var(--gold2)">Padlet</b> lewat tombol di Katalog.</p>
         <div class="grid g2" style="align-items:start;margin-top:14px">
           <div>
             <div class="field"><label for="testiNama">Nama buyer</label><input id="testiNama" placeholder="Contoh: Kak Rara" maxlength="24"></div>
@@ -4288,6 +4305,33 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Data testi lama tetap di sini. Cek checklist izin + blur, lalu Approve = testi ditandai disetujui admin. Tiap testi juga bisa di-download PNG ber-watermark logo WB.</p>
           <div id="adminTestiList"></div>
         </div></div>
+      <div id="blurBuktiWrap" hidden role="dialog" aria-modal="true" aria-label="Blur screenshot chat order buyer" style="position:fixed;inset:0;z-index:1200;background:rgba(10,2,6,.72);display:flex;align-items:flex-end;justify-content:center">
+        <div class="card" style="width:min(560px,100%);max-height:94dvh;overflow:auto;border-radius:24px 24px 0 0;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))">
+          <h3 style="font-family:inherit;font-weight:800">Blur Screenshot Buyer</h3>
+          <p class="small mut" id="blurBuktiJudul" style="margin:7px 0 4px;line-height:1.65">Usap area nama, nomor WA, alamat, kode, dan data pribadi lain sampai tertutup blur. Watermark logo WB nempel otomatis di kartu publik. Screenshot mentah tidak tampil ke buyer lain.</p>
+          <div style="position:relative;overflow:hidden;border-radius:14px;margin-top:12px;background:rgba(0,0,0,.2)">
+            <img id="blurBuktiFoto" alt="Screenshot chat order buyer yang mau di-blur admin" style="width:100%;display:block">
+            <canvas id="blurBuktiCanvas" aria-label="Area usap blur screenshot buyer" style="position:absolute;inset:0;width:100%;height:100%;touch-action:none"></canvas>
+            <span class="foto-wm" aria-hidden="true"><span class="wb-logo-bg" aria-hidden="true"></span><span>WIbuyyyy ✦ WB</span></span>
+          </div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-sm btn-gold" id="blurBuktiToggle" data-sound="admBlurToggle" aria-pressed="false">Usap Blur: Mati</button>
+            <button type="button" class="btn btn-sm" id="blurBuktiUndo" data-sound="admBlurUndo">Urungkan</button>
+            <button type="button" class="btn btn-sm btn-maroon" id="blurBuktiReset" data-sound="admBlurReset">Reset Blur</button>
+          </div>
+          <div class="field" style="margin-top:10px"><label>Ukuran kuas blur</label>
+            <div class="row" role="group" aria-label="Ukuran kuas blur screenshot">
+              <button type="button" class="chip" data-blur-bukti-kuas="18" data-sound="testiFilter">Kecil</button>
+              <button type="button" class="chip maroon" data-blur-bukti-kuas="34" data-sound="testiFilter">Sedang — nama/nomor</button>
+              <button type="button" class="chip" data-blur-bukti-kuas="56" data-sound="testiFilter">Besar</button>
+            </div></div>
+          <div class="adm-actions">
+            <button type="button" class="btn btn-gold btn-sm" id="blurBuktiSimpan" data-sound="admTestiApprove">Simpan Hasil Blur</button>
+            <button type="button" class="btn btn-sm" id="blurBuktiBatal" data-sound="admBlurToggle">Batal</button>
+          </div>
+          <p class="tiny mut" style="margin-top:8px;line-height:1.6">Setelah disimpan, screenshot hasil blur yang tampil di testimoni publik (ber-watermark logo WB) sesudah kamu Approve. Versi mentahnya dibuang dari data testimoni.</p>
+        </div>
+      </div>
       <div class="card"><h3 style="font-family:inherit;font-weight:800">Admin Klaim Garansi</h3>
         <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Ubah status + catatan — buyer langsung melihatnya saat cek kode klaim. Janji ke buyer: dibantu sampai beres, 1–3 hari, penggantian akun.</p>
         <div id="adminKlaimList"></div></div>
@@ -4891,7 +4935,7 @@ Terima kasih sudah percaya ✦</div></div>
   </div>
   <div id="checkoutStoreNotice"></div>
   <button class="btn btn-gold" id="checkoutBtn" data-sound="checkout" style="width:100%;margin-top:16px;padding:16px">Lanjutkan Checkout via WhatsApp →</button>
-  <p class="tiny" style="margin-top:11px;line-height:1.7;text-align:center">Checkout membuat order <b>Belum Bayar</b>; keranjang baru dikosongkan setelah kamu klik Buka WA / konfirmasi terkirim. Preview WA tidak mengirim apa pun — pesan baru jalan kalau kamu klik tombol Buka WA sendiri.<br>Detail payment dikirim admin di WhatsApp setelah stok dikonfirmasi — jangan bayar sebelum stok aman.</p>
+  <p class="tiny" style="margin-top:11px;line-height:1.7;text-align:center">Checkout membuat order <b>Belum Bayar</b>; keranjang dikosongkan otomatis setelah kamu klik Buka WA. Preview WA tidak mengirim apa pun — pesan baru jalan kalau kamu klik tombol Buka WA sendiri.<br>Detail payment dikirim admin di WhatsApp setelah stok dikonfirmasi — jangan bayar sebelum stok aman.</p>
 </div>
 
 <!-- WA preview drawer -->
@@ -4902,14 +4946,9 @@ Terima kasih sudah percaya ✦</div></div>
     <button class="icon-btn" id="waCloseBtn" data-sound="close" aria-label="Tutup preview">✕</button>
   </div>
   <div class="wa-preview" id="waText" style="margin-top:14px">Preview pesan WhatsApp muncul di sini setelah kamu checkout, kirim form intake, atau coba simulator kebutuhan.</div>
-  <div class="row" style="margin-top:16px">
-    <button class="btn btn-gold grow" id="waCopyBtn" data-sound="copy">Salin Pesan</button>
-    <a class="btn grow" id="waOpenLink" data-sound="wa" href="https://wa.me/6285716410123" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center">Buka WA dengan Pesan Ini <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg></a>
-    <button class="btn grow" id="waDoneBtn" data-sound="success">Oke, Paham</button>
-  </div>
-  <div class="row" style="margin-top:10px">
-    <button type="button" class="btn btn-gold grow" id="waSentBtn" data-sound="success" hidden>✓ Sudah Terkirim — Kosongkan Keranjang</button>
-    <button type="button" class="btn grow" id="waBackCartBtn" data-sound="cart" hidden><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H15a5 5 0 0 1 0 10h-3"/></svg> Kembali ke Keranjang (Belum Terkirim)</button>
+  <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+    <a class="btn btn-gold" id="waOpenLink" data-sound="wa" href="https://wa.me/6285716410123" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;padding:18px 22px;font-size:1.08rem">Buka WA, Kirim Pesan Ini <svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg></a>
+    <button type="button" class="btn" id="waBackBtn" data-sound="cart" style="width:100%;padding:16px 22px;font-size:1.02rem">Kembali</button>
   </div>
   <p class="tiny" style="margin-top:11px;line-height:1.7">Preview saja tidak mengirim apa pun. Pesan baru benar-benar terkirim kalau kamu klik <b>Buka WA</b> lalu kirim sendiri di WhatsApp.</p>
 </div>
@@ -7869,20 +7908,18 @@ document.addEventListener("keydown",function(e){
 $("#cartBtn").addEventListener("click",function(){renderMemberCard();updateCartUI();openDrawer("#cartDrawer")});
 $("#cartCloseBtn").addEventListener("click",closeDrawers);
 $("#waCloseBtn").addEventListener("click",closeDrawers);
-$("#waDoneBtn").addEventListener("click",closeDrawers);
 $("#waOpenLink").addEventListener("click",function(){
   if(typeof pendingCheckout!=="undefined"&&pendingCheckout){
     kosongkanCartSetelahWa();
-    toastDemo("Membuka WhatsApp — keranjang dikosongkan, bisa dipulihkan dari keranjang kalau perlu");
+    closeDrawers();
+    toastDemo("Membuka WhatsApp — keranjang dikosongkan otomatis, bisa dipulihkan dari keranjang kalau perlu");
   }
 });
-$("#waSentBtn").addEventListener("click",function(){
-  kosongkanCartSetelahWa(); closeDrawers();
-  toastDemo("Siap, keranjang dikosongkan. Order tetap tercatat Belum Bayar sampai admin konfirmasi pembayaran.");
-});
-$("#waBackCartBtn").addEventListener("click",function(){
-  closeDrawers(); setTimeout(function(){updateCartUI();openDrawer("#cartDrawer")},60);
-  toastDemo("Keranjang tetap utuh — order Belum Bayar yang tadi sudah tercatat, checkout lagi dengan isi sama tidak akan dobel");
+$("#waBackBtn").addEventListener("click",function(){
+  if(typeof pendingCheckout!=="undefined"&&pendingCheckout){
+    closeDrawers(); setTimeout(function(){updateCartUI();openDrawer("#cartDrawer")},60);
+    toastDemo("Keranjang tetap utuh — order Belum Bayar yang tadi sudah tercatat, checkout lagi dengan isi sama tidak akan dobel");
+  }else closeDrawers();
 });
 $("#scrim").addEventListener("click",function(){
   /* ghost/double-tap sesudah sheet dibuka tidak boleh langsung menutupnya
@@ -7916,8 +7953,6 @@ function waTokoLink(text){
 }
 function showWa(title,text){$("#waTitle").textContent=title;$("#waText").textContent=text;
   var link=$("#waOpenLink"); if(link)link.href=waTokoLink(text);
-  var sb=$("#waSentBtn"); if(sb)sb.hidden=true;
-  var bb=$("#waBackCartBtn"); if(bb)bb.hidden=true;
   closeDrawers();setTimeout(function(){openDrawer("#waDrawer")},60);}
 function kosongkanCartSetelahWa(){
   if(typeof cartBackupTerakhir!=="undefined")cartBackupTerakhir=JSON.parse(JSON.stringify(cart));
@@ -7928,11 +7963,6 @@ function kosongkanCartSetelahWa(){
   if(typeof pendingCheckout!=="undefined")pendingCheckout=null;
   updateCartUI();
 }
-$("#waCopyBtn").addEventListener("click",function(){
-  var txt=$("#waText").textContent;
-  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){toastDemo("Pesan tersalin ✓")},function(){toastDemo("Gagal menyalin, salin manual ya")});
-  else toastDemo("Salin manual dari preview ya");
-});
 $("#kuponBtn").addEventListener("click",function(){
   applyVoucherCode($("#kuponInput").value);
 });
@@ -8091,13 +8121,11 @@ $("#checkoutBtn").addEventListener("click",function(){
     if(typeof renderSellerAdmin==="function")renderSellerAdmin();
     renderVouchers(); renderMemberCard(); renderMembers();
     /* keranjang TIDAK dikosongkan sekarang — baru kosong setelah buyer
-       klik Buka WA / konfirmasi sudah terkirim. Bisa dipulihkan. */
+       klik Buka WA. Bisa dipulihkan. */
     pendingCheckout={orderKode:order.kode,signature:signature};
     cartBackupTerakhir=JSON.parse(JSON.stringify(snapshot));
     updateCartUI();
     showWa("Preview Bill Checkout WA",txt);
-    var sentBtn=$("#waSentBtn"); if(sentBtn)sentBtn.hidden=false;
-    var backBtn=$("#waBackCartBtn"); if(backBtn)backBtn.hidden=false;
     toastDemo("Order "+order.kode+" dibuat: Belum Bayar (belum masuk antrian proses). Keranjang kosong setelah kamu klik Buka WA.");
   });
 });
@@ -9986,6 +10014,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Bukti Testimoni Buyer","Form Kirim Testimoni sekarang ada kolom bukti opsional biar buyer percaya bukan karangan: Order ID (diverifikasi server ke tabel order, tampil di testimoni publik + tombol Cek Status Order) dan upload screenshot chat order. Screenshot mentah khusus admin, tidak pernah tampil publik — admin blur nama/nomor WA lewat tombol Blur Screenshot Buyer di Admin > Testi (approve terkunci sebelum blur), hasil blur ber-watermark logo WB yang tampil setelah approve. Moderasi tetap, kiriman tidak tampil sebelum approve. Database yang sudah jalan: jalankan patch-testi-bukti-26des.sql sekali."],
  ["Promo, Musik, Tutorial & Testi Moderasi","Menu admin baru sendiri-sendiri: Promo (promo aktif tampil di beranda, Hapus promo 2x tap langsung turun, notif order popup + badge + tes demo) dan Musik (playlist owner upload file / tambah link, buyer putar dari beranda tanpa autoplay). Voucher sekarang ada tanggal mulai–selesai + status Belum Mulai/Aktif/Expired/Kuota Habis + sisa kuota. Upload testi ada kategori/app/varian + blur usap bebas di foto (kuas bottom sheet, undo/reset, watermark logo WB tetap nempel, hasil ikut download PNG). All Testimonials tampil di beranda dengan filter kategori; buyer bisa kirim testimoni masuk moderasi admin dengan rate limit 1x per menit. Tutorial Order buat buyer (7 langkah belanja menyorot tombol aslinya: pilih app, varian, keranjang, checkout, WA konfirmasi stok, bayar, akun+garansi) dan Tutorial Order Jasa Web di menu Jasa Web (pilih level, form intake, kirim WA, konsultasi, preview tanpa DP, bayar setelah setuju, serah terima+ganti password), tombol Pasang Aplikasi di depan + Pasang Aplikasi Admin (?admin=1, ikon logo WB), template chat klaim bisa diedit di Wording, Salin Kode Akses/Member, dan Salin SQL Lengkap isinya sama persis dengan Download SQL (aditif wb2_, tidak hapus data, tidak seed katalog lagi)."],
  ["Audit Total Menu Buyer + Admin","Semua menu buyer (Beranda, Katalog, Loyalty + 6 sub-menu, Jasa Web) dan 15 menu admin diklik satu-satu: panel kosong/dobel/salah tempat diperbaiki. Pengelompokan panel admin sekarang bisa memperbaiki diri sendiri kalau sempat berhenti di tengah — Wording/Payment tidak akan tampil kosong lagi, panel tidak dibuat dobel. Footer buyer (logo + Info Toko) tidak lagi muncul di Admin. Simpan Produk dengan nama kosong sekarang memberi pesan, bukan error diam. Mode live belum login Auth: menu admin terkunci total, ?admin=1 saja tidak cukup."],
  ["Kategori Tinggal Klik, Wording Tampil, Font Sendiri","Form tambah produk: kategori sekarang ada chip pilihannya (Streaming, Musik, Editing, AI & Lainnya) plus dropdown — tinggal klik, nggak usah nulis, labelnya tidak pernah kosong. Panel Wording dipastikan selalu menampilkan form wording lengkap. Font dikeluarkan dari Setting, hanya ada di menu Font sendiri."],
@@ -10605,6 +10634,8 @@ function kirimTestiDemo(nama,isi,foto,bintang,izin,blur,extra){
   extra=extra||{};
   var t={id:"t"+(testiSeq++),nama:nama,isi:isi,foto:foto||null,status:"Menunggu",contoh:false,
     kategori:extra.kategori||"",app:extra.app||"",varian:extra.varian||"",linkWeb:extra.linkWeb||"",sumber:extra.sumber||"admin",
+    orderId:extra.orderId||"",orderTerverifikasi:!!extra.orderTerverifikasi,
+    fotoBukti:extra.fotoBukti||null,buktiBlur:!!extra.buktiBlur,
     bintang:Math.max(1,Math.min(5,bintang||5)),izin:!!izin,blur:!!blur,cekIzin:!!izin,cekBlur:!!blur};
   if(typeof logAudit==="function")logAudit("Testimoni ditambah admin","Testi "+nama+" ("+t.bintang+" bintang) tersimpan, menunggu approve");
   testis.unshift(t); renderAdminTesti();
@@ -10633,9 +10664,25 @@ function renderKataBuyer(){
       +'<p class="tiny" style="margin-top:12px">'+esc(t.nama.toUpperCase())
       +" · TESTIMONI BUYER</p>"
       +((t.kategori||t.app||t.varian)?'<p class="tiny" style="margin-top:6px;line-height:1.6">'+esc([t.kategori,t.app,t.varian].filter(Boolean).join(" · "))+"</p>":"")
+      +window.testiBuktiCaption(t)+window.testiOrderChip(t,esc)
       +"</div>";
   }).join("");
 }
+/* bukti testimoni publik: Order ID bisa dicek buyer lain di menu
+   Cek Status Order; screenshot tampil hanya versi hasil blur admin
+   (t.foto + watermark), versi mentah buyer (t.fotoBukti) tidak pernah
+   dirender di kartu publik */
+window.testiOrderChip=function(t,escFn){
+  if(!t||!t.orderId)return "";
+  return '<p class="tiny testi-order-chip"><span>Order <code>'+escFn(t.orderId)+'</code></span>'
+    +(t.orderTerverifikasi?'<span class="badge ok">ORDER TERVERIFIKASI ✓</span>':"")
+    +'<button type="button" class="btn btn-xs" data-cek-order="'+escFn(t.orderId)
+    +'" data-sound="cek">Cek Status Order</button></p>';
+};
+window.testiBuktiCaption=function(t){
+  return (t&&t.foto&&t.buktiBlur)
+    ?'<p class="tiny mut testi-bukti-cap">Screenshot chat order asli buyer — nama + nomor WA sudah di-blur admin, watermark logo WB.</p>':"";
+};
 function captionTesti(t){
   var tpl=settingVal("setWordingCaption")||"Makasih {nama} sudah order di wibuyyyy store ✦";
   return tpl.split("{nama}").join(t.nama)+"\n\n“"+t.isi+"”";
@@ -10652,12 +10699,19 @@ function renderAdminTesti(){
       +'<p class="tiny" style="margin-top:9px;line-height:1.6">Bintang: '+(t.bintang||5)+'/5 · izin tampil buyer: '+(t.izin?"ada ✓":"belum ada")+' · konfirmasi blur foto: '+(t.blur?"sudah ✓":"belum")
       +((t.kategori||t.app||t.varian)?'<br>'+esc([t.kategori,t.app,t.varian].filter(Boolean).join(" · ")):"")
       +(t.linkWeb?'<br>Link web: <a href="'+esc(t.linkWeb)+'" target="_blank" rel="noopener noreferrer">'+esc(t.linkWeb)+'</a>':"")
+      +(t.orderId?'<br>Order ID: <b>'+esc(t.orderId)+'</b> '
+        +(t.orderTerverifikasi?'<span class="badge ok">TERVERIFIKASI DI TOKO ✓</span>'
+          :'<span class="badge warn">BELUM TERVERIFIKASI — CEK DI REKAPAN</span>'):"")
+      +(t.fotoBukti?'<br><span class="badge bad">SCREENSHOT BUYER BELUM DI-BLUR — WAJIB BLUR DULU, JANGAN APPROVE</span>':"")
+      +(t.buktiBlur&&t.foto?'<br><span class="badge ok">SCREENSHOT SUDAH DI-BLUR ADMIN ✓</span>':"")
       +(t.sumber==="buyer"?'<br><span class="badge warn">KIRIMAN BUYER — MODERASI</span>':"")+'</p>'
+      +(t.fotoBukti?'<div style="margin-top:10px"><img src="'+esc(t.fotoBukti)+'" alt="Screenshot chat order mentah dari buyer '+esc(t.nama)+' (khusus admin, belum di-blur)" style="width:100%;max-height:340px;object-fit:contain;border-radius:14px;display:block;background:rgba(0,0,0,.18)">'
+        +'<div class="adm-actions"><button type="button" class="btn btn-xs btn-gold" data-testi-blur-bukti="'+t.id+'" data-sound="admBlurToggle">Blur Screenshot Buyer</button></div></div>':"")
       +'<button type="button" class="check-toggle'+(t.cekIzin?" on":"")+'" data-testi-cek="'+t.id+':izin" data-sound="centang" aria-pressed="'+!!t.cekIzin+'"><span class="box" aria-hidden="true">✓</span><span>Admin: izin tampil pemilik sudah terkonfirmasi</span></button>'
       +'<button type="button" class="check-toggle'+(t.cekBlur?" on":"")+'" data-testi-cek="'+t.id+':blur" data-sound="centang" aria-pressed="'+!!t.cekBlur+'"><span class="box" aria-hidden="true">✓</span><span>Admin: foto aman — data pribadi sudah di-blur / tidak ada foto</span></button>'
       +'<div class="adm-actions">'
       +'<button type="button" class="btn btn-xs btn-gold" data-testi-approve="'+t.id+'" data-sound="admTestiApprove"'
-      +(t.status==="Approved"||!t.cekIzin||!t.cekBlur?' disabled title="Selesaikan checklist izin + blur dulu"':"")+">Approve</button>"
+      +(t.status==="Approved"||!t.cekIzin||!t.cekBlur||t.fotoBukti?' disabled title="'+(t.fotoBukti?"Blur screenshot buyer dulu sebelum approve":"Selesaikan checklist izin + blur dulu")+'"':"")+">Approve</button>"
       +'<button type="button" class="btn btn-xs" data-testi-reject="'+t.id+'" data-sound="admTestiReject"'
       +(t.status==="Ditolak"?" disabled":"")+">Tolak</button>"
       +'<button type="button" class="btn btn-xs" data-testi-download="'+t.id+'" data-sound="admTestiDownload">Download PNG</button>'
@@ -10731,6 +10785,9 @@ document.addEventListener("click",function(e){
   var ap=e.target.closest("[data-testi-approve]");
   if(ap){
     var t=testis.find(function(x){return x.id===ap.getAttribute("data-testi-approve")});
+    if(t&&t.fotoBukti){
+      toastDemo("Screenshot buyer belum di-blur — pencet Blur Screenshot Buyer dulu, baru approve");playSound("admWarn");return;
+    }
     if(t&&(!t.cekIzin||!t.cekBlur)){
       toastDemo("Selesaikan checklist izin + blur dulu sebelum approve");playSound("admWarn");return;
     }
@@ -14640,6 +14697,12 @@ document.addEventListener("click",function(e){
         isi:bersihTeksImpor(t.isi,600),foto:bersihFotoUrl(t.foto),
         status:["Menunggu","Approved","Ditolak"].indexOf(t.status)>-1?t.status:"Menunggu",
         contoh:!!t.contoh,bintang:Math.max(1,Math.min(5,+t.bintang||5)),
+        kategori:bersihTeksImpor(t.kategori,40),app:bersihTeksImpor(t.app,60),
+        varian:bersihTeksImpor(t.varian,80),linkWeb:bersihTeksImpor(t.linkWeb,200),
+        sumber:bersihTeksImpor(t.sumber,20),
+        orderId:bersihTeksImpor(t.orderId,20).toUpperCase(),
+        orderTerverifikasi:!!t.orderTerverifikasi,
+        fotoBukti:bersihFotoUrl(t.fotoBukti),buktiBlur:!!t.buktiBlur,
         izin:!!t.izin,blur:!!t.blur,cekIzin:!!t.cekIzin,cekBlur:!!t.cekBlur};
     });
   if(Array.isArray(d.rewards))
@@ -15412,8 +15475,6 @@ tangkap("checkoutBtn",function(){
     renderMemberCard(); renderMembers(); renderVouchers();
     updateCartUI();
     showWa("Preview Bill Checkout WA",txt);
-    var sent=el("waSentBtn"); if(sent)sent.hidden=false;
-    var back=el("waBackCartBtn"); if(back)back.hidden=false;
     toastDemo("Order "+order.kode+" tercatat: Belum Bayar. Keranjang kosong setelah kamu klik Buka WA.");
     jadwalSync(600);
   }).catch(function(err){
@@ -16064,6 +16125,8 @@ window.renderKataBuyer=function(){
       +'<p class="tiny" style="margin-top:12px">'+esc2(String(t.nama).toUpperCase())+" · TESTIMONI BUYER</p>"
       +((t.kategori||t.app||t.varian)?'<p class="tiny" style="margin-top:6px;line-height:1.6">'+esc2([t.kategori,t.app,t.varian].filter(Boolean).join(" · "))+"</p>":"")
       +(typeof tombolLinkWeb==="function"?tombolLinkWeb(t,esc2):"")
+      +(window.testiBuktiCaption?window.testiBuktiCaption(t):"")
+      +(window.testiOrderChip?window.testiOrderChip(t,esc2):"")
       +"</div>";
   }).join("");
 };
@@ -16084,6 +16147,15 @@ function normalisasiLinkWeb(v){
     if(u.hostname.indexOf(".")<0)return null;
     return u.href;
   }catch(e){return null;}
+}
+/* Order ID bukti testimoni: terima ORD-XXXXXX apa adanya, atau 6
+   karakter kodenya saja (ORD- ditambahkan). Kosong = opsional, sah.
+   Format lain = null biar form menolak dengan pesan jelas. */
+function normalisasiOrderId(v){
+  v=String(v||"").trim().toUpperCase().replace(/\s+/g,"");
+  if(!v)return "";
+  if(/^[A-Z0-9]{6}$/.test(v))v="ORD-"+v;
+  return /^ORD-[A-Z0-9]{4,10}$/.test(v)?v:null;
 }
 function tombolLinkWeb(t,escFn){
   if(!t||t.kategori!=="Jasa Web")return "";
@@ -16232,9 +16304,12 @@ document.addEventListener("click",function(e){
   var nama=q("#buyerTestiNama").value.trim(), app=q("#buyerTestiApp").value.trim(),
       varian=q("#buyerTestiVarian").value.trim(), isi=q("#buyerTestiIsi").value.trim(),
       kat=(q("#buyerTestiKat")&&q("#buyerTestiKat").value)||"",
-      linkWeb=kat==="Jasa Web"?normalisasiLinkWeb((q("#buyerTestiLinkWeb")||{}).value):"";
+      linkWeb=kat==="Jasa Web"?normalisasiLinkWeb((q("#buyerTestiLinkWeb")||{}).value):"",
+      orderId=normalisasiOrderId((q("#buyerTestiOrderId")||{}).value);
   if(linkWeb===null)
     return gagal("Link Web-nya belum valid — contoh: https://webtokomu.github.io/order (atau kosongkan saja, opsional).");
+  if(orderId===null)
+    return gagal("Order ID-nya belum pas — contoh: ORD-XXXXXX (atau kosongkan saja, opsional).");
   if(nama.length<2)return gagal("Nama / username diisi dulu ya.");
   if(!kat)return gagal("Kategorinya dipilih dulu ya.");
   if(!app)return gagal("App / produknya diisi dulu ya, biar testimoninya jelas.");
@@ -16247,15 +16322,21 @@ document.addEventListener("click",function(e){
     return gagal("Testimoni yang sama sudah pernah dikirim — tidak dikirim dobel ya.");
   testiTerakhir=sekarang; testiJumlahSesi++;
   function selesai(){
-    box.innerHTML='<div class="result"><b>Makasih, '+esc2(nama)+' ✦</b><br><span class="small mut">Testimonimu masuk moderasi admin. Setelah di-approve, tampil di All Testimonials di atas.</span></div>';
+    box.innerHTML='<div class="result"><b>Makasih, '+esc2(nama)+' ✦</b><br><span class="small mut">Testimonimu masuk moderasi admin'
+      +(orderId?' lengkap dengan Order ID <b>'+esc2(orderId)+'</b>':"")
+      +(buyerTestiFotoData?" + screenshot chat order":"")
+      +'. Admin cek dulu'+(buyerTestiFotoData?" dan blur nama/nomor WA di screenshot":"")
+      +' — setelah di-approve, tampil di All Testimonials di atas.</span></div>';
     q("#buyerTestiIsi").value="";
     if(q("#buyerTestiLinkWeb"))q("#buyerTestiLinkWeb").value="";
+    if(q("#buyerTestiOrderId"))q("#buyerTestiOrderId").value="";
+    resetBuyerTestiFoto();
     toast2("Testimoni masuk moderasi admin ✦");
   }
   var cfg=window.WB_CONFIG||{};
   if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase){
     var sb2=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-    sb2.rpc("wb2_kirim_testi_buyer",{p:{nama:nama,isi:isi,kategori:kat,app:app,varian:varian,linkWeb:linkWeb,bintang:(window.__wbBuyerBintang||buyerBintang),izin:true}})
+    sb2.rpc("wb2_kirim_testi_buyer",{p:{nama:nama,isi:isi,kategori:kat,app:app,varian:varian,linkWeb:linkWeb,orderId:orderId,fotoBukti:buyerTestiFotoData||null,bintang:(window.__wbBuyerBintang||buyerBintang),izin:true}})
       .then(function(r){
         if(r.error){testiTerakhir=0;testiJumlahSesi--;gagal(r.error.message);return;}
         selesai();
@@ -16263,9 +16344,14 @@ document.addEventListener("click",function(e){
     return;
   }
   if(typeof kirimTestiDemo==="function"){
-    var t=kirimTestiDemo(nama,isi,null,(window.__wbBuyerBintang||buyerBintang),true,true,
-      {kategori:kat,app:app,varian:varian,linkWeb:linkWeb,sumber:"buyer"});
-    t.cekIzin=false; t.cekBlur=true; /* admin verifikasi izin dulu sebelum approve */
+    var t=kirimTestiDemo(nama,isi,null,(window.__wbBuyerBintang||buyerBintang),true,!buyerTestiFotoData,
+      {kategori:kat,app:app,varian:varian,linkWeb:linkWeb,sumber:"buyer",
+       orderId:orderId,fotoBukti:buyerTestiFotoData||null,
+       orderTerverifikasi:!!(orderId&&typeof orders!=="undefined"
+         &&orders.some(function(o){return o.kode===orderId;}))});
+    t.cekIzin=false;
+    /* ada screenshot buyer = admin wajib blur dulu, approve terkunci */
+    t.cekBlur=!buyerTestiFotoData;
     if(typeof renderAdminTesti==="function")renderAdminTesti();
   }
   selesai();
@@ -16378,6 +16464,250 @@ window.wbBlurFotoFinal=function(){
   ctx.drawImage(blurCanvas(),0,0,out.width,out.height);
   return out.toDataURL("image/jpeg",0.88);
 };
+
+/* ---------------- BUKTI TESTIMONI: screenshot buyer + blur admin ----------------
+   Buyer upload screenshot chat order (opsional) -> dikecilkan di
+   browser -> masuk moderasi sebagai fotoBukti (mentah, khusus admin).
+   Admin blur nama/WA di overlay ini -> hasil blur jadi t.foto yang
+   tampil publik ber-watermark setelah approve; mentahnya dibuang.
+   Approve terkunci selama fotoBukti masih ada. */
+var buyerTestiFotoData=null;
+function resetBuyerTestiFoto(){
+  buyerTestiFotoData=null;
+  var input=q("#buyerTestiFotoInput"), wrap=q("#buyerTestiFotoPreviewWrap"),
+      status=q("#buyerTestiFotoStatus"), btn=q("#buyerTestiFotoBtn");
+  if(input)input.value="";
+  if(wrap)wrap.hidden=true;
+  if(status)status.textContent="Belum ada screenshot.";
+  if(btn)btn.lastChild.textContent=" Pilih Screenshot";
+}
+(function(){
+  var btn=q("#buyerTestiFotoBtn"), input=q("#buyerTestiFotoInput"),
+      hapus=q("#buyerTestiFotoHapusBtn");
+  if(btn&&input)btn.addEventListener("click",function(){input.click();});
+  if(hapus)hapus.addEventListener("click",function(){
+    resetBuyerTestiFoto(); toast2("Screenshot dihapus dari form");
+  });
+  if(input)input.addEventListener("change",function(){
+    var file=this.files&&this.files[0];
+    if(!file)return;
+    if(file.type.indexOf("image/")!==0){
+      this.value=""; bunyi("error"); toast2("File itu bukan gambar, pilih screenshot ya"); return;
+    }
+    if(file.size>10*1024*1024){
+      this.value=""; bunyi("error"); toast2("Screenshot kegedean, maksimal 10 MB ya"); return;
+    }
+    var url=URL.createObjectURL(file), img=new Image();
+    img.onload=function(){
+      try{
+        function kecilkan(maks,kualitas){
+          var skala=Math.min(1,maks/Math.max(img.width,img.height));
+          var cv=document.createElement("canvas");
+          cv.width=Math.max(1,Math.round(img.width*skala));
+          cv.height=Math.max(1,Math.round(img.height*skala));
+          cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+          return cv.toDataURL("image/jpeg",kualitas);
+        }
+        var hasil=kecilkan(900,0.82);
+        if(hasil.length>880000)hasil=kecilkan(700,0.72);
+        URL.revokeObjectURL(url);
+        if(hasil.length>880000){
+          input.value=""; bunyi("error");
+          toast2("Screenshot masih kegedean buat dikirim — crop bagian chat ordernya saja ya");
+          return;
+        }
+        buyerTestiFotoData=hasil;
+        var pv=q("#buyerTestiFotoPreview"), wrap=q("#buyerTestiFotoPreviewWrap"),
+            status=q("#buyerTestiFotoStatus");
+        if(pv)pv.src=hasil;
+        if(wrap)wrap.hidden=false;
+        if(status)status.textContent="Screenshot terpasang: "+file.name
+          +" — admin blur nama + nomor WA dulu sebelum tampil.";
+        if(btn)btn.lastChild.textContent=" Ganti Screenshot";
+        toast2("Screenshot masuk form ✦");
+      }catch(e){URL.revokeObjectURL(url); bunyi("error");
+        toast2("Screenshot gagal dibaca, coba gambar lain ya");}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url); bunyi("error");
+      toast2("Screenshot gagal dibaca, coba gambar lain ya");};
+    img.src=url;
+  });
+})();
+/* chip Order ID di kartu publik -> buka Cek Status Order terisi kode */
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-cek-order]");
+  if(!b)return;
+  var kode=b.getAttribute("data-cek-order");
+  if(typeof gotoView==="function"&&typeof currentView!=="undefined"&&currentView!=="home")
+    gotoView("home");
+  if(window.bukaHomePanel)window.bukaHomePanel("order");
+  var input=q("#statusInput");
+  if(input)input.value=kode;
+  setTimeout(function(){
+    var cek=q("#cekStatusBtn");
+    if(cek)cek.click();
+  },350);
+});
+/* overlay blur screenshot buyer (admin moderasi) */
+var blurBuktiId=null, blurBuktiImg=null, blurBuktiSumber=null,
+    blurBuktiStrokes=[], blurBuktiAktif=null, blurBuktiOn=false,
+    blurBuktiKuas=34;
+function blurBuktiGambarUlang(){
+  var cv=q("#blurBuktiCanvas"); if(!cv||!blurBuktiSumber)return;
+  var ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  blurBuktiStrokes.forEach(function(stroke){
+    stroke.titik.forEach(function(pt){
+      ctx.save();
+      ctx.beginPath(); ctx.arc(pt.x,pt.y,stroke.r,0,Math.PI*2); ctx.clip();
+      ctx.drawImage(blurBuktiSumber,0,0);
+      ctx.restore();
+    });
+  });
+}
+function blurBuktiTutup(){
+  var wrap=q("#blurBuktiWrap"); if(wrap)wrap.hidden=true;
+  blurBuktiId=null; blurBuktiImg=null; blurBuktiSumber=null;
+  blurBuktiStrokes=[]; blurBuktiAktif=null; blurBuktiOn=false;
+  var cv=q("#blurBuktiCanvas");
+  if(cv){cv.classList.remove("on");}
+  var tg=q("#blurBuktiToggle");
+  if(tg){tg.textContent="Usap Blur: Mati"; tg.setAttribute("aria-pressed","false");}
+  var simpan=q("#blurBuktiSimpan");
+  if(simpan){simpan.dataset.yakin=""; simpan.textContent="Simpan Hasil Blur";}
+}
+function blurBuktiBuka(id){
+  var t=(typeof testis!=="undefined"?testis:[]).filter(function(x){return x.id===id;})[0];
+  if(!t||!t.fotoBukti)return;
+  blurBuktiId=id; blurBuktiStrokes=[]; blurBuktiAktif=null; blurBuktiOn=false;
+  var wrap=q("#blurBuktiWrap"), img=q("#blurBuktiFoto"), cv=q("#blurBuktiCanvas");
+  var judul=q("#blurBuktiJudul");
+  if(judul)judul.textContent="Screenshot dari "+t.nama
+    +(t.orderId?" · Order "+t.orderId:"")
+    +" — usap area nama, nomor WA, alamat, kode, dan data pribadi lain sampai tertutup blur. Watermark logo WB nempel otomatis di kartu publik. Screenshot mentah tidak tampil ke buyer lain.";
+  var tg=q("#blurBuktiToggle");
+  if(tg){tg.textContent="Usap Blur: Mati"; tg.setAttribute("aria-pressed","false");}
+  if(cv)cv.classList.remove("on");
+  var simpan=q("#blurBuktiSimpan");
+  if(simpan){simpan.dataset.yakin=""; simpan.textContent="Simpan Hasil Blur";}
+  if(wrap)wrap.hidden=false;
+  var im=new Image();
+  im.onload=function(){
+    blurBuktiImg=im;
+    if(cv){cv.width=im.naturalWidth; cv.height=im.naturalHeight;}
+    blurBuktiSumber=document.createElement("canvas");
+    blurBuktiSumber.width=im.naturalWidth; blurBuktiSumber.height=im.naturalHeight;
+    var bx=blurBuktiSumber.getContext("2d");
+    try{bx.filter="blur("+Math.max(10,Math.round(im.naturalWidth/45))+"px)";}catch(e){}
+    bx.drawImage(im,-30,-30,im.naturalWidth+60,im.naturalHeight+60);
+    blurBuktiGambarUlang();
+  };
+  im.src=t.fotoBukti;
+  if(img)img.src=t.fotoBukti;
+  if(wrap)wrap.scrollTop=0;
+}
+document.addEventListener("click",function(e){
+  var buka=e.target.closest&&e.target.closest("[data-testi-blur-bukti]");
+  if(buka){blurBuktiBuka(buka.getAttribute("data-testi-blur-bukti")); return;}
+  var t=e.target;
+  if(t.closest&&t.closest("#blurBuktiToggle")){
+    blurBuktiOn=!blurBuktiOn;
+    var btn=q("#blurBuktiToggle"), cv=q("#blurBuktiCanvas");
+    btn.textContent="Usap Blur: "+(blurBuktiOn?"Nyala — usap screenshotnya":"Mati");
+    btn.setAttribute("aria-pressed",blurBuktiOn);
+    if(cv)cv.classList.toggle("on",blurBuktiOn);
+    toast2(blurBuktiOn?"Usap jari di screenshot buat nge-blur nama + nomor WA":"Usap blur mati");
+    return;
+  }
+  if(t.closest&&t.closest("#blurBuktiUndo")){
+    blurBuktiStrokes.pop(); blurBuktiGambarUlang();
+    toast2("Usapan terakhir diurungkan"); return;
+  }
+  if(t.closest&&t.closest("#blurBuktiReset")){
+    blurBuktiStrokes=[]; blurBuktiGambarUlang();
+    toast2("Blur direset — screenshot balik seperti awal"); return;
+  }
+  var kuas=t.closest&&t.closest("[data-blur-bukti-kuas]");
+  if(kuas){
+    blurBuktiKuas=+kuas.getAttribute("data-blur-bukti-kuas")||34;
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-blur-bukti-kuas]"),
+      function(c){c.classList.toggle("maroon",c===kuas);});
+    return;
+  }
+  if(t.closest&&t.closest("#blurBuktiBatal")){blurBuktiTutup(); return;}
+  if(t.closest&&t.closest("#blurBuktiSimpan")){
+    var btnS=q("#blurBuktiSimpan");
+    var testi=(typeof testis!=="undefined"?testis:[])
+      .filter(function(x){return x.id===blurBuktiId;})[0];
+    if(!testi||!blurBuktiImg){toast2("Screenshotnya belum kebaca, tutup lalu buka lagi ya"); return;}
+    if(!blurBuktiStrokes.length&&btnS.dataset.yakin!=="1"){
+      btnS.dataset.yakin="1";
+      btnS.textContent="Belum ada blur — yakin aman? Simpan";
+      setTimeout(function(){
+        if(btnS.isConnected&&btnS.dataset.yakin==="1"){
+          btnS.dataset.yakin=""; btnS.textContent="Simpan Hasil Blur";}
+      },4000);
+      toast2("Belum ada area ter-blur — cek nama + nomor WA-nya dulu ya");
+      return;
+    }
+    var out=document.createElement("canvas");
+    var maks=1080, skala=Math.min(1,maks/Math.max(blurBuktiImg.naturalWidth,blurBuktiImg.naturalHeight));
+    out.width=Math.round(blurBuktiImg.naturalWidth*skala);
+    out.height=Math.round(blurBuktiImg.naturalHeight*skala);
+    var ctx=out.getContext("2d");
+    ctx.drawImage(blurBuktiImg,0,0,out.width,out.height);
+    ctx.drawImage(q("#blurBuktiCanvas"),0,0,out.width,out.height);
+    testi.foto=out.toDataURL("image/jpeg",0.88);
+    testi.fotoBukti=null; testi.buktiBlur=true;
+    testi.blur=true; testi.cekBlur=true;
+    if(typeof logAudit==="function")
+      logAudit("Blur screenshot testi","Screenshot buyer "+testi.nama
+        +" sudah di-blur admin, siap approve");
+    blurBuktiTutup();
+    if(typeof renderAdminTesti==="function")renderAdminTesti();
+    toast2("Hasil blur tersimpan ✦ Cek checklist izin, lalu Approve biar tampil ber-watermark");
+    return;
+  }
+});
+(function(){
+  var cv=q("#blurBuktiCanvas"); if(!cv)return;
+  function titik(e){
+    var rect=cv.getBoundingClientRect();
+    return {x:(e.clientX-rect.left)/rect.width*cv.width,
+            y:(e.clientY-rect.top)/rect.height*cv.height,
+            skala:cv.width/rect.width};
+  }
+  cv.addEventListener("pointerdown",function(e){
+    if(!blurBuktiOn||!blurBuktiSumber)return;
+    e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    var pt=titik(e);
+    blurBuktiAktif={r:blurBuktiKuas*pt.skala/2,titik:[pt]};
+    blurBuktiStrokes.push(blurBuktiAktif); blurBuktiGambarUlang();
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!blurBuktiOn||!blurBuktiAktif)return;
+    e.preventDefault();
+    var pt=titik(e), last=blurBuktiAktif.titik[blurBuktiAktif.titik.length-1];
+    var jarak=Math.hypot(pt.x-last.x,pt.y-last.y),
+        langkah=Math.max(4,blurBuktiAktif.r/2);
+    if(jarak<langkah)return;
+    var n=Math.ceil(jarak/langkah);
+    for(var i=1;i<=n;i++)
+      blurBuktiAktif.titik.push({x:last.x+(pt.x-last.x)*i/n,
+                                 y:last.y+(pt.y-last.y)*i/n});
+    blurBuktiGambarUlang();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    cv.addEventListener(ev,function(){
+      if(blurBuktiAktif){blurBuktiAktif=null;
+        toast2("Area ter-blur ✦ Cek lagi, pastikan nama + nomor WA tertutup semua");}
+    });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&blurBuktiId)blurBuktiTutup();
+  });
+})();
 
 /* ---------------- TUTORIAL ORDER (app premium + jasa web) ----------------
    Bukan keliling menu: tiap langkah menyorot tombol/elemen ASLI yang
@@ -16801,6 +17131,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
   function kontrolTesti(){
     var daftar=[];
     ["buyerTestiKat","buyerTestiAppBtn","buyerTestiVarianBtn",
+     "buyerTestiFotoBtn","buyerTestiFotoHapusBtn",
      "buyerTestiIzin","buyerTestiKirimBtn"].forEach(function(id){
       var b=el(id); if(b)daftar.push(b);
     });
@@ -16813,7 +17144,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     /* sheet/drawer/tutorial lagi terbuka: tap memang buat lapisan itu,
        jangan curi buat form di belakangnya */
     return !!document.querySelector(
-      ".drawer.show,#pickSheet.show,.loader.show,.tut-scrim,.wpm-detail.show");
+      ".drawer.show,#pickSheet.show,.loader.show,.tut-scrim,.wpm-detail.show,#blurBuktiWrap:not([hidden])");
   }
   function kontrolDiTitik(x,y){
     if(lapisanTerbuka())return null;
@@ -16913,6 +17244,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     if(t&&t.id==="scrim"){e.preventDefault();e.stopPropagation();return;}
     if(!t||!t.closest)return;
     var b=t.closest("#buyerTestiKat,#buyerTestiAppBtn,#buyerTestiVarianBtn,"
+      +"#buyerTestiFotoBtn,#buyerTestiFotoHapusBtn,"
       +"#buyerTestiIzin,#buyerTestiKirimBtn,#buyerTestiStars [data-buyer-star]");
     if(!b)return;
     var kunci=b.id||("star"+b.getAttribute("data-buyer-star"));

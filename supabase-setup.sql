@@ -352,12 +352,14 @@ set search_path = public as $$
   )
 $$;
 
--- Testimoni approved saja
+-- Testimoni approved saja. fotoBukti (screenshot mentah buyer) TIDAK
+-- pernah keluar ke publik — yang tampil hanya foto hasil blur admin.
 create or replace function public.wb2_testi_publik()
 returns jsonb language sql stable security definer
 set search_path = public as $$
   select coalesce(jsonb_agg(
-    (t.data - 'cekIzin' - 'cekBlur') || jsonb_build_object('status','Approved')
+    (t.data - 'cekIzin' - 'cekBlur' - 'fotoBukti')
+      || jsonb_build_object('status','Approved')
     order by t.created_at desc
   ), '[]'::jsonb)
   from public.wb2_testi t where t.status = 'Approved'
@@ -1013,10 +1015,14 @@ end $$;
 -- Kirim testimoni BUYER: masuk moderasi (Menunggu), tampil setelah admin
 -- approve. Rate limit server: nama+isi sama tidak dobel, maks 3 kiriman
 -- pending per nama per hari, antrian moderasi global dibatasi.
+-- Bukti opsional: Order ID (diverifikasi ke wb2_orders, tampil publik +
+-- bisa dicek di Cek Status Order) dan screenshot chat order (mentah
+-- khusus admin, wajib di-blur nama/WA + watermark sebelum approve).
 create or replace function public.wb2_kirim_testi_buyer(p jsonb)
 returns jsonb language plpgsql volatile security definer
 set search_path = public as $$
 declare v_id text; v_nama text; v_isi text; v_kat text;
+        v_order text; v_order_ok boolean := false; v_foto text;
 begin
   v_nama := left(trim(coalesce(p->>'nama','')),24);
   v_isi := left(trim(coalesce(p->>'isi','')),160);
@@ -1036,6 +1042,36 @@ begin
   if v_kat not in ('Streaming','Musik','Editing','AI & Lainnya','Jasa Web') then
     v_kat := 'Streaming';
   end if;
+  -- Bukti Order ID (opsional): kalau diisi, wajib order beneran ada di
+  -- toko — biar testimoni tidak bisa ngarang order. Buyer lain bisa
+  -- mengecek kode yang sama di menu Cek Status Order.
+  v_order := upper(regexp_replace(trim(coalesce(p->>'orderId','')), '\s+', '', 'g'));
+  if v_order ~ '^[A-Z0-9]{6}$' then
+    v_order := 'ORD-' || v_order;
+  end if;
+  if v_order <> '' then
+    if v_order !~ '^ORD-[A-Z0-9]{4,10}$' then
+      raise exception 'Order ID-nya belum pas — contoh: ORD-XXXXXX (atau kosongkan saja, opsional).';
+    end if;
+    select exists (select 1 from public.wb2_orders o where o.kode = v_order)
+      into v_order_ok;
+    if not v_order_ok then
+      raise exception 'Order ID % tidak ditemukan di toko — cek lagi kodenya, atau kosongkan kolomnya (opsional).', v_order;
+    end if;
+  end if;
+  -- Bukti screenshot chat order (opsional): disimpan MENTAH khusus
+  -- admin (fotoBukti). Tidak pernah keluar lewat wb2_testi_publik;
+  -- admin blur nama/WA dulu, hasil blur yang tampil publik setelah
+  -- approve. Ada screenshot = checklist blur admin belum selesai.
+  v_foto := nullif(p->>'fotoBukti','');
+  if v_foto is not null then
+    if left(v_foto, 11) <> 'data:image/' then
+      raise exception 'Format screenshot tidak didukung.';
+    end if;
+    if length(v_foto) > 900000 then
+      raise exception 'Screenshot kegedean buat dikirim dari web — crop bagian chat ordernya saja ya.';
+    end if;
+  end if;
   if exists (select 1 from public.wb2_testi t
              where lower(t.data->>'nama') = lower(v_nama)
                and lower(t.data->>'isi') = lower(v_isi)) then
@@ -1054,6 +1090,8 @@ begin
   insert into public.wb2_testi(id, status, data) values (v_id, 'Menunggu',
     jsonb_build_object(
       'id', v_id, 'nama', v_nama, 'isi', v_isi, 'foto', null,
+      'fotoBukti', v_foto, 'buktiBlur', false,
+      'orderId', v_order, 'orderTerverifikasi', v_order_ok,
       'status', 'Menunggu', 'contoh', false,
       'kategori', v_kat,
       'app', left(trim(p->>'app'),40),
@@ -1063,7 +1101,8 @@ begin
                       then left(trim(p->>'linkWeb'),200) else '' end,
       'sumber', 'buyer',
       'bintang', least(5, greatest(1, coalesce((p->>'bintang')::int,5))),
-      'izin', true, 'blur', true, 'cekIzin', false, 'cekBlur', true));
+      'izin', true, 'blur', v_foto is null,
+      'cekIzin', false, 'cekBlur', v_foto is null));
   return jsonb_build_object('ok', true, 'id', v_id, 'status', 'Menunggu');
 end $$;
 

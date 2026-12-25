@@ -297,3 +297,31 @@ Database yang sudah jalan: jalankan `patch-loyalty-checkout-26des.sql`
 zip terbaru rata root. Database baru: SQL lengkap sudah termasuk semua
 ini. **Belum live / belum terbukti sebelum tes HP Wibi** (prompt instal
 PWA dan checkout live hanya bisa dibuktikan di HP + hosting asli).
+
+## Update Bukti Testimoni Buyer (26 Dec 2026)
+
+Form **Kirim Testimoni** sekarang ada kolom bukti opsional biar buyer
+percaya testimoni bukan karangan:
+
+1. **Order ID** — kalau diisi, server memverifikasi ordernya beneran
+   ada di tabel order (tidak ada = kiriman ditolak dengan pesan jelas).
+   Tampil di testimoni publik sebagai chip Order + badge
+   **ORDER TERVERIFIKASI** + tombol **Cek Status Order** yang membuka
+   menu Cek Status Order sudah terisi kodenya.
+2. **Screenshot chat order** — buyer upload dari form (dikecilkan
+   otomatis di browser). Versi mentah **khusus admin**, tidak pernah
+   keluar ke publik (`wb2_testi_publik` membuangnya). Di Admin > Testi,
+   kiriman berscreenshot ditandai **BELUM DI-BLUR** dan tombol Approve
+   terkunci — pencet **Blur Screenshot Buyer**, usap nama + nomor WA
+   sampai tertutup, **Simpan Hasil Blur**. Hasil blur ber-watermark
+   logo WB yang tampil di testimoni publik setelah approve; versi
+   mentahnya dibuang dari data.
+
+Moderasi tetap: kiriman buyer masuk antrian, tidak tampil sebelum
+di-approve admin.
+
+Database yang sudah jalan: jalankan `patch-testi-bukti-26des.sql`
+**sekali** di SQL Editor (paling akhir, setelah
+`patch-loyalty-checkout-26des.sql`; aditif, tidak hapus data), lalu
+upload isi zip terbaru rata root. Database baru: SQL lengkap sudah
+termasuk. **Belum live / belum terbukti sebelum tes HP Wibi.**
