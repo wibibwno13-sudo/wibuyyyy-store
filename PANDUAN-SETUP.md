@@ -325,3 +325,42 @@ Database yang sudah jalan: jalankan `patch-testi-bukti-26des.sql`
 `patch-loyalty-checkout-26des.sql`; aditif, tidak hapus data), lalu
 upload isi zip terbaru rata root. Database baru: SQL lengkap sudah
 termasuk. **Belum live / belum terbukti sebelum tes HP Wibi.**
+
+## Update Sync Testimoni + Blur Kebuka (26 Dec 2026)
+
+Dua bug yang ketemu dari tes HP, sudah diperbaiki di zip terbaru:
+
+1. **Testimoni buyer tidak sync** — penyebabnya `WB_CONFIG` di
+   `index.html` hasil upload zip masih kosong, jadi web live jalan
+   mode demo lokal: kiriman testimoni cuma tersimpan di browser HP
+   pengirim, tidak pernah masuk Supabase, dan Admin di perangkat lain
+   tidak melihatnya. Sekarang:
+   - Selama `WB_CONFIG` terisi, kiriman buyer **wajib** masuk Supabase
+     lewat `wb2_kirim_testi_buyer`. Kalau server/jaringan gagal,
+     muncul pesan error jelas dan isian form tidak hilang — tidak ada
+     lagi fallback lokal diam-diam.
+   - Kalau `WB_CONFIG` kosong (demo), pesan suksesnya jujur bilang
+     demo lokal belum masuk server, dan Admin > Testi menampilkan
+     peringatan mode demo.
+   - Di mode live, Admin > Testi ada tombol **Muat Ulang Testi dari
+     Server** buat menarik kiriman terbaru tanpa login ulang.
+   - **Wajib tiap update:** isi `supabaseUrl` + `supabaseAnonKey` di
+     `WB_CONFIG` (paling atas `index.html` di dalam zip) **sebelum**
+     upload, lalu buka web live dan cek pill **LIVE**. Pill DEMO =
+     config kosong / file lama yang ke-upload, testimoni buyer tidak
+     akan sync.
+2. **Tombol Blur Screenshot Buyer tidak membuka apa-apa** — overlay
+   blur tertinggal di section admin lama yang berakhir di panel
+   Backup tersembunyi, jadi kliknya jalan tapi layarnya tidak pernah
+   kelihatan. Overlay sekarang dipindah jadi anak langsung `body`,
+   tap Blur langsung membuka layar usap blur (usap langsung nyala).
+   Testimoni contoh Kak Contoh sekarang memakai screenshot contoh,
+   jadi alur Blur → Simpan → centang izin → Approve bisa dites
+   langsung di Admin > Testi.
+
+Urutan tes sesudah upload zip ini (config sudah diisi, pill LIVE):
+kirim testimoni + screenshot dari HP/browser lain → login Admin →
+Testi → **Muat Ulang Testi dari Server** → kiriman muncul →
+**Blur Screenshot Buyer** → usap nama/nomor → **Simpan Hasil Blur** →
+centang izin → **Approve**. Testimoni tampil di All Testimonials
+dengan screenshot hasil blur ber-watermark.

@@ -10014,6 +10014,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Testimoni Sync Server + Blur Beneran Kebuka","Dua perbaikan Admin > Testi. (1) Kiriman testimoni buyer sekarang wajib masuk Supabase lewat wb2_kirim_testi_buyer selama WB_CONFIG terisi — kalau server/jaringan gagal, muncul pesan error jelas dan isian form tidak hilang, tidak lagi diam-diam tersimpan lokal di HP pengirim saja. Mode demo (WB_CONFIG kosong) pesan suksesnya jujur bilang demo lokal belum masuk server, dan Admin > Testi menampilkan peringatan mode demo + tombol Muat Ulang Testi dari Server di mode live. Ingat: isi WB_CONFIG di index.html sebelum upload zip tiap update, cek pill LIVE. (2) Tombol Blur Screenshot Buyer: overlay blur ternyata tertinggal di section admin lama yang berakhir di panel Backup tersembunyi — kliknya jalan tapi overlay tidak pernah kelihatan. Overlay sekarang dipindah jadi anak langsung body, tap Blur langsung membuka layar usap blur. Testimoni contoh Kak Contoh sekarang pakai screenshot contoh biar alur blur + approve bisa dites langsung."],
  ["Blur Screenshot Buyer Bisa Diklik di HP","Perbaikan Admin > Testi: tombol Blur Screenshot Buyer sekarang ditangkap lewat jalur tap HP (pointerup/touchend + hit-test koordinat, sama kayak form testimoni) jadi overlay blur benar-benar kebuka di HP, bukan diam saja. Usap blur langsung nyala begitu overlay kebuka — tinggal usap nama/nomor WA di screenshotnya, tombol toggle/kuas/undo/reset/simpan/batal di overlay juga lewat jalur tap yang sama, dan usapnya ada cadangan sentuhan langsung. Simpan Hasil Blur membuang screenshot mentah, hasil blur jadi foto publik ber-watermark, dan Approve langsung kebuka (setelah checklist izin tercentang)."],
  ["Bukti Testimoni Buyer","Form Kirim Testimoni sekarang ada kolom bukti opsional biar buyer percaya bukan karangan: Order ID (diverifikasi server ke tabel order, tampil di testimoni publik + tombol Cek Status Order) dan upload screenshot chat order. Screenshot mentah khusus admin, tidak pernah tampil publik — admin blur nama/nomor WA lewat tombol Blur Screenshot Buyer di Admin > Testi (approve terkunci sebelum blur), hasil blur ber-watermark logo WB yang tampil setelah approve. Moderasi tetap, kiriman tidak tampil sebelum approve. Database yang sudah jalan: jalankan patch-testi-bukti-26des.sql sekali."],
  ["Promo, Musik, Tutorial & Testi Moderasi","Menu admin baru sendiri-sendiri: Promo (promo aktif tampil di beranda, Hapus promo 2x tap langsung turun, notif order popup + badge + tes demo) dan Musik (playlist owner upload file / tambah link, buyer putar dari beranda tanpa autoplay). Voucher sekarang ada tanggal mulai–selesai + status Belum Mulai/Aktif/Expired/Kuota Habis + sisa kuota. Upload testi ada kategori/app/varian + blur usap bebas di foto (kuas bottom sheet, undo/reset, watermark logo WB tetap nempel, hasil ikut download PNG). All Testimonials tampil di beranda dengan filter kategori; buyer bisa kirim testimoni masuk moderasi admin dengan rate limit 1x per menit. Tutorial Order buat buyer (7 langkah belanja menyorot tombol aslinya: pilih app, varian, keranjang, checkout, WA konfirmasi stok, bayar, akun+garansi) dan Tutorial Order Jasa Web di menu Jasa Web (pilih level, form intake, kirim WA, konsultasi, preview tanpa DP, bayar setelah setuju, serah terima+ganti password), tombol Pasang Aplikasi di depan + Pasang Aplikasi Admin (?admin=1, ikon logo WB), template chat klaim bisa diedit di Wording, Salin Kode Akses/Member, dan Salin SQL Lengkap isinya sama persis dengan Download SQL (aditif wb2_, tidak hapus data, tidak seed katalog lagi)."],
@@ -10169,8 +10170,10 @@ var klaims=[
   riwayatReplace:[{waktu:tanggalPlusHari(-3),teks:"Replace akun private baru, terkonfirmasi bisa login (contoh)"}]}
 ];
 var testis=[
- {id:"t-contoh",nama:"Kak Contoh",isi:"Ini contoh testi yang lagi menunggu dicek admin. Selesaikan checklist izin + blur, baru approve buat lihat dia tampil di Beranda.",
-  foto:null,status:"Menunggu",contoh:true,bintang:5,izin:true,blur:true,cekIzin:false,cekBlur:false}
+ {id:"t-contoh",nama:"Kak Contoh",isi:"Ini contoh testi kiriman buyer yang lagi menunggu dicek admin. Screenshot contoh di bawah wajib di-blur dulu lewat tombol Blur Screenshot Buyer, centang checklist izin, baru Approve bisa — persis kiriman buyer asli.",
+  foto:null,status:"Menunggu",contoh:true,bintang:5,izin:true,blur:false,cekIzin:false,cekBlur:false,
+  kategori:"Editing",app:"CapCut Pro",varian:"Private 1 Bulan",sumber:"buyer",
+  fotoBukti:"data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='720' height='520'><rect width='720' height='520' fill='#0b1434'/><rect width='720' height='86' fill='#4a000d'/><circle cx='52' cy='43' r='26' fill='#d4af5a'/><text x='96' y='40' font-family='sans-serif' font-size='27' font-weight='bold' fill='#ffffff'>Kak Contoh</text><text x='96' y='70' font-family='sans-serif' font-size='22' fill='#f3d98b'>+62 812-3456-7890</text><rect x='36' y='126' width='470' height='96' rx='20' fill='#1d2a52'/><text x='62' y='166' font-family='sans-serif' font-size='24' fill='#ffffff'>Kak, order CapCut-nya</text><text x='62' y='200' font-family='sans-serif' font-size='24' fill='#ffffff'>sudah masuk, makasih ya</text><rect x='214' y='252' width='470' height='96' rx='20' fill='#8a1830'/><text x='240' y='292' font-family='sans-serif' font-size='24' fill='#ffffff'>Sama-sama kak, garansi</text><text x='240' y='326' font-family='sans-serif' font-size='24' fill='#ffffff'>dibantu sampai beres</text><text x='36' y='478' font-family='sans-serif' font-size='21' fill='#b9bed6'>Screenshot contoh — blur nama + nomor di atas</text></svg>")}
 ];
 var testiSeq=1, prodSeq=1;
 var ORDER_STATUS=["Belum Bayar","Dibayar","Selesai","Batal"];
@@ -10690,7 +10693,13 @@ function captionTesti(t){
 }
 function renderAdminTesti(){
   renderKataBuyer();
-  $("#adminTestiList").innerHTML=testis.length?testis.map(function(t){
+  /* jujur soal sumber data: config kosong = demo lokal, kiriman buyer
+     web live tidak akan pernah muncul di daftar ini */
+  var cfgT=window.WB_CONFIG||{};
+  var kepalaTesti=(cfgT.supabaseUrl&&cfgT.supabaseAnonKey)
+    ?'<div class="adm-actions" style="margin-top:12px"><button type="button" class="btn btn-xs" data-testi-reload data-sound="admRefresh">Muat Ulang Testi dari Server</button></div>'
+    :'<p class="tiny" style="margin-top:12px;line-height:1.65;border:1px solid rgba(255,120,120,.5);border-radius:12px;padding:10px 12px"><b>Mode demo lokal — WB_CONFIG masih kosong.</b> Testimoni buyer dari web live tidak masuk ke daftar ini, dan kiriman dari browser ini tidak tersimpan ke server. Isi <b>supabaseUrl + supabaseAnonKey</b> di WB_CONFIG (paling atas index.html) sebelum upload zip, lalu cek pill <b>LIVE</b> — sesudah itu kiriman buyer masuk Supabase dan daftar ini dibaca dari server di semua perangkat.</p>';
+  $("#adminTestiList").innerHTML=kepalaTesti+(testis.length?testis.map(function(t){
     return '<div class="adm-item"><div class="adm-item-head">'
       +(t.foto?'<img class="testi-thumb" src="'+esc(t.foto)+'" alt="Foto bukti testimoni '+esc(t.nama)+'">':"")
       +'<div class="grow"><p style="font-weight:800">'+esc(t.nama)
@@ -10719,7 +10728,7 @@ function renderAdminTesti(){
       +'<button type="button" class="btn btn-xs" data-testi-caption="'+t.id+'" data-sound="admTestiCaption">Salin Caption</button>'
       +'<button type="button" class="btn btn-xs btn-maroon" data-testi-del="'+t.id+'" data-sound="admTestiDelete">Hapus</button>'
       +"</div></div>";
-  }).join(""):'<p class="small mut" style="margin-top:14px">Belum ada testimoni tersimpan. Tambah sendiri lewat form Upload Testi di atas.</p>';
+  }).join(""):'<p class="small mut" style="margin-top:14px">Belum ada testimoni tersimpan. Tambah sendiri lewat form Upload Testi di atas.</p>');
 }
 function downloadTestiPng(t){
   var canvas=document.createElement("canvas");
@@ -10772,6 +10781,13 @@ function downloadTestiPng(t){
   if(t.foto)muat(t.foto,function(im){fotoImg=im;selesai();});
 }
 document.addEventListener("click",function(e){
+  var rlT=e.target.closest&&e.target.closest("[data-testi-reload]");
+  if(rlT){
+    if(window.__wbMuatUlangAdmin&&window.__wbMuatUlangAdmin())
+      toastDemo("Memuat ulang testimoni dari server…");
+    else toastDemo("Login admin dulu ya, baru bisa muat ulang dari server");
+    return;
+  }
   var cekT=e.target.closest("[data-testi-cek]");
   if(cekT){
     var pc=cekT.getAttribute("data-testi-cek").split(":");
@@ -15131,6 +15147,11 @@ function muatAdmin(){
 if(el("wbReloadBtn"))el("wbReloadBtn").addEventListener("click",function(){
   if(adminUser)muatAdmin();
 });
+/* tombol Muat Ulang Testi dari Server di Admin > Testi */
+window.__wbMuatUlangAdmin=function(){
+  if(adminUser){muatAdmin();return true;}
+  return false;
+};
 if(el("wbUploadKatalogBtn"))el("wbUploadKatalogBtn").addEventListener("click",function(){
   if(!adminUser){toastDemo("Login admin dulu ya.");return;}
   if(katalogServer){toastDemo("Katalog bawaan sudah pernah diupload — tidak diupload ulang biar tidak dobel.");return;}
@@ -16334,14 +16355,41 @@ document.addEventListener("click",function(e){
     resetBuyerTestiFoto();
     toast2("Testimoni masuk moderasi admin ✦");
   }
+  /* Kiriman buyer WAJIB masuk Supabase lewat wb2_kirim_testi_buyer
+     selama WB_CONFIG terisi (web live). Gagal = pesan error jelas +
+     form tetap utuh, TIDAK diam-diam jatuh ke penyimpanan lokal
+     browser ini (itu yang bikin testimoni cuma muncul di HP pengirim
+     dan tidak pernah sampai ke Admin perangkat lain). Jalur lokal di
+     bawah hanya untuk demo dengan WB_CONFIG kosong, dan pesan
+     suksesnya jujur bilang demo lokal. */
   var cfg=window.WB_CONFIG||{};
-  if(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase){
+  var btnKirim=q("#buyerTestiKirimBtn");
+  function tombolKirimPulih(){
+    if(btnKirim){btnKirim.disabled=false;
+      btnKirim.textContent="Kirim ke Moderasi Admin";}
+  }
+  function kirimGagal(msg){
+    testiTerakhir=0; testiJumlahSesi--;
+    tombolKirimPulih(); gagal(msg);
+  }
+  if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+    if(!window.supabase){
+      kirimGagal("Koneksi ke server toko gagal dimuat — testimoni BELUM terkirim. Cek internetmu, lalu pencet Kirim lagi ya kak.");
+      return;
+    }
+    if(btnKirim){btnKirim.disabled=true;
+      btnKirim.textContent="Mengirim ke server toko…";}
     var sb2=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
     sb2.rpc("wb2_kirim_testi_buyer",{p:{nama:nama,isi:isi,kategori:kat,app:app,varian:varian,linkWeb:linkWeb,orderId:orderId,fotoBukti:buyerTestiFotoData||null,bintang:(window.__wbBuyerBintang||buyerBintang),izin:true}})
       .then(function(r){
-        if(r.error){testiTerakhir=0;testiJumlahSesi--;gagal(r.error.message);return;}
-        selesai();
-      }).catch(function(err){testiTerakhir=0;testiJumlahSesi--;gagal(err.message);});
+        if(r.error){
+          kirimGagal("Testimoni belum terkirim ke server: "+r.error.message+" — isian formmu tidak hilang, perbaiki lalu kirim lagi ya.");
+          return;
+        }
+        tombolKirimPulih(); selesai();
+      }).catch(function(err){
+        kirimGagal("Testimoni belum terkirim ke server ("+((err&&err.message)||"jaringan bermasalah")+"). Cek internetmu lalu kirim lagi ya kak — isian formmu tidak hilang.");
+      });
     return;
   }
   if(typeof kirimTestiDemo==="function"){
@@ -16355,7 +16403,12 @@ document.addEventListener("click",function(e){
     t.cekBlur=!buyerTestiFotoData;
     if(typeof renderAdminTesti==="function")renderAdminTesti();
   }
-  selesai();
+  box.innerHTML='<div class="result"><b>Makasih, '+esc2(nama)+' ✦</b><br><span class="small mut">Mode demo lokal: testimoni ini hanya tersimpan di browser ini buat contoh moderasi (cek di Admin &gt; Testi), <b>belum masuk server toko</b>. Di web live yang WB_CONFIG-nya terisi, kiriman masuk Supabase dan muncul di Admin semua perangkat.</span></div>';
+  q("#buyerTestiIsi").value="";
+  if(q("#buyerTestiLinkWeb"))q("#buyerTestiLinkWeb").value="";
+  if(q("#buyerTestiOrderId"))q("#buyerTestiOrderId").value="";
+  resetBuyerTestiFoto();
+  toast2("Testimoni demo tersimpan lokal ✦");
 });
 
 /* ---------------- BLUR USAP BEBAS ---------------- */
@@ -16585,6 +16638,13 @@ function blurBuktiBuka(id){
      screenshotnya, tidak perlu pencet toggle dulu */
   blurBuktiOn=true;
   var wrap=q("#blurBuktiWrap"), img=q("#blurBuktiFoto"), cv=q("#blurBuktiCanvas");
+  /* Overlay WAJIB anak langsung body. Markup aslinya ada di section
+     admin yang dipecah pengelompokan panel: kartu Testi pindah ke
+     panel Testi, tapi overlay tertinggal di section asal — section
+     itu berakhir di panel Backup yang tersembunyi, jadi klik tombol
+     Blur jalan tapi overlay tidak pernah kelihatan di layar. */
+  if(wrap&&wrap.parentElement!==document.body)
+    document.body.appendChild(wrap);
   var judul=q("#blurBuktiJudul");
   if(judul)judul.textContent="Screenshot dari "+t.nama
     +(t.orderId?" · Order "+t.orderId:"")
@@ -16685,6 +16745,11 @@ function blurBuktiTanganiKlik(t){
 document.addEventListener("click",function(e){blurBuktiTanganiKlik(e.target);});
 window.__wbBlurBuktiTap=function(b){blurBuktiTanganiKlik(b);};
 window.__wbBlurBuktiBuka=blurBuktiBuka;
+/* pindahkan overlay ke body sejak awal (alasan di blurBuktiBuka) */
+(function(){
+  var w=q("#blurBuktiWrap");
+  if(w&&w.parentElement!==document.body)document.body.appendChild(w);
+})();
 (function(){
   var cv=q("#blurBuktiCanvas"); if(!cv)return;
   function titik(e){
