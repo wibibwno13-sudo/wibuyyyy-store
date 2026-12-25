@@ -383,13 +383,15 @@ dengan screenshot hasil blur ber-watermark.
    sampai pencet **Logout Admin**. Di HP/browser baru tetap wajib
    login. (Mode demo lokal tanpa Supabase menampilkan tombol
    "Masuk Demo Lokal" karena datanya masih contoh.)
-4. **Musik bawaan permanen.** Preview resmi Apple Music **Koyo Jogja
-   Istimewa — Ndarboy Genk** sudah terpasang nempel di web: refresh
+4. **Musik bawaan permanen 1 menit 30 detik.** Potongan **Koyo Jogja
+   Istimewa — Ndarboy Genk** (`koyo-jogja-1menit30.mp3`, ikut di zip
+   rata sejajar `index.html` — wajib ikut ter-upload ke GitHub) sudah
+   terpasang nempel di web menggantikan preview 30 detik: refresh
    tidak hilang, bunyi setelah tap pertama di web, otomatis jeda pas
-   pindah app/tab (mis. ke WA), lanjut sendiri pas balik. Preview
-   resmi Apple durasinya ±30 detik dan diputar berulang. Lagu link
-   tambahan dari Admin > Musik tetap tersimpan di server seperti
-   biasa; upload file tetap sesi ini saja.
+   pindah app/tab (mis. ke WA), lanjut dari posisi terakhir pas
+   balik, dan berulang otomatis sesudah 1 menit 30 detik selesai.
+   Lagu link tambahan dari Admin > Musik tetap tersimpan di server
+   seperti biasa; upload file tetap sesi ini saja.
 
 Tes sesudah upload (config terisi, pill LIVE): buka web di browser
 baru → tekan lama logo → harus muncul gerbang login (bukan langsung

@@ -4267,7 +4267,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
 
   <section class="blk" id="secMusikAdmin">
     <div class="card"><h3 style="font-family:inherit;font-weight:800">Musik — Playlist Owner</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Lagu bawaan web <b>Koyo Jogja Istimewa — Ndarboy Genk</b> (preview resmi Apple Music) sudah terpasang permanen: refresh tidak hilang, bunyi setelah tap pertama, jeda pas pindah app, lanjut pas balik. Owner bisa tambah lagu lewat <b>link audio</b> (tersimpan permanen di server) atau <b>upload file</b> dari HP (sesi ini saja).</p>
+      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Lagu bawaan web <b>Koyo Jogja Istimewa — Ndarboy Genk</b> potongan <b>1 menit 30 detik</b> sudah terpasang permanen nempel di web: refresh tidak hilang, bunyi setelah tap pertama, jeda pas pindah app, lanjut pas balik, berulang otomatis. Owner bisa tambah lagu lewat <b>link audio</b> (tersimpan permanen di server) atau <b>upload file</b> dari HP (sesi ini saja).</p>
       <div class="form-grid" style="margin-top:12px">
         <div class="field"><label for="musikJudulInput">Judul lagu</label><input id="musikJudulInput" placeholder="Contoh: Lofi WIbuyyyy" maxlength="60"></div>
         <div class="field"><label for="musikLinkInput">Link audio (https, mp3/ogg/m4a)</label><input id="musikLinkInput" type="url" inputmode="url" placeholder="https://…/lagu.mp3" maxlength="300"></div>
@@ -16213,19 +16213,25 @@ document.addEventListener("click",function(e){
 });
 
 /* ---------------- MUSIK PLAYLIST OWNER ----------------
-   Lagu bawaan web: preview RESMI Apple Music "Koyo Jogja Istimewa" —
-   Ndarboy Genk (https://music.apple.com/us/song/koyo-jogja-istimewa/1809956062).
-   Nempel di kode web, jadi permanen: refresh / keluar-masuk web lagunya
-   tetap ada, tidak hilang kayak upload file sesi. Preview resmi Apple
-   durasinya ±30 detik, diputar berulang otomatis. Playlist link dari
+   Lagu bawaan web: "Koyo Jogja Istimewa" — Ndarboy Genk, potongan
+   1 menit 30 detik (file koyo-jogja-1menit30.mp3 pilihan owner).
+   File-nya nempel permanen di web (di GitHub/zip rata sejajar
+   index.html; di preview folder assets/ lewat urlCadangan), jadi
+   refresh / keluar-masuk web lagunya tetap ada, tidak hilang kayak
+   upload file sesi. Bunyi setelah tap pertama, jeda pas pindah
+   app/tab, lanjut dari posisi terakhir pas balik, dan berulang
+   otomatis sesudah 1 menit 30 detik selesai. Playlist link dari
    admin (server) tetap ditambahkan sesudah lagu bawaan ini. */
 var MUSIK_BAWAAN=[{judul:"Koyo Jogja Istimewa — Ndarboy Genk",
-  url:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/0c/f6/860cf6f1-d803-49c4-bf9d-5201e0fd412f/mzaf_4768071963894567137.plus.aac.p.m4a",
-  bawaan:true,sumber:"https://music.apple.com/us/song/koyo-jogja-istimewa/1809956062"}];
+  url:"koyo-jogja-1menit30.mp3",
+  urlCadangan:"assets/koyo-jogja-1menit30.mp3",
+  bawaan:true}];
 function musikGabung(daftarServer){
   var hasil=MUSIK_BAWAAN.slice();
   (daftarServer||[]).forEach(function(tr){
     if(!tr||!tr.url)return;
+    /* preview Apple lama 30 detik sudah diganti potongan 1m30 bawaan */
+    if(tr.url.indexOf("audio-ssl.itunes.apple.com")>-1)return;
     if(hasil.some(function(x){return x.url===tr.url}))return;
     hasil.push(tr);
   });
@@ -16250,7 +16256,7 @@ window.renderMusikAdmin=function(){
       +(tr.bawaan?'<span class="badge ok">BAWAAN WEB · PERMANEN</span>'
         :tr.upload?'<span class="badge warn">UPLOAD SESI INI</span>'
         :'<span class="badge ok">LINK PERMANEN</span>')+'</p>'
-      +'<p class="tiny" style="margin-top:4px;word-break:break-all;line-height:1.6">'+esc2(tr.bawaan?"Preview resmi Apple Music, nempel di web — refresh tidak hilang, bunyi setelah tap pertama, jeda otomatis pas pindah app.":tr.upload?"File dari HP owner — bunyi selama halaman ini dibuka. Buat permanen, tambahkan lewat link.":tr.url)+'</p></div></div>'
+      +'<p class="tiny" style="margin-top:4px;word-break:break-all;line-height:1.6">'+esc2(tr.bawaan?"Potongan 1 menit 30 detik nempel permanen di web — refresh tidak hilang, bunyi setelah tap pertama, jeda otomatis pas pindah app, lanjut pas balik, berulang.":tr.upload?"File dari HP owner — bunyi selama halaman ini dibuka. Buat permanen, tambahkan lewat link.":tr.url)+'</p></div></div>'
       +'<div class="adm-actions">'
       +'<button type="button" class="btn btn-xs" data-musik-putar="'+i+'" data-sound="musikPlay">Putar</button>'
       +(tr.bawaan?"":'<button type="button" class="btn btn-xs btn-maroon" data-musik-hapus="'+i+'" data-sound="admMusikHapus">Hapus</button>')
@@ -16266,24 +16272,44 @@ function musikSiapkan(){
   musikAudio=new Audio();
   musikAudio.preload="auto";
   musikAudio.addEventListener("ended",function(){
-    /* preview selesai: lanjut lagu berikutnya, lagu tunggal = ulang */
+    /* lagu selesai (1m30): lanjut lagu berikutnya, lagu tunggal = ulang dari awal */
     if(!musikJedaManual&&!document.hidden)musikPutar(musikIdx+1);
   });
   musikAudio.addEventListener("play",window.renderMusikAdmin);
   musikAudio.addEventListener("pause",window.renderMusikAdmin);
   return musikAudio;
 }
+var musikSrcAktif=""; /* url yang lagi nempel di elemen audio */
 function musikPutar(idx,tanpaToast){
   var list=window.WB_MUSIK||[]; if(!list.length)return;
   musikIdx=((idx%list.length)+list.length)%list.length;
   var tr=list[musikIdx];
   musikJedaManual=false; musikJedaOtomatis=false;
   var audio=musikSiapkan();
-  if(audio.src!==tr.url)audio.src=tr.url;
+  /* src hanya diganti kalau lagunya beda: lanjut pas balik dari app
+     lain tetap dari posisi terakhir, tidak ngulang dari awal.
+     Lagu yang sama sesudah selesai (ended) diulang dari 0. */
+  if(musikSrcAktif!==tr.url&&musikSrcAktif!==tr.urlCadangan){
+    musikSrcAktif=tr.url; audio.src=tr.url;
+  }else if(audio.ended){
+    audio.currentTime=0;
+  }
   var janji=audio.play();
   if(janji&&janji.then)janji.then(function(){
     if(!tanpaToast)toast2(tr.judul);
   }).catch(function(){
+    /* file rata root tidak ketemu (preview folder assets/): coba
+       cadangan assets/ sekali, baru menyerah dengan toast */
+    if(tr.urlCadangan&&musikSrcAktif!==tr.urlCadangan){
+      musikSrcAktif=tr.urlCadangan; audio.src=tr.urlCadangan;
+      var janji2=audio.play();
+      if(janji2&&janji2.then)janji2.then(function(){
+        if(!tanpaToast)toast2(tr.judul);
+      }).catch(function(){
+        if(!tanpaToast){toast2("Lagu tidak bisa diputar — cek koneksinya ya");bunyi("error");}
+      });
+      return;
+    }
     if(!tanpaToast){toast2("Lagu tidak bisa diputar — cek koneksinya ya");bunyi("error");}
   });
   window.renderMusikAdmin();

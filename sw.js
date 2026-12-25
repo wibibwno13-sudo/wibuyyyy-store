@@ -6,7 +6,7 @@
    rata root dulu, nama folder assets/ cuma cadangan preview; install
    per-file (allSettled): satu file gagal tidak menggagalkan SW.
    Data Supabase tidak di-cache. */
-var WB_CACHE = "wibuyyyy-store-v9";
+var WB_CACHE = "wibuyyyy-store-v10";
 var WB_ASSETS = [
   "./",
   "./index.html",
@@ -15,6 +15,8 @@ var WB_ASSETS = [
   "./icon-192.png",
   "./icon-512.png",
   "./logo-wb.webp",
+  "./koyo-jogja-1menit30.mp3",
+  "./assets/koyo-jogja-1menit30.mp3",
   "./assets/manifest.webmanifest",
   "./assets/manifest-admin.webmanifest",
   "./assets/logo-wb.webp",
