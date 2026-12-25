@@ -364,3 +364,52 @@ Testi → **Muat Ulang Testi dari Server** → kiriman muncul →
 **Blur Screenshot Buyer** → usap nama/nomor → **Simpan Hasil Blur** →
 centang izin → **Approve**. Testimoni tampil di All Testimonials
 dengan screenshot hasil blur ber-watermark.
+
+## Update 26 Des: warna rata, font permanen, gerbang login, musik bawaan
+
+1. **Warna atas-bawah sama.** Hero tidak lagi lebih pink/terang dari
+   bagian bawah/footer: latar halaman satu maroon yang sama dari atas
+   sampai footer (glow hero diturunkan, gradasi latar dipersempit).
+   Warna Per Menu tetap jalan, tapi latarnya juga rata atas-bawah.
+2. **Font permanen.** Terapkan font di Admin sekarang menulis langsung
+   ke Supabase (`wb2_settings.fontPair`) saat itu juga + tersimpan di
+   HP admin, jadi refresh tidak balik ke font bawaan. Database yang
+   sudah jalan tetap perlu `patch-font-permanen.sql` sekali (kalau
+   belum pernah) supaya buyer lain ikut melihat font pilihan.
+3. **Gerbang login admin.** Tekan lama logo / `?admin=1` / tab Admin
+   TIDAK langsung masuk: wajib login email + password admin dulu,
+   menu admin tidak tampil sebelum login berhasil. Sekali login, sesi
+   tersimpan di HP itu — refresh / tutup-buka web tidak login lagi,
+   sampai pencet **Logout Admin**. Di HP/browser baru tetap wajib
+   login. (Mode demo lokal tanpa Supabase menampilkan tombol
+   "Masuk Demo Lokal" karena datanya masih contoh.)
+4. **Musik bawaan permanen.** Preview resmi Apple Music **Koyo Jogja
+   Istimewa — Ndarboy Genk** sudah terpasang nempel di web: refresh
+   tidak hilang, bunyi setelah tap pertama di web, otomatis jeda pas
+   pindah app/tab (mis. ke WA), lanjut sendiri pas balik. Preview
+   resmi Apple durasinya ±30 detik dan diputar berulang. Lagu link
+   tambahan dari Admin > Musik tetap tersimpan di server seperti
+   biasa; upload file tetap sesi ini saja.
+
+Tes sesudah upload (config terisi, pill LIVE): buka web di browser
+baru → tekan lama logo → harus muncul gerbang login (bukan langsung
+masuk) → login → refresh → tekan lama logo langsung masuk tanpa
+login → ganti font di Admin → Terapkan → refresh, font tetap →
+tap pertama di beranda, musik bunyi → pindah ke WA (musik jeda) →
+balik ke web (musik lanjut) → scroll atas sampai footer, warna
+latarnya sama.
+
+Font bawaan web sekarang **Cormorant Garamond + Montserrat** (elegan
+maroon glossy), menggantikan font bawaan lama. Simpanan font lama
+(`sekarang`) otomatis dibaca sebagai font elegan baru, jadi refresh
+tidak balik ke font lama. Pilihan font gemes lain di Admin > Font
+tetap bisa diterapkan dan tersimpan permanen seperti di atas.
+
+Catatan font bawaan final (pilihan Wibi): **Fredoka + Nunito**.
+Simpanan lama (`sekarang`) otomatis dibaca sebagai
+Fredoka + Nunito, permanen dan tidak balik saat refresh.
+
+Keamanan role: jalankan `patch-keamanan-role.sql` sekali di SQL
+Editor (database yang sudah jalan) supaya peran Kasir-Viewer benar-
+benar hanya bisa membaca di server (RLS), bukan cuma disembunyikan
+di tampilan. Owner/Admin tetap bisa menulis seperti biasa.

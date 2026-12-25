@@ -225,6 +225,18 @@ set search_path = public as $$
   )
 $$;
 
+-- Peran admin dicek SERVER, bukan cuma tampilan web: Kasir-Viewer
+-- hanya boleh membaca; tulis/hapus wajib Owner/Admin.
+create or replace function public.wb2_can_write()
+returns boolean language sql stable security definer
+set search_path = public as $$
+  select exists (
+    select 1 from public.wb2_admins a
+    where lower(a.email) = lower(coalesce(auth.jwt()->>'email',''))
+      and coalesce(a.role,'Owner') <> 'Kasir-Viewer'
+  )
+$$;
+
 do $$
 declare t text;
 begin
@@ -234,10 +246,24 @@ begin
   loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists %I on public.%I', t||'_admin_all', t);
-    execute format('create policy %I on public.%I for all to authenticated
-                    using (public.wb2_is_admin())
-                    with check (public.wb2_is_admin())',
-                   t||'_admin_all', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_select', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_write', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_insert', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_update', t);
+    execute format('drop policy if exists %I on public.%I', t||'_admin_delete', t);
+    execute format('create policy %I on public.%I for select to authenticated
+                    using (public.wb2_is_admin())',
+                   t||'_admin_select', t);
+    execute format('create policy %I on public.%I for insert to authenticated
+                    with check (public.wb2_can_write())',
+                   t||'_admin_insert', t);
+    execute format('create policy %I on public.%I for update to authenticated
+                    using (public.wb2_can_write())
+                    with check (public.wb2_can_write())',
+                   t||'_admin_update', t);
+    execute format('create policy %I on public.%I for delete to authenticated
+                    using (public.wb2_can_write())',
+                   t||'_admin_delete', t);
     execute format('revoke all on public.%I from anon', t);
     execute format('grant select, insert, update, delete on public.%I to authenticated', t);
   end loop;
@@ -260,7 +286,7 @@ insert into public.wb2_settings(key, value) values
   ('payments', '[["QRIS",true,"dikirim di WA setelah stok dikonfirmasi"],
                  ["DANA",true,""],["GoPay",true,""]]'::jsonb),
   ('levelHarga', '{"Member":5,"Reseller":10}'::jsonb),
-  ('fontPair', '"sekarang"'::jsonb),
+  ('fontPair', '"fredoka"'::jsonb),
   ('warnaTema', '"maroon"'::jsonb),
   ('warnaPerMenu', '{}'::jsonb),
   ('promoAktif', '[]'::jsonb),
@@ -340,7 +366,7 @@ set search_path = public as $$
     'wording',    coalesce((select value - 'payDanaNomor' - 'payGopayNomor'
                             from public.wb2_settings where key='wording'), '{}'::jsonb),
     'fontPair',   coalesce((select value from public.wb2_settings where key='fontPair'),
-                           '"sekarang"'::jsonb),
+                           '"fredoka"'::jsonb),
     'warnaTema',  coalesce((select value from public.wb2_settings where key='warnaTema'),
                            '"maroon"'::jsonb),
     'warnaPerMenu', coalesce((select value from public.wb2_settings where key='warnaPerMenu'),

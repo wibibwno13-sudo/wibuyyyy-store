@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" data-theme="maroon" data-light="1">
+<html lang="id" data-theme="maroon" data-light="1" data-fontpair="fredoka">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -78,11 +78,45 @@ window.WB_CONFIG = {
   adminEmail: ""
 };
 </script>
+<script>
+/* Font pilihan admin: diterapkan SEJAK AWAL dari simpanan HP ini, jadi
+   refresh tidak sempat balik ke font bawaan. Di web live pilihan yang
+   sama juga tersimpan permanen di Supabase (wb2_settings.fontPair) dan
+   nilai dari server menimpa simpanan HP ini begitu termuat. */
+(function(){
+  try{
+    var pasangan={
+      fredoka:["'Fredoka',sans-serif","'Nunito',sans-serif"],
+      baloo:["'Baloo 2',sans-serif","'Nunito',sans-serif"],
+      quicksand:["'Quicksand',sans-serif","'Nunito',sans-serif"],
+      comfortaa:["'Comfortaa',sans-serif","'Nunito',sans-serif"],
+      chewy:["'Chewy',sans-serif","'Nunito',sans-serif"],
+      gaegu:["'Gaegu',sans-serif","'Nunito',sans-serif"],
+      elegan:["'Cormorant Garamond',Georgia,serif","'Montserrat',system-ui,sans-serif"]
+    };
+    var key=window.localStorage.getItem("wbFontPair");
+    if(key==="sekarang")key="fredoka"; /* font bawaan lama -> Fredoka + Nunito */
+    if(key&&pasangan[key]){
+      var el=document.documentElement;
+      el.setAttribute("data-fontpair",key);
+      el.style.setProperty("--font-display",pasangan[key][0]);
+      el.style.setProperty("--font-body",pasangan[key][1]);
+      window.__wbFontTersimpan=key;
+      if(key!=="fredoka"){
+        var link=document.createElement("link");
+        link.rel="stylesheet";
+        link.href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chewy&family=Comfortaa:wght@600;700&family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;600;700;800&display=swap";
+        document.head.appendChild(link);
+      }
+    }
+  }catch(e){}
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#070d24;--navy2:var(--navy2);--navy3:var(--navy3);--maroon:var(--maroon);--maroon2:var(--maroon2);
@@ -94,7 +128,7 @@ window.WB_CONFIG = {
   --acc-light:var(--acc-light);--acc-pale:var(--acc-pale);--acc-mid:var(--acc-mid);--acc-dark:var(--acc-dark);--acc-dark-rgb:169,127,47;
   --acc-border:#ffe9ae;--acc-ink:#2a1e04;--maroon-rgb:92,15,30;--maroon2-rgb:138,24,48;
   --deep-rgb:5,9,28;--shadow-rgb:0,0,0;
-  --font-display:"Playfair Display",Georgia,serif;--font-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --font-display:"Fredoka",sans-serif;--font-body:"Nunito",sans-serif;
   --shadow:0 18px 44px rgba(0,0,0,.45);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -651,7 +685,7 @@ button.bidang-chip.btn-gold{background:linear-gradient(160deg,var(--gold2),var(-
 .nav-btn .ic{font-size:1.18rem;line-height:1;transition:transform .35s cubic-bezier(.34,1.8,.5,1)}
 .nav-btn.on{color:var(--acc-ink)}
 .nav-btn.on .ic{transform:translateY(-2px) scale(1.18)}
-/* tab Admin tidak tampil buat publik; muncul hanya setelah akses owner (?admin=1 / tekan lama logo) */
+/* tab Admin tidak tampil buat publik; muncul hanya setelah login admin berhasil */
 .nav-btn[data-view="admin"]{display:none}
 body.admin-mode .nav-btn[data-view="admin"]{display:flex}
 .top-logo,footer .wb-logo,#logoStage img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
@@ -696,7 +730,7 @@ body.admin-mode .nav-btn[data-view="admin"]{display:flex}
   font-size:.72rem;font-weight:800;color:var(--acc-ink);background:radial-gradient(circle at 32% 28%,var(--acc-pale),var(--acc) 65%,var(--acc-dark));
   border:1.5px solid var(--acc-border);box-shadow:0 8px 20px rgba(var(--acc-rgb),.6)}
 .confetti{position:fixed;z-index:140;width:9px;height:14px;pointer-events:none;border-radius:2px}
-footer{margin:44px 0 8px;text-align:center;color:var(--dim);font-size:.82rem;line-height:1.7}
+footer{margin:44px 0 8px;text-align:center;color:var(--dim);font-size:.82rem;line-height:1.7;background:transparent}
 .ripple{position:absolute;border-radius:50%;background:rgba(255,243,207,.45);transform:scale(0);pointer-events:none;animation:rip .65s ease-out forwards}
 @keyframes rip{to{transform:scale(2.4);opacity:0}}
 @media(max-width:560px){.pill{font-size:.64rem;padding:10px 0;letter-spacing:-.015em}.cmd kbd{display:none}.ba{min-height:392px}.ba-lines{font-size:.8rem}.ba-tag{letter-spacing:.09em}.grid.g3:not(#prodGrid)>*:last-child:nth-child(odd){grid-column:1/-1}.prod .fav{position:absolute;top:10px;right:10px;width:36px;height:36px}.prod-top{padding-right:40px;flex-direction:column;align-items:flex-start;gap:8px}.prod-ic{width:40px;height:40px;border-radius:12px}.prod .kat{letter-spacing:.03em}.topbar-in{gap:7px;padding:9px 11px}.top-logo{width:34px}.brand{font-size:.84rem}.demo-pill{padding:4px 7px;font-size:.6rem}.top-actions{gap:6px}.icon-btn{width:40px;height:40px;border-radius:12px}.prod{padding:12px}.prod .desc{font-size:.76rem}.beam-in{padding:18px}.card{padding:15px}.hero{padding-top:16px}.logo-stage{width:min(196px,50vw)}.hero h1{margin-top:14px}.hero .tag{margin-top:9px}.type-line{margin-top:10px}.status{margin-top:11px}.hero .cta-row{margin-top:15px;gap:9px;flex-wrap:nowrap}.hero .cta-row .btn{padding:12px 13px;font-size:.9rem;white-space:nowrap}}
@@ -790,17 +824,17 @@ details.pwa-manual summary{font-weight:800;cursor:pointer;min-height:34px}
 @media(max-width:560px){.info-tab{padding:9px 12px;font-size:.8rem}.sos-link{padding:9px 12px;font-size:.8rem}}
 
 /* ===== preview font gemes: judul/tombol = font display, isi = font body ===== */
-/* default (belum diterapkan) tombol tetap Plus Jakarta Sans seperti semula;
+/* font bawaan Fredoka + Nunito: tombol ikut Fredoka; pasangan elegan tombolnya Montserrat;
    font judul baru dipakai tombol setelah pasangan gemes diterapkan */
-html[data-fontpair]:not([data-fontpair="sekarang"]) .btn,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .add-btn,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .pill,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .nav-btn,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .brand,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .palu,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .type-line,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .price,
-html[data-fontpair]:not([data-fontpair="sekarang"]) .theme-mock .mock-btn{font-family:var(--font-display)}
+html[data-fontpair]:not([data-fontpair="elegan"]) .btn,
+html[data-fontpair]:not([data-fontpair="elegan"]) .add-btn,
+html[data-fontpair]:not([data-fontpair="elegan"]) .pill,
+html[data-fontpair]:not([data-fontpair="elegan"]) .nav-btn,
+html[data-fontpair]:not([data-fontpair="elegan"]) .brand,
+html[data-fontpair]:not([data-fontpair="elegan"]) .palu,
+html[data-fontpair]:not([data-fontpair="elegan"]) .type-line,
+html[data-fontpair]:not([data-fontpair="elegan"]) .price,
+html[data-fontpair]:not([data-fontpair="elegan"]) .theme-mock .mock-btn{font-family:var(--font-display)}
 .font-stage .pv-btns .btn{font-family:var(--pv-display)}
 input,select,textarea{font-family:var(--font-body)}
 .struk-preview,.mini-preview.struk,.voucher code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -858,6 +892,8 @@ input,select,textarea{font-family:var(--font-body)}
 .font-stage[data-pv="chewy"] .pv-headline{font-size:clamp(1.3rem,5.4vw,1.85rem)}
 .font-stage[data-pv="gaegu"] .pv-brand{font-size:clamp(1.8rem,7.4vw,2.55rem)}
 .font-stage[data-pv="gaegu"] .pv-headline{font-size:clamp(1.55rem,6.4vw,2.2rem)}
+html[data-fontpair="elegan"] .hero h1{font-size:clamp(2.5rem,10vw,4.3rem);letter-spacing:.01em;line-height:1.04}
+html[data-fontpair="elegan"] .sec-head h2,html[data-fontpair="elegan"] .jasa-title{letter-spacing:.01em}
 html[data-fontpair="chewy"] .hero h1{font-size:clamp(1.85rem,7.2vw,3.05rem)}
 html[data-fontpair="gaegu"] .hero h1{font-size:clamp(2rem,8vw,3.4rem)}
 html[data-fontpair="chewy"] .jasa-title{font-size:clamp(1.65rem,6.2vw,2.5rem)!important}
@@ -916,7 +952,7 @@ html[data-fontpair="chewy"] .nav-btn,html[data-fontpair="gaegu"] .nav-btn{font-s
    kartu silver), diganti kapan saja di Admin > Warna. Variabel --ink/
    --mut/--dim = teks DI ATAS KARTU SILVER (gelap); teks di background
    diatur lapisan penutup di bawah. Semua permukaan mengikuti ini. */
-html[data-theme="maroon"]{color-scheme:light;--bg:#4a000d;--surface:#e8edf2;--surface2:#d7dee7;--panel:#e8edf2;--primary:#8f0018;--accent:#c8102e;--glow:#e0112b;--navy:#c9d1db;--navy2:#eef1f5;--navy3:#dde4ec;--maroon:#6d0013;--maroon2:#a30d24;--maroon-rgb:109,0,19;--maroon2-rgb:163,13,36;--gold:#c8102e;--gold2:#8f0018;--gold3:#5c0010;--ink:#2b1626;--mut:#6f5560;--dim:#7d626c;--acc:#c8102e;--acc-rgb:200,16,46;--acc-soft:#e4cb99;--acc-soft-rgb:228,203,153;--acc-light:#e0112b;--acc-pale:#fff3e2;--acc-mid:#a30d24;--acc-dark:#8f0018;--acc-dark-rgb:143,0,24;--acc-border:#d8b56d;--acc-ink:#ffffff;--on-accent:#ffffff;--accent-grad:linear-gradient(140deg,#e0112b,#8f0018);--solid:#e8edf2;--solid2:#f2f5f8;--deep1:#e0112b;--deep2:#8f0018;--on-deep:#ffffff;--card:#d7dee7;--card2:#f4f6f8;--line:rgba(184,141,62,.42);--ok:#15965c;--bad:#c62f3b;--shadow-rgb:0,0,0;--deep-rgb:43,22,38;--body-bg:radial-gradient(920px 540px at 88% -10%,rgba(200,16,46,.52),transparent 60%),radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.10),transparent 62%),radial-gradient(720px 620px at 50% 118%,rgba(0,0,0,.42),transparent 64%),linear-gradient(165deg,#7a0016,#4a000d 46%,#2e0008)}
+html[data-theme="maroon"]{color-scheme:light;--bg:#4a000d;--surface:#e8edf2;--surface2:#d7dee7;--panel:#e8edf2;--primary:#8f0018;--accent:#c8102e;--glow:#e0112b;--navy:#c9d1db;--navy2:#eef1f5;--navy3:#dde4ec;--maroon:#6d0013;--maroon2:#a30d24;--maroon-rgb:109,0,19;--maroon2-rgb:163,13,36;--gold:#c8102e;--gold2:#8f0018;--gold3:#5c0010;--ink:#2b1626;--mut:#6f5560;--dim:#7d626c;--acc:#c8102e;--acc-rgb:200,16,46;--acc-soft:#e4cb99;--acc-soft-rgb:228,203,153;--acc-light:#e0112b;--acc-pale:#fff3e2;--acc-mid:#a30d24;--acc-dark:#8f0018;--acc-dark-rgb:143,0,24;--acc-border:#d8b56d;--acc-ink:#ffffff;--on-accent:#ffffff;--accent-grad:linear-gradient(140deg,#e0112b,#8f0018);--solid:#e8edf2;--solid2:#f2f5f8;--deep1:#e0112b;--deep2:#8f0018;--on-deep:#ffffff;--card:#d7dee7;--card2:#f4f6f8;--line:rgba(184,141,62,.42);--ok:#15965c;--bad:#c62f3b;--shadow-rgb:0,0,0;--deep-rgb:43,22,38;--body-bg:radial-gradient(920px 540px at 88% -10%,rgba(163,13,36,.26),transparent 60%),radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.04),transparent 62%),radial-gradient(720px 620px at 50% 118%,rgba(0,0,0,.16),transparent 64%),linear-gradient(180deg,#56000f,#4a000d 45%,#43000c)}
 html[data-theme="purple"]{color-scheme:light;--bg:#2a0647;--surface:#e8edf2;--surface2:#d7dee7;--panel:#e8edf2;--primary:#4c0d7a;--accent:#7417b8;--glow:#8b2fc9;--navy:#c9d1db;--navy2:#eef1f5;--navy3:#dde4ec;--maroon:#3d0a63;--maroon2:#5f1196;--maroon-rgb:61,10,99;--maroon2-rgb:95,17,150;--gold:#7c1dbe;--gold2:#5b118f;--gold3:#3d0a63;--ink:#2a1542;--mut:#5f4a7d;--dim:#75628f;--acc:#7417b8;--acc-rgb:116,23,184;--acc-soft:#d9b8f5;--acc-soft-rgb:217,184,245;--acc-light:#8b2fc9;--acc-pale:#f6ecff;--acc-mid:#5f1196;--acc-dark:#4c0d7a;--acc-dark-rgb:76,13,122;--acc-border:#c9a0ee;--acc-ink:#ffffff;--on-accent:#ffffff;--accent-grad:linear-gradient(140deg,#8b2fc9,#4c0d7a);--solid:#e8edf2;--solid2:#f2f5f8;--deep1:#8b2fc9;--deep2:#4c0d7a;--on-deep:#ffffff;--card:#d7dee7;--card2:#f4f6f8;--line:rgba(116,23,184,.24);--ok:#15965c;--bad:#c62f3b;--shadow-rgb:0,0,0;--deep-rgb:42,21,66;--body-bg:radial-gradient(920px 540px at 88% -10%,rgba(116,23,184,.52),transparent 60%),radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.10),transparent 62%),radial-gradient(720px 620px at 50% 118%,rgba(0,0,0,.42),transparent 64%),linear-gradient(165deg,#3d0a63,#2a0647 46%,#1c0433)}
 html[data-theme="blue"]{color-scheme:light;--bg:#02263f;--surface:#e8edf2;--surface2:#d7dee7;--panel:#e8edf2;--primary:#04406c;--accent:#065f9e;--glow:#0773bd;--navy:#c9d1db;--navy2:#eef1f5;--navy3:#dde4ec;--maroon:#03365c;--maroon2:#054f84;--maroon-rgb:3,54,92;--maroon2-rgb:5,79,132;--gold:#0773bd;--gold2:#054f84;--gold3:#03365c;--ink:#0d2a44;--mut:#41607c;--dim:#55738e;--acc:#065f9e;--acc-rgb:6,95,158;--acc-soft:#a9d8f5;--acc-soft-rgb:169,216,245;--acc-light:#0773bd;--acc-pale:#e8f5ff;--acc-mid:#054f84;--acc-dark:#04406c;--acc-dark-rgb:4,64,108;--acc-border:#8fc7ee;--acc-ink:#ffffff;--on-accent:#ffffff;--accent-grad:linear-gradient(140deg,#0773bd,#04406c);--solid:#e8edf2;--solid2:#f2f5f8;--deep1:#0773bd;--deep2:#04406c;--on-deep:#ffffff;--card:#d7dee7;--card2:#f4f6f8;--line:rgba(6,95,158,.24);--ok:#15965c;--bad:#c62f3b;--shadow-rgb:0,0,0;--deep-rgb:13,42,68;--body-bg:radial-gradient(920px 540px at 88% -10%,rgba(6,95,158,.52),transparent 60%),radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.10),transparent 62%),radial-gradient(720px 620px at 50% 118%,rgba(0,0,0,.42),transparent 64%),linear-gradient(165deg,#03365c,#02263f 46%,#011a2e)}
 html[data-theme="neon"]{color-scheme:light;--bg:#141c26;--surface:#e8edf2;--surface2:#d7dee7;--panel:#e8edf2;--primary:#2f3b4a;--accent:#4b5a6d;--glow:#64748b;--navy:#c9d1db;--navy2:#eef1f5;--navy3:#dde4ec;--maroon:#1e293b;--maroon2:#3d4a5c;--maroon-rgb:30,41,59;--maroon2-rgb:61,74,92;--gold:#4b5a6d;--gold2:#334155;--gold3:#1e293b;--ink:#1c2733;--mut:#4c5b6a;--dim:#5f7080;--acc:#4b5a6d;--acc-rgb:75,90,109;--acc-soft:#c3d0dd;--acc-soft-rgb:195,208,221;--acc-light:#64748b;--acc-pale:#eef3f8;--acc-mid:#3d4a5c;--acc-dark:#2f3b4a;--acc-dark-rgb:47,59,74;--acc-border:#aebfd0;--acc-ink:#ffffff;--on-accent:#ffffff;--accent-grad:linear-gradient(140deg,#64748b,#2f3b4a);--solid:#e8edf2;--solid2:#f2f5f8;--deep1:#64748b;--deep2:#2f3b4a;--on-deep:#ffffff;--card:#d7dee7;--card2:#f4f6f8;--line:rgba(75,90,109,.26);--ok:#15965c;--bad:#c62f3b;--shadow-rgb:0,0,0;--deep-rgb:28,39,51;--body-bg:radial-gradient(920px 540px at 88% -10%,rgba(75,90,109,.52),transparent 60%),radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.10),transparent 62%),radial-gradient(720px 620px at 50% 118%,rgba(0,0,0,.42),transparent 64%),linear-gradient(165deg,#1e293b,#141c26 46%,#0d141d)}
@@ -933,10 +969,12 @@ html[data-theme="silver"]{color-scheme:light;--bg:#24384c;--surface:#e8edf2;--su
 .add-btn,.lh-tukar,.lh-member-btn{background:var(--sheen),linear-gradient(140deg,var(--acc-light),var(--acc) 50%,var(--acc-mid))}
 .nav-blob,.pill-glide{background:var(--sheen),linear-gradient(150deg,var(--acc-light),var(--acc) 55%,var(--acc-dark))}
 html[data-theme="maroon"] .btn-gold{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 24px rgba(200,16,46,.35)}
+/* hero TIDAK lebih pink/terang dari bawah: glow-nya maroon yang sama
+   dengan latar halaman + footer, jadi atas-bawah satu warna */
 html[data-theme="maroon"] .hero::before{background:
-  radial-gradient(560px 320px at 78% 0%,rgba(255,70,83,.18),transparent 62%),
-  radial-gradient(720px 420px at 18% 8%,rgba(200,16,46,.14),transparent 64%),
-  radial-gradient(closest-side,rgba(216,181,109,.28),transparent)}
+  radial-gradient(560px 320px at 78% 0%,rgba(163,13,36,.14),transparent 62%),
+  radial-gradient(720px 420px at 18% 8%,rgba(109,0,19,.16),transparent 64%),
+  radial-gradient(closest-side,rgba(216,181,109,.16),transparent)}
 html[data-theme="maroon"] .hero .goldtxt{background:linear-gradient(100deg,#f3d98b,#ff7a85 38%,#fff3e2 58%,#ff4653 78%,#e8c766);
   background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 12px rgba(0,0,0,.45))}
@@ -1362,6 +1400,18 @@ html[data-light] #varPanel .vp-stepper{background:rgba(255,255,255,.75)}
 .demo-only-note{display:inline-block;margin-top:10px}
 body.wb-live .demo-only-note{display:none}
 .wb-live .demo-pill{background:linear-gradient(120deg,var(--acc-mid),var(--acc-dark));border-color:var(--acc-border);color:var(--acc-pale)}
+/* gerbang login admin: tekan lama logo / ?admin=1 TIDAK langsung masuk —
+   wajib login email+password dulu; sesi login tersimpan di HP ini jadi
+   refresh berikutnya tidak login lagi */
+#wbLoginGate{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;
+  padding:18px;background:rgba(20,0,6,.72);backdrop-filter:blur(6px)}
+#wbLoginGate[hidden]{display:none!important}
+.wb-login-card{width:min(420px,100%);border-radius:24px;padding:24px 22px;
+  background:linear-gradient(155deg,#f4f6f8,#dfe4ea 45%,#c9d1db);color:#2b1626;
+  border:1px solid rgba(216,181,109,.65);box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.wb-login-card h3{font-family:inherit;font-weight:800;font-size:1.3rem;margin-top:10px}
+.wb-login-card .field label{color:#5c0010}
+.wb-login-card input{width:100%}
 #view-admin.wb-locked>*:not(#admPanel-setting){display:none!important}
 #view-admin.wb-locked #admPanel-setting{display:block!important;margin-top:22px}
 #view-admin.wb-locked #admPanel-setting>*:not(.wb-setup-wrap){display:none!important}
@@ -1735,14 +1785,14 @@ html[data-light]:not([data-theme="custom"]){
   background-color:var(--bg)}
 html[data-light]:not([data-theme="custom"]) body{color:var(--bone);
   background-color:var(--bg);
-  background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 1.7px),var(--body-bg);
+  background-image:radial-gradient(circle,rgba(255,255,255,.05) 1.5px,transparent 1.7px),var(--body-bg);
   background-size:26px 26px,auto,auto,auto,auto;background-attachment:fixed}
 html[data-light]:not([data-theme="custom"]) body.aurora{
   background-image:radial-gradient(circle,rgba(255,255,255,.08) 1.5px,transparent 1.7px),
-  radial-gradient(900px 560px at 80% -10%,rgba(var(--acc-rgb),.5),transparent 60%),
-  radial-gradient(820px 560px at 0% 10%,rgba(var(--acc-soft-rgb),.22),transparent 60%),
-  radial-gradient(760px 620px at 55% 115%,rgba(0,0,0,.45),transparent 62%),
-  linear-gradient(165deg,var(--maroon),var(--bg) 55%,#00000088);
+  radial-gradient(900px 560px at 80% -10%,rgba(var(--acc-rgb),.28),transparent 60%),
+  radial-gradient(820px 560px at 0% 10%,rgba(var(--acc-soft-rgb),.12),transparent 60%),
+  radial-gradient(760px 620px at 55% 115%,rgba(0,0,0,.18),transparent 62%),
+  linear-gradient(180deg,var(--maroon),var(--bg) 55%,var(--bg));
   background-size:26px 26px,auto,auto,auto,auto;background-attachment:fixed}
 html[data-light]:not([data-theme="custom"]) ::selection{background:var(--acc);color:#fff}
 /* --- teks langsung di background: silver terang / tulang --- */
@@ -2409,7 +2459,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <button type="button" class="btn btn-gold btn-sm" id="musikPlayBtn" data-sound="musikPlay"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> Putar Musik</button>
         <button type="button" class="btn btn-sm" id="musikNextBtn" data-sound="musikNext" aria-label="Lagu berikutnya">Berikutnya <svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16.4" y="5" width="2.6" height="14" rx="1"/><path d="M5 5v14l9.5-7z"/></svg></button>
       </div>
-      <p class="tiny" style="margin-top:9px;line-height:1.6">Musik baru bunyi setelah kamu pencet Putar — tidak autoplay.</p>
+      <p class="tiny" style="margin-top:9px;line-height:1.6">Musik bunyi setelah tap pertama di web ini. Pindah app otomatis jeda, balik lagi lanjut sendiri.</p>
     </div>
   </section>
 
@@ -3035,7 +3085,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <div id="wbLoginBox" hidden>
         <div class="set-group">
           <div class="set-head"><span class="chip">KHUSUS ADMIN</span><h4>Login Admin</h4></div>
-          <p class="small mut" style="line-height:1.65">Menu admin terkunci sampai login. Pakai email + password admin toko.</p>
+          <p class="small mut" style="line-height:1.65">Menu admin terkunci sampai login. Pakai email + password admin toko — sekali login kesimpan di HP ini, refresh tidak login lagi.</p>
           <div class="form-grid" style="margin-top:12px">
             <div class="field"><label for="wbLoginEmail">Email admin</label><input id="wbLoginEmail" type="email" inputmode="email" autocomplete="off" value="" placeholder="Email admin"></div>
             <div class="field"><label for="wbLoginPw">Password</label><input id="wbLoginPw" type="password" autocomplete="current-password" placeholder="password admin"></div>
@@ -3060,7 +3110,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
   </div>
 
     <section class="blk" id="fontGemesSection">
-      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Khusus admin. Klik pasangan font buat lihat contohnya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Sekali diterapkan di web live, font tersimpan permanen di server dan dipakai semua buyer: keluar-masuk web tidak balik lagi. Default awal tetap Playfair Display + Plus Jakarta Sans.</p></div></div>
+      <div class="sec-head"><div><h2>Preview Font Gemes</h2><p class="sub">Khusus admin. Klik pasangan font buat lihat contohnya langsung. Ini baru preview — tampilan web tidak berubah sebelum kamu pencet Terapkan. Sekali diterapkan di web live, font tersimpan permanen di server dan dipakai semua buyer: keluar-masuk web tidak balik lagi. Font bawaan web ini Fredoka + Nunito (pilihan owner) — permanen, refresh tidak balik ke font lama.</p></div></div>
       <div class="card">
         <div class="font-opts" role="group" aria-label="Pilihan pasangan font gemes">
           <button type="button" class="font-opt on" data-fontpair="fredoka" data-sound="fontFredoka" aria-pressed="true">
@@ -3068,7 +3118,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
             <span class="fo-brand" style="font-family:'Fredoka',sans-serif;font-weight:600">WIbuyyyy</span>
             <span class="fo-pair" style="font-family:'Nunito',sans-serif">Fredoka + Nunito</span>
             <span class="fo-desc" style="font-family:'Nunito',sans-serif">Bulat tebal, aman buat judul &amp; tombol. Isinya lembut.</span>
-            <span class="fo-tag gold"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> REKOMENDASI — PALING PAS PREMIUM GEMES</span>
+            <span class="fo-tag gold"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg> FONT BAWAAN — PILIHAN OWNER</span>
           </button>
           <button type="button" class="font-opt" data-fontpair="baloo" data-sound="fontBaloo" aria-pressed="false">
             <span class="fo-check" aria-hidden="true">✓</span>
@@ -3105,12 +3155,12 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
             <span class="fo-desc" style="font-family:'Nunito',sans-serif">Tulisan tangan lucu, cocok buat stiker &amp; catatan.</span>
             <span class="fo-tag">TULISAN TANGAN</span>
           </button>
-          <button type="button" class="font-opt" data-fontpair="sekarang" data-sound="fontSekarang" aria-pressed="false">
+          <button type="button" class="font-opt" data-fontpair="elegan" data-sound="fontSekarang" aria-pressed="false">
             <span class="fo-check" aria-hidden="true">✓</span>
-            <span class="fo-brand" style="font-family:'Playfair Display',serif;font-weight:800">WIbuyyyy</span>
-            <span class="fo-pair" style="font-family:'Plus Jakarta Sans',sans-serif">Playfair Display + Plus Jakarta Sans</span>
-            <span class="fo-desc" style="font-family:'Plus Jakarta Sans',sans-serif">Pembanding yang lagi dipakai di web ini: elegan premium.</span>
-            <span class="fo-tag gold">FONT SEKARANG</span>
+            <span class="fo-brand" style="font-family:'Cormorant Garamond',serif;font-weight:700">WIbuyyyy</span>
+            <span class="fo-pair" style="font-family:'Montserrat',sans-serif">Cormorant Garamond + Montserrat</span>
+            <span class="fo-desc" style="font-family:'Montserrat',sans-serif">Alternatif elegan maroon glossy: judul serif mewah + isi bersih.</span>
+            <span class="fo-tag gold">ELEGAN</span>
           </button>
         </div>
 
@@ -3134,12 +3184,12 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <p class="pv-small">Teks kecil katalog: Netflix, Disney+, Canva, Spotify, dan app premium lainnya. Checkout langsung ke WhatsApp, loyalty stamp tetap jalan, voucher bisa dipakai.</p>
         </div>
 
-        <p class="font-status" id="fontStatus">Lagi di-preview: <b>Fredoka + Nunito</b> · Dipakai di web ini sekarang: <b>Playfair Display + Plus Jakarta Sans</b></p>
+        <p class="font-status" id="fontStatus">Lagi di-preview: <b>Fredoka + Nunito</b> · Dipakai di web ini sekarang: <b>Fredoka + Nunito</b></p>
         <div class="font-actions">
           <button type="button" class="btn btn-gold" id="fontApplyBtn" data-sound="fontApply">Terapkan ke Seluruh Web</button>
-          <button type="button" class="btn" id="fontResetBtn" data-sound="fontReset" disabled>Kembalikan Font Sekarang</button>
+          <button type="button" class="btn" id="fontResetBtn" data-sound="fontReset" disabled>Kembalikan Font Bawaan (Fredoka)</button>
         </div>
-        <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan: judul &amp; tombol pakai font judul pilihan, isi/katalog/admin pakai font isi pasangannya. Logo WB itu gambar, jadi tidak berubah. Struk &amp; kode tetap monospace biar rapi. Di web live, Terapkan menyimpan font ke server (setting <code>fontPair</code> di Supabase) — semua buyer langsung lihat font yang sama setiap web dibuka. Di demo lokal (Supabase belum diisi) pilihan cuma berlaku selama halaman ini dibuka.</p>
+        <p class="tiny" style="margin-top:11px;line-height:1.65">Kalau diterapkan: judul &amp; tombol pakai font judul pilihan, isi/katalog/admin pakai font isi pasangannya. Logo WB itu gambar, jadi tidak berubah. Struk &amp; kode tetap monospace biar rapi. Di web live, Terapkan menyimpan font ke server (setting <code>fontPair</code> di Supabase) — semua buyer langsung lihat font yang sama setiap web dibuka. Pilihan juga tersimpan di HP admin, jadi refresh tidak balik ke font bawaan.</p>
       </div>
     </section>
 
@@ -4217,7 +4267,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
 
   <section class="blk" id="secMusikAdmin">
     <div class="card"><h3 style="font-family:inherit;font-weight:800">Musik — Playlist Owner</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Owner yang mengatur playlist. Tambah lewat <b>link audio</b> (tersimpan permanen, buyer ikut dengar) atau <b>upload file</b> dari HP (bunyi di sesi ini saja — buat permanen pakai link). Buyer memutar dari kartu Musik di beranda, tidak autoplay.</p>
+      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Lagu bawaan web <b>Koyo Jogja Istimewa — Ndarboy Genk</b> (preview resmi Apple Music) sudah terpasang permanen: refresh tidak hilang, bunyi setelah tap pertama, jeda pas pindah app, lanjut pas balik. Owner bisa tambah lagu lewat <b>link audio</b> (tersimpan permanen di server) atau <b>upload file</b> dari HP (sesi ini saja).</p>
       <div class="form-grid" style="margin-top:12px">
         <div class="field"><label for="musikJudulInput">Judul lagu</label><input id="musikJudulInput" placeholder="Contoh: Lofi WIbuyyyy" maxlength="60"></div>
         <div class="field"><label for="musikLinkInput">Link audio (https, mp3/ogg/m4a)</label><input id="musikLinkInput" type="url" inputmode="url" placeholder="https://…/lagu.mp3" maxlength="300"></div>
@@ -4900,6 +4950,33 @@ Terima kasih sudah percaya ✦</div></div>
 </nav>
 
 <div class="scrim" id="scrim"></div>
+
+<!-- gerbang login admin: muncul saat tekan lama logo / ?admin=1 dan
+     belum ada sesi login tersimpan di HP ini -->
+<div id="wbLoginGate" hidden role="dialog" aria-modal="true" aria-labelledby="wbGateTitle">
+  <div class="wb-login-card">
+    <span class="wb-logo wb-logo-bg" role="img" aria-label="Logo WB WIbuyyyy" style="width:52px;display:block"></span>
+    <h3 id="wbGateTitle">Login Admin</h3>
+    <p class="small" style="margin-top:7px;line-height:1.65;color:#6f5560">Menu admin terkunci. Login email + password admin dulu ya — sekali login kesimpan di HP ini, refresh berikutnya tidak perlu login lagi.</p>
+    <form id="wbGateForm" style="margin-top:14px">
+      <div class="form-grid">
+        <div class="field span2"><label for="wbGateEmail">Email admin</label><input id="wbGateEmail" type="email" inputmode="email" autocomplete="username" placeholder="Email admin"></div>
+        <div class="field span2"><label for="wbGatePw">Password</label><input id="wbGatePw" type="password" autocomplete="current-password" placeholder="Password admin"></div>
+      </div>
+      <div id="wbGateMsg" aria-live="polite"></div>
+      <div class="adm-actions" style="margin-top:14px">
+        <button type="submit" class="btn btn-gold btn-sm" id="wbGateLoginBtn" data-sound="admSave">Login Admin</button>
+        <button type="button" class="btn btn-sm" id="wbGateBatalBtn" data-sound="close">Batal</button>
+      </div>
+    </form>
+    <div id="wbGateDemo" hidden>
+      <p class="tiny" style="margin-top:12px;line-height:1.65;color:#6f5560">Mode demo lokal — Supabase belum diisi, jadi login asli belum aktif dan data di sini masih contoh. Di web live, gerbang ini wajib email + password admin asli.</p>
+      <div class="adm-actions" style="margin-top:10px">
+        <button type="button" class="btn btn-sm" id="wbGateDemoBtn" data-sound="admOpen">Masuk Demo Lokal</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- cart drawer -->
 <div class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Keranjang belanja">
@@ -5670,7 +5747,7 @@ document.addEventListener("click",function(e){
 $("#soundBtn").addEventListener("click",function(){
   soundOn=!soundOn; this.classList.toggle("off",!soundOn); this.setAttribute("aria-pressed",soundOn?"true":"false");
   playSound(soundOn?"speakerOn":"speakerOff");
-  toastDemo(soundOn?"Suara tombol nyala":"Suara tombol mati. Musik latar memang tidak ada.");
+  toastDemo(soundOn?"Suara tombol + musik nyala":"Suara tombol mati, musik ikut jeda.");
 });
 /* ---------- toast & loader khas WB ---------- */
 var toastT;
@@ -6201,11 +6278,85 @@ function playScramble(){
 }
 var adminMode=false;
 function bukaAdmin(){
+  /* hanya dipanggil SETELAH login terverifikasi (atau demo lokal) */
   adminMode=true;
   document.body.classList.add("admin-mode");
   gotoView("admin");
   requestAnimationFrame(moveBlob);
 }
+function tampilLoginGate(demo){
+  var gate=$("#wbLoginGate"); if(!gate)return;
+  var demoBox=$("#wbGateDemo"); if(demoBox)demoBox.hidden=!demo;
+  var msg=$("#wbGateMsg"); if(msg)msg.innerHTML="";
+  gate.hidden=false;
+  var email=$("#wbGateEmail");
+  if(email&&!demo)setTimeout(function(){try{email.focus()}catch(e){}},80);
+}
+function sembunyiLoginGate(){
+  var gate=$("#wbLoginGate"); if(gate)gate.hidden=true;
+  var pw=$("#wbGatePw"); if(pw)pw.value="";
+}
+/* Pintu masuk admin satu-satunya: tekan lama logo, ?admin=1, tab Admin.
+   Ada sesi login tersimpan di HP ini -> langsung masuk (refresh tidak
+   login lagi). Belum ada -> gerbang login email+password, menu admin
+   tidak tampil sama sekali sebelum login berhasil. */
+function mintaAksesAdmin(percobaan){
+  if(adminMode){gotoView("admin");return;}
+  if(typeof window.wbCekSesiAdmin==="function"){
+    window.wbCekSesiAdmin().then(function(ok){
+      if(ok){sembunyiLoginGate();bukaAdmin();}
+      else tampilLoginGate(false);
+    }).catch(function(){tampilLoginGate(false);});
+    return;
+  }
+  var cfg=window.WB_CONFIG||{};
+  if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+    /* web live tapi lapisan Supabase belum siap: tunggu sebentar */
+    if((percobaan||0)<25){
+      setTimeout(function(){mintaAksesAdmin((percobaan||0)+1);},300);
+    }else tampilLoginGate(false);
+  }else{
+    tampilLoginGate(true); /* demo lokal: data contoh, bukan data asli */
+  }
+}
+window.mintaAksesAdmin=mintaAksesAdmin;
+window.wbBukaAdminSetelahLogin=function(){sembunyiLoginGate();bukaAdmin();};
+(function(){
+  var gate=$("#wbLoginGate"); if(!gate)return;
+  $("#wbGateBatalBtn").addEventListener("click",sembunyiLoginGate);
+  gate.addEventListener("click",function(e){if(e.target===gate)sembunyiLoginGate();});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&!gate.hidden)sembunyiLoginGate();
+  });
+  $("#wbGateDemoBtn").addEventListener("click",function(){
+    sembunyiLoginGate(); bukaAdmin();
+    toastDemo("Mode demo lokal — di web live menu ini wajib login email + password admin.");
+  });
+  $("#wbGateForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=($("#wbGateEmail").value||"").trim();
+    var pw=$("#wbGatePw").value||"";
+    var msg=$("#wbGateMsg");
+    function gagal(teks){
+      if(msg)msg.innerHTML='<div class="result err">'+teks+"</div>";
+      playSound("admWarn");
+    }
+    if(!email||!pw){gagal("Email + password admin diisi dulu ya.");return;}
+    if(typeof window.wbLoginAdmin!=="function"){
+      gagal("Login asli aktif di web live (Supabase terisi). Di demo lokal pakai tombol Masuk Demo Lokal di bawah ya.");
+      return;
+    }
+    var btn=$("#wbGateLoginBtn"); btn.disabled=true;
+    if(msg)msg.innerHTML='<div class="result">Login…</div>';
+    window.wbLoginAdmin(email,pw).then(function(){
+      btn.disabled=false; sembunyiLoginGate(); bukaAdmin();
+      toastDemo("Login admin berhasil ✦ Sesi kesimpan di HP ini — refresh tidak login lagi.");
+    }).catch(function(err){
+      btn.disabled=false;
+      gagal("Login gagal: "+String(err&&err.message||err).replace(/</g,"&lt;"));
+    });
+  });
+})();
 function tutupAdmin(){
   adminMode=false;
   document.body.classList.remove("admin-mode");
@@ -6213,7 +6364,7 @@ function tutupAdmin(){
   requestAnimationFrame(moveBlob);
 }
 function gotoView(name){
-  if(name==="admin"&&!adminMode)name="home";
+  if(name==="admin"&&!adminMode){mintaAksesAdmin();return;}
   if(name!=="admin"&&typeof stopScanKamera==="function")stopScanKamera(false);
   currentView=name;
   document.body.classList.toggle("view-admin-aktif",name==="admin");
@@ -6351,10 +6502,12 @@ $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){
   gotoView(v);
 })});
 /* Akses owner: ?admin=1, atau tekan lama logo (header / hero / footer) 2 detik.
-   Tab Admin tidak tampil buat publik sebelum akses ini dipakai. */
+   Keduanya lewat gerbang login: sesi tersimpan = langsung masuk,
+   belum login = wajib email+password dulu. Tab Admin tidak tampil
+   buat publik sebelum login berhasil. */
 (function(){
   try{
-    if(new URLSearchParams(location.search).get("admin")==="1")bukaAdmin();
+    if(new URLSearchParams(location.search).get("admin")==="1")mintaAksesAdmin();
     else{
       /* default publik selalu Beranda: mode admin tidak pernah nyala
          sendiri tanpa akses owner di atas */
@@ -6367,7 +6520,7 @@ $$(".nav-btn").forEach(function(b){b.addEventListener("click",function(){
   function mulai(e){
     if(e.pointerType==="mouse"&&e.button!==0)return;
     clearTimeout(timer);
-    timer=setTimeout(function(){terpicu=true;bukaAdmin();setTimeout(function(){terpicu=false;},800);},2000);
+    timer=setTimeout(function(){terpicu=true;mintaAksesAdmin();setTimeout(function(){terpicu=false;},800);},2000);
   }
   function batal(){clearTimeout(timer);timer=null;}
   $$(".top-logo,#logoStage,footer .wb-logo").forEach(function(el){
@@ -7609,9 +7762,9 @@ function gambarQrPlaceholder(){
     ctx.strokeStyle="rgba(16,28,71,.28)"; ctx.lineWidth=4; ctx.setLineDash([12,10]);
     ctx.strokeRect(18,18,canvas.width-36,canvas.height-36); ctx.setLineDash([]);
     ctx.fillStyle="#101c47"; ctx.textAlign="center";
-    ctx.font="800 25px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 25px 'Nunito',sans-serif";
     ctx.fillText("QR MEMBER",canvas.width/2,canvas.height/2-10);
-    ctx.font="600 19px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="600 19px 'Nunito',sans-serif";
     ctx.fillText("muncul di sini",canvas.width/2,canvas.height/2+28);
     canvas.setAttribute("aria-label","QR member belum aktif, daftar atau cek member dulu");
   });
@@ -7696,9 +7849,9 @@ function renderCoMemberInfo(){
     cekMasaStamp(m);
     /* jangan tampilkan nama/kode penuh cuma dari nomor WA yang diketik:
        cukup tanda dikenali + stamp; kode member hanya di pesan WA buyer */
-    box.innerHTML="<b>Member dikenali otomatis ✦</b> Nomor WA ini terdaftar member · stamp "+m.stamps+" dari 8. Voucher milikmu bisa dipakai di checkout ini, stamp +1 masuk setelah admin tandai lunas.";
+    box.innerHTML="<b>Member dikenali otomatis ✦</b> Nomor WA ini dipakai buat member, voucher, dan stamp checkout ini. Stamp +1 masuk setelah admin tandai lunas (min. Rp20.000).";
   }else{
-    box.innerHTML="<b>Nomor ini belum terdaftar member.</b> Checkout pertama ini otomatis mendaftarkanmu jadi member pakai nama + nomor WA ini — kode membernya dikasih tahu di pesan WA, stamp +1 masuk setelah admin tandai lunas (min. Rp20.000).";
+    box.innerHTML="<b>Member dikenali otomatis ✦</b> Nomor WA ini dipakai buat member, voucher, dan stamp checkout ini. Belum member? Checkout pertama ini otomatis mendaftarkanmu — kode membernya dikasih tahu di pesan WA, stamp +1 masuk setelah admin tandai lunas (min. Rp20.000).";
   }
 }
 function pastikanMemberCheckout(nama,wa){
@@ -8562,18 +8715,18 @@ document.addEventListener("click",function(e){
   ctx.fillStyle=g; ctx.fillRect(0,0,900,1120);
   ctx.strokeStyle="rgba(243,217,139,.85)"; ctx.lineWidth=6; ctx.strokeRect(26,26,848,1068);
   ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-  ctx.font="800 54px 'Playfair Display',serif";
+  ctx.font="800 54px 'Fredoka',sans-serif";
   ctx.fillText("wibuyyyy store",450,125);
-  ctx.font="700 28px 'Plus Jakarta Sans',sans-serif"; ctx.fillStyle="#b9bed6";
+  ctx.font="700 28px 'Nunito',sans-serif"; ctx.fillStyle="#b9bed6";
   ctx.fillText("QR MEMBER WB CLUB",450,178);
   ctx.fillStyle="#ffffff";
   ctx.fillRect(150,220,600,600);
   ctx.drawImage(src,165,235,570,570);
-  ctx.fillStyle="#f6f1e3"; ctx.font="800 42px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillStyle="#f6f1e3"; ctx.font="800 42px 'Nunito',sans-serif";
   ctx.fillText(m.nama.replace(/\s*\(contoh\)\s*$/i,""),450,900);
   ctx.fillStyle="#f3d98b"; ctx.font="800 40px ui-monospace,monospace";
   ctx.fillText(m.kode,450,960);
-  ctx.fillStyle="#b9bed6"; ctx.font="600 27px 'Plus Jakarta Sans',sans-serif";
+  ctx.fillStyle="#b9bed6"; ctx.font="600 27px 'Nunito',sans-serif";
   ctx.fillText("Kartu berlaku selamanya · "+m.stamps+" dari 8 stamp",450,1025);
   if(typeof unduhCanvas==="function")unduhCanvas(canvas,"qr-member-"+m.kode+".png");
   else{
@@ -8814,7 +8967,7 @@ function renderCmp(){
   var a=PAKET.find(function(p){return p.lvl===$("#cmpA").value});
   var b=PAKET.find(function(p){return p.lvl===$("#cmpB").value});
   function col(p){return '<div class="card" style="padding:16px"><p class="lvl" style="font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--gold2)">'+p.lvl.toUpperCase()+'</p>'
-    +'<p style="font-family:\'Playfair Display\',serif;font-size:1.35rem;font-weight:800;margin:6px 0">'+(p.mulai?"mulai ":"")+rp(p.harga)+"</p>"
+    +'<p style="font-family:\'Cormorant Garamond\',serif;font-size:1.35rem;font-weight:800;margin:6px 0">'+(p.mulai?"mulai ":"")+rp(p.harga)+"</p>"
     +'<p class="small mut" style="line-height:1.7">Animasi: '+p.anim+"<br>Suara: "+p.suara+"</p>"
     +'<ul style="margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:.86rem;color:var(--mut)">'
     +p.fitur.map(function(f){return '<li>✦ '+f+"</li>"}).join("")+"</ul></div>";}
@@ -9382,9 +9535,9 @@ $("#akunStrukDownloadBtn").addEventListener("click",function(){
   if(typeof latarKartu==="function")latarKartu(ctx,900,1180);
   else{ctx.fillStyle="#101c47";ctx.fillRect(0,0,900,1180);}
   ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-  ctx.font="800 54px 'Playfair Display',serif";
+  ctx.font="800 54px 'Fredoka',sans-serif";
   ctx.fillText("wibuyyyy store",450,130);
-  ctx.font="700 27px 'Plus Jakarta Sans',sans-serif"; ctx.fillStyle="#b9bed6";
+  ctx.font="700 27px 'Nunito',sans-serif"; ctx.fillStyle="#b9bed6";
   ctx.fillText("STRUK REKAP AKUN · "+a.kode,450,182);
   ctx.strokeStyle="rgba(243,217,139,.6)"; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(90,220); ctx.lineTo(810,220); ctx.stroke();
@@ -9397,7 +9550,7 @@ $("#akunStrukDownloadBtn").addEventListener("click",function(){
     else{ctx.fillText(baris,90,y);y+=45;}
   });
   ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-  ctx.font="800 30px 'Plus Jakarta Sans',sans-serif";
+  ctx.font="800 30px 'Nunito',sans-serif";
   ctx.fillText("PALU GADA — apa lu mau, gua ada ✦",450,1065);
   if(typeof watermarkKartu==="function")watermarkKartu(ctx,900,1180);
   if(typeof unduhCanvas==="function")unduhCanvas(canvas,"struk-rekap-"+a.kode+".png");
@@ -10095,7 +10248,7 @@ function watermarkKartu(ctx,w,h,logoImg){
   if(logoImg&&logoImg.width){
     /* logo WB asli di pojok kanan bawah, miring halus, tidak menutup isi */
     ctx.translate(w-150*s,h-82*s); ctx.rotate(-8*Math.PI/180);
-    ctx.font="800 "+Math.round(38*s)+"px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 "+Math.round(38*s)+"px 'Nunito',sans-serif";
     ctx.fillStyle="rgba(243,217,139,.92)"; ctx.textAlign="right"; ctx.textBaseline="middle";
     ctx.shadowColor="rgba(0,0,0,.7)"; ctx.shadowBlur=10*s; ctx.shadowOffsetY=2*s;
     ctx.fillText("WIbuyyyy ✦",-26*s,0);
@@ -10104,7 +10257,7 @@ function watermarkKartu(ctx,w,h,logoImg){
     ctx.drawImage(logoImg,34*s-lw/2,-lh/2,lw,lh);
   }else{
     ctx.translate(w-190,h-110); ctx.rotate(-14*Math.PI/180);
-    ctx.font="800 44px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 44px 'Nunito',sans-serif";
     ctx.fillStyle="rgba(243,217,139,.55)"; ctx.textAlign="center";
     ctx.fillText("WIbuyyyy ✦ WB",0,0);
   }
@@ -10123,7 +10276,7 @@ function watermarkFotoPng(ctx,x,y,lebar,tinggi,logoImg){
   ctx.shadowColor="rgba(0,0,0,.6)"; ctx.shadowBlur=8; ctx.shadowOffsetY=2;
   ctx.drawImage(logoImg,-104,-lh/2,lw,lh);
   ctx.shadowBlur=6;
-  ctx.font="800 27px 'Plus Jakarta Sans',sans-serif";
+  ctx.font="800 27px 'Nunito',sans-serif";
   ctx.fillStyle="#fff3cf"; ctx.textAlign="left"; ctx.textBaseline="middle";
   ctx.fillText("WIbuyyyy ✦ WB",-48,1);
   ctx.restore();
@@ -10421,9 +10574,9 @@ $("#strukDownloadBtn").addEventListener("click",function(){
   var ctx=canvas.getContext("2d");
   latarKartu(ctx,900,1180);
   ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-  ctx.font="800 54px 'Playfair Display',serif";
+  ctx.font="800 54px 'Fredoka',sans-serif";
   ctx.fillText("wibuyyyy store",450,130);
-  ctx.font="700 27px 'Plus Jakarta Sans',sans-serif"; ctx.fillStyle="#b9bed6";
+  ctx.font="700 27px 'Nunito',sans-serif"; ctx.fillStyle="#b9bed6";
   ctx.fillText("STRUK ORDER · "+o.kode,450,182);
   ctx.strokeStyle="rgba(243,217,139,.6)"; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(90,220); ctx.lineTo(810,220); ctx.stroke();
@@ -10435,7 +10588,7 @@ $("#strukDownloadBtn").addEventListener("click",function(){
     y=bungkusTeks(ctx,baris||" ",90,y,720,46);
   });
   ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-  ctx.font="800 30px 'Plus Jakarta Sans',sans-serif";
+  ctx.font="800 30px 'Nunito',sans-serif";
   ctx.fillText("PALU GADA — apa lu mau, gua ada ✦",450,1065);
   watermarkKartu(ctx,900,1180);
   unduhCanvas(canvas,"struk-"+o.kode+".png");
@@ -10751,19 +10904,19 @@ function downloadTestiPng(t){
       y=fy+fh+110;
     }
     ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
-    ctx.font="800 58px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 58px 'Nunito',sans-serif";
     var btg=Math.max(1,Math.min(5,t.bintang||5));
     ctx.fillText("★ ".repeat(btg).trim()+" ☆".repeat(5-btg),540,y); y+=95;
     ctx.fillStyle="#f6f1e3";
-    ctx.font="600 46px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="600 46px 'Nunito',sans-serif";
     y=bungkusTeks(ctx,"“"+t.isi+"”",540,y,860,64);
     y+=36; ctx.fillStyle="#f3d98b";
-    ctx.font="800 40px 'Plus Jakarta Sans',sans-serif";
+    ctx.font="800 40px 'Nunito',sans-serif";
     ctx.fillText(t.nama.toUpperCase(),540,Math.min(y,1160));
-    ctx.font="700 30px 'Plus Jakarta Sans',sans-serif"; ctx.fillStyle="#b9bed6";
+    ctx.font="700 30px 'Nunito',sans-serif"; ctx.fillStyle="#b9bed6";
     ctx.fillText("wibuyyyy store · PALU GADA ✦",540,Math.min(y+58,1225));
     var katLine=[t.kategori,t.app,t.varian].filter(Boolean).join(" · ");
-    if(katLine){ctx.font="700 28px 'Plus Jakarta Sans',sans-serif";ctx.fillStyle="#f3d98b";
+    if(katLine){ctx.font="700 28px 'Nunito',sans-serif";ctx.fillStyle="#f3d98b";
       ctx.fillText(katLine,540,Math.min(y+104,1272));}
     watermarkKartu(ctx,1080,1350,logoImg);
     unduhCanvas(canvas,"testi-wibuyyyy-"+t.id+".png");
@@ -11699,7 +11852,7 @@ applyAllSettings();
 <script>
 "use strict";
 /* ---------- font gemes (Admin saja) ----------
-   Default awal tetap Playfair Display + Plus Jakarta Sans. Klik pasangan cuma
+   Font bawaan web ini Fredoka + Nunito (pilihan owner) — permanen, refresh tidak balik ke font lama. Klik pasangan cuma
    mengubah kotak preview; font seluruh web baru berubah setelah Terapkan.
    Di web live Terapkan menyimpan pilihan ke Supabase wb2_settings
    (key "fontPair") lewat snapshot sync lapisan Supabase, dan font itu
@@ -11712,16 +11865,17 @@ var FONT_PAIRS={
   comfortaa:{label:"Comfortaa + Nunito",display:"'Comfortaa',sans-serif",body:"'Nunito',sans-serif"},
   chewy:{label:"Chewy + Nunito",display:"'Chewy',sans-serif",body:"'Nunito',sans-serif"},
   gaegu:{label:"Gaegu + Nunito",display:"'Gaegu',sans-serif",body:"'Nunito',sans-serif"},
-  sekarang:{label:"Playfair Display + Plus Jakarta Sans",display:"'Playfair Display',Georgia,serif",body:"'Plus Jakarta Sans',system-ui,sans-serif"}
+  elegan:{label:"Cormorant Garamond + Montserrat",display:"'Cormorant Garamond',Georgia,serif",body:"'Montserrat',system-ui,sans-serif"}
 };
-var fontPreviewKey="fredoka", fontAppliedKey="sekarang";
+var fontPreviewKey="fredoka", fontAppliedKey=(window.__wbFontTersimpan&&FONT_PAIRS[window.__wbFontTersimpan])?window.__wbFontTersimpan:"fredoka";
+fontPreviewKey=fontAppliedKey;
 var fontGemesDimuat=false;
 function muatFontGemes(){
   if(fontGemesDimuat)return;
   fontGemesDimuat=true;
   var link=document.createElement("link");
   link.rel="stylesheet";
-  link.href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chewy&family=Comfortaa:wght@600;700&family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap";
+  link.href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Chewy&family=Comfortaa:wght@600;700&family=Fredoka:wght@500;600;700&family=Gaegu:wght@700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;600;700;800&display=swap";
   document.head.appendChild(link);
 }
 function renderFontPreview(){
@@ -11738,9 +11892,10 @@ function renderFontPreview(){
   $("#fontStatus").innerHTML="Lagi di-preview: <b>"+pv.label+"</b> · Dipakai di web ini sekarang: <b>"+ap.label+"</b>"
     +(fontPreviewKey===fontAppliedKey?" · Pasangan ini sudah yang lagi dipakai.":"");
   $("#fontApplyBtn").disabled=fontPreviewKey===fontAppliedKey;
-  $("#fontResetBtn").disabled=fontAppliedKey==="sekarang";
+  $("#fontResetBtn").disabled=fontAppliedKey==="fredoka";
 }
 function fontPairValid(key){
+  if(key==="sekarang")key="fredoka"; /* simpanan font bawaan lama -> Fredoka + Nunito */
   return (typeof key==="string"&&FONT_PAIRS[key])?key:null;
 }
 /* font dari server: preview + yang dipakai disamakan, tanpa toast/audit */
@@ -11752,8 +11907,11 @@ function terapkanFontDariServer(key){
 }
 function applyFontPair(key){
   var pair=FONT_PAIRS[key]; if(!pair)return;
-  if(key!=="sekarang")muatFontGemes();
+  if(key!=="fredoka")muatFontGemes();
   fontAppliedKey=key;
+  /* permanen di HP ini juga: refresh langsung pakai font ini lagi,
+     tidak balik bawaan sambil nunggu server */
+  try{window.localStorage.setItem("wbFontPair",key);}catch(e){}
   document.documentElement.style.setProperty("--font-display",pair.display);
   document.documentElement.style.setProperty("--font-body",pair.body);
   document.documentElement.setAttribute("data-fontpair",key);
@@ -11784,20 +11942,20 @@ $("#fontApplyBtn").addEventListener("click",function(){
   if(simpan===true)
     toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan & disimpan permanen ke server ✦ Semua buyer lihat font ini, keluar-masuk web tidak balik lagi.");
   else if(simpan===false)
-    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan di halaman ini saja — login admin dulu biar tersimpan permanen ke server.");
+    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan & tersimpan di HP ini — refresh tidak balik. Login admin biar semua buyer ikut lihat font ini.");
   else
-    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan di demo lokal ini ✦ Di web live pilihan ini tersimpan permanen di server.");
+    toastDemo("Font "+FONT_PAIRS[fontAppliedKey].label+" diterapkan & tersimpan permanen di HP ini ✦ Refresh tidak balik lagi. Di web live juga tersimpan di server buat semua buyer.");
 });
 $("#fontResetBtn").addEventListener("click",function(){
-  applyFontPair("sekarang");
-  if(typeof logAudit==="function")logAudit("Font","Font dikembalikan ke Playfair Display + Plus Jakarta Sans");
+  applyFontPair("fredoka");
+  if(typeof logAudit==="function")logAudit("Font","Font dikembalikan ke bawaan Fredoka + Nunito");
   var simpan=simpanFontKeServer();
   if(simpan===true)
-    toastDemo("Balik ke font sekarang: Playfair Display + Plus Jakarta Sans — tersimpan permanen ke server ✓");
+    toastDemo("Balik ke font bawaan: Fredoka + Nunito — tersimpan permanen ke server ✓");
   else if(simpan===false)
-    toastDemo("Balik ke font sekarang di halaman ini saja — login admin dulu biar tersimpan permanen ke server.");
+    toastDemo("Balik ke font bawaan Fredoka + Nunito & tersimpan di HP ini — refresh tidak berubah. Login admin biar semua buyer ikut.");
   else
-    toastDemo("Balik ke font sekarang: Playfair Display + Plus Jakarta Sans");
+    toastDemo("Balik ke font bawaan: Fredoka + Nunito");
 });
 $("#fontPvVarianBtn").addEventListener("click",function(){
   toastDemo("Contoh tombol Pilih Varian pakai font "+FONT_PAIRS[fontPreviewKey].label);
@@ -12647,8 +12805,8 @@ function renderPoster(){
   var judul=($("#posterJudul")&&$("#posterJudul").value.trim())||"PRICELIST APP PREMIUM";
   var t=(typeof warnaAktif!=="undefined"&&POSTER_TEMA[warnaAktif])||POSTER_TEMA.maroon;
   var cs=getComputedStyle(document.documentElement);
-  var fDisplay=(cs.getPropertyValue("--font-display")||"'Playfair Display',serif").trim();
-  var fBody=(cs.getPropertyValue("--font-body")||"'Plus Jakarta Sans',sans-serif").trim();
+  var fDisplay=(cs.getPropertyValue("--font-display")||"'Fredoka',sans-serif").trim();
+  var fBody=(cs.getPropertyValue("--font-body")||"'Nunito',sans-serif").trim();
   var produk=katalog.filter(function(p){return !p.hidden&&(kat==="Semua"||p.kat===kat)});
   var ctx=canvas.getContext("2d"), W=1080,H=1350;
   var g=ctx.createLinearGradient(0,0,W,H);
@@ -13058,7 +13216,7 @@ function backupDataDemo(){
     blacklist:blacklist,levelHarga:levelHarga,analitik:analitik,auditLog:auditLog,
     testis:(typeof testis!=="undefined"?testis:[]),
     rewards:(typeof rewards!=="undefined"?rewards:[]),
-    setting:{fontPair:(typeof fontAppliedKey!=="undefined"?fontAppliedKey:"sekarang"),
+    setting:{fontPair:(typeof fontAppliedKey!=="undefined"?fontAppliedKey:"fredoka"),
       warnaTema:(typeof warnaTemaServerValue==="function"?warnaTemaServerValue():"maroon"),
       warnaPerMenu:(typeof warnaPerMenuServerValue==="function"?warnaPerMenuServerValue():{}),
       applied:SETTING_APPLIED,
@@ -13695,7 +13853,7 @@ function varsPerMenu(c){
     "--wpm-aksen-grad":aksenGrad,"--wpm-aksen-ink":accInk,
     "--wpm-acc-bg":accBg,"--wpm-acc-kartu":accKartu,
     "--wpm-line":"rgba("+rgbStr(mixHex(K,T,.4))+",.55)",
-    "--bg":B,"--body-bg":"radial-gradient(920px 540px at 88% -10%,rgba("+rgbStr(A)+",.5),transparent 60%),"
+    "--bg":B,"--body-bg":"radial-gradient(920px 540px at 88% -10%,rgba("+rgbStr(A)+",.24),transparent 60%),"
       +bgGrad,
     "--surface":K,"--surface2":kartu3,"--panel":K,
     "--solid":K,"--solid2":kartu2,
@@ -13761,13 +13919,15 @@ function sinkronWarnaMenuAktif(){
     var gelap=kontras(c.bg,"#ffffff")>=kontras(c.bg,"#000000");
     body.style.backgroundColor=c.bg;
     var gB=c.gloss&&glossyDariId(c.gloss.bg);
+    /* atas-bawah satu warna: glow atas tipis saja, gradasi latar
+       sempit, footer ikut warna yang sama persis */
     body.style.backgroundImage="radial-gradient(circle,"
-      +(gelap?"rgba(255,255,255,.07)":"rgba(0,0,0,.07)")+" 1.5px,transparent 1.7px),"
-      +"radial-gradient(920px 540px at 88% -10%,rgba("+rgbStr(c.aksen)+",.5),transparent 60%),"
-      +"radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.1),transparent 62%),"
+      +(gelap?"rgba(255,255,255,.05)":"rgba(0,0,0,.05)")+" 1.5px,transparent 1.7px),"
+      +"radial-gradient(920px 540px at 88% -10%,rgba("+rgbStr(c.aksen)+",.24),transparent 60%),"
+      +"radial-gradient(780px 540px at -12% 14%,rgba(255,255,255,.04),transparent 62%),"
       +(gB?glossyGradient(gB)
-        :"linear-gradient(165deg,"+mixHex(c.bg,"#ffffff",gelap?.14:.35)+","+c.bg
-        +" 46%,"+mixHex(c.bg,"#000000",.32)+")");
+        :"linear-gradient(180deg,"+mixHex(c.bg,"#ffffff",gelap?.06:.18)+","+c.bg
+        +" 45%,"+mixHex(c.bg,"#000000",.10)+")");
     body.style.backgroundSize="26px 26px,auto,auto,auto";
     body.style.backgroundAttachment="fixed";
   }else{
@@ -14823,6 +14983,7 @@ try{terapkanPeran("Owner",false)}catch(e){}
 var CFG=window.WB_CONFIG||{};
 var LIVE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase);
 var sb=null, adminUser=null, adminRole="", dataSiap=false, katalogServer=false;
+var adminLoginOk=false; /* true hanya setelah Auth + peran admin terverifikasi */
 var baseline={}, syncTimer=null, syncJalan=false, syncUlang=false;
 function el(id){return document.getElementById(id)}
 function esc(x){return (typeof escT2==="function")?escT2(x):String(x==null?"":x)}
@@ -14854,7 +15015,12 @@ if(!LIVE){
 
 /* ---------------- mode live ---------------- */
 document.body.classList.add("wb-live");
-sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey);
+/* sesi login admin TERSIMPAN di HP ini (localStorage): refresh /
+   tutup-buka web tidak login lagi, sampai owner pencet Logout */
+sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{
+  auth:{persistSession:true,autoRefreshToken:true,
+    detectSessionInUrl:false,storage:window.localStorage}
+});
 var pill=document.querySelector(".demo-pill");
 if(pill)pill.textContent="LIVE";
 var infoLive=el("wbModeInfo");
@@ -14988,6 +15154,7 @@ function muatPublik(){
 
 /* ---------------- admin auth ---------------- */
 function kunciAdmin(kunci){
+  adminLoginOk=!kunci;
   var v=el("view-admin");
   if(v)v.classList.toggle("wb-locked",!!kunci);
   var lb=el("wbLiveBox"); if(lb)lb.hidden=!!kunci;
@@ -15034,6 +15201,28 @@ function masukAdmin(user){
       return muatAdmin();
     });
 }
+/* gerbang login (tekan lama logo / ?admin=1): sesi tersimpan di HP ini
+   langsung masuk tanpa login lagi; belum ada sesi = false, gerbang
+   email+password yang tampil */
+window.wbCekSesiAdmin=function(){
+  if(adminLoginOk&&adminUser)return Promise.resolve(true);
+  return sb.auth.getSession().then(function(r){
+    var sesi=r.data&&r.data.session;
+    if(sesi&&sesi.user)return masukAdmin(sesi.user).then(function(){return adminLoginOk;});
+    kunciAdmin(true);
+    return false;
+  }).catch(function(){kunciAdmin(true);return false;});
+};
+window.wbLoginAdmin=function(email,pw){
+  return sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){
+    if(r.error)throw new Error(r.error.message);
+    return masukAdmin(r.data.user).then(function(){
+      if(!adminLoginOk)
+        throw new Error("Email ini belum terdaftar sebagai admin toko.");
+      return true;
+    });
+  });
+};
 if(el("wbLoginBtn"))el("wbLoginBtn").addEventListener("click",function(){
   var email=(el("wbLoginEmail").value||"").trim();
   var pw=el("wbLoginPw").value||"";
@@ -15042,7 +15231,10 @@ if(el("wbLoginBtn"))el("wbLoginBtn").addEventListener("click",function(){
   sb.auth.signInWithPassword({email:email,password:pw}).then(function(r){
     if(r.error){loginMsg("Login gagal: "+r.error.message,true);playSound("admWarn");return;}
     el("wbLoginPw").value="";
-    masukAdmin(r.data.user);
+    masukAdmin(r.data.user).then(function(){
+      if(adminLoginOk&&typeof window.wbBukaAdminSetelahLogin==="function")
+        window.wbBukaAdminSetelahLogin();
+    });
   });
 });
 if(el("admLogoutBtn"))el("admLogoutBtn").addEventListener("click",function(){
@@ -15232,13 +15424,13 @@ function snapshotEntitas(){
       {key:"wording",value:wording},
       {key:"fontPair",value:(typeof fontPairValid==="function"
         &&typeof fontAppliedKey!=="undefined"
-        &&fontPairValid(fontAppliedKey))||"sekarang"},
+        &&fontPairValid(fontAppliedKey))||"fredoka"},
       {key:"warnaTema",value:(typeof warnaTemaServerValue==="function"
         ?warnaTemaServerValue():"maroon")},
       {key:"warnaPerMenu",value:(typeof warnaPerMenuServerValue==="function"
         ?warnaPerMenuServerValue():{})},
       {key:"promoAktif",value:clone(window.WB_PROMO||[])},
-      {key:"musikPlaylist",value:clone((window.WB_MUSIK||[]).filter(function(t){return !t.upload}))}
+      {key:"musikPlaylist",value:clone((window.WB_MUSIK||[]).filter(function(t){return !t.upload&&!t.bawaan}))}
     ]}
   };
 }
@@ -15322,8 +15514,22 @@ function jadwalSync(ms){
 }
 /* Terapkan font admin: simpan sekarang juga ke wb2_settings.fontPair */
 window.wbSimpanFont=function(){
-  if(!adminUser||!dataSiap||adminRole==="Kasir-Viewer")return false;
-  jadwalSync(150);
+  if(!adminUser||adminRole==="Kasir-Viewer")return false;
+  /* tulis LANGSUNG ke wb2_settings.fontPair sekarang juga — tidak
+     menunggu snapshot sync, jadi refresh sesudah Terapkan pun font
+     pilihan tetap yang termuat dari server */
+  var key=(typeof fontPairValid==="function"&&typeof fontAppliedKey!=="undefined"
+    &&fontPairValid(fontAppliedKey))||"fredoka";
+  sb.from("wb2_settings").upsert({key:"fontPair",value:key},{onConflict:"key"})
+    .then(function(r){
+      if(r.error){
+        setSync("Gagal simpan font ke server: "+r.error.message+" — font tetap tersimpan di HP ini.","err");
+        toastDemo("Font tersimpan di HP ini, tapi gagal ke server: "+r.error.message);
+      }else{
+        setSync("Font tersimpan permanen di Supabase · "+jamNow(),"ok");
+      }
+    });
+  if(dataSiap)jadwalSync(400);
   return true;
 };
 /* Terapkan warna admin: simpan sekarang juga ke wb2_settings.warnaTema */
@@ -15773,6 +15979,7 @@ muatPublik().then(cekSesi);
 sb.auth.onAuthStateChange(function(event,sesi){
   if(event==="SIGNED_OUT"){
     adminUser=null;dataSiap=false;kunciAdmin(true);
+    if(typeof tutupAdmin==="function")tutupAdmin();
   }
 });
 })();
@@ -16005,9 +16212,30 @@ document.addEventListener("click",function(e){
   }
 });
 
-/* ---------------- MUSIK PLAYLIST OWNER ---------------- */
-window.WB_MUSIK=window.WB_MUSIK||[];
+/* ---------------- MUSIK PLAYLIST OWNER ----------------
+   Lagu bawaan web: preview RESMI Apple Music "Koyo Jogja Istimewa" —
+   Ndarboy Genk (https://music.apple.com/us/song/koyo-jogja-istimewa/1809956062).
+   Nempel di kode web, jadi permanen: refresh / keluar-masuk web lagunya
+   tetap ada, tidak hilang kayak upload file sesi. Preview resmi Apple
+   durasinya ±30 detik, diputar berulang otomatis. Playlist link dari
+   admin (server) tetap ditambahkan sesudah lagu bawaan ini. */
+var MUSIK_BAWAAN=[{judul:"Koyo Jogja Istimewa — Ndarboy Genk",
+  url:"https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/0c/f6/860cf6f1-d803-49c4-bf9d-5201e0fd412f/mzaf_4768071963894567137.plus.aac.p.m4a",
+  bawaan:true,sumber:"https://music.apple.com/us/song/koyo-jogja-istimewa/1809956062"}];
+function musikGabung(daftarServer){
+  var hasil=MUSIK_BAWAAN.slice();
+  (daftarServer||[]).forEach(function(tr){
+    if(!tr||!tr.url)return;
+    if(hasil.some(function(x){return x.url===tr.url}))return;
+    hasil.push(tr);
+  });
+  return hasil;
+}
+window.WB_MUSIK=musikGabung(window.WB_MUSIK);
 var musikAudio=null, musikIdx=0;
+var musikSudahTap=false;      /* tap pertama di web = musik mulai bunyi */
+var musikJedaManual=false;    /* owner/buyer pencet Jeda sendiri */
+var musikJedaOtomatis=false;  /* lagi jeda karena pindah app/tab */
 function musikAktif(){return (window.WB_MUSIK||[])[musikIdx]||null}
 window.renderMusikAdmin=function(){
   var list=window.WB_MUSIK||[];
@@ -16019,11 +16247,13 @@ window.renderMusikAdmin=function(){
   box.innerHTML=list.length?list.map(function(tr,i){
     return '<div class="adm-item"><div class="adm-item-head"><div class="grow">'
       +'<p style="font-weight:800">'+(i===musikIdx?'<svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.8"/><circle cx="16.5" cy="15.5" r="2.8"/></svg> ':"")+esc2(tr.judul)+' '
-      +(tr.upload?'<span class="badge warn">UPLOAD SESI INI</span>':'<span class="badge ok">LINK PERMANEN</span>')+'</p>'
-      +'<p class="tiny" style="margin-top:4px;word-break:break-all;line-height:1.6">'+esc2(tr.upload?"File dari HP owner — bunyi selama halaman ini dibuka. Buat permanen, tambahkan lewat link.":tr.url)+'</p></div></div>'
+      +(tr.bawaan?'<span class="badge ok">BAWAAN WEB · PERMANEN</span>'
+        :tr.upload?'<span class="badge warn">UPLOAD SESI INI</span>'
+        :'<span class="badge ok">LINK PERMANEN</span>')+'</p>'
+      +'<p class="tiny" style="margin-top:4px;word-break:break-all;line-height:1.6">'+esc2(tr.bawaan?"Preview resmi Apple Music, nempel di web — refresh tidak hilang, bunyi setelah tap pertama, jeda otomatis pas pindah app.":tr.upload?"File dari HP owner — bunyi selama halaman ini dibuka. Buat permanen, tambahkan lewat link.":tr.url)+'</p></div></div>'
       +'<div class="adm-actions">'
       +'<button type="button" class="btn btn-xs" data-musik-putar="'+i+'" data-sound="musikPlay">Putar</button>'
-      +'<button type="button" class="btn btn-xs btn-maroon" data-musik-hapus="'+i+'" data-sound="admMusikHapus">Hapus</button>'
+      +(tr.bawaan?"":'<button type="button" class="btn btn-xs btn-maroon" data-musik-hapus="'+i+'" data-sound="admMusikHapus">Hapus</button>')
       +'</div></div>';
   }).join(""):'<p class="small mut">Playlist masih kosong. Tambah lagu lewat link audio atau upload file di atas.</p>';
   var st=q("#musikAdminStatus");
@@ -16031,25 +16261,82 @@ window.renderMusikAdmin=function(){
   var pb=q("#musikPlayBtn");
   if(pb)pb.innerHTML=(musikAudio&&!musikAudio.paused)?'<svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg> Jeda Musik':'<svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> Putar Musik';
 };
-function musikPutar(idx){
-  var list=window.WB_MUSIK||[]; if(!list.length){toast2("Playlist masih kosong — owner tambah lagu dulu di Admin › Musik");return;}
+function musikSiapkan(){
+  if(musikAudio)return musikAudio;
+  musikAudio=new Audio();
+  musikAudio.preload="auto";
+  musikAudio.addEventListener("ended",function(){
+    /* preview selesai: lanjut lagu berikutnya, lagu tunggal = ulang */
+    if(!musikJedaManual&&!document.hidden)musikPutar(musikIdx+1);
+  });
+  musikAudio.addEventListener("play",window.renderMusikAdmin);
+  musikAudio.addEventListener("pause",window.renderMusikAdmin);
+  return musikAudio;
+}
+function musikPutar(idx,tanpaToast){
+  var list=window.WB_MUSIK||[]; if(!list.length)return;
   musikIdx=((idx%list.length)+list.length)%list.length;
   var tr=list[musikIdx];
-  if(!musikAudio){musikAudio=new Audio();musikAudio.preload="none";
-    musikAudio.addEventListener("ended",function(){musikPutar(musikIdx+1)});
-    musikAudio.addEventListener("play",window.renderMusikAdmin);
-    musikAudio.addEventListener("pause",window.renderMusikAdmin);
-  }
-  if(musikAudio.src!==tr.url)musikAudio.src=tr.url;
-  musikAudio.play().then(function(){toast2(tr.judul)}).catch(function(){
-    toast2("Lagu tidak bisa diputar — cek link audionya ya"); bunyi("error");
+  musikJedaManual=false; musikJedaOtomatis=false;
+  var audio=musikSiapkan();
+  if(audio.src!==tr.url)audio.src=tr.url;
+  var janji=audio.play();
+  if(janji&&janji.then)janji.then(function(){
+    if(!tanpaToast)toast2(tr.judul);
+  }).catch(function(){
+    if(!tanpaToast){toast2("Lagu tidak bisa diputar — cek koneksinya ya");bunyi("error");}
   });
   window.renderMusikAdmin();
 }
 function musikToggle(){
-  if(musikAudio&&!musikAudio.paused){musikAudio.pause();bunyi("musikPause");window.renderMusikAdmin();return;}
+  musikSudahTap=true;
+  if(musikAudio&&!musikAudio.paused){
+    musikJedaManual=true; musikJedaOtomatis=false;
+    musikAudio.pause();bunyi("musikPause");window.renderMusikAdmin();return;
+  }
   musikPutar(musikIdx);
 }
+/* tap pertama di mana saja di web: musik langsung bunyi (aturan browser:
+   audio baru boleh bunyi setelah sentuhan pertama, tidak bisa autoplay
+   dari refresh). Tap di tombol musik sendiri dilewati biar tidak dobel. */
+document.addEventListener("pointerdown",function(e){
+  if(musikSudahTap)return;
+  musikSudahTap=true;
+  if(e.target.closest&&e.target.closest("#musikPlayBtn,#musikAdminPlayBtn,#musikNextBtn,#musikPrevBtn,#musikAdminNextBtn,#musikAdminPrevBtn,[data-musik-putar]"))return;
+  if(typeof soundOn!=="undefined"&&!soundOn)return;
+  if(!musikJedaManual)musikPutar(musikIdx,true);
+},true);
+/* pindah app / tab / ke WA: musik JEDA. Balik ke web: LANJUT sendiri
+   dari posisi terakhir — kecuali memang dijeda manual pakai tombol. */
+function musikJedaKarenaPindah(){
+  if(musikAudio&&!musikAudio.paused){
+    musikJedaOtomatis=true;
+    musikAudio.pause();
+    window.renderMusikAdmin();
+  }
+}
+function musikLanjutBalik(){
+  if(musikJedaOtomatis&&!musikJedaManual&&musikSudahTap&&!document.hidden){
+    musikJedaOtomatis=false;
+    musikPutar(musikIdx,true);
+  }
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden)musikJedaKarenaPindah(); else musikLanjutBalik();
+});
+window.addEventListener("blur",musikJedaKarenaPindah);
+window.addEventListener("pagehide",musikJedaKarenaPindah);
+window.addEventListener("focus",musikLanjutBalik);
+window.addEventListener("pageshow",musikLanjutBalik);
+/* speaker dimatikan = musik ikut jeda; dinyalakan lagi = lanjut */
+var soundBtnMusik=q("#soundBtn");
+if(soundBtnMusik)soundBtnMusik.addEventListener("click",function(){
+  setTimeout(function(){
+    if(typeof soundOn!=="undefined"&&!soundOn){
+      if(musikAudio&&!musikAudio.paused){musikJedaOtomatis=true;musikAudio.pause();window.renderMusikAdmin();}
+    }else musikLanjutBalik();
+  },0);
+});
 document.addEventListener("click",function(e){
   var t=e.target;
   if(t.closest&&t.closest("#musikLinkAddBtn")){
@@ -16098,7 +16385,9 @@ window.wbTerapkanPromoMusik=function(promo,musik){
   if(Array.isArray(promo))window.WB_PROMO=promo;
   if(Array.isArray(musik)){
     var upload=(window.WB_MUSIK||[]).filter(function(t){return t.upload});
-    window.WB_MUSIK=musik.concat(upload);
+    /* lagu bawaan web selalu tetap ada walau playlist server kosong */
+    window.WB_MUSIK=musikGabung(musik).concat(upload);
+    if(musikIdx>=window.WB_MUSIK.length)musikIdx=0;
   }
   window.renderPromoAdmin(); window.renderMusikAdmin();
 };

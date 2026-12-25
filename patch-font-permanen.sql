@@ -16,7 +16,7 @@
 
 -- Baris setting font (hanya kalau belum ada)
 insert into public.wb2_settings(key, value)
-values ('fontPair', '"sekarang"'::jsonb)
+values ('fontPair', '"fredoka"'::jsonb)
 on conflict (key) do nothing;
 
 -- Setting publik sekarang ikut mengirim fontPair ke semua buyer
@@ -30,7 +30,7 @@ set search_path = public as $$
     'wording',    coalesce((select value - 'payDanaNomor' - 'payGopayNomor'
                             from public.wb2_settings where key='wording'), '{}'::jsonb),
     'fontPair',   coalesce((select value from public.wb2_settings where key='fontPair'),
-                           '"sekarang"'::jsonb),
+                           '"fredoka"'::jsonb),
     'warnaTema',  coalesce((select value from public.wb2_settings where key='warnaTema'),
                            '"maroon"'::jsonb),
     'warnaPerMenu', coalesce((select value from public.wb2_settings where key='warnaPerMenu'),
