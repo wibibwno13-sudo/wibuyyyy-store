@@ -26,6 +26,7 @@ dari HP ke GitHub tidak nyangkut folder:
 |---|---|
 | `index.html` | Web toko (root repo GitHub) |
 | `logo-wb.webp`, `icon-192.png`, `icon-512.png` | Logo + ikon PWA (rata root) |
+| `badge-wb.png` | Siluet WB transparan buat ikon kecil notif di status bar Android (rata root) |
 | `manifest.webmanifest` | PWA buyer: pasang ke layar utama, ikon logo WB, start dari beranda (`./`) |
 | `manifest-admin.webmanifest` | PWA admin: ikon logo WB terpisah, langsung buka panel admin (`./?admin=1`) |
 | `sw.js` | Service worker PWA (rata root, sejajar index.html — scope seluruh web) |
@@ -111,7 +112,7 @@ Anon key memang aman dipasang di web karena dijaga RLS + RPC.
 3. Repo GitHub **wibuyyyy-store** → Upload files → pilih **semua isi zip**
    (semua file rata di root: `index.html`, `manifest.webmanifest`,
    `manifest-admin.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`,
-   `logo-wb.webp`, file SQL + panduan — tidak ada folder) → Commit.
+   `badge-wb.png`, `logo-wb.webp`, file SQL + panduan — tidak ada folder) → Commit.
    Jangan upload file zip-nya itu sendiri, dan jangan upload zip GitHub
    ke Netlify.
 4. Settings → Pages → branch `main`, folder `/ (root)` kalau belum aktif.

@@ -22,9 +22,15 @@ try {
     var n = (payload && payload.notification) || {};
     var judul = d.title || n.title || "Order baru masuk — WIbuyyyy";
     var isi = d.body || n.body || "Cek Admin > Rekapan ya.";
+    /* icon = logo WB full-color buat panel notif; badge = siluet WB
+       transparan buat status bar Android (badge cuma dibaca bentuk/
+       alpha-nya — logo full-color opak tampil jadi kotak putih). */
     var ikon = "icon-192.png";
-    try { ikon = new URL("icon-192.png", self.registration.scope).href; }
-    catch (e) {}
+    var ikonStatus = "badge-wb.png";
+    try {
+      ikon = new URL("icon-192.png", self.registration.scope).href;
+      ikonStatus = new URL("badge-wb.png", self.registration.scope).href;
+    } catch (e) {}
     var badgeJanji = Promise.resolve();
     try {
       if (self.navigator && self.navigator.setAppBadge) {
@@ -35,7 +41,7 @@ try {
       return self.registration.showNotification(judul, {
         body: isi,
         icon: ikon,
-        badge: ikon,
+        badge: ikonStatus,
         tag: d.tag || "wb-order",
         renotify: true,
         vibrate: [180, 80, 180],
@@ -55,12 +61,15 @@ try {
       d = (j && (j.data || j.notification)) || {};
     } catch (err) {}
     var ikon = "icon-192.png";
-    try { ikon = new URL("icon-192.png", self.registration.scope).href; }
-    catch (err) {}
+    var ikonStatus = "badge-wb.png";
+    try {
+      ikon = new URL("icon-192.png", self.registration.scope).href;
+      ikonStatus = new URL("badge-wb.png", self.registration.scope).href;
+    } catch (err) {}
     e.waitUntil(self.registration.showNotification(
       d.title || "Order baru masuk — WIbuyyyy", {
         body: d.body || "Cek Admin > Rekapan ya.",
-        icon: ikon, badge: ikon,
+        icon: ikon, badge: ikonStatus,
         tag: d.tag || "wb-order", renotify: true,
         vibrate: [180, 80, 180],
         data: { url: d.url || "", kode: d.kode || "" }
@@ -94,7 +103,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v14-admin-404-notif";
+var WB_CACHE = "wibuyyyy-store-v15-badge-statusbar-wb";
 var WB_ASSETS = [
   "./",
   "./index.html",
@@ -102,6 +111,7 @@ var WB_ASSETS = [
   "./manifest-admin.webmanifest",
   "./icon-192.png",
   "./icon-512.png",
+  "./badge-wb.png",
   "./logo-wb.webp",
   "./koyo-jogja-1menit30.mp3",
   "./assets/koyo-jogja-1menit30.mp3",
@@ -109,7 +119,8 @@ var WB_ASSETS = [
   "./assets/manifest-admin.webmanifest",
   "./assets/logo-wb.webp",
   "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/icon-512.png",
+  "./assets/badge-wb.png"
 ];
 self.addEventListener("install", function (e) {
   e.waitUntil(
