@@ -1,4 +1,4 @@
-/* wibuyyyy store — service worker PWA + push notif order (FCM)
+/* wibuyyyy store — service worker PWA + push notif order + chat (FCM)
    Satu service worker untuk dua tugas, SENGAJA tidak pakai
    firebase-messaging-sw.js terpisah: dua SW rebutan scope yang sama
    bikin token push nyangkut ke SW yang salah (kelas bug token Haechi).
@@ -34,7 +34,12 @@ try {
     var badgeJanji = Promise.resolve();
     try {
       if (self.navigator && self.navigator.setAppBadge) {
-        badgeJanji = self.navigator.setAppBadge(1).catch(function () {});
+        /* badge ikon = jumlah chat belum dibaca kalau push chat
+           mengirimnya, selain itu 1 (order/tes) */
+        var jumlahBadge = parseInt(d.badge, 10);
+        badgeJanji = self.navigator
+          .setAppBadge(jumlahBadge > 0 ? jumlahBadge : 1)
+          .catch(function () {});
       }
     } catch (e) {}
     return badgeJanji.then(function () {
@@ -103,7 +108,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v15-badge-statusbar-wb";
+var WB_CACHE = "wibuyyyy-store-v16-chat-web";
 var WB_ASSETS = [
   "./",
   "./index.html",

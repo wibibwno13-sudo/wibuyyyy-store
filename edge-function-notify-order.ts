@@ -12,6 +12,14 @@
 //     dan belum pernah di-push (notif_sent_at) — isi notif dibangun dari
 //     data order di database, BUKAN dari kiriman browser buyer.
 //   - mode "test": wajib login admin asli (JWT Auth) + wb2_is_admin().
+//   - mode "chat": pesan buyer di chat web (patch-chat-web-26des.sql).
+//     Id pesan harus ada di wb2_chat_messages, pengirimnya buyer, umurnya
+//     < 15 menit, dan belum pernah di-push (notif_sent_at) — satu pesan
+//     satu bunyi, isi notif dibangun dari pesan + ruang di database,
+//     BUKAN dari kiriman browser buyer. Tag per ruang chat: pesan baru
+//     dari buyer yang sama menggantikan notif lamanya di panel (tetap
+//     bunyi tiap pesan) biar panel tidak banjir. Tap notif membuka
+//     Admin > Chat langsung ke ruang buyer itu (?admin=1&chat=<room>).
 // Secret yang harus diisi Wibi sendiri (Edge Functions > Secrets):
 //   FIREBASE_SERVICE_ACCOUNT = isi file JSON private key dari Firebase
 //   Console > Project settings > Service accounts > Generate new private key.
@@ -228,6 +236,10 @@ Deno.serve(async (req: Request) => {
   let isi = "";
   let kodeOrder = "";
   let klaimOrder = false;
+  let klaimChatId = 0;
+  let jenis = mode === "chat" ? "chat" : "order";
+  let roomChat = "";
+  let badgeChat = 0;
 
   if (mode === "test") {
     // Tes push wajib login admin asli — publishable key saja tidak cukup.
@@ -287,6 +299,61 @@ Deno.serve(async (req: Request) => {
     judul = "Order baru masuk — " + kodeOrder;
     isi = `${String(d.nama || "Buyer")} · ${ringkas || "cek rekapan"} · ${rp(Number(order.total))} · Belum Bayar, cek stok lalu kirim payment di WA.`;
     klaimOrder = true;
+  } else if (mode === "chat") {
+    const pesanId = Number(body.pesanId);
+    if (!Number.isInteger(pesanId) || pesanId <= 0) {
+      return json({ ok: false, msg: "Id pesan chat tidak valid." }, 400);
+    }
+    const { data: pesan, error } = await admin
+      .from("wb2_chat_messages")
+      .select("id,room_id,sender,teks,gambar,order_kode,created_at,notif_sent_at")
+      .eq("id", pesanId)
+      .maybeSingle();
+    if (error) {
+      return json({
+        ok: false,
+        msg: "Gagal membaca pesan chat: " + error.message +
+          " (patch-chat-web-26des.sql sudah di-Run?)",
+      }, 500);
+    }
+    if (!pesan) return json({ ok: false, msg: "Pesan chat tidak ditemukan." }, 404);
+    if (pesan.sender !== "buyer") {
+      return json({ ok: false, msg: "Push chat hanya buat pesan buyer." }, 400);
+    }
+    if (pesan.notif_sent_at) {
+      return json({ ok: true, sudahTerkirim: true, terkirim: 0, msg: "Push pesan ini sudah pernah dikirim." });
+    }
+    const umurMs = Date.now() - new Date(pesan.created_at).getTime();
+    if (umurMs > 15 * 60 * 1000) {
+      return json({ ok: false, msg: "Pesan sudah lebih dari 15 menit, push tidak dikirim ulang." }, 410);
+    }
+    const { data: ruang } = await admin
+      .from("wb2_chat_rooms")
+      .select("nama,kode,status,unread_admin")
+      .eq("id", pesan.room_id)
+      .maybeSingle();
+    const namaBuyer = String(ruang?.nama || "Buyer");
+    roomChat = String(pesan.room_id);
+    if (pesan.order_kode) {
+      judul = "Order via chat — " + pesan.order_kode;
+      isi = `${namaBuyer} checkout via chat web. Buka Admin > Chat buat konfirmasi stok + kirim payment.`;
+      kodeOrder = String(pesan.order_kode);
+    } else {
+      judul = "Chat baru — " + namaBuyer;
+      const teks = String(pesan.teks || "").replace(/\s+/g, " ").trim();
+      isi = teks
+        ? teks.slice(0, 180)
+        : "📷 Mengirim gambar (cek Admin > Chat).";
+    }
+    const { data: unreadRows } = await admin
+      .from("wb2_chat_rooms")
+      .select("unread_admin")
+      .neq("status", "arsip");
+    badgeChat = (unreadRows || []).reduce(
+      (s: number, r: { unread_admin: number }) => s + (Number(r.unread_admin) || 0),
+      0,
+    );
+    klaimChatId = pesanId;
   } else {
     return json({ ok: false, msg: "Mode tidak dikenal." }, 400);
   }
@@ -322,6 +389,20 @@ Deno.serve(async (req: Request) => {
   }
 
   // Klaim atomik: hanya 1 panggilan yang menang, sisanya berhenti di sini.
+  if (klaimChatId) {
+    const { data: claimed, error: errKlaim } = await admin
+      .from("wb2_chat_messages")
+      .update({ notif_sent_at: new Date().toISOString() })
+      .eq("id", klaimChatId)
+      .is("notif_sent_at", null)
+      .select("id");
+    if (errKlaim) {
+      return json({ ok: false, msg: "Gagal menandai push chat: " + errKlaim.message }, 500);
+    }
+    if (!claimed || !claimed.length) {
+      return json({ ok: true, sudahTerkirim: true, terkirim: 0, msg: "Push pesan ini sudah pernah dikirim." });
+    }
+  }
   if (klaimOrder) {
     const { data: claimed, error: errKlaim } = await admin
       .from("wb2_orders")
@@ -341,10 +422,20 @@ Deno.serve(async (req: Request) => {
     title: judul.slice(0, 120),
     body: isi.slice(0, 300),
     kode: kodeOrder,
-    url: urlAdmin,
-    tag: "wb-order-" + kodeOrder,
+    jenis,
+    url: jenis === "chat" && roomChat
+      ? urlAdmin + "&chat=" + encodeURIComponent(roomChat)
+      : urlAdmin,
+    tag: jenis === "chat" && roomChat
+      ? "wb-chat-" + roomChat
+      : "wb-order-" + kodeOrder,
     waktu: new Date().toISOString(),
   };
+  if (jenis === "chat") {
+    payload.roomId = roomChat;
+    payload.pesanId = String(klaimChatId);
+    if (badgeChat > 0) payload.badge = String(badgeChat);
+  }
 
   const hasil = await Promise.all(
     tokens.map((t) => kirimKeToken(sa, oauth, t, payload)),
@@ -384,6 +475,11 @@ Deno.serve(async (req: Request) => {
     await admin.from("wb2_orders")
       .update({ notif_sent_at: null })
       .eq("kode", kodeOrder);
+  }
+  if (klaimChatId && terkirim === 0 && mati.length < tokens.length) {
+    await admin.from("wb2_chat_messages")
+      .update({ notif_sent_at: null })
+      .eq("id", klaimChatId);
   }
 
   return json({

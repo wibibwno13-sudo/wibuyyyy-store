@@ -2,6 +2,11 @@
 
 Order baru dari checkout buyer → HP admin bunyi di panel notifikasi +
 badge angka di ikon aplikasi admin + pop-up kalau web lagi dibuka.
+Pesan chat web buyer juga bunyi lewat jalur yang sama (Edge Function
+yang sama, mode `chat`) — urutannya di **PANDUAN-CHAT-WEB.md**: Run
+patch SQL chat sekali, upload zip, deploy ulang Edge Function
+`notify-order` versi terbaru (Verify JWT tetap mati, secret Firebase
+sama, tidak ada setting Firebase baru).
 Firebase project: **wibuyyyy-store** (config + VAPID sudah terpasang di web).
 
 Urutan wajib: **SQL → upload zip → Edge Function → secret Firebase →

@@ -40,6 +40,8 @@ dari HP ke GitHub tidak nyangkut folder:
 | `patch-notif-order-26des.sql` | Patch notif order HP: tabel token FCM admin + RPC token (database yang sudah jalan: jalankan sekali) |
 | `edge-function-notify-order.ts` | Kode Edge Function `notify-order` — paste ke Supabase Edge Functions, Verify JWT DIMATIKAN |
 | `PANDUAN-NOTIF-ORDER.md` | Panduan notif order HP: SQL → zip → Edge Function → secret Firebase → izinkan di HP → tes |
+| `patch-chat-web-26des.sql` | Patch chat web buyer–admin: ruang per buyer terkunci token + RPC chat (database yang sudah jalan: jalankan sekali; instalasi baru sudah termasuk di SQL lengkap) |
+| `PANDUAN-CHAT-WEB.md` | Panduan chat web: SQL chat → zip → deploy ulang Edge Function → tes dua buyer |
 | `PANDUAN-SETUP.md` | Panduan ini |
 
 ## Langkah 1 — Pakai proyek Supabase wibuyyyy store yang LAMA
