@@ -26,8 +26,8 @@
   "name": "wibuyyyy store — by WIbuyyyy",
   "short_name": "wibuyyyy",
   "description": "wibuyyyy store by WIbuyyyy — katalog app premium, loyalty WB, checkout WhatsApp, jasa pembuatan web.",
-  "id": "../",
-  "scope": "../",
-  "start_url": "../",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
   "prefer_related_applications": false
 }

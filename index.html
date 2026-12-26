@@ -40,17 +40,32 @@
   function manifestValid(j,hrefManifest){
     if(!j||!j.name||!j.start_url)return false;
     try{
-      var basis=new URL(hrefManifest,location.origin+location.pathname);
+      var basis=new URL(hrefManifest,document.baseURI);
       var start=new URL(j.start_url,basis);
       var scope=new URL(j.scope||".",basis);
       window.__wbManifestInfo.start=start.href;
       window.__wbManifestInfo.scope=scope.href;
-      /* start_url + scope wajib persis folder web ini; ../ dari root
-         repo lari ke root domain -> aplikasi terpasang membuka 404 */
-      if(start.pathname!==folderWeb())return false;
-      if(scope.pathname!==folderWeb())return false;
       if(admin&&!/[?&]admin=1(?:&|$)/.test(start.search))return false;
-      return true;
+      /* start_url + scope wajib persis folder web ini; ../ dari root
+         repo lari ke root domain -> aplikasi terpasang membuka 404.
+         Isi manifest sekarang ./ (start_url ./?admin=1, scope ./)
+         karena di GitHub file-nya RATA di root repo. */
+      if(start.pathname===folderWeb()&&scope.pathname===folderWeb())
+        return true;
+      /* Varian folder assets/ di preview: isi ./ yang sama terbaca
+         menunjuk folder assets/ itu sendiri — itu BENAR buat zip
+         rata root, bukan manifest rusak, jadi jangan tampilkan
+         peringatan upload ulang di preview. Di github.io tetap
+         ketat: kalau di sana yang ketemu varian assets/, artinya
+         zip di-upload tidak rata root dan harus dibenerin. */
+      if(hrefManifest.indexOf("assets/")===0
+         &&!/\.github\.io$/.test(location.hostname)
+         &&start.pathname===folderWeb()+"assets/"
+         &&scope.pathname===folderWeb()+"assets/"){
+        window.__wbManifestInfo.preview=true;
+        return true;
+      }
+      return false;
     }catch(e){return false}
   }
   function cekManifest(hrefManifest){
@@ -10482,6 +10497,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Pasang Ulang Admin WB — Manifest ./ Beres, Tidak 404 Lagi","Aplikasi Admin WB hasil pasang ulang kemarin masih membuka 404 GitHub Pages. Penyebabnya ketemu di isi file manifest-nya sendiri: start_url ../?admin=1 dan scope ../ — itu benar kalau manifest tinggal di folder assets, tapi di GitHub semua file rata di root repo, jadi ../ lari ke root domain yang tidak ada situsnya. Sekarang manifest admin start_url ./?admin=1, scope ./, id aplikasi diganti (pasang=3) biar prompt instal muncul lagi; manifest buyer sekalian dibenerin ke ./ biar aplikasi buyer tidak kena 404 yang sama. Service worker naik versi biar cache manifest lama di HP dibuang. Yang perlu dilakukan: upload isi zip terbaru ke GitHub SEMUA file rata root (manifest-admin.webmanifest + manifest.webmanifest + sw.js + index.html jangan ketinggalan), uninstall ikon Admin WB lama, buka alamat admin (?admin=1) di tab Chrome, refresh sekali, cek kartu Pasang Aplikasi Admin menampilkan start_url /wibuyyyy-store/?admin=1, lalu Pasang Aplikasi Admin dan Izinkan Notif + Tes Push. WB_CONFIG di zip tetap keisi, tidak ada setting ulang."],
  ["Notif Chat + Order Getar Kuat, Badge Angka Belum Dibaca","Notif push chat buyer kemarin masuk panel HP tapi tidak getar dan badge angka ikon Admin WB tidak tampil. Penyebabnya ketemu: pola getar lama cuma 180ms (tidak kerasa di saku), badge ikon dipasang sebelum notifnya tampil (di Android angkanya ketimpa launcher), badge chat belum dibaca belum nyambung ke ikon aplikasi, dan tiap web dibuka badge ikon langsung dibersihkan walau chatnya belum dibaca. Sekarang: getar chat 3x (350ms) dan order 4x lebih panjang (450ms) biar kebeda tanpa lihat layar — berlaku push background, web lagi dibuka (getar langsung dari halaman), dan jalur cadangan service worker. Badge ikon Admin WB = angka chat belum dibaca dari server (order baru = belum dibaca + 1), dipasang sesudah notif tampil, tidak lagi kehapus cuma karena web dibuka, dan turun sendiri begitu chatnya dibaca di Admin > Chat. Yang perlu dilakukan: upload isi zip terbaru ke GitHub SEMUA file rata root (index.html + sw.js jangan ketinggalan), deploy ulang Edge Function notify-order (paste file terbaru, Verify JWT tetap mati, secret Firebase sama), refresh web admin sekali, lalu Tes Push Asli. Kalau tetap tidak getar, nyalakan toggle Getar + Badge ikon aplikasi di Pengaturan HP > Aplikasi > Admin WB/Chrome > Notifikasi > kategori situs ini (langkahnya ada di kartu Notif Order HP). WB_CONFIG di zip tetap keisi, token tidak perlu diulang."],
  ["Tombol Chat Admin Naik di Atas Bar Menu","Tombol Chat Admin melayang kemarin menutupi menu Jasa Web/Admin di bar bawah HP. Sekarang tombolnya digeser naik di atas bar menu (tidak menutupi menu apa pun) dan tetap besar gampang ditap jempol. Cukup upload isi zip terbaru ke GitHub semua file rata root. WB_CONFIG di zip tetap keisi, tidak ada setting ulang."],
  ["Chat Web Buyer–Admin + Checkout Dua Jalur","Buyer sekarang bisa chat admin langsung dari web (tombol Chat Admin melayang): isi nama + nomor WA sekali, ruang chat khusus buyer itu langsung jadi terkunci kunci rahasia otomatis yang tersimpan di HP-nya — buyer lain tidak bisa membaca ruang itu, dan history tersimpan di Supabase jadi tetap ada walau web ditutup, di-update, atau dibuka lagi sebulan kemudian. Ganti HP / data browser dibersihkan: masuk lagi pakai kode chat (CHT-XXXX-XXXX, tampil di kepala chat) + nomor WA yang sama. Admin membalas dari menu Chat baru (daftar buyer + badge belum dibaca, arsip/blokir/hapus, gambar bukti buyer hanya kelihatan admin); tiap pesan buyer bunyi sekali di panel HP admin lewat Firebase yang sudah ada, tap notifnya langsung membuka ruang buyer itu. Checkout sekarang dua jalur: WhatsApp seperti biasa atau Chat Web — order sama-sama masuk Rekapan, kartu ordernya masuk ruang chat dan admin kirim payment di sana. Anti-spam di server (batas pesan per menit, ruang baru per WA, percobaan kode), buyer menghapus chat hanya menghapus di HP dia (history admin tetap buat bukti order). Yang perlu dilakukan sekali: Run Patch SQL Chat Web di Supabase (Admin > Setting > kartu Database > Salin Patch Chat Web), upload isi zip terbaru ke GitHub semua file rata root, deploy ulang Edge Function notify-order (paste file terbaru, Verify JWT tetap mati, secret Firebase sama — tidak ada setting Firebase baru). WB_CONFIG di zip tetap keisi. Urutan + tes dua buyer: Panduan Chat Web di kartu Database."],
@@ -17797,7 +17813,7 @@ function tampilDiagManifestAdmin(){
         +(terakhir||"tidak terbaca")+"). Upload ulang isi zip rata root, uninstall ikon Admin WB lama, refresh, pasang lagi.";
       return;
     }
-    var href=new URL(kandidat[i],location.origin+folderWeb).href;
+    var href=new URL(kandidat[i],new URL(folderWeb,document.baseURI)).href;
     fetch(href,{cache:"no-store"}).then(function(r){
       if(!r.ok)throw new Error("tidak ada");
       return r.json();
@@ -17806,7 +17822,22 @@ function tampilDiagManifestAdmin(){
       var scope=new URL(j.scope||".",href);
       var valid=start.pathname===folderWeb&&scope.pathname===folderWeb
         &&/[?&]admin=1(?:&|$)/.test(start.search);
-      if(!valid){coba(i+1,start.href);return}
+      if(!valid){
+        /* preview: manifest terbaca dari folder assets/, isi ./
+           (start_url ./?admin=1, scope ./) sudah benar buat zip
+           rata root — sesudah upload ke GitHub terbacanya
+           /wibuyyyy-store/?admin=1. Di github.io keadaan ini
+           artinya upload tidak rata root, tetap diperingatkan. */
+        if(kandidat[i].indexOf("assets/")===0
+           &&!/\.github\.io$/.test(location.hostname)
+           &&start.pathname===folderWeb+"assets/"
+           &&scope.pathname===folderWeb+"assets/"
+           &&/[?&]admin=1(?:&|$)/.test(start.search)){
+          el.textContent="Manifest admin isinya sudah benar buat zip rata root (start_url ./?admin=1, scope ./) — di preview ini file-nya masih di folder assets jadi terbaca "+start.href+". Sesudah isi zip di-upload rata root ke GitHub, terbacanya /wibuyyyy-store/?admin=1 dan aplikasi Admin WB membuka panel admin, bukan 404.";
+          return;
+        }
+        coba(i+1,start.href);return;
+      }
       el.textContent="Manifest admin terbaca: start_url "+start.href
         +" · scope "+scope.href+" — aplikasi Admin WB membuka alamat itu, bukan 404.";
     }).catch(function(){coba(i+1,terakhir)});
@@ -18635,7 +18666,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       diag.textContent="Cek izin HP ini: izin browser = "
         +(typeof Notification==="undefined"?"tidak didukung":Notification.permission)
         +" · dibuka dari "+konteksNotif()
-        +" · alamat "+location.origin+location.pathname
+        +" · alamat "+location.pathname
         +(/[?&]admin=1(?:&|$)/.test(location.search)?"?admin=1":"")+".";
     }
     if(typeof Notification==="undefined"){

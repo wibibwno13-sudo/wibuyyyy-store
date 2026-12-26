@@ -122,7 +122,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v17-getar-badge";
+var WB_CACHE = "wibuyyyy-store-v18-manifest-admin";
 var WB_ASSETS = [
   "./",
   "./index.html",
