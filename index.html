@@ -10201,6 +10201,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Bug Izinkan Notif Beres — Token Kesimpan","Perbaikan Admin > Promo > Notif Order HP: klik Izinkan Notif di HP Ini kemarin error 'cek.then is not a function' (SDK Firebase compat mengembalikan boolean, bukan Promise) — izin browser menyala tapi token tidak pernah tersimpan dan perangkat tidak terdaftar. Sekarang alurnya jalan sampai token tersimpan di Supabase dan perangkat tampil di daftar. Izin yang sudah menyala tidak perlu diulang dari nol: buka web admin saja token diambil + disimpan otomatis, atau pencet Izinkan Notif di HP Ini sekali lagi, lalu Tes Push Asli buat buktiin bunyinya."],
  ["Notif Order Panel HP (Firebase)","Order baru dari checkout buyer sekarang memicu push ke HP admin: bunyi di panel notifikasi + badge angka di ikon Admin WB + pop-up kalau web dibuka, tap notif langsung ke panel admin. Admin > Promo > Izinkan Notif di HP Ini menyimpan token Firebase ke Supabase (wb2_notif_tokens, khusus admin), checkout memanggil Edge Function notify-order yang membangun isi notif dari order di database (satu order satu push, order lama tidak di-push ulang), token mati dibersihkan otomatis. Bug token kelas Haechi ditutup: Verify JWT Edge Function dimatikan (publishable key bukan JWT, itu yang bikin 401), push memakai sw.js PWA yang sama bukan service worker dobel, pesan data-only biar tidak dobel tampil. Database yang sudah jalan: jalankan patch-notif-order-26des.sql sekali, deploy edge-function-notify-order.ts sebagai notify-order, isi secret FIREBASE_SERVICE_ACCOUNT sendiri — urutan lengkap di PANDUAN-NOTIF-ORDER.md."],
  ["Testimoni Sync Server + Blur Beneran Kebuka","Dua perbaikan Admin > Testi. (1) Kiriman testimoni buyer sekarang wajib masuk Supabase lewat wb2_kirim_testi_buyer selama WB_CONFIG terisi — kalau server/jaringan gagal, muncul pesan error jelas dan isian form tidak hilang, tidak lagi diam-diam tersimpan lokal di HP pengirim saja. Mode demo (WB_CONFIG kosong) pesan suksesnya jujur bilang demo lokal belum masuk server, dan Admin > Testi menampilkan peringatan mode demo + tombol Muat Ulang Testi dari Server di mode live. Ingat: isi WB_CONFIG di index.html sebelum upload zip tiap update, cek pill LIVE. (2) Tombol Blur Screenshot Buyer: overlay blur ternyata tertinggal di section admin lama yang berakhir di panel Backup tersembunyi — kliknya jalan tapi overlay tidak pernah kelihatan. Overlay sekarang dipindah jadi anak langsung body, tap Blur langsung membuka layar usap blur. Testimoni contoh Kak Contoh sekarang pakai screenshot contoh biar alur blur + approve bisa dites langsung."],
  ["Blur Screenshot Buyer Bisa Diklik di HP","Perbaikan Admin > Testi: tombol Blur Screenshot Buyer sekarang ditangkap lewat jalur tap HP (pointerup/touchend + hit-test koordinat, sama kayak form testimoni) jadi overlay blur benar-benar kebuka di HP, bukan diam saja. Usap blur langsung nyala begitu overlay kebuka — tinggal usap nama/nomor WA di screenshotnya, tombol toggle/kuas/undo/reset/simpan/batal di overlay juga lewat jalur tap yang sama, dan usapnya ada cadangan sentuhan langsung. Simpan Hasil Blur membuang screenshot mentah, hasil blur jadi foto publik ber-watermark, dan Approve langsung kebuka (setelah checklist izin tercentang)."],
@@ -17877,7 +17878,11 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function toast(t){ if(typeof window.toastDemo==="function")window.toastDemo(t); }
   function urlAdmin(){
-    try{return location.origin+location.pathname+"?admin=1"}catch(e){return ""}
+    /* alamat admin toko yang tetap (sama kayak yang dikunci Edge
+       Function notify-order di server) — bukan URL halaman ini,
+       biar tap notif selalu mendarat di panel admin toko asli.
+       Ganti di sini + di Edge Function kalau domain pindah. */
+    return "https://wibibwno13-sudo.github.io/wibuyyyy-store/?admin=1";
   }
   var sb=null;
   if(LIVE){
@@ -17898,8 +17903,18 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       if(!CFG.firebase||!CFG.firebaseVapidKey){
         resolve({ok:false,msg:"Config Firebase/VAPID belum terisi di WB_CONFIG index.html."});return;
       }
-      var cek=(typeof firebase.messaging.isSupported==="function")
-        ?firebase.messaging.isSupported():Promise.resolve(true);
+      /* SDK compat: isSupported() mengembalikan boolean LANGSUNG,
+         bukan Promise (yang Promise itu SDK modular). Dulu boolean
+         itu di-.then() -> error "cek.then is not a function": izin
+         browser menyala tapi token tidak pernah diambil/tersimpan
+         dan perangkat tidak terdaftar. Bungkus Promise.resolve biar
+         boolean maupun Promise sama-sama jalan. */
+      var cek;
+      try{
+        cek=Promise.resolve(
+          (typeof firebase.messaging.isSupported==="function")
+            ?firebase.messaging.isSupported():true);
+      }catch(e){ cek=Promise.reject(e); }
       cek.then(function(didukung){
         if(!didukung){
           resolve({ok:false,msg:"Browser ini tidak mendukung push notif web. Pakai Chrome Android dari alamat web asli (HTTPS), bukan mode samaran/file lokal."});
@@ -17932,6 +17947,12 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       }).catch(function(e){
         resolve({ok:false,msg:"Cek dukungan push gagal: "+(e&&e.message?e.message:e)});
       });
+    });
+    /* gagal siap jangan dikunci selamanya: percobaan berikutnya
+       (klik Izinkan lagi setelah koneksi/config beres) mulai baru,
+       tidak wajib refresh web dulu */
+    messagingSiap.then(function(hasil){
+      if(!hasil||!hasil.ok)messagingSiap=null;
     });
     return messagingSiap;
   }
@@ -18076,7 +18097,10 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       if(!("Notification" in window))throw new Error("Browser ini tidak mendukung notifikasi.");
       return Notification.requestPermission();
     }).then(function(izin){
-      if(izin!=="granted")throw new Error("Izin notif belum diberikan ("+izin+"). Kalau pop-up tidak muncul lagi, buka pengaturan situs di browser → Notifikasi → Izinkan.");
+      /* browser lama: requestPermission tidak mengembalikan Promise,
+         hasilnya dibaca dari Notification.permission */
+      var hasilIzin=izin||Notification.permission;
+      if(hasilIzin!=="granted")throw new Error("Izin notif belum diberikan ("+hasilIzin+"). Kalau pop-up tidak muncul lagi, buka pengaturan situs di browser → Notifikasi → Izinkan.");
       status("Izin menyala — mengambil token Firebase + menyimpan ke Supabase…");
       return ambilToken();
     }).then(simpanToken).then(function(hasil){
@@ -18144,8 +18168,10 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     ambilToken().catch(function(){return null}).then(function(token){
       tokenLokal=token;
       var janji=Promise.resolve();
-      if(messaging&&typeof messaging.deleteToken==="function")
-        janji=messaging.deleteToken().catch(function(){});
+      if(messaging&&typeof messaging.deleteToken==="function"){
+        try{janji=Promise.resolve(messaging.deleteToken()).catch(function(){});}
+        catch(e){janji=Promise.resolve();}
+      }
       return janji;
     }).then(function(){
       if(!tokenLokal)return {msg:"Token HP ini sudah tidak ada di Firebase."};
@@ -18155,7 +18181,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       });
     }).then(function(hasil){
       try{localStorage.removeItem("wbNotifTokenEkor")}catch(e){}
-      try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){})}catch(e){}
+      try{if(navigator.clearAppBadge)Promise.resolve(navigator.clearAppBadge()).catch(function(){})}catch(e){}
       status("Notif HP ini <b>dimatikan</b> — token dihapus dari Firebase + Supabase. HP admin lain yang terdaftar tetap bunyi.");
       pesan("<b>Notif dimatikan.</b> "+esc(hasil.msg||""),false);
       muatPerangkat();

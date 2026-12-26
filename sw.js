@@ -70,7 +70,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v11-notif";
+var WB_CACHE = "wibuyyyy-store-v12-notif-fix";
 var WB_ASSETS = [
   "./",
   "./index.html",
