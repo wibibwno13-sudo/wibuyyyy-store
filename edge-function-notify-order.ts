@@ -27,6 +27,21 @@
 //     notifnya memasang getar + badge itu; web yang lagi dibuka
 //     (foreground) memakai pola + angka yang sama. Deploy ulang
 //     file ini biar getar/badge versi baru jalan (secret sama).
+//   - prioritas tinggi + TTL pendek (anti delay): webpush Urgency
+//     "high" (setara prioritas tinggi FCM buat token web/PWA —
+//     blok android tidak dipakai karena token Admin WB itu token
+//     web Chrome, bukan aplikasi native) + TTL chat 300 detik /
+//     order 600 detik / tes 180 detik (dulu 86400 = 24 jam, push
+//     yang ketahan antrean bisa datang telat beruntun). Chat juga
+//     pakai header Topic per ruang: pesan yang masih antre di FCM
+//     digantikan pesan terbaru ruang yang sama, panel tidak banjir
+//     notif basi. Tradeoff jujur: HP admin offline/Doze lebih lama
+//     dari TTL = push kedaluwarsa, tidak dikirim telat — chat/order
+//     tetap tersimpan dan kelihatan begitu Admin dibuka.
+//   - server tidak berurutan lagi: query token + hitung badge +
+//     OAuth Google jalan PARALEL bareng validasi pesan/order, bukan
+//     antre 6x bolak-balik sesudahnya. Itu memangkas jeda antara
+//     buyer pencet Kirim dan FCM menerima push.
 // Secret yang harus diisi Wibi sendiri (Edge Functions > Secrets):
 //   FIREBASE_SERVICE_ACCOUNT = isi file JSON private key dari Firebase
 //   Console > Project settings > Service accounts > Generate new private key.
@@ -178,12 +193,21 @@ async function kirimKeToken(
   oauth: string,
   token: string,
   data: Record<string, string>,
+  ttlDetik: number,
+  topic?: string,
 ): Promise<{ ok: boolean; status: number; kode: string; pesan: string }> {
   const message: Record<string, unknown> = {
     token,
     data,
     webpush: {
-      headers: { Urgency: "high", TTL: "86400" },
+      // Urgency high = prioritas tinggi FCM buat web push: HP dibangunkan
+      // sekarang juga (tembus Doze), bukan ditahan antrean hemat baterai.
+      // TTL pendek: lewat dari itu push kedaluwarsa, tidak datang telat.
+      headers: {
+        Urgency: "high",
+        TTL: String(ttlDetik),
+        ...(topic ? { Topic: topic.slice(0, 32) } : {}),
+      },
       ...(data.url && data.url.startsWith("https://")
         ? { fcm_options: { link: data.url } }
         : {}),
@@ -237,6 +261,39 @@ Deno.serve(async (req: Request) => {
   // checkout bisa mengarang link phishing yang kebuka saat admin tap notif.
   // Selalu alamat admin toko yang tetap ini (ganti di sini kalau domain pindah).
   const urlAdmin = "https://wibibwno13-sudo.github.io/wibuyyyy-store/?admin=1";
+
+  // --- Jalan paralel sejak awal (anti delay) ---------------------------------
+  // Token perangkat, hitungan badge, dan OAuth Google TIDAK menunggu
+  // validasi pesan/order selesai — tiga-tiganya jalan bareng validasi di
+  // bawah, jadi sesudah klaim atomik push bisa langsung dikirim ke FCM.
+  // Dulu semuanya berurutan: pesan -> ruang -> token -> OAuth -> klaim ->
+  // badge -> FCM, jedanya kerasa di HP admin. Promise.resolve(...) penting:
+  // query Supabase baru benar-benar jalan begitu di-then, menyimpan builder
+  //-nya saja tidak mengirim apa-apa. Error OAuth ditampung dulu, baru
+  // dilaporkan sesudah validasi lolos (urutan pesan error tetap sama).
+  const janjiToken = Promise.resolve(
+    admin.from("wb2_notif_tokens").select("token"),
+  );
+  const janjiBadge = Promise.resolve(
+    admin.from("wb2_chat_rooms").select("unread_admin").neq("status", "arsip"),
+  );
+  // Validasi gagal = dua janji ini tidak pernah di-await; pasang penampung
+  // biar penolakan jaringannya tidak jadi unhandled rejection.
+  janjiToken.catch(() => {});
+  janjiBadge.catch(() => {});
+  const janjiFirebase = (async () => {
+    const sa = parseServiceAccount();
+    const oauth = await accessToken(sa);
+    return { sa, oauth };
+  })().then(
+    (v) => ({ ok: true as const, sa: v.sa, oauth: v.oauth, pesan: "" }),
+    (e) => ({
+      ok: false as const,
+      sa: null,
+      oauth: "",
+      pesan: e instanceof Error ? e.message : String(e),
+    }),
+  );
 
   // --- Bangun isi notif ------------------------------------------------------
   let judul = "";
@@ -357,10 +414,8 @@ Deno.serve(async (req: Request) => {
     return json({ ok: false, msg: "Mode tidak dikenal." }, 400);
   }
 
-  // --- Token perangkat admin --------------------------------------------------
-  const { data: rows, error: errToken } = await admin
-    .from("wb2_notif_tokens")
-    .select("token");
+  // --- Token perangkat admin (sudah jalan paralel sejak awal) ----------------
+  const { data: rows, error: errToken } = await janjiToken;
   if (errToken) {
     return json({
       ok: false,
@@ -378,14 +433,13 @@ Deno.serve(async (req: Request) => {
   }
 
   // --- Firebase: secret + OAuth dicek SEBELUM order diklaim terkirim --------
-  let sa: ServiceAccount;
-  let oauth: string;
-  try {
-    sa = parseServiceAccount();
-    oauth = await accessToken(sa);
-  } catch (e) {
-    return json({ ok: false, msg: e instanceof Error ? e.message : String(e) }, 500);
+  // (OAuth-nya sendiri sudah jalan paralel sejak awal, tinggal ditunggu)
+  const fb = await janjiFirebase;
+  if (!fb.ok || !fb.sa) {
+    return json({ ok: false, msg: fb.pesan }, 500);
   }
+  const sa: ServiceAccount = fb.sa;
+  const oauth: string = fb.oauth;
 
   // Klaim atomik: hanya 1 panggilan yang menang, sisanya berhenti di sini.
   if (klaimChatId) {
@@ -420,18 +474,12 @@ Deno.serve(async (req: Request) => {
   // Badge ikon Admin WB = total chat belum dibaca di semua ruang
   // (+1 khusus order baru, biar order tidak menimpa angka chat
   // jadi 1). Tabel chat belum ada (patch belum Run) = badge 1.
-  try {
-    const { data: unreadRows } = await admin
-      .from("wb2_chat_rooms")
-      .select("unread_admin")
-      .neq("status", "arsip");
-    badgeChat = (unreadRows || []).reduce(
-      (s: number, r: { unread_admin: number }) => s + (Number(r.unread_admin) || 0),
-      0,
-    );
-  } catch {
-    badgeChat = 0;
-  }
+  // Query-nya sudah jalan paralel sejak awal, tinggal ditunggu.
+  const { data: unreadRows } = await janjiBadge;
+  badgeChat = (unreadRows || []).reduce(
+    (s: number, r: { unread_admin: number }) => s + (Number(r.unread_admin) || 0),
+    0,
+  );
   const jumlahBadge = mode === "order"
     ? badgeChat + 1
     : Math.max(badgeChat, 1);
@@ -439,6 +487,12 @@ Deno.serve(async (req: Request) => {
   const polaGetar = jenis === "chat"
     ? "350,120,350,120,600"
     : "450,120,450,120,450,120,700";
+  // TTL pendek (detik): chat 5 menit, order 10 menit, tes 3 menit.
+  // Dulu 86400 (24 jam) — push yang ketahan bisa datang telat beruntun.
+  const ttlDetik = mode === "test" ? 180 : jenis === "chat" ? 300 : 600;
+  // Topic per ruang chat: yang masih antre di FCM digantikan pesan
+  // terbaru ruang yang sama (badge tetap angka total belum dibaca).
+  const topic = jenis === "chat" && roomChat ? "wb-chat-" + roomChat : undefined;
 
   const payload: Record<string, string> = {
     title: judul.slice(0, 120),
@@ -454,6 +508,8 @@ Deno.serve(async (req: Request) => {
     waktu: new Date().toISOString(),
     badge: String(jumlahBadge),
     vibrate: polaGetar,
+    prioritas: "tinggi",
+    ttl: String(ttlDetik),
   };
   if (jenis === "chat") {
     payload.roomId = roomChat;
@@ -461,7 +517,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const hasil = await Promise.all(
-    tokens.map((t) => kirimKeToken(sa, oauth, t, payload)),
+    tokens.map((t) => kirimKeToken(sa, oauth, t, payload, ttlDetik, topic)),
   );
 
   // Token mati (app di-uninstall / izin dicabut / token berotasi) dibersihkan
@@ -509,6 +565,8 @@ Deno.serve(async (req: Request) => {
     ok: terkirim > 0,
     terkirim,
     perangkat: tokens.length,
+    prioritas: "tinggi",
+    ttlDetik,
     tokenMatiDibersihkan: mati.length,
     adaTokenMati: mati.length > 0,
     gagal,

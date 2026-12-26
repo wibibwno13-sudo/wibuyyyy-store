@@ -4,7 +4,11 @@
    bikin token push nyangkut ke SW yang salah (kelas bug token Haechi).
    Token FCM diambil web dengan registration sw.js ini, dan pesan
    data-only dari Edge Function notify-order ditampilkan di sini
-   sekali saja + badge angka di ikon aplikasi admin. */
+   sekali saja + badge angka di ikon aplikasi admin.
+   Push-nya prioritas tinggi (Urgency high) TTL pendek dari Edge
+   Function (chat 300 detik, order 600 detik): begitu sampai sini
+   notif langsung ditampilkan + getar mulai di denyut pertama,
+   tidak ditahan/dijadwalkan apa pun di service worker. */
 /* Pola getar notif: dikirim Edge Function di data.vibrate
    ("350,120,..."), cadangan per jenis kalau payload lama.
    Pola lama [180,80,180] terlalu pendek — di saku tidak kerasa,
@@ -122,7 +126,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v18-manifest-admin";
+var WB_CACHE = "wibuyyyy-store-v19-push-prioritas-ttl-pendek";
 var WB_ASSETS = [
   "./",
   "./index.html",

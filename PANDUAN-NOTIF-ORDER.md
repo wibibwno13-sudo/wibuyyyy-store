@@ -123,6 +123,23 @@ admin yang terdaftar ikut bunyi.
 
 ## Getar + badge angka (chat & order)
 
+- **Prioritas tinggi + TTL pendek (anti delay):** push chat + order
+  dikirim FCM prioritas tinggi (webpush `Urgency: high` — itu
+  setara prioritas tinggi buat token web/PWA Admin WB) dengan TTL
+  pendek: **chat 300 detik, order 600 detik, Tes Push 180 detik**
+  (dulu 86400 detik/24 jam, push yang ketahan antrean bisa datang
+  telat beruntun). Chat pakai `Topic` per ruang: pesan yang masih
+  antre di FCM digantikan pesan terbaru ruang yang sama, panel
+  tidak banjir notif basi. Edge Function juga jalan paralel
+  (token + badge + OAuth Google bareng validasi), bukan berurutan
+  6x bolak-balik server. Getar mulai di denyut pertama begitu
+  notif tampil di HP.
+- Catatan jujur TTL pendek: HP admin offline / ditahan hemat
+  baterai lebih lama dari TTL = push **kedaluwarsa**, tidak
+  dikirim telat. Chat/order-nya tetap tersimpan dan kelihatan
+  begitu Admin dibuka. Biar HP tidak menahan notif: Pengaturan HP
+  → **Baterai** → Admin WB (atau Chrome) → pilih **Tidak
+  dibatasi**.
 - Chat buyer: getar **3x** (350ms). Order baru / Tes Push: getar
   **4x lebih panjang** (450ms) — kebeda tanpa lihat layar. Pola
   lama 180ms tidak kerasa di saku, itu yang bikin HP dikira tidak
@@ -157,6 +174,7 @@ Tombol **Tes Push Asli** menampilkan jawaban server apa adanya:
 | Izin notif **denied** padahal situs ada di daftar “Diizinkan” Chrome | Toggle Notifikasi aplikasi di HP mati, atau izin diberikan di konteks beda (tab Chrome vs aplikasi Admin WB — dua-duanya punya toggle sendiri) | Urut: **1)** tab Chrome → ikon tune/gembok di kiri alamat → Izin → Notifikasi → Izinkan. **2)** Pengaturan HP → Aplikasi → **Chrome** → Notifikasi → nyalakan. **3)** Kalau membuka dari aplikasi Admin WB: Pengaturan HP → Aplikasi → **Admin WB** → Notifikasi → nyalakan. Balik ke web (status izin langsung segar sendiri), pencet **Izinkan Notif di HP Ini** lagi — token baru dibuat + disimpan, lalu **Tes Push Asli**. Baris “Cek izin HP ini” di kartu notif menunjukkan izin + konteks (tab/aplikasi) + alamat yang lagi dibuka, cocokkan dari situ |
 | Aplikasi **Admin WB membuka 404** GitHub Pages | Ikon lama terpasang dari manifest lama yang `start_url`-nya lari ke root domain (`../?admin=1` dari root repo), kesimpan cache service worker | **Uninstall ikon Admin WB lama** dulu. Upload isi zip terbaru ke GitHub — **semua file rata di root**, termasuk `manifest-admin.webmanifest` + `sw.js` (jangan cuma `index.html`). Buka `https://wibibwno13-sudo.github.io/wibuyyyy-store/?admin=1` di **tab Chrome**, refresh sekali, cek kartu Pasang Aplikasi Admin menampilkan `start_url …/wibuyyyy-store/?admin=1`, lalu **Pasang Aplikasi Admin**. Ikon baru membuka panel admin, bukan 404 |
 | Notif masuk tapi tidak getar / badge angka tidak tampil | Toggle Getar / Badge ikon aplikasi kategori notifikasi situs ini mati di HP, atau mode senyap/Jangan Ganggu nyala, atau zip + Edge Function masih versi lama | Nyalakan Getar + Badge ikon aplikasi (Pengaturan HP → Aplikasi → Admin WB/Chrome → Notifikasi → kategori situs ini), matikan mode senyap, upload zip terbaru + deploy ulang Edge Function, lalu Tes Push Asli |
+| Notif **telat** (chat sudah masuk di Admin, bunyi/getar menyusul) | Edge Function masih versi lama (TTL 24 jam + query berurutan), atau hemat baterai HP menahan Chrome/Admin WB (Doze) | Upload zip terbaru + **deploy ulang Edge Function** versi prioritas tinggi TTL pendek (chat 300 detik, order 600 detik), lalu Pengaturan HP → Baterai → Admin WB/Chrome → **Tidak dibatasi**. Tes: Tes Push Asli + chat dari HP lain sambil layar admin dikunci |
 | Token gagal diambil / messaging tidak didukung | Browser lama / bukan HTTPS / mode samaran | Pakai Chrome Android dari alamat GitHub Pages asli, bukan file lokal |
 
 Catatan jujur:
