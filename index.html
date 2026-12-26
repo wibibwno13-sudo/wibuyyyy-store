@@ -75,7 +75,19 @@
 window.WB_CONFIG = {
   supabaseUrl: "https://sdoxzrjhyguqcypbqxkq.supabase.co",
   supabaseAnonKey: "sb_publishable_WtfOE8rU3jyuuW9a68tfGQ_tojckcOE",
-  adminEmail: "wibibwno13@gmail.com"
+  adminEmail: "wibibwno13@gmail.com",
+  /* Notif order HP (FCM). Config + VAPID ini publik, aman di web.
+     Private key Firebase TIDAK di sini — itu secret Edge Function
+     notify-order di Supabase (lihat PANDUAN-NOTIF-ORDER.md). */
+  firebase: {
+    apiKey: "AIzaSyDF0W7yzJ38yk9uk90MPFd4fWAdTt3GYS4",
+    authDomain: "wibuyyyy-store.firebaseapp.com",
+    projectId: "wibuyyyy-store",
+    storageBucket: "wibuyyyy-store.firebasestorage.app",
+    messagingSenderId: "527792767674",
+    appId: "1:527792767674:web:524080913c4d6288927883"
+  },
+  firebaseVapidKey: "BITE0WJCEwCl_JtT-P3bQWgC0M9M6FB6LY7wZy_lXE2jAGoqy9dNo5ZxFjZZH2tWrNGJ_5oCn6Z6m1MhEBBTesk"
 };
 </script>
 <script>
@@ -114,6 +126,8 @@ window.WB_CONFIG = {
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" integrity="sha384-xPlYsSCG/gQjLwknZeAPdZpraBh7KIZ+GVbdBo3yzz8sCINvO7Kj215CUGYANena" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -3079,6 +3093,12 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <a class="btn btn-sm" href="assets/patch-warna-tema.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Warna Tema</a>
         <a class="btn btn-sm" href="assets/patch-warna-per-menu.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Warna Per Menu</a>
         <span class="tiny" style="flex-basis:100%;line-height:1.65">SQL lengkap di tombol Salin dan Download isinya sama persis, aditif <code>wb2_</code> — tidak menghapus data, tidak seed katalog lagi. Database yang sudah jalan: jalankan Patch SQL Promo/Musik/Testi sekali, lalu Patch SQL Loyalty/Checkout 26 Des sekali (checkout WA tanpa payment di web, kartu selamanya, tukar stamp pilihan buyer, member otomatis dari nomor WA).</span>
+        <a class="btn btn-sm btn-gold" href="assets/patch-notif-order-26des.sql" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Patch SQL Notif Order HP</a>
+        <button type="button" class="btn btn-sm btn-gold" id="sqlPatchNotifCopyBtn" data-sound="admSqlCopy">Salin Patch Notif Order</button>
+        <a class="btn btn-sm" href="assets/edge-function-notify-order.ts" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Edge Function notify-order</a>
+        <button type="button" class="btn btn-sm" id="edgeNotifCopyBtn" data-sound="admSqlCopy">Salin Edge Function Notif</button>
+        <a class="btn btn-sm" href="assets/PANDUAN-NOTIF-ORDER.md" download data-sound="admEkspor"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Panduan Notif Order</a>
+        <span class="tiny" style="flex-basis:100%;line-height:1.65">Notif order HP: jalankan Patch SQL Notif Order sekali, deploy Edge Function <code>notify-order</code> dengan <b>Verify JWT dimatikan</b>, isi secret <code>FIREBASE_SERVICE_ACCOUNT</code> sendiri di Supabase, lalu Admin &gt; Promo &gt; Izinkan Notif di HP Ini. Urutan lengkapnya di Panduan Notif Order.</span>
         <a class="btn btn-sm btn-gold" href="assets/wibuyyyy-store.zip" download data-sound="admBackup"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Download Zip Web Asli</a>
         <a class="btn btn-sm" href="assets/PANDUAN-SETUP.md" download data-sound="admEkspor"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Panduan Setup</a>
       </div>
@@ -4251,6 +4271,20 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <button type="button" class="btn btn-sm" id="notifTesBtn" data-sound="admNotifTes">Tes demo lokal</button>
       </div>
       <p class="tiny" style="margin-top:9px;line-height:1.65">Tes demo cuma contoh tampilan popup + badge di HP ini.</p>
+      <div class="set-group" id="notifHpGroup">
+        <div class="set-head"><span class="chip">PANEL HP</span><h4>Notif Order HP (Firebase)</h4></div>
+        <p class="small mut" style="line-height:1.65">Order baru dari checkout buyer bunyi di panel notifikasi HP admin + badge angka di ikon aplikasi Admin WB, walau web lagi ditutup. Tap notifnya langsung kebuka panel admin. Tiap HP admin izinkan sendiri-sendiri — semua HP yang terdaftar ikut bunyi.</p>
+        <p class="small" id="notifHpStatus" style="margin-top:10px;line-height:1.65" aria-live="polite">Mengecek status notif HP ini…</p>
+        <div class="adm-actions" style="margin-top:12px">
+          <button type="button" class="btn btn-gold btn-sm" id="notifIzinkanBtn" data-sound="admNotifTes">Izinkan Notif di HP Ini</button>
+          <button type="button" class="btn btn-sm" id="notifTesPushBtn" data-sound="admNotifTes">Tes Push Asli</button>
+          <button type="button" class="btn btn-sm" id="notifMatikanBtn" data-sound="admNotifClear">Matikan Notif di HP Ini</button>
+        </div>
+        <div id="notifHpMsg"></div>
+        <p class="tiny" style="margin-top:9px;line-height:1.65">Perangkat admin terdaftar:</p>
+        <div id="notifPerangkatList" style="margin-top:6px"></div>
+        <p class="tiny" style="margin-top:9px;line-height:1.65">Syarat server (sekali saja): Patch SQL Notif Order sudah di-Run, Edge Function <code>notify-order</code> ter-deploy dengan Verify JWT mati, secret <code>FIREBASE_SERVICE_ACCOUNT</code> terisi. Kalau Tes Push Asli gagal, pesan error servernya tampil apa adanya di sini — cocokkan dengan Panduan Notif Order di kartu Database.</p>
+      </div>
       <div class="set-group">
         <div class="set-head"><span class="chip">PROMO AKTIF SEKARANG</span><h4>Banner Beranda</h4></div>
         <p class="small mut" style="line-height:1.65">Promo paling atas yang tampil sebagai banner di beranda pembeli. Tap Hapus promo dua kali buat menurunkannya — banner langsung hilang dari beranda.</p>
@@ -10167,6 +10201,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Notif Order Panel HP (Firebase)","Order baru dari checkout buyer sekarang memicu push ke HP admin: bunyi di panel notifikasi + badge angka di ikon Admin WB + pop-up kalau web dibuka, tap notif langsung ke panel admin. Admin > Promo > Izinkan Notif di HP Ini menyimpan token Firebase ke Supabase (wb2_notif_tokens, khusus admin), checkout memanggil Edge Function notify-order yang membangun isi notif dari order di database (satu order satu push, order lama tidak di-push ulang), token mati dibersihkan otomatis. Bug token kelas Haechi ditutup: Verify JWT Edge Function dimatikan (publishable key bukan JWT, itu yang bikin 401), push memakai sw.js PWA yang sama bukan service worker dobel, pesan data-only biar tidak dobel tampil. Database yang sudah jalan: jalankan patch-notif-order-26des.sql sekali, deploy edge-function-notify-order.ts sebagai notify-order, isi secret FIREBASE_SERVICE_ACCOUNT sendiri — urutan lengkap di PANDUAN-NOTIF-ORDER.md."],
  ["Testimoni Sync Server + Blur Beneran Kebuka","Dua perbaikan Admin > Testi. (1) Kiriman testimoni buyer sekarang wajib masuk Supabase lewat wb2_kirim_testi_buyer selama WB_CONFIG terisi — kalau server/jaringan gagal, muncul pesan error jelas dan isian form tidak hilang, tidak lagi diam-diam tersimpan lokal di HP pengirim saja. Mode demo (WB_CONFIG kosong) pesan suksesnya jujur bilang demo lokal belum masuk server, dan Admin > Testi menampilkan peringatan mode demo + tombol Muat Ulang Testi dari Server di mode live. Ingat: isi WB_CONFIG di index.html sebelum upload zip tiap update, cek pill LIVE. (2) Tombol Blur Screenshot Buyer: overlay blur ternyata tertinggal di section admin lama yang berakhir di panel Backup tersembunyi — kliknya jalan tapi overlay tidak pernah kelihatan. Overlay sekarang dipindah jadi anak langsung body, tap Blur langsung membuka layar usap blur. Testimoni contoh Kak Contoh sekarang pakai screenshot contoh biar alur blur + approve bisa dites langsung."],
  ["Blur Screenshot Buyer Bisa Diklik di HP","Perbaikan Admin > Testi: tombol Blur Screenshot Buyer sekarang ditangkap lewat jalur tap HP (pointerup/touchend + hit-test koordinat, sama kayak form testimoni) jadi overlay blur benar-benar kebuka di HP, bukan diam saja. Usap blur langsung nyala begitu overlay kebuka — tinggal usap nama/nomor WA di screenshotnya, tombol toggle/kuas/undo/reset/simpan/batal di overlay juga lewat jalur tap yang sama, dan usapnya ada cadangan sentuhan langsung. Simpan Hasil Blur membuang screenshot mentah, hasil blur jadi foto publik ber-watermark, dan Approve langsung kebuka (setelah checklist izin tercentang)."],
  ["Bukti Testimoni Buyer","Form Kirim Testimoni sekarang ada kolom bukti opsional biar buyer percaya bukan karangan: Order ID (diverifikasi server ke tabel order, tampil di testimoni publik + tombol Cek Status Order) dan upload screenshot chat order. Screenshot mentah khusus admin, tidak pernah tampil publik — admin blur nama/nomor WA lewat tombol Blur Screenshot Buyer di Admin > Testi (approve terkunci sebelum blur), hasil blur ber-watermark logo WB yang tampil setelah approve. Moderasi tetap, kiriman tidak tampil sebelum approve. Database yang sudah jalan: jalankan patch-testi-bukti-26des.sql sekali."],
@@ -15689,6 +15724,9 @@ tangkap("checkoutBtn",function(){
     };
     order.modalTotal=order.items.reduce(function(s,it){return s+(it.modal||0)*it.qty},0);
     orders.unshift(order); if(window.wbNotifOrderBaru)window.wbNotifOrderBaru(order);
+    /* push panel HP admin: server yang membangun isi notif dari order
+       di database; gagal push tidak mengganggu checkout/WA buyer */
+    if(window.wbKirimNotifOrder)window.wbKirimNotifOrder(order.kode);
     var tServer={sub:r.subtotal,disc:r.disc,total:r.total,
       voucher:r.voucherKode?{kode:r.voucherKode}:null,hematLevel:r.hematLevel||0};
     var txt=(typeof billCheckoutText==="function")
@@ -16177,6 +16215,11 @@ function syncNotifBadge(){
     var b=q(sel); if(!b)return;
     b.hidden=notifBadge<=0; b.textContent=notifBadge>0?String(notifBadge):"";
   });
+  /* badge angka di ikon aplikasi (Admin WB) ikut jumlah yang sama */
+  try{
+    if(navigator.setAppBadge&&notifBadge>0)navigator.setAppBadge(notifBadge).catch(function(){});
+    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});
+  }catch(e){}
 }
 window.wbNotifOrderBaru=function(order){
   notifBadge++; syncNotifBadge(); bunyi("notifOrder");
@@ -17415,6 +17458,8 @@ document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("#sqlCopyBtn"))salinFileSql("assets/supabase-setup.sql","SQL lengkap wb2_");
   if(e.target.closest&&e.target.closest("#sqlPatchCopyBtn"))salinFileSql("assets/patch-qaika-wah.sql","Patch SQL promo/musik/testi");
   if(e.target.closest&&e.target.closest("#sqlPatchLoyaltyCopyBtn"))salinFileSql("assets/patch-loyalty-checkout-26des.sql","Patch SQL loyalty/checkout 26 Des");
+  if(e.target.closest&&e.target.closest("#sqlPatchNotifCopyBtn"))salinFileSql("assets/patch-notif-order-26des.sql","Patch SQL notif order HP");
+  if(e.target.closest&&e.target.closest("#edgeNotifCopyBtn"))salinFileSql("assets/edge-function-notify-order.ts","Edge Function notify-order");
 });
 
 /* ---------------- PWA DEPAN + ADMIN ---------------- */
@@ -17804,6 +17849,345 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     if(!b)return;
     if(kunci(b)===tapTerakhir.id){e.preventDefault();e.stopPropagation();}
   },true);
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   NOTIF ORDER PANEL HP — Firebase Cloud Messaging
+   Admin izinkan notif -> token tersimpan di Supabase (wb2_notif_tokens,
+   RPC khusus admin) -> checkout buyer memanggil Edge Function
+   notify-order -> push panel HP + badge ikon + pop-up foreground.
+   Anti bug token Haechi:
+   - token diambil dengan registration sw.js PWA yang sama (bukan
+     firebase-messaging-sw.js terpisah yang rebutan scope);
+   - registration ditunggu sampai ACTIVE sebelum getToken;
+   - tiap admin buka web dengan izin menyala, token diambil ulang +
+     disimpan ulang (token berotasi tidak bikin push nyangkut);
+   - panggilan Edge Function tidak mengandalkan JWT dari publishable
+     key (Verify JWT fungsi dimatikan, fungsi memvalidasi order/admin
+     sendiri di server — lihat PANDUAN-NOTIF-ORDER.md).
+   ========================================================================== */
+(function(){
+  "use strict";
+  var CFG=window.WB_CONFIG||{};
+  var LIVE=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase);
+  function el(id){return document.getElementById(id)}
+  function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function toast(t){ if(typeof window.toastDemo==="function")window.toastDemo(t); }
+  function urlAdmin(){
+    try{return location.origin+location.pathname+"?admin=1"}catch(e){return ""}
+  }
+  var sb=null;
+  if(LIVE){
+    try{
+      sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{
+        auth:{persistSession:true,autoRefreshToken:true,
+          detectSessionInUrl:false,storage:window.localStorage}
+      });
+    }catch(e){ sb=null; }
+  }
+  var messaging=null, messagingSiap=null;
+  function siapkanMessaging(){
+    if(messagingSiap)return messagingSiap;
+    messagingSiap=new Promise(function(resolve){
+      if(!window.firebase||!firebase.messaging){
+        resolve({ok:false,msg:"SDK Firebase belum termuat — cek koneksi lalu refresh webnya."});return;
+      }
+      if(!CFG.firebase||!CFG.firebaseVapidKey){
+        resolve({ok:false,msg:"Config Firebase/VAPID belum terisi di WB_CONFIG index.html."});return;
+      }
+      var cek=(typeof firebase.messaging.isSupported==="function")
+        ?firebase.messaging.isSupported():Promise.resolve(true);
+      cek.then(function(didukung){
+        if(!didukung){
+          resolve({ok:false,msg:"Browser ini tidak mendukung push notif web. Pakai Chrome Android dari alamat web asli (HTTPS), bukan mode samaran/file lokal."});
+          return;
+        }
+        try{
+          if(!firebase.apps||!firebase.apps.length)firebase.initializeApp(CFG.firebase);
+          messaging=firebase.messaging();
+        }catch(e){
+          resolve({ok:false,msg:"Firebase gagal disiapkan: "+(e&&e.message?e.message:e)});return;
+        }
+        /* pop-up + badge saat web admin lagi dibuka di depan */
+        try{
+          messaging.onMessage(function(payload){
+            var d=(payload&&payload.data)||{};
+            var kode=d.kode||"";
+            /* checkout dari HP admin sendiri: pop-up lokal sudah tampil,
+               push foreground yang sama jangan dobel badge */
+            if(kode&&window.__wbNotifKodeTerakhir===kode
+               &&Date.now()-(window.__wbNotifKodeWaktu||0)<60000)return;
+            if(kode&&kode!=="TES"&&typeof window.wbNotifOrderBaru==="function"){
+              window.wbNotifOrderBaru({kode:kode,nama:(d.body||"Buyer").split(" · ")[0],total:0});
+            }else{
+              toast(d.title||"Notif WIbuyyyy masuk");
+              pesan(d.title?("<b>"+esc(d.title)+"</b><br>"+esc(d.body||"")):"Notif masuk.",false);
+            }
+          });
+        }catch(e){}
+        resolve({ok:true});
+      }).catch(function(e){
+        resolve({ok:false,msg:"Cek dukungan push gagal: "+(e&&e.message?e.message:e)});
+      });
+    });
+    return messagingSiap;
+  }
+  function registrationSw(){
+    if(!("serviceWorker" in navigator))
+      return Promise.reject(new Error("Browser ini tidak punya service worker."));
+    if(window.self!==window.top)
+      return Promise.reject(new Error("Push hanya jalan di web asli yang dibuka langsung (GitHub Pages / aplikasi Admin WB), bukan di preview iframe ini."));
+    function tungguAktif(reg){
+      if(reg.active)return Promise.resolve(reg);
+      var sw=reg.installing||reg.waiting;
+      if(!sw)return navigator.serviceWorker.ready.then(function(){return reg});
+      return new Promise(function(resolve){
+        var selesai=false;
+        function beres(){ if(!selesai){selesai=true;resolve(reg)} }
+        sw.addEventListener("statechange",function(){
+          if(sw.state==="activated"||reg.active)beres();
+        });
+        setTimeout(beres,10000);
+      });
+    }
+    return navigator.serviceWorker.register("sw.js")
+      .catch(function(){return navigator.serviceWorker.register("assets/sw.js")})
+      .then(tungguAktif);
+  }
+  function labelPerangkat(){
+    var ua=navigator.userAgent||"";
+    var os=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iPhone/iPad"
+      :/Windows/i.test(ua)?"Windows":/Macintosh/i.test(ua)?"Mac":"Perangkat";
+    var br=/SamsungBrowser/i.test(ua)?"Samsung Internet"
+      :/Edg\//i.test(ua)?"Edge":/Firefox/i.test(ua)?"Firefox"
+      :/Chrome/i.test(ua)?"Chrome":/Safari/i.test(ua)?"Safari":"Browser";
+    var standalone=false;
+    try{standalone=window.matchMedia("(display-mode: standalone)").matches
+      ||navigator.standalone===true}catch(e){}
+    return "HP admin · "+os+" · "+br+(standalone?" · aplikasi terpasang":"");
+  }
+  function sesiAdmin(){
+    if(!sb)return Promise.resolve(null);
+    return sb.auth.getSession().then(function(r){
+      return (r&&r.data&&r.data.session)||null;
+    }).catch(function(){return null});
+  }
+  function status(teks){
+    var b=el("notifHpStatus"); if(b)b.innerHTML=teks;
+  }
+  function pesan(html,err){
+    var b=el("notifHpMsg");
+    if(b)b.innerHTML=html?'<div class="result'+(err?" err":"")+'" style="margin-top:10px">'+html+"</div>":"";
+  }
+  function renderPerangkat(daftar){
+    var b=el("notifPerangkatList"); if(!b)return;
+    if(!daftar||!daftar.length){
+      b.innerHTML='<p class="tiny" style="line-height:1.65">Belum ada perangkat terdaftar. Pencet Izinkan Notif di HP Ini dulu.</p>';
+      return;
+    }
+    b.innerHTML=daftar.map(function(d){
+      var kapan="";
+      try{kapan=new Date(d.terakhirAktif).toLocaleString("id-ID",
+        {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){}
+      return '<div class="list-row"><span class="badge gold">AKTIF</span>'
+        +'<span class="grow small" style="line-height:1.6">'+esc(d.label||"HP admin")
+        +' <span class="mut">· '+esc(d.email||"")+' · token …'+esc(d.tokenEkor||"")
+        +(kapan?' · terakhir '+esc(kapan):"")+"</span></span></div>";
+    }).join("");
+  }
+  function muatPerangkat(){
+    if(!sb)return Promise.resolve();
+    return sesiAdmin().then(function(sesi){
+      if(!sesi){renderPerangkat([]);return}
+      return sb.rpc("wb2_daftar_token_notif").then(function(r){
+        if(r.error)throw new Error(r.error.message);
+        renderPerangkat(r.data||[]);
+      });
+    }).catch(function(e){
+      var b=el("notifPerangkatList");
+      if(b)b.innerHTML='<p class="tiny" style="line-height:1.65">Daftar perangkat belum bisa dibaca: '
+        +esc(e.message||e)+' — pastikan patch-notif-order-26des.sql sudah di-Run sekali di Supabase.</p>';
+    });
+  }
+  function ambilToken(){
+    return siapkanMessaging().then(function(siap){
+      if(!siap.ok)throw new Error(siap.msg);
+      return registrationSw();
+    }).then(function(reg){
+      return messaging.getToken({
+        vapidKey:CFG.firebaseVapidKey,
+        serviceWorkerRegistration:reg
+      });
+    }).then(function(token){
+      if(!token)throw new Error("Firebase tidak memberi token. Pastikan izin notif Izinkan, lalu coba lagi; kalau tetap kosong, hapus data situs ini di browser lalu izinkan ulang.");
+      return token;
+    });
+  }
+  function simpanToken(token){
+    return sb.rpc("wb2_simpan_token_notif",{
+      p_token:token,p_label:labelPerangkat(),p_ua:(navigator.userAgent||"").slice(0,300)
+    }).then(function(r){
+      if(r.error)throw new Error(r.error.message
+        +" — pastikan patch-notif-order-26des.sql sudah di-Run dan login pakai email admin toko.");
+      try{localStorage.setItem("wbNotifTokenEkor",token.slice(-6))}catch(e){}
+      return r.data||{};
+    });
+  }
+  function segarkanStatus(){
+    if(!("Notification" in window)){
+      status("<b>Browser ini tidak mendukung notifikasi.</b> Pakai Chrome Android dari web asli.");
+      return;
+    }
+    if(Notification.permission==="granted"){
+      var ekor="";
+      try{ekor=localStorage.getItem("wbNotifTokenEkor")||""}catch(e){}
+      status("<b>Notif aktif di HP ini</b> — izin menyala"
+        +(ekor?", token …"+esc(ekor)+" tersimpan di Supabase":"")
+        +". Order baru bakal bunyi di panel HP + badge ikon Admin WB.");
+    }else if(Notification.permission==="denied"){
+      status("<b>Izin notif diblokir browser.</b> Buka pengaturan situs ini di browser → Notifikasi → Izinkan, lalu pencet Izinkan Notif di HP Ini lagi.");
+    }else{
+      status("Notif HP ini <b>belum diizinkan</b>. Pencet Izinkan Notif di HP Ini, lalu pilih Izinkan/Allow di pop-up browser.");
+    }
+  }
+  /* token refresh diam-diam: izin sudah menyala + admin login ->
+     ambil token terbaru dan simpan ulang, sekali per buka web */
+  var refreshSudah=false;
+  function refreshTokenDiam(){
+    if(refreshSudah||!sb)return;
+    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    if(window.self!==window.top)return;
+    refreshSudah=true;
+    sesiAdmin().then(function(sesi){
+      if(!sesi)return;
+      return ambilToken().then(simpanToken).then(function(){
+        segarkanStatus(); muatPerangkat();
+      });
+    }).catch(function(){ /* diam: tombol manual tetap bisa dipakai */ });
+  }
+  function izinkan(){
+    pesan("",false);
+    if(!LIVE||!sb){pesan("Mode demo lokal — notif HP hanya jalan di web live yang WB_CONFIG-nya terisi.",true);return}
+    sesiAdmin().then(function(sesi){
+      if(!sesi)throw new Error("Login admin dulu di kartu Login Admin (?admin=1), baru izinkan notif — token hanya boleh disimpan admin toko.");
+      if(!("Notification" in window))throw new Error("Browser ini tidak mendukung notifikasi.");
+      return Notification.requestPermission();
+    }).then(function(izin){
+      if(izin!=="granted")throw new Error("Izin notif belum diberikan ("+izin+"). Kalau pop-up tidak muncul lagi, buka pengaturan situs di browser → Notifikasi → Izinkan.");
+      status("Izin menyala — mengambil token Firebase + menyimpan ke Supabase…");
+      return ambilToken();
+    }).then(simpanToken).then(function(hasil){
+      segarkanStatus(); muatPerangkat();
+      pesan("<b>Berhasil ✦</b> "+esc(hasil.msg||"Token tersimpan.")
+        +" Sekarang pencet <b>Tes Push Asli</b> buat buktiin bunyinya.",false);
+      toast("Notif order aktif di HP ini ✦");
+    }).catch(function(e){
+      segarkanStatus();
+      pesan("<b>Gagal izinkan notif:</b> "+esc(e.message||e),true);
+    });
+  }
+  function panggilEdge(body,tokenLogin){
+    return fetch(CFG.supabaseUrl+"/functions/v1/notify-order",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":CFG.supabaseAnonKey,
+        "Authorization":"Bearer "+(tokenLogin||CFG.supabaseAnonKey)
+      },
+      body:JSON.stringify(body),
+      keepalive:true
+    }).then(function(r){
+      return r.text().then(function(teks){
+        var data=null;
+        try{data=JSON.parse(teks)}catch(e){}
+        return {status:r.status,data:data,teks:teks};
+      });
+    });
+  }
+  function tesPush(){
+    pesan("",false);
+    if(!LIVE||!sb){pesan("Mode demo lokal — tes push asli hanya di web live.",true);return}
+    sesiAdmin().then(function(sesi){
+      if(!sesi)throw new Error("Login admin dulu, baru Tes Push Asli — server menolak tes tanpa login admin.");
+      pesan("Mengirim tes push lewat Edge Function notify-order…",false);
+      return panggilEdge({mode:"test",url:urlAdmin()},sesi.access_token);
+    }).then(function(hasil){
+      var d=hasil.data||{};
+      if(hasil.status===401&&!d.msg){
+        throw new Error("Server menolak 401 sebelum fungsi jalan — Verify JWT Edge Function notify-order masih nyala. Matikan Verify JWT di Supabase lalu deploy ulang (Panduan Notif Order langkah 3).");
+      }
+      if(d.ok){
+        pesan("<b>Tes push terkirim ✦</b> "+esc(d.msg||"")
+          +(d.tokenMatiDibersihkan?" Token mati dibersihkan: "+d.tokenMatiDibersihkan+".":"")
+          +" Cek panel notifikasi HP ini.",false);
+        toast("Tes push terkirim ✦");
+      }else{
+        var gagal=(d.gagal||[]).map(function(g){
+          return esc(g.kode||"")+(g.pesan?": "+esc(g.pesan):"")}).join("<br>");
+        pesan("<b>Tes push gagal (HTTP "+hasil.status+"):</b> "
+          +esc(d.msg||hasil.teks||"jawaban server kosong")
+          +(gagal?"<br>"+gagal:"")
+          +"<br>Cocokkan dengan tabel masalah di Panduan Notif Order.",true);
+      }
+      muatPerangkat();
+    }).catch(function(e){
+      pesan("<b>Tes push gagal:</b> "+esc(e.message||e),true);
+    });
+  }
+  function matikan(){
+    pesan("",false);
+    if(!LIVE||!sb){pesan("Mode demo lokal — tidak ada token server yang perlu dimatikan.",true);return}
+    var tokenLokal=null;
+    ambilToken().catch(function(){return null}).then(function(token){
+      tokenLokal=token;
+      var janji=Promise.resolve();
+      if(messaging&&typeof messaging.deleteToken==="function")
+        janji=messaging.deleteToken().catch(function(){});
+      return janji;
+    }).then(function(){
+      if(!tokenLokal)return {msg:"Token HP ini sudah tidak ada di Firebase."};
+      return sb.rpc("wb2_hapus_token_notif",{p_token:tokenLokal}).then(function(r){
+        if(r.error)throw new Error(r.error.message);
+        return r.data||{};
+      });
+    }).then(function(hasil){
+      try{localStorage.removeItem("wbNotifTokenEkor")}catch(e){}
+      try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){})}catch(e){}
+      status("Notif HP ini <b>dimatikan</b> — token dihapus dari Firebase + Supabase. HP admin lain yang terdaftar tetap bunyi.");
+      pesan("<b>Notif dimatikan.</b> "+esc(hasil.msg||""),false);
+      muatPerangkat();
+    }).catch(function(e){
+      pesan("<b>Gagal mematikan notif:</b> "+esc(e.message||e),true);
+    });
+  }
+  /* dipanggil checkout live setelah order tersimpan di Supabase.
+     Fire-and-forget: gagal push tidak boleh mengganggu buyer/WA. */
+  window.wbKirimNotifOrder=function(kode){
+    if(!LIVE||!kode)return;
+    window.__wbNotifKodeTerakhir=kode;
+    window.__wbNotifKodeWaktu=Date.now();
+    panggilEdge({mode:"order",kode:kode,url:urlAdmin()},null)
+      .catch(function(){});
+  };
+  document.addEventListener("click",function(e){
+    if(!e.target.closest)return;
+    if(e.target.closest("#notifIzinkanBtn"))izinkan();
+    else if(e.target.closest("#notifTesPushBtn"))tesPush();
+    else if(e.target.closest("#notifMatikanBtn"))matikan();
+  });
+  segarkanStatus();
+  muatPerangkat();
+  refreshTokenDiam();
+  if(sb&&sb.auth&&typeof sb.auth.onAuthStateChange==="function"){
+    sb.auth.onAuthStateChange(function(kejadian){
+      if(kejadian==="SIGNED_IN"){
+        refreshSudah=false; refreshTokenDiam(); muatPerangkat();
+      }
+    });
+  }
 })();
 </script>
 

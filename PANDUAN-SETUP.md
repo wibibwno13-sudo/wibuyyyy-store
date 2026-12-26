@@ -36,6 +36,9 @@ dari HP ke GitHub tidak nyangkut folder:
 | `patch-warna-per-menu.sql` | Patch kecil warna per menu permanen (database yang sudah jalan) |
 | `patch-testi-admin.sql` | Patch upload testi admin (database lama yang belum punya tabel testi; database baru sudah termasuk di SQL lengkap) |
 | `patch-qaika-wah.sql` | Patch Promo/Musik/Testi moderasi/voucher kuota-tanggal (database yang sudah jalan: jalankan sekali, aditif, tidak hapus data) |
+| `patch-notif-order-26des.sql` | Patch notif order HP: tabel token FCM admin + RPC token (database yang sudah jalan: jalankan sekali) |
+| `edge-function-notify-order.ts` | Kode Edge Function `notify-order` — paste ke Supabase Edge Functions, Verify JWT DIMATIKAN |
+| `PANDUAN-NOTIF-ORDER.md` | Panduan notif order HP: SQL → zip → Edge Function → secret Firebase → izinkan di HP → tes |
 | `PANDUAN-SETUP.md` | Panduan ini |
 
 ## Langkah 1 — Pakai proyek Supabase wibuyyyy store yang LAMA
@@ -415,3 +418,30 @@ Keamanan role: jalankan `patch-keamanan-role.sql` sekali di SQL
 Editor (database yang sudah jalan) supaya peran Kasir-Viewer benar-
 benar hanya bisa membaca di server (RLS), bukan cuma disembunyikan
 di tampilan. Owner/Admin tetap bisa menulis seperti biasa.
+
+## Update Notif Order Panel HP (26 Des 2026)
+
+Order baru dari checkout buyer bunyi di panel notifikasi HP admin +
+badge angka di ikon Admin WB + pop-up kalau web dibuka. Firebase project
+**wibuyyyy-store**, config + VAPID sudah terpasang di `index.html` zip ini
+(`WB_CONFIG` tetap keisi, jangan dikosongkan).
+
+Urutan (detail + tabel masalah di `PANDUAN-NOTIF-ORDER.md`):
+
+1. Jalankan `patch-notif-order-26des.sql` sekali di SQL Editor
+   (atau tombol **Salin Patch Notif Order** di kartu Database admin).
+2. Upload isi zip ke repo wibuyyyy-store, file rata di root.
+3. Supabase → Edge Functions → buat `notify-order`, paste
+   `edge-function-notify-order.ts` (tombol **Salin Edge Function Notif**),
+   **matikan Verify JWT**, deploy. Ini penutup bug token Haechi:
+   publishable key bukan JWT, Verify JWT nyala = push ditolak 401.
+4. Secret `FIREBASE_SERVICE_ACCOUNT` diisi Wibi sendiri dari Firebase
+   Console → Project settings → Service accounts → Generate new private
+   key. Jangan kirim private key ke chat siapa pun.
+5. Buka `?admin=1`, login, Admin → Promo → **Izinkan Notif di HP Ini** →
+   **Tes Push Asli**. Status harus "token tersimpan di Supabase".
+6. Tes order beneran dengan aplikasi admin tertutup.
+
+Push memakai `sw.js` yang sama dengan PWA (tidak ada service worker
+dobel), pesan data-only (tidak dobel tampil), token mati dibersihkan
+otomatis server, satu order satu push.
