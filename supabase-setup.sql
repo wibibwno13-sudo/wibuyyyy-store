@@ -1234,6 +1234,12 @@ create policy wb2_notif_tokens_admin_delete on public.wb2_notif_tokens
   for delete to authenticated using (public.wb2_can_write());
 revoke all on public.wb2_notif_tokens from anon;
 grant select, insert, update, delete on public.wb2_notif_tokens to authenticated;
+-- Edge Function membaca/menghapus token + membaca/menandai order pakai
+-- service_role (server saja). Tanpa grant ini tes push gagal
+-- "permission denied for table wb2_notif_tokens" walau RLS sudah benar.
+grant all on public.wb2_notif_tokens to service_role;
+grant all on public.wb2_orders to service_role;
+
 
 -- 4) RPC simpan token (dipanggil web setelah admin izinkan notif) -----------
 -- Upsert per token: HP yang sama login/refresh berkali-kali tetap 1 baris,

@@ -10,48 +10,110 @@
 <meta property="og:description" content="Premium Made Simple ✦ App premium & jasa pembuatan web, garansi dibantu sampai beres, WB Club Rewards. ୨୧ WIbuyyyy ✦ PALU GADA ♡">
 <meta name="twitter:card" content="summary">
 <link rel="icon" id="wbFavicon" type="image/webp">
-<link rel="manifest" id="wbManifest" href="manifest.webmanifest">
 <script>/* PWA buyer vs admin terpisah. File di GitHub/zip RATA di root
    (index.html, manifest.webmanifest, manifest-admin.webmanifest, sw.js,
    icon-192.png, icon-512.png sejajar) — manifest root yang dipakai duluan
    biar prompt instal langsung ketemu. Kalau root tidak ada (preview
    folder assets/), baru pindah ke assets/. ?admin=1 = aplikasi Admin
-   (start_url ./?admin=1), tanpa parameter = aplikasi buyer (./). */
+   (start_url ./?admin=1 -> /wibuyyyy-store/?admin=1 di GitHub Pages),
+   tanpa parameter = aplikasi buyer (./ -> /wibuyyyy-store/).
+   Link manifest DIBUAT langsung dengan href yang benar di script ini —
+   dulu link statis buyer dulu baru diganti admin, prompt instal bisa
+   ketangkep manifest buyer. Manifest juga divalidasi: start_url/scope
+   yang lari keluar folder web ini (cth ../ dari root = alamat root
+   domain, itu yang bikin aplikasi Admin WB membuka 404 GitHub Pages)
+   ditolak dan dicoba varian folder assets/. */
 (function(){
   var admin=/[?&]admin=1(?:&|$)/.test(location.search);
-  var m=document.getElementById("wbManifest");
   var flat=admin?"manifest-admin.webmanifest":"manifest.webmanifest";
   var folder=admin?"assets/manifest-admin.webmanifest":"assets/manifest.webmanifest";
-  if(m)m.href=flat;
+  var m=document.createElement("link");
+  m.rel="manifest"; m.id="wbManifest"; m.href=flat;
+  document.head.appendChild(m);
   if(admin)document.title="Admin WIbuyyyy";
   window.__wbManifestFlat=flat; window.__wbManifestFolder=folder;
-  if(/^https?:$/.test(location.protocol)&&window.fetch){
-    fetch(flat,{cache:"no-store"}).then(function(r){
-      if(!r.ok)throw new Error("manifest root tidak ada");
+  window.__wbManifestInfo={href:flat,admin:admin,valid:null,start:"",scope:""};
+  function folderWeb(){
+    var path=location.pathname||"/";
+    return path.slice(0,path.lastIndexOf("/")+1);
+  }
+  function manifestValid(j,hrefManifest){
+    if(!j||!j.name||!j.start_url)return false;
+    try{
+      var basis=new URL(hrefManifest,location.origin+location.pathname);
+      var start=new URL(j.start_url,basis);
+      var scope=new URL(j.scope||".",basis);
+      window.__wbManifestInfo.start=start.href;
+      window.__wbManifestInfo.scope=scope.href;
+      /* start_url + scope wajib persis folder web ini; ../ dari root
+         repo lari ke root domain -> aplikasi terpasang membuka 404 */
+      if(start.pathname!==folderWeb())return false;
+      if(scope.pathname!==folderWeb())return false;
+      if(admin&&!/[?&]admin=1(?:&|$)/.test(start.search))return false;
+      return true;
+    }catch(e){return false}
+  }
+  function cekManifest(hrefManifest){
+    return fetch(hrefManifest,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("manifest tidak ada");
       return r.json();
     }).then(function(j){
-      if(!j||!j.name)throw new Error("manifest root tidak valid");
+      if(!manifestValid(j,hrefManifest))
+        throw new Error("start_url/scope manifest lari keluar folder web");
+      return j;
+    });
+  }
+  if(/^https?:$/.test(location.protocol)&&window.fetch){
+    cekManifest(flat).then(function(){
       window.__wbFileRata=true;
+      window.__wbManifestInfo.href=flat;
+      window.__wbManifestInfo.valid=true;
       /* link download SQL/zip/panduan ikut rata di root */
       document.querySelectorAll('a[href^="assets/"]').forEach(function(a){
         a.setAttribute("href",a.getAttribute("href").slice(7));
       });
     }).catch(function(){
-      window.__wbFileRata=false;
-      if(m)m.href=folder;
+      return cekManifest(folder).then(function(){
+        window.__wbFileRata=false;
+        window.__wbManifestInfo.href=folder;
+        window.__wbManifestInfo.valid=true;
+        m.href=folder;
+      }).catch(function(){
+        /* dua-duanya tidak valid/tidak ada: jangan diam — tandai biar
+           kartu Pasang Aplikasi Admin menampilkan peringatan upload
+           ulang zip (semua file rata root) + uninstall aplikasi lama */
+        window.__wbFileRata=false;
+        window.__wbManifestInfo.valid=false;
+      });
     });
   }
   /* service worker dari root (scope seluruh web) sedini mungkin biar
-     browser cepat menawarkan prompt instal; folder assets cuma cadangan */
+     browser cepat menawarkan prompt instal; folder assets cuma cadangan.
+     reg.update() + reload sekali saat SW baru mengambil alih: versi lama
+     yang nyangkut di cache HP (tombol baru tidak muncul) dipaksa ganti. */
   try{
     if("serviceWorker" in navigator&&window.self===window.top
        &&/^https?:$/.test(location.protocol)){
+      var adaController=!!navigator.serviceWorker.controller;
+      var sudahReload=false;
+      navigator.serviceWorker.addEventListener("controllerchange",function(){
+        if(!adaController||sudahReload)return;
+        try{
+          if(sessionStorage.getItem("wbSwReload")==="1")return;
+          sessionStorage.setItem("wbSwReload","1");
+        }catch(e){}
+        sudahReload=true;
+        location.reload();
+      });
       navigator.serviceWorker.register("sw.js").catch(function(){
         return navigator.serviceWorker.register("assets/sw.js");
+      }).then(function(reg){
+        if(reg&&reg.update)reg.update().catch(function(){});
       }).catch(function(){});
     }
   }catch(e){}
-})();</script>
+})();
+</script>
 <meta name="theme-color" content="#4a000d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3820,13 +3882,14 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     <div class="row" style="align-items:center">
       <span class="wb-logo wb-logo-bg" role="img" aria-label="Logo WB WIbuyyyy" style="width:52px;flex:none"></span>
       <div class="grow"><h3 style="font-family:inherit;font-weight:800">Pasang Aplikasi Admin</h3>
-      <p class="small mut" style="margin-top:5px;line-height:1.65">Ikon terpisah dari aplikasi buyer — langsung buka panel admin (<code>?admin=1</code>), ikonnya logo WB.</p></div>
+      <p class="small mut" style="margin-top:5px;line-height:1.65">Ikon terpisah dari aplikasi buyer — langsung buka panel admin (<code>/wibuyyyy-store/?admin=1</code>), ikonnya logo WB. Kalau ikon Admin WB lama membuka 404, uninstall ikon lama itu dulu, buka alamat admin ini di tab Chrome, lalu pasang lagi dari tombol ini.</p></div>
     </div>
     <div class="adm-actions" style="margin-top:12px">
       <button type="button" class="btn btn-gold btn-sm" id="pwaAdminInstallBtn" data-sound="pwaInstallAdmin"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Pasang Aplikasi Admin</button>
       <a class="btn btn-sm" href="?admin=1" data-sound="admMenuPromo">Buka Mode Admin (?admin=1)</a>
     </div>
     <p class="tiny" id="pwaAdminStatus" style="margin-top:10px;line-height:1.65" aria-live="polite">Aplikasi buyer start dari beranda, aplikasi admin start dari panel admin — dua ikon, dua pintu.</p>
+    <p class="tiny mut" id="pwaAdminDiag" style="margin-top:6px;line-height:1.65"></p>
   </div>
   <div class="adm-home" id="admHome">
     <div class="lh-menu adm-menu" id="admMenu" aria-label="Menu Admin">
@@ -4275,11 +4338,14 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
         <div class="set-head"><span class="chip">PANEL HP</span><h4>Notif Order HP (Firebase)</h4></div>
         <p class="small mut" style="line-height:1.65">Order baru dari checkout buyer bunyi di panel notifikasi HP admin + badge angka di ikon aplikasi Admin WB, walau web lagi ditutup. Tap notifnya langsung kebuka panel admin. Tiap HP admin izinkan sendiri-sendiri — semua HP yang terdaftar ikut bunyi.</p>
         <p class="small" id="notifHpStatus" style="margin-top:10px;line-height:1.65" aria-live="polite">Mengecek status notif HP ini…</p>
+        <p class="tiny mut" id="notifHpDiag" style="margin-top:6px;line-height:1.65"></p>
         <div class="adm-actions" style="margin-top:12px">
           <button type="button" class="btn btn-gold btn-sm" id="notifIzinkanBtn" data-sound="admNotifTes">Izinkan Notif di HP Ini</button>
           <button type="button" class="btn btn-sm" id="notifTesPushBtn" data-sound="admNotifTes">Tes Push Asli</button>
           <button type="button" class="btn btn-sm" id="notifMatikanBtn" data-sound="admNotifClear">Matikan Notif di HP Ini</button>
+          <button type="button" class="btn btn-sm" id="notifPerbaikiBtn" data-sound="admNotifTes">Buat Token Baru</button>
         </div>
+        <p class="tiny" style="margin-top:9px;line-height:1.65">Kalau Tes Push Asli bilang <b>UNREGISTERED</b>, token lama HP ini sudah mati di Firebase tapi masih nyangkut di cache browser — pencet <b>Buat Token Baru</b>: token lama dibuang total (langganan push diputus + cache Firebase dibersihkan) lalu token baru dibuat + disimpan. Tes Push Asli juga otomatis memperbaikinya sekali + tes ulang. Notif tes/order tampil di panel HP walau web lagi dibuka.</p>
         <div id="notifHpMsg"></div>
         <p class="tiny" style="margin-top:9px;line-height:1.65">Perangkat admin terdaftar:</p>
         <div id="notifPerangkatList" style="margin-top:6px"></div>
@@ -10201,6 +10267,8 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Admin WB 404 + Izin Notif Denied Beres","Dua perbaikan. (1) Aplikasi Admin WB yang membuka 404 GitHub Pages: manifest lama yang start_url-nya lari ke root domain (../?admin=1 dari root repo) kesimpan cache service worker dan terus dipakai prompt instal walau zip baru sudah di-upload. Sekarang manifest admin divalidasi di web (start_url + scope wajib persis folder web ini, di GitHub Pages /wibuyyyy-store/?admin=1 + /wibuyyyy-store/), link manifest dibuat langsung benar sejak awal (tidak ketangkep manifest buyer), manifest + halaman selalu diambil segar dari jaringan (tidak cache-first lagi), service worker baru memaksa refresh sekali biar versi lama tidak nyangkut, dan kartu Pasang Aplikasi Admin menampilkan start_url/scope hasil baca manifest biar bisa dicek. Identitas aplikasi admin diganti sekali ini biar prompt instal muncul lagi walau ikon lama yang 404 masih terpasang — uninstall ikon Admin WB lama, upload isi zip SEMUA file rata root (termasuk manifest-admin.webmanifest + sw.js, jangan cuma index.html), buka alamat admin di tab Chrome, Pasang Aplikasi Admin. (2) Izinkan Notif yang bilang denied padahal situs ada di daftar Diizinkan Chrome: izin sekarang diminta segera saat tombol ditap (dulu setelah cek sesi, Chrome menganggap bukan dari tap user jadi pop-up tidak tampil + langsung denied), status menampilkan izin + konteks tab/aplikasi terpasang + alamat yang lagi dibuka, dan langkah benerinnya lengkap termasuk toggle Notifikasi aplikasi Chrome/Admin WB di Pengaturan HP (izin tab Chrome tidak otomatis mengizinkan aplikasi terpasang). Balik dari pengaturan, status langsung segar + token baru diambil otomatis; Tes Push Asli tetap tampil di panel HP walau web lagi dibuka. WB_CONFIG di zip tetap keisi."],
+ ["Token Notif UNREGISTERED Beres — Token Baru + Panel HP","Perbaikan Admin > Promo > Notif Order HP: token yang sudah mati di Firebase (UNREGISTERED) kemarin tidak bisa diganti — Matikan lalu Izinkan lagi selalu balik token lama yang sama, karena deleteToken SDK gagal diam-diam saat token sudah tidak terdaftar di server dan cache token di browser tidak ikut terhapus, jadi getToken mengembalikan token mati itu terus. Sekarang ada tombol Buat Token Baru yang membuang token lama total (putus langganan push + bersihkan cache Firebase di browser) lalu membuat + menyimpan token baru; pencet Izinkan lagi saat izin sudah menyala juga membuat token baru, dan Tes Push Asli yang kena UNREGISTERED otomatis membuat token baru + tes ulang sekali. Push yang masuk saat web lagi dibuka sekarang juga tampil di panel notifikasi HP (sebelumnya cuma pop-up dalam web, panel kelihatan kosong). Matikan Notif sekarang benar-benar memutus langganan + tidak hidup lagi sendiri setelah refresh. Cukup upload zip baru ke GitHub, lalu Admin > Promo > Buat Token Baru (atau langsung Tes Push Asli) — token ekornya harus berubah dari yang lama. Edge Function + patch SQL di zip juga diperbarui (token mati jenis lain ikut dibersihkan, grant service_role yang kemarin kurang sekarang ikut di patch) — deploy ulang Edge Function + Run patch sekali lagi biar servernya ikut baru, secret Firebase tidak perlu diisi ulang."],
  ["Bug Izinkan Notif Beres — Token Kesimpan","Perbaikan Admin > Promo > Notif Order HP: klik Izinkan Notif di HP Ini kemarin error 'cek.then is not a function' (SDK Firebase compat mengembalikan boolean, bukan Promise) — izin browser menyala tapi token tidak pernah tersimpan dan perangkat tidak terdaftar. Sekarang alurnya jalan sampai token tersimpan di Supabase dan perangkat tampil di daftar. Izin yang sudah menyala tidak perlu diulang dari nol: buka web admin saja token diambil + disimpan otomatis, atau pencet Izinkan Notif di HP Ini sekali lagi, lalu Tes Push Asli buat buktiin bunyinya."],
  ["Notif Order Panel HP (Firebase)","Order baru dari checkout buyer sekarang memicu push ke HP admin: bunyi di panel notifikasi + badge angka di ikon Admin WB + pop-up kalau web dibuka, tap notif langsung ke panel admin. Admin > Promo > Izinkan Notif di HP Ini menyimpan token Firebase ke Supabase (wb2_notif_tokens, khusus admin), checkout memanggil Edge Function notify-order yang membangun isi notif dari order di database (satu order satu push, order lama tidak di-push ulang), token mati dibersihkan otomatis. Bug token kelas Haechi ditutup: Verify JWT Edge Function dimatikan (publishable key bukan JWT, itu yang bikin 401), push memakai sw.js PWA yang sama bukan service worker dobel, pesan data-only biar tidak dobel tampil. Database yang sudah jalan: jalankan patch-notif-order-26des.sql sekali, deploy edge-function-notify-order.ts sebagai notify-order, isi secret FIREBASE_SERVICE_ACCOUNT sendiri — urutan lengkap di PANDUAN-NOTIF-ORDER.md."],
  ["Testimoni Sync Server + Blur Beneran Kebuka","Dua perbaikan Admin > Testi. (1) Kiriman testimoni buyer sekarang wajib masuk Supabase lewat wb2_kirim_testi_buyer selama WB_CONFIG terisi — kalau server/jaringan gagal, muncul pesan error jelas dan isian form tidak hilang, tidak lagi diam-diam tersimpan lokal di HP pengirim saja. Mode demo (WB_CONFIG kosong) pesan suksesnya jujur bilang demo lokal belum masuk server, dan Admin > Testi menampilkan peringatan mode demo + tombol Muat Ulang Testi dari Server di mode live. Ingat: isi WB_CONFIG di index.html sebelum upload zip tiap update, cek pill LIVE. (2) Tombol Blur Screenshot Buyer: overlay blur ternyata tertinggal di section admin lama yang berakhir di panel Backup tersembunyi — kliknya jalan tapi overlay tidak pernah kelihatan. Overlay sekarang dipindah jadi anak langsung body, tap Blur langsung membuka layar usap blur. Testimoni contoh Kak Contoh sekarang pakai screenshot contoh biar alur blur + approve bisa dites langsung."],
@@ -11860,7 +11928,14 @@ window.addEventListener("appinstalled",function(){
   toastDemo("wibuyyyy store terpasang ke layar utama ✦");
 });
 function pwaInstall(){
-  if(pwaTerpasang){toastDemo("Sudah terpasang — buka dari ikon WB di layar utama ya");return;}
+  if(pwaTerpasang){
+    /* dibuka dari aplikasi terpasang: prompt instal aplikasi kedua
+       tidak dikasih browser dari sini. Kalau ikon lama membuka 404,
+       jalan keluarnya uninstall ikon lama + pasang ulang dari Chrome. */
+    pwaStatus("Halaman ini lagi dibuka dari aplikasi terpasang. Kalau ikon Admin WB lama membuka 404: uninstall ikon lama itu, buka alamat admin (?admin=1) di tab Chrome, lalu pencet Pasang Aplikasi Admin lagi.");
+    toastDemo("Dibuka dari aplikasi terpasang — pasang ulang lewat tab Chrome ya");
+    return;
+  }
   if(pwaPrompt){
     var pr=pwaPrompt; pwaPrompt=null;
     pr["prompt"](); /* prompt pasang PWA dari browser, langsung OK */
@@ -11875,7 +11950,7 @@ function pwaInstall(){
      apa adanya. Di hosting asli (file rata root + manifest + sw.js)
      browser menawarkan prompt-nya; di preview/iframe memang tidak. */
   playSound("pwaManual");
-  pwaStatus("Prompt pasang belum dikasih browser ini. Buka web toko aslinya di Chrome, tunggu sebentar, lalu sentuh Pasang Aplikasi lagi — prompt-nya langsung muncul, tinggal OK.");
+  pwaStatus("Prompt pasang belum dikasih browser ini. Buka alamat web ini di tab Chrome (bukan dari aplikasi terpasang), tunggu sebentar, refresh sekali, lalu sentuh Pasang lagi. Prompt juga tidak muncul kalau aplikasi yang sama masih terpasang — kalau ikon Admin WB lama membuka 404, uninstall ikon lama itu dulu baru pasang lagi.");
   toastDemo("Prompt pasang belum muncul dari browser — coba lagi sebentar lagi ya");
 }
 $("#pwaInstallBtn").addEventListener("click",pwaInstall);
@@ -17464,6 +17539,47 @@ document.addEventListener("click",function(e){
 });
 
 /* ---------------- PWA DEPAN + ADMIN ---------------- */
+function tampilDiagManifestAdmin(){
+  var el=q("#pwaAdminDiag"); if(!el)return;
+  el.textContent="Manifest admin lagi dicek…";
+  if(!window.fetch||!/^https?:$/.test(location.protocol)){
+    el.textContent="Manifest admin dicek di web asli (HTTPS) — di preview ini tidak terbaca.";
+    return;
+  }
+  var path=location.pathname||"/";
+  var folderWeb=path.slice(0,path.lastIndexOf("/")+1);
+  /* selalu manifest-admin.webmanifest eksplisit (rata root dulu,
+     folder assets cadangan) — BUKAN manifest aktif halaman, yang di
+     halaman buyer adalah manifest buyer (start_url ./) dan bikin
+     peringatan salah "manifest belum benar" */
+  var kandidat=["manifest-admin.webmanifest","assets/manifest-admin.webmanifest"];
+  function coba(i,terakhir){
+    if(i>=kandidat.length){
+      el.textContent="Manifest admin BELUM benar di server ini (start_url terakhir terbaca: "
+        +(terakhir||"tidak terbaca")+"). Upload ulang isi zip rata root, uninstall ikon Admin WB lama, refresh, pasang lagi.";
+      return;
+    }
+    var href=new URL(kandidat[i],location.origin+folderWeb).href;
+    fetch(href,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("tidak ada");
+      return r.json();
+    }).then(function(j){
+      var start=new URL(j.start_url,href);
+      var scope=new URL(j.scope||".",href);
+      var valid=start.pathname===folderWeb&&scope.pathname===folderWeb
+        &&/[?&]admin=1(?:&|$)/.test(start.search);
+      if(!valid){coba(i+1,start.href);return}
+      el.textContent="Manifest admin terbaca: start_url "+start.href
+        +" · scope "+scope.href+" — aplikasi Admin WB membuka alamat itu, bukan 404.";
+    }).catch(function(){coba(i+1,terakhir)});
+  }
+  coba(0,"");
+}
+tampilDiagManifestAdmin();
+if(/[?&]pasang=1(?:&|$)/.test(location.search)){
+  var stPasang=q("#pwaAdminStatus");
+  if(stPasang)stPasang.textContent="Sudah di mode admin — pencet Pasang Aplikasi Admin, prompt instalnya langsung muncul, tinggal OK. Aplikasi yang terpasang membuka panel admin, bukan 404.";
+}
 document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("#pwaInstallBtnDepan")){
     if(typeof pwaInstall==="function")pwaInstall();
@@ -17473,10 +17589,18 @@ document.addEventListener("click",function(e){
     if(/[?&]admin=1(?:&|$)/.test(location.search)){
       if(typeof pwaInstall==="function")pwaInstall();
       var st=q("#pwaAdminStatus");
-      if(st)st.textContent="Kamu lagi di mode admin (?admin=1) — aplikasi yang terpasang dari sini langsung membuka panel admin, ikon logo WB.";
+      var info=window.__wbManifestInfo||{};
+      if(st&&info.valid===false){
+        st.textContent="Manifest admin di server belum benar (start_url/scope lari keluar folder web — itu penyebab aplikasi Admin WB membuka 404). Upload ulang isi zip ke GitHub, SEMUA file rata di root termasuk manifest-admin.webmanifest + sw.js (jangan cuma index.html), uninstall ikon Admin WB lama, refresh halaman ini, baru pasang lagi.";
+      }else if(st){
+        st.textContent="Kamu lagi di mode admin (?admin=1) — aplikasi yang terpasang dari sini langsung membuka panel admin"
+          +(info.start?" ("+info.start+")":"")
+          +", ikon logo WB. Kalau ikon Admin WB lama masih ada dan membuka 404, uninstall ikon lama itu dulu.";
+      }
+      tampilDiagManifestAdmin();
     }else{
       toast2("Membuka mode admin dulu — dari sana pasang Aplikasi Admin-nya");
-      setTimeout(function(){location.search="?admin=1";},500);
+      setTimeout(function(){location.search="?admin=1&pasang=1";},500);
     }
   }
 });
@@ -17868,6 +17992,16 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
    - panggilan Edge Function tidak mengandalkan JWT dari publishable
      key (Verify JWT fungsi dimatikan, fungsi memvalidasi order/admin
      sendiri di server — lihat PANDUAN-NOTIF-ORDER.md).
+   Anti loop token mati UNREGISTERED (26 Des, token ...2MIHwc):
+   token sudah mati di server FCM tapi SDK masih menyimpannya di
+   IndexedDB browser. deleteToken() gagal karena token sudah tidak
+   terdaftar -> cache tidak terhapus -> getToken() mengembalikan
+   token mati yang sama selamanya (Matikan->Izinkan tidak mempan).
+   Obatnya rotasi paksa di level browser: putus langganan push
+   (pushManager.unsubscribe) + bersihkan IndexedDB Firebase, baru
+   getToken() membuat langganan + token yang benar-benar baru.
+   Dipakai tombol Buat Token Baru, Izinkan ulang, Matikan, dan
+   otomatis sekali saat Tes Push Asli kena UNREGISTERED.
    ========================================================================== */
 (function(){
   "use strict";
@@ -17931,9 +18065,17 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
           messaging.onMessage(function(payload){
             var d=(payload&&payload.data)||{};
             var kode=d.kode||"";
+            /* web lagi dibuka di depan: FCM mengirim ke onMessage ini,
+               BUKAN ke service worker — tanpa baris ini panel HP
+               kelihatan kosong walau push terkirim. Tampilkan DULU
+               sebagai notifikasi sistem biar masuk panel HP, sebelum
+               cek duplikat di bawah (tes push berkode sama / checkout
+               dari HP admin sendiri tetap harus tampil di panel).
+               Tag sama dengan jalur background, jadi tidak dobel. */
+            tampilkanDiPanel(d);
             /* checkout dari HP admin sendiri: pop-up lokal sudah tampil,
-               push foreground yang sama jangan dobel badge */
-            if(kode&&window.__wbNotifKodeTerakhir===kode
+               push foreground yang sama jangan dobel pop-up/badge */
+            if(kode&&kode!=="TES"&&window.__wbNotifKodeTerakhir===kode
                &&Date.now()-(window.__wbNotifKodeWaktu||0)<60000)return;
             if(kode&&kode!=="TES"&&typeof window.wbNotifOrderBaru==="function"){
               window.wbNotifOrderBaru({kode:kode,nama:(d.body||"Buyer").split(" · ")[0],total:0});
@@ -18045,6 +18187,14 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
     }).then(function(token){
       if(!token)throw new Error("Firebase tidak memberi token. Pastikan izin notif Izinkan, lalu coba lagi; kalau tetap kosong, hapus data situs ini di browser lalu izinkan ulang.");
       return token;
+    }).catch(function(e){
+      var kode=String((e&&e.code)||"");
+      var teks=String((e&&e.message)||e||"");
+      if(/permission-blocked|permission-denied|not-allowed/i.test(kode+teks))
+        throw new Error("Izin notif ditolak browser (denied, dibuka dari "+konteksNotif()+"). "+langkahIzinDitolak());
+      if(/failed-service-worker|service-worker/i.test(kode+teks))
+        throw new Error("Service worker sw.js belum siap di alamat ini. Refresh web admin sekali (tunggu sampai kebuka penuh), lalu pencet Izinkan Notif lagi. Pastikan file sw.js ikut ter-upload rata di root GitHub, sejajar index.html.");
+      throw e;
     });
   }
   function simpanToken(token){
@@ -18057,19 +18207,170 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       return r.data||{};
     });
   }
+  function ekorToken(t){return t?String(t).slice(-6):""}
+  function denganBatas(janji,ms){
+    return Promise.race([Promise.resolve(janji),
+      new Promise(function(r){setTimeout(r,ms)})]);
+  }
+  function hapusTokenServer(token){
+    if(!token||!sb)return Promise.resolve();
+    return sb.rpc("wb2_hapus_token_notif",{p_token:token})
+      .then(function(){}).catch(function(){});
+  }
+  /* Bersihkan cache token Firebase di IndexedDB browser. Ini kunci
+     anti-loop UNREGISTERED: tanpa ini getToken() mengembalikan token
+     mati yang sama dari cache, tidak pernah daftar ulang ke FCM. */
+  function bersihkanCacheFcm(){
+    if(!window.indexedDB)return Promise.resolve();
+    var namaDb=["firebase-messaging-database","fcm_token_details_db"];
+    function satu(nama){
+      return new Promise(function(resolve){
+        var selesai=false;
+        function beres(){if(!selesai){selesai=true;resolve()}}
+        setTimeout(beres,2500);
+        function hapusDb(){
+          try{
+            var d=indexedDB.deleteDatabase(nama);
+            d.onsuccess=d.onerror=d.onblocked=beres;
+          }catch(e){beres()}
+        }
+        try{
+          var req=indexedDB.open(nama);
+          req.onerror=beres; req.onblocked=beres;
+          req.onsuccess=function(){
+            var db=req.result;
+            try{
+              var stores=Array.prototype.slice.call(db.objectStoreNames||[]);
+              if(!stores.length){try{db.close()}catch(e){} hapusDb();return}
+              var tx=db.transaction(stores,"readwrite");
+              stores.forEach(function(nm){
+                try{tx.objectStore(nm).clear()}catch(e){}
+              });
+              tx.oncomplete=function(){try{db.close()}catch(e){} hapusDb()};
+              tx.onerror=tx.onabort=function(){
+                try{db.close()}catch(e){} hapusDb()};
+            }catch(e){try{db.close()}catch(e2){} hapusDb()}
+          };
+        }catch(e){beres()}
+      });
+    }
+    return namaDb.reduce(function(p,nm){
+      return p.then(function(){return satu(nm)});
+    },Promise.resolve());
+  }
+  function putusLangganan(reg){
+    if(!reg||!reg.pushManager||!reg.pushManager.getSubscription)
+      return Promise.resolve(false);
+    return reg.pushManager.getSubscription().then(function(sub){
+      if(!sub)return false;
+      return Promise.resolve(sub.unsubscribe())
+        .then(function(){return true}).catch(function(){return false});
+    }).catch(function(){return false});
+  }
+  /* Buang token lama total lalu buat token baru yang valid.
+     Urutan wajib: deleteToken (boleh gagal kalau token sudah mati —
+     itu justru penyebab loop-nya, jangan berhenti di situ) ->
+     unsubscribe langganan push -> bersihkan cache IndexedDB ->
+     getToken (daftar langganan + token baru ke FCM) -> hapus baris
+     token lama di Supabase -> simpan token baru. */
+  function rotasiTokenPaksa(tokenLama){
+    var reg=null;
+    function ambilBaru(){
+      return new Promise(function(r){setTimeout(r,350)})
+        .then(function(){return ambilToken()});
+    }
+    return siapkanMessaging().then(function(siap){
+      if(!siap.ok)throw new Error(siap.msg);
+      return registrationSw();
+    }).then(function(r){
+      reg=r;
+      var janji=Promise.resolve();
+      if(messaging&&typeof messaging.deleteToken==="function"){
+        try{janji=Promise.resolve(messaging.deleteToken())
+          .catch(function(){})}catch(e){}
+      }
+      return denganBatas(janji,4000);
+    }).then(function(){return putusLangganan(reg)})
+    .then(bersihkanCacheFcm)
+    .then(ambilBaru)
+    .then(function(tokenBaru){
+      if(tokenLama&&tokenBaru===tokenLama){
+        /* masih sama = cache/langganan lama belum lepas, ulangi sekali */
+        return putusLangganan(reg).then(bersihkanCacheFcm).then(ambilBaru)
+          .then(function(t2){
+            if(t2===tokenLama)throw new Error(
+              "Token lama (…"+ekorToken(tokenLama)+") masih nyangkut di browser ini. "
+              +"Hapus data situs ini di pengaturan browser (Pengaturan situs > "
+              +"Hapus data), buka web admin lagi, lalu pencet Izinkan Notif.");
+            return t2;
+          });
+      }
+      return tokenBaru;
+    }).then(function(tokenBaru){
+      try{localStorage.removeItem("wbNotifTokenMatiEkor")}catch(e){}
+      try{localStorage.removeItem("wbNotifDimatikan")}catch(e){}
+      var janjiHapus=(tokenLama&&tokenLama!==tokenBaru)
+        ?hapusTokenServer(tokenLama):Promise.resolve();
+      return janjiHapus.then(function(){return simpanToken(tokenBaru)})
+        .then(function(hasil){return {token:tokenBaru,hasil:hasil}});
+    });
+  }
+  /* Notifikasi sistem dari jalur foreground (web lagi dibuka). */
+  function tampilkanDiPanel(d){
+    try{
+      if(!("serviceWorker" in navigator))return;
+      if(typeof Notification==="undefined"||Notification.permission!=="granted")return;
+      navigator.serviceWorker.ready.then(function(reg){
+        var ikon="icon-192.png";
+        try{ikon=new URL("icon-192.png",reg.scope).href}catch(e){}
+        return reg.showNotification(d.title||"Notif WIbuyyyy masuk",{
+          body:d.body||"",icon:ikon,badge:ikon,
+          tag:d.tag||"wb-order",renotify:true,vibrate:[180,80,180],
+          data:{url:d.url||urlAdmin(),kode:d.kode||""}
+        });
+      }).catch(function(){});
+      if(navigator.setAppBadge)
+        Promise.resolve(navigator.setAppBadge(1)).catch(function(){});
+    }catch(e){}
+  }
+  function konteksNotif(){
+    var standalone=false;
+    try{standalone=window.matchMedia("(display-mode: standalone)").matches
+      ||navigator.standalone===true}catch(e){}
+    return standalone?"aplikasi terpasang (Admin WB)":"tab Chrome";
+  }
+  function langkahIzinDitolak(){
+    return "Benerinnya urut: <b>1)</b> di tab Chrome, tap ikon tune/gembok di kiri alamat web → Izin → Notifikasi → Izinkan. "
+      +"<b>2)</b> Pengaturan HP → Aplikasi → Chrome → Notifikasi → nyalakan. "
+      +"<b>3)</b> Kalau lagi membuka dari aplikasi Admin WB: Pengaturan HP → Aplikasi → Admin WB → Notifikasi → nyalakan — izin di Chrome tidak otomatis mengizinkan aplikasi terpasang, dua-duanya punya toggle sendiri. "
+      +"Daftar “Diizinkan” di Chrome tapi di sini tetap <b>denied</b> biasanya toggle aplikasi di langkah 2/3 itu yang mati, atau izinnya diberikan di konteks yang beda (tab vs aplikasi). "
+      +"Habis itu balik ke sini, pencet <b>Izinkan Notif di HP Ini</b> lagi — token baru langsung dibuat + disimpan.";
+  }
   function segarkanStatus(){
-    if(!("Notification" in window)){
+    var diag=el("notifHpDiag");
+    if(diag){
+      diag.textContent="Cek izin HP ini: izin browser = "
+        +(typeof Notification==="undefined"?"tidak didukung":Notification.permission)
+        +" · dibuka dari "+konteksNotif()
+        +" · alamat "+location.origin+location.pathname
+        +(/[?&]admin=1(?:&|$)/.test(location.search)?"?admin=1":"")+".";
+    }
+    if(typeof Notification==="undefined"){
       status("<b>Browser ini tidak mendukung notifikasi.</b> Pakai Chrome Android dari web asli.");
       return;
     }
-    if(Notification.permission==="granted"){
+    var dimatikan=false;
+    try{dimatikan=localStorage.getItem("wbNotifDimatikan")==="1"}catch(e){}
+    if(Notification.permission==="granted"&&dimatikan){
+      status("<b>Notif dimatikan di HP ini</b> — token sudah dibuang. Pencet <b>Izinkan Notif di HP Ini</b> kalau mau menyalakan lagi (bakal dapat token baru).");
+    }else if(Notification.permission==="granted"){
       var ekor="";
       try{ekor=localStorage.getItem("wbNotifTokenEkor")||""}catch(e){}
       status("<b>Notif aktif di HP ini</b> — izin menyala"
         +(ekor?", token …"+esc(ekor)+" tersimpan di Supabase":"")
         +". Order baru bakal bunyi di panel HP + badge ikon Admin WB.");
     }else if(Notification.permission==="denied"){
-      status("<b>Izin notif diblokir browser.</b> Buka pengaturan situs ini di browser → Notifikasi → Izinkan, lalu pencet Izinkan Notif di HP Ini lagi.");
+      status("<b>Izin notif ditolak (denied) di konteks ini</b> — lagi dibuka dari "+konteksNotif()+". "+langkahIzinDitolak());
     }else{
       status("Notif HP ini <b>belum diizinkan</b>. Pencet Izinkan Notif di HP Ini, lalu pilih Izinkan/Allow di pop-up browser.");
     }
@@ -18079,38 +18380,85 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
   var refreshSudah=false;
   function refreshTokenDiam(){
     if(refreshSudah||!sb)return;
-    if(!("Notification" in window)||Notification.permission!=="granted")return;
+    try{if(localStorage.getItem("wbNotifDimatikan")==="1")return}catch(e){}
+    if(typeof Notification==="undefined"||Notification.permission!=="granted")return;
     if(window.self!==window.top)return;
     refreshSudah=true;
     sesiAdmin().then(function(sesi){
       if(!sesi)return;
-      return ambilToken().then(simpanToken).then(function(){
+      return ambilToken().then(function(token){
+        var mati="";
+        try{mati=localStorage.getItem("wbNotifTokenMatiEkor")||""}catch(e){}
+        /* token ini pernah dinyatakan UNREGISTERED server: jangan
+           disimpan ulang (itu yang menghidupkan token mati lagi),
+           buat token baru sekalian */
+        if(mati&&ekorToken(token)===mati)return rotasiTokenPaksa(token);
+        return simpanToken(token);
+      }).then(function(){
         segarkanStatus(); muatPerangkat();
       });
     }).catch(function(){ /* diam: tombol manual tetap bisa dipakai */ });
   }
-  function izinkan(){
+  function izinkan(paksaBaru){
     pesan("",false);
+    /* Minta izin SEKARANG, selagi gestur tap masih utuh. Dulu
+       requestPermission dipanggil setelah await cek sesi Supabase —
+       Chrome menganggapnya bukan dari tap user, pop-up izin tidak
+       tampil dan hasilnya langsung denied walau situsnya diizinkan. */
+    var janjiIzin=null;
+    if(typeof Notification!=="undefined"
+       &&Notification.permission!=="granted"){
+      try{janjiIzin=Promise.resolve(Notification.requestPermission())}
+      catch(e){janjiIzin=null}
+    }
     if(!LIVE||!sb){pesan("Mode demo lokal — notif HP hanya jalan di web live yang WB_CONFIG-nya terisi.",true);return}
+    var izinSudah=typeof Notification!=="undefined"
+      &&Notification.permission==="granted";
     sesiAdmin().then(function(sesi){
       if(!sesi)throw new Error("Login admin dulu di kartu Login Admin (?admin=1), baru izinkan notif — token hanya boleh disimpan admin toko.");
-      if(!("Notification" in window))throw new Error("Browser ini tidak mendukung notifikasi.");
-      return Notification.requestPermission();
+      if(typeof Notification==="undefined")throw new Error("Browser ini tidak mendukung notifikasi.");
+      return janjiIzin||Notification.permission;
     }).then(function(izin){
       /* browser lama: requestPermission tidak mengembalikan Promise,
          hasilnya dibaca dari Notification.permission */
       var hasilIzin=izin||Notification.permission;
-      if(hasilIzin!=="granted")throw new Error("Izin notif belum diberikan ("+hasilIzin+"). Kalau pop-up tidak muncul lagi, buka pengaturan situs di browser → Notifikasi → Izinkan.");
+      if(hasilIzin!=="granted")throw new Error("Izin notif belum diberikan ("+hasilIzin+", dibuka dari "+konteksNotif()+"). "+langkahIzinDitolak());
+      try{localStorage.removeItem("wbNotifDimatikan")}catch(e){}
+      if(izinSudah||paksaBaru){
+        /* Izin sudah menyala tapi tombol dipencet lagi / Buat Token
+           Baru: token lama mungkin sudah mati (UNREGISTERED) dan
+           cache SDK mengembalikan token mati yang sama. Buang total
+           + buat token baru, jangan simpan ulang token lama. */
+        status("Membuang token lama + membuat token baru…");
+        return ambilToken().catch(function(){return null})
+          .then(function(tokenLama){return rotasiTokenPaksa(tokenLama)})
+          .then(function(r){
+            return {hasil:r.hasil,ekor:ekorToken(r.token),baru:true};
+          });
+      }
       status("Izin menyala — mengambil token Firebase + menyimpan ke Supabase…");
-      return ambilToken();
-    }).then(simpanToken).then(function(hasil){
+      return ambilToken().then(function(token){
+        return simpanToken(token).then(function(hasil){
+          return {hasil:hasil,ekor:ekorToken(token),baru:false};
+        });
+      });
+    }).then(function(r){
       segarkanStatus(); muatPerangkat();
-      pesan("<b>Berhasil ✦</b> "+esc(hasil.msg||"Token tersimpan.")
-        +" Sekarang pencet <b>Tes Push Asli</b> buat buktiin bunyinya.",false);
+      pesan("<b>Berhasil ✦</b> "+esc(r.hasil.msg||"Token tersimpan.")
+        +(r.baru?" Token baru HP ini ekornya <b>…"+esc(r.ekor)
+          +"</b> (harus beda dari token lama).":"")
+        +" Sekarang pencet <b>Tes Push Asli</b> buat buktiin bunyinya"
+        +" — notifnya tampil di panel HP walau web lagi dibuka.",false);
       toast("Notif order aktif di HP ini ✦");
     }).catch(function(e){
       segarkanStatus();
-      pesan("<b>Gagal izinkan notif:</b> "+esc(e.message||e),true);
+      var teks=String(e&&e.message?e.message:e);
+      /* pesan langkah izin berisi <b> dari teks kita sendiri: tampilkan
+         apa adanya; error lain tetap di-escape */
+      if(teks.indexOf("Benerinnya urut:")>-1)
+        pesan("<b>Gagal izinkan notif:</b> "+teks,true);
+      else
+        pesan("<b>Gagal izinkan notif:</b> "+esc(teks),true);
     });
   }
   function panggilEdge(body,tokenLogin){
@@ -18131,30 +18479,60 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       });
     });
   }
-  function tesPush(){
+  function tesPush(sudahPerbaiki){
     pesan("",false);
     if(!LIVE||!sb){pesan("Mode demo lokal — tes push asli hanya di web live.",true);return}
     sesiAdmin().then(function(sesi){
       if(!sesi)throw new Error("Login admin dulu, baru Tes Push Asli — server menolak tes tanpa login admin.");
-      pesan("Mengirim tes push lewat Edge Function notify-order…",false);
+      pesan(sudahPerbaiki
+        ?"Mengirim tes push ulang dengan token baru…"
+        :"Mengirim tes push lewat Edge Function notify-order…",false);
       return panggilEdge({mode:"test",url:urlAdmin()},sesi.access_token);
     }).then(function(hasil){
       var d=hasil.data||{};
       if(hasil.status===401&&!d.msg){
         throw new Error("Server menolak 401 sebelum fungsi jalan — Verify JWT Edge Function notify-order masih nyala. Matikan Verify JWT di Supabase lalu deploy ulang (Panduan Notif Order langkah 3).");
       }
-      if(d.ok){
+      var adaUnregistered=(d.gagal||[]).some(function(g){
+        return /UNREGISTERED/i.test(g.kode||"")
+          ||/unregistered/i.test(g.pesan||"");
+      });
+      if(!d.ok&&adaUnregistered&&!sudahPerbaiki){
+        /* Token HP ini mati di Firebase tapi cache browser masih
+           mengembalikan token yang sama. Tandai mati (biar refresh
+           tidak menghidupkannya lagi), buat token baru paksa,
+           simpan, lalu tes ulang otomatis sekali. */
+        try{
+          var ekorLama=localStorage.getItem("wbNotifTokenEkor")||"";
+          if(ekorLama)localStorage.setItem("wbNotifTokenMatiEkor",ekorLama);
+        }catch(e){}
+        pesan("<b>Token lama mati (UNREGISTERED)</b> — lagi dibuang total + dibuatkan token baru, terus tes ulang otomatis…",false);
+        return ambilToken().catch(function(){return null})
+          .then(function(tokenLama){return rotasiTokenPaksa(tokenLama)})
+          .then(function(r){
+            segarkanStatus(); muatPerangkat();
+            pesan("<b>Token baru …"+esc(ekorToken(r.token))
+              +" tersimpan.</b> Mengirim tes push ulang…",false);
+            return tesPush(true);
+          });
+      }
+      if(d.ok&&d.terkirim>0){
         pesan("<b>Tes push terkirim ✦</b> "+esc(d.msg||"")
           +(d.tokenMatiDibersihkan?" Token mati dibersihkan: "+d.tokenMatiDibersihkan+".":"")
-          +" Cek panel notifikasi HP ini.",false);
+          +" Cek panel notifikasi HP ini — notif tesnya tampil di panel walau web lagi dibuka.",false);
         toast("Tes push terkirim ✦");
+      }else if(d.ok){
+        pesan("<b>Belum ada perangkat yang bisa di-push.</b> "+esc(d.msg||"")
+          +" Pencet <b>Izinkan Notif di HP Ini</b> dulu, baru Tes Push Asli lagi.",true);
       }else{
         var gagal=(d.gagal||[]).map(function(g){
           return esc(g.kode||"")+(g.pesan?": "+esc(g.pesan):"")}).join("<br>");
         pesan("<b>Tes push gagal (HTTP "+hasil.status+"):</b> "
           +esc(d.msg||hasil.teks||"jawaban server kosong")
           +(gagal?"<br>"+gagal:"")
-          +"<br>Cocokkan dengan tabel masalah di Panduan Notif Order.",true);
+          +(adaUnregistered
+            ?"<br>Token masih UNREGISTERED setelah dibuat baru — pencet <b>Buat Token Baru</b> sekali lagi, atau hapus data situs ini di browser lalu Izinkan ulang."
+            :"<br>Cocokkan dengan tabel masalah di Panduan Notif Order."),true);
       }
       muatPerangkat();
     }).catch(function(e){
@@ -18169,20 +18547,30 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       tokenLokal=token;
       var janji=Promise.resolve();
       if(messaging&&typeof messaging.deleteToken==="function"){
-        try{janji=Promise.resolve(messaging.deleteToken()).catch(function(){});}
-        catch(e){janji=Promise.resolve();}
+        /* boleh gagal kalau token sudah mati di server — lanjut saja,
+           pemutusan langganan + pembersihan cache di bawah yang
+           memastikan token lama tidak balik lagi */
+        try{janji=Promise.resolve(messaging.deleteToken())
+          .catch(function(){})}catch(e){}
       }
-      return janji;
+      return denganBatas(janji,4000);
     }).then(function(){
+      return registrationSw().catch(function(){return null});
+    }).then(function(reg){
+      return putusLangganan(reg);
+    }).then(bersihkanCacheFcm).then(function(){
       if(!tokenLokal)return {msg:"Token HP ini sudah tidak ada di Firebase."};
-      return sb.rpc("wb2_hapus_token_notif",{p_token:tokenLokal}).then(function(r){
-        if(r.error)throw new Error(r.error.message);
-        return r.data||{};
-      });
+      return sb.rpc("wb2_hapus_token_notif",{p_token:tokenLokal})
+        .then(function(r){
+          if(r.error)throw new Error(r.error.message);
+          return r.data||{};
+        });
     }).then(function(hasil){
       try{localStorage.removeItem("wbNotifTokenEkor")}catch(e){}
+      try{localStorage.removeItem("wbNotifTokenMatiEkor")}catch(e){}
+      try{localStorage.setItem("wbNotifDimatikan","1")}catch(e){}
       try{if(navigator.clearAppBadge)Promise.resolve(navigator.clearAppBadge()).catch(function(){})}catch(e){}
-      status("Notif HP ini <b>dimatikan</b> — token dihapus dari Firebase + Supabase. HP admin lain yang terdaftar tetap bunyi.");
+      status("Notif HP ini <b>dimatikan</b> — langganan push diputus, cache token dibersihkan, token dihapus dari Supabase. Izinkan lagi bakal dapat token baru. HP admin lain yang terdaftar tetap bunyi.");
       pesan("<b>Notif dimatikan.</b> "+esc(hasil.msg||""),false);
       muatPerangkat();
     }).catch(function(e){
@@ -18200,13 +18588,36 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
   };
   document.addEventListener("click",function(e){
     if(!e.target.closest)return;
-    if(e.target.closest("#notifIzinkanBtn"))izinkan();
-    else if(e.target.closest("#notifTesPushBtn"))tesPush();
+    if(e.target.closest("#notifIzinkanBtn"))izinkan(false);
+    else if(e.target.closest("#notifPerbaikiBtn"))izinkan(true);
+    else if(e.target.closest("#notifTesPushBtn"))tesPush(false);
     else if(e.target.closest("#notifMatikanBtn"))matikan();
   });
   segarkanStatus();
   muatPerangkat();
   refreshTokenDiam();
+  /* balik dari Pengaturan HP/Chrome: status izin langsung segar,
+     tidak perlu refresh manual; izin baru menyala -> token diambil */
+  document.addEventListener("visibilitychange",function(){
+    if(document.visibilityState!=="visible")return;
+    segarkanStatus();
+    if(typeof Notification!=="undefined"
+       &&Notification.permission==="granted"){
+      refreshSudah=false; refreshTokenDiam();
+    }
+  });
+  window.addEventListener("focus",function(){segarkanStatus()});
+  try{
+    if(navigator.permissions&&navigator.permissions.query){
+      navigator.permissions.query({name:"notifications"})
+      .then(function(st){
+        st.onchange=function(){
+          segarkanStatus();
+          if(st.state==="granted"){refreshSudah=false;refreshTokenDiam()}
+        };
+      }).catch(function(){});
+    }
+  }catch(e){}
   if(sb&&sb.auth&&typeof sb.auth.onAuthStateChange==="function"){
     sb.auth.onAuthStateChange(function(kejadian){
       if(kejadian==="SIGNED_IN"){

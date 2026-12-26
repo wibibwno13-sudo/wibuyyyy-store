@@ -19,8 +19,12 @@ try {
   var wbMessaging = firebase.messaging();
   wbMessaging.onBackgroundMessage(function (payload) {
     var d = (payload && payload.data) || {};
-    var judul = d.title || "Order baru masuk — WIbuyyyy";
-    var isi = d.body || "Cek Admin > Rekapan ya.";
+    var n = (payload && payload.notification) || {};
+    var judul = d.title || n.title || "Order baru masuk — WIbuyyyy";
+    var isi = d.body || n.body || "Cek Admin > Rekapan ya.";
+    var ikon = "icon-192.png";
+    try { ikon = new URL("icon-192.png", self.registration.scope).href; }
+    catch (e) {}
     var badgeJanji = Promise.resolve();
     try {
       if (self.navigator && self.navigator.setAppBadge) {
@@ -30,8 +34,8 @@ try {
     return badgeJanji.then(function () {
       return self.registration.showNotification(judul, {
         body: isi,
-        icon: "icon-192.png",
-        badge: "icon-192.png",
+        icon: ikon,
+        badge: ikon,
         tag: d.tag || "wb-order",
         renotify: true,
         vibrate: [180, 80, 180],
@@ -40,8 +44,28 @@ try {
     });
   });
 } catch (e) {
-  /* Firebase gagal dimuat (offline saat install): PWA tetap jalan,
-     push menyusul begitu SW ter-update dengan jaringan. */
+  /* Firebase gagal dimuat (offline saat install): PWA tetap jalan.
+     Push tetap ditampilkan dari payload mentahnya biar panel HP
+     tidak kosong dan browser tidak mencabut langganan push karena
+     push tanpa notifikasi yang tampil. */
+  self.addEventListener("push", function (e) {
+    var d = {};
+    try {
+      var j = e.data ? e.data.json() : {};
+      d = (j && (j.data || j.notification)) || {};
+    } catch (err) {}
+    var ikon = "icon-192.png";
+    try { ikon = new URL("icon-192.png", self.registration.scope).href; }
+    catch (err) {}
+    e.waitUntil(self.registration.showNotification(
+      d.title || "Order baru masuk — WIbuyyyy", {
+        body: d.body || "Cek Admin > Rekapan ya.",
+        icon: ikon, badge: ikon,
+        tag: d.tag || "wb-order", renotify: true,
+        vibrate: [180, 80, 180],
+        data: { url: d.url || "", kode: d.kode || "" }
+      }));
+  });
 }
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
@@ -70,7 +94,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v12-notif-fix";
+var WB_CACHE = "wibuyyyy-store-v14-admin-404-notif";
 var WB_ASSETS = [
   "./",
   "./index.html",
@@ -108,13 +132,40 @@ self.addEventListener("fetch", function (e) {
   if (e.request.method !== "GET") return;
   /* API Supabase + WA selalu jaringan langsung, tidak di-cache */
   if (url.hostname.indexOf("supabase.co") > -1 || url.hostname === "wa.me") return;
+  /* Manifest + halaman SELALU segar dari jaringan. Dulu manifest kena
+     cache-first di bawah: manifest lama yang start_url-nya lari ke
+     root domain (../?admin=1 dari root repo) terus disajikan ke
+     prompt instal walau zip baru sudah di-upload — aplikasi Admin WB
+     hasil pasangnya membuka 404 GitHub Pages. Cache cuma cadangan
+     offline. */
+  var namaFile = url.pathname.split("/").pop() || "";
+  if (namaFile === "manifest.webmanifest"
+      || namaFile === "manifest-admin.webmanifest"
+      || namaFile === "sw.js") {
+    e.respondWith(
+      fetch(e.request.url, { cache: "no-store", credentials: "same-origin" })
+        .then(function (res) {
+          if (res.ok) {
+            var salin = res.clone();
+            caches.open(WB_CACHE).then(function (c) { c.put(e.request, salin); });
+          }
+          return res;
+        })
+        .catch(function () { return caches.match(e.request); })
+    );
+    return;
+  }
   if (e.request.mode === "navigate") {
     e.respondWith(
-      fetch(e.request).then(function (res) {
-        var salin = res.clone();
-        caches.open(WB_CACHE).then(function (c) { c.put("./index.html", salin); });
-        return res;
-      }).catch(function () { return caches.match("./index.html"); })
+      fetch(e.request.url, { cache: "no-store", credentials: "same-origin" })
+        .then(function (res) {
+          if (res.ok) {
+            var salin = res.clone();
+            caches.open(WB_CACHE).then(function (c) { c.put("./index.html", salin); });
+          }
+          return res;
+        })
+        .catch(function () { return caches.match("./index.html"); })
     );
     return;
   }

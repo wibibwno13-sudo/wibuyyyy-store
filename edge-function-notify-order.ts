@@ -353,17 +353,30 @@ Deno.serve(async (req: Request) => {
   // Token mati (app di-uninstall / izin dicabut / token berotasi) dibersihkan
   // otomatis — ini yang bikin token lama tidak menumpuk dan push tidak
   // diam-diam gagal terus ke perangkat yang sudah tidak ada.
+  // UNREGISTERED = token sudah tidak terdaftar di FCM. Web menerima kode
+  // ini lalu otomatis membuang cache token lamanya + membuat token baru
+  // + tes ulang (lihat rotasiTokenPaksa di index.html) — tanpa itu
+  // getToken() di HP mengembalikan token mati yang sama selamanya.
   const mati = tokens.filter((_, i) =>
     !hasil[i].ok &&
-    (hasil[i].kode === "UNREGISTERED" || hasil[i].status === 404)
+    (hasil[i].kode === "UNREGISTERED" || hasil[i].status === 404 ||
+      (hasil[i].kode === "INVALID_ARGUMENT" &&
+        /registration token|not a valid/i.test(hasil[i].pesan)))
   );
   if (mati.length) {
     await admin.from("wb2_notif_tokens").delete().in("token", mati);
   }
 
   const terkirim = hasil.filter((h) => h.ok).length;
-  const gagal = hasil.filter((h) => !h.ok)
-    .map((h) => ({ kode: h.kode, status: h.status, pesan: h.pesan }));
+  const gagal = hasil
+    .map((h, i) => ({ ...h, tokenEkor: tokens[i].slice(-6) }))
+    .filter((h) => !h.ok)
+    .map((h) => ({
+      kode: h.kode,
+      status: h.status,
+      pesan: h.pesan,
+      tokenEkor: h.tokenEkor,
+    }));
 
   // Semua gagal karena konfigurasi (bukan token mati): lepas klaim order
   // biar push masih bisa dicoba lagi setelah secret/project dibenerin.
@@ -378,6 +391,7 @@ Deno.serve(async (req: Request) => {
     terkirim,
     perangkat: tokens.length,
     tokenMatiDibersihkan: mati.length,
+    adaTokenMati: mati.length > 0,
     gagal,
     msg: terkirim > 0
       ? `Push terkirim ke ${terkirim} dari ${tokens.length} perangkat admin.`

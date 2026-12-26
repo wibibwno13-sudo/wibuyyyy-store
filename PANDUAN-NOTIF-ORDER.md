@@ -22,9 +22,18 @@ ditutup semua di sini:
    rebutan scope. Token diambil dengan registration `sw.js` itu.
 3. **Pesan data-only.** Service worker menampilkan notif sekali saja +
    badge. Tidak ada notif dobel dari browser + service worker.
-4. **Token mati dibersihkan otomatis.** Kalau FCM bilang `UNREGISTERED`,
-   token itu dihapus dari database. Token juga di-refresh + disimpan ulang
-   tiap admin membuka web dengan izin notif menyala.
+4. **Token mati dibersihkan + diganti otomatis.** Kalau FCM bilang
+   `UNREGISTERED`, token itu dihapus dari database. Yang penting: token
+   mati itu juga masih nyangkut di cache browser HP, dan `getToken()`
+   mengembalikannya lagi terus — Matikan lalu Izinkan lagi tidak mempan
+   (kejadian 26 Des, token ekornya tidak berubah). Web sekarang membuang
+   token lama total (putus langganan push + bersihkan cache Firebase di
+   browser) lalu membuat token baru: tombol **Buat Token Baru**, pencet
+   **Izinkan Notif** lagi saat izin sudah menyala, atau otomatis sekali
+   saat **Tes Push Asli** kena `UNREGISTERED` (langsung tes ulang).
+   Token juga di-refresh + disimpan ulang tiap admin membuka web dengan
+   izin notif menyala, kecuali token itu pernah dinyatakan mati atau
+   notifnya memang dimatikan di HP itu.
 5. **Secret Firebase dibaca toleran.** JSON mentah atau base64 sama-sama
    jalan, `private_key` dengan `\n` literal dibenerin otomatis. Kalau secret
    salah, pesan errornya jelas — bukan diam-diam gagal.
@@ -40,7 +49,10 @@ ditutup semua di sini:
 ## Langkah 2 — Upload zip ke GitHub
 
 Upload isi `wibuyyyy-store.zip` ke repo **wibuyyyy-store**, semua file rata
-di root seperti biasa (`index.html`, `sw.js`, manifest, ikon sejajar).
+di root seperti biasa (`index.html`, `sw.js`, `manifest.webmanifest`,
+`manifest-admin.webmanifest`, ikon sejajar) — **jangan cuma `index.html`**,
+manifest admin + `sw.js` yang menentukan aplikasi Admin WB membuka
+`/wibuyyyy-store/?admin=1` (bukan 404) dan notif panel HP jalan.
 `WB_CONFIG` + config Firebase + VAPID sudah keisi di `index.html` zip ini —
 jangan dikosongkan. Tunggu GitHub Pages selesai deploy (±1 menit), lalu
 buka webnya dan refresh sekali biar service worker baru kepasang.
@@ -85,8 +97,11 @@ otomatis ada di Edge Function — tidak usah diisi manual.
    **Izinkan Notif di HP Ini** → browser minta izin → **Izinkan/Allow**.
 4. Status harus berubah jadi **"Notif aktif di HP ini — token tersimpan di
    Supabase"** dan daftar perangkat menampilkan HP ini.
-5. Pencet **Tes Push Asli**. Notif tes harus muncul di panel HP.
-   Kalau web lagi dibuka, pop-up + badge juga muncul.
+5. Pencet **Tes Push Asli**. Notif tes harus muncul di panel HP —
+   termasuk saat web lagi dibuka (pop-up + badge juga muncul).
+   Kalau jawaban servernya `UNREGISTERED`, web otomatis membuat token
+   baru + tes ulang sekali; tunggu sampai pesan akhirnya tampil dan
+   cek ekor tokennya berubah dari yang lama.
 
 HP lain (mis. HP kedua) tinggal ulangi langkah 5 di HP itu — semua HP
 admin yang terdaftar ikut bunyi.
@@ -109,10 +124,12 @@ Tombol **Tes Push Asli** menampilkan jawaban server apa adanya:
 | `401` / ditolak sebelum fungsi jalan | Verify JWT masih nyala | Langkah 3 nomor 4: matikan Verify JWT, deploy ulang |
 | Secret `FIREBASE_SERVICE_ACCOUNT` belum diisi / tidak bisa dibaca | Secret kosong atau paste tidak utuh | Ulangi Langkah 4, paste JSON utuh dari `{` sampai `}` |
 | Google menolak service account | Private key bukan dari project wibuyyyy-store / sudah dicabut | Generate private key baru dari project yang benar, ganti secret-nya |
-| `UNREGISTERED` | Token HP lama sudah mati | Otomatis dibersihkan server. Di HP itu pencet **Izinkan Notif** lagi |
+| `UNREGISTERED` | Token HP lama sudah mati di Firebase, tapi cache browser masih mengembalikan token yang sama | Web otomatis membuat token baru + tes ulang sekali. Kalau masih gagal: pencet **Buat Token Baru** (Admin → Promo), pastikan ekor token berubah, lalu **Tes Push Asli** lagi. Terakhir kalau tetap nyangkut: hapus data situs ini di pengaturan browser, buka web admin, **Izinkan Notif** ulang |
 | Belum ada HP admin yang izinkan notif | Token belum tersimpan | Langkah 5, pastikan statusnya "token tersimpan" |
 | patch-notif-order belum di-Run | Tabel token belum ada | Langkah 1 |
 | Izin notif ditolak browser | Pernah pencet Blokir | Pengaturan situs di browser → Notifikasi → Izinkan, lalu ulangi Langkah 5 |
+| Izin notif **denied** padahal situs ada di daftar “Diizinkan” Chrome | Toggle Notifikasi aplikasi di HP mati, atau izin diberikan di konteks beda (tab Chrome vs aplikasi Admin WB — dua-duanya punya toggle sendiri) | Urut: **1)** tab Chrome → ikon tune/gembok di kiri alamat → Izin → Notifikasi → Izinkan. **2)** Pengaturan HP → Aplikasi → **Chrome** → Notifikasi → nyalakan. **3)** Kalau membuka dari aplikasi Admin WB: Pengaturan HP → Aplikasi → **Admin WB** → Notifikasi → nyalakan. Balik ke web (status izin langsung segar sendiri), pencet **Izinkan Notif di HP Ini** lagi — token baru dibuat + disimpan, lalu **Tes Push Asli**. Baris “Cek izin HP ini” di kartu notif menunjukkan izin + konteks (tab/aplikasi) + alamat yang lagi dibuka, cocokkan dari situ |
+| Aplikasi **Admin WB membuka 404** GitHub Pages | Ikon lama terpasang dari manifest lama yang `start_url`-nya lari ke root domain (`../?admin=1` dari root repo), kesimpan cache service worker | **Uninstall ikon Admin WB lama** dulu. Upload isi zip terbaru ke GitHub — **semua file rata di root**, termasuk `manifest-admin.webmanifest` + `sw.js` (jangan cuma `index.html`). Buka `https://wibibwno13-sudo.github.io/wibuyyyy-store/?admin=1` di **tab Chrome**, refresh sekali, cek kartu Pasang Aplikasi Admin menampilkan `start_url …/wibuyyyy-store/?admin=1`, lalu **Pasang Aplikasi Admin**. Ikon baru membuka panel admin, bukan 404 |
 | Token gagal diambil / messaging tidak didukung | Browser lama / bukan HTTPS / mode samaran | Pakai Chrome Android dari alamat GitHub Pages asli, bukan file lokal |
 
 Catatan jujur:
@@ -124,4 +141,10 @@ Catatan jujur:
 - Isi notif dibangun server dari data order di database — buyer tidak bisa
   mengarang isi notif.
 - Matikan notif satu HP: Admin → Promo → **Matikan Notif di HP Ini**
-  (token HP itu dihapus dari Supabase + Firebase).
+  (langganan push diputus, cache token dibersihkan, token dihapus dari
+  Supabase; tidak hidup lagi sendiri setelah refresh).
+- Update dari versi sebelum perbaikan token: cukup upload zip baru ke
+  GitHub, refresh web admin sekali, lalu **Buat Token Baru** / langsung
+  **Tes Push Asli**. Secret Firebase tidak perlu diisi ulang. Deploy
+  ulang Edge Function + Run patch SQL sekali lagi tetap disarankan
+  (grant `service_role` + pembersihan token mati jenis lain).
