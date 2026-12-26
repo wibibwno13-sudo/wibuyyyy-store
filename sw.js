@@ -5,6 +5,61 @@
    Token FCM diambil web dengan registration sw.js ini, dan pesan
    data-only dari Edge Function notify-order ditampilkan di sini
    sekali saja + badge angka di ikon aplikasi admin. */
+/* Pola getar notif: dikirim Edge Function di data.vibrate
+   ("350,120,..."), cadangan per jenis kalau payload lama.
+   Pola lama [180,80,180] terlalu pendek — di saku tidak kerasa,
+   HP dikira tidak getar. Chat = 3 getar, order = 4 getar lebih
+   panjang biar kebeda tanpa lihat layar. */
+function wbPolaGetar(d) {
+  var mentah = String((d && d.vibrate) || "").split(",");
+  var pola = [];
+  for (var i = 0; i < mentah.length && pola.length < 9; i++) {
+    var n = parseInt(mentah[i], 10);
+    if (isFinite(n) && n >= 0 && n <= 1000) pola.push(n);
+  }
+  if (pola.length >= 3) return pola;
+  return (d && d.jenis) === "chat"
+    ? [350, 120, 350, 120, 600]
+    : [450, 120, 450, 120, 450, 120, 700];
+}
+function wbJumlahBadge(d) {
+  var n = parseInt(d && d.badge, 10);
+  return n > 0 ? n : 1;
+}
+/* Tampilkan notif + badge angka ikon Admin WB.
+   Badge dipasang SESUDAH notif tampil: di Android badge ikon
+   diturunkan launcher dari notifikasi aktif, memasang badge
+   sebelum notifnya ada bikin angkanya ketimpa/hilang.
+   Angka = chat belum dibaca dari server (data.badge),
+   order baru = belum dibaca + 1. */
+function wbTampilkanNotif(d, judul, isi) {
+  /* icon = logo WB full-color buat panel notif; badge = siluet WB
+     transparan buat status bar Android (badge cuma dibaca bentuk/
+     alpha-nya — logo full-color opak tampil jadi kotak putih). */
+  var ikon = "icon-192.png";
+  var ikonStatus = "badge-wb.png";
+  try {
+    ikon = new URL("icon-192.png", self.registration.scope).href;
+    ikonStatus = new URL("badge-wb.png", self.registration.scope).href;
+  } catch (e) {}
+  return self.registration.showNotification(judul, {
+    body: isi,
+    icon: ikon,
+    badge: ikonStatus,
+    tag: (d && d.tag) || "wb-order",
+    renotify: true,
+    silent: false,
+    vibrate: wbPolaGetar(d),
+    data: { url: (d && d.url) || "", kode: (d && d.kode) || "" }
+  }).then(function () {
+    try {
+      if (self.navigator && self.navigator.setAppBadge) {
+        return self.navigator.setAppBadge(wbJumlahBadge(d))
+          .catch(function () {});
+      }
+    } catch (e) {}
+  });
+}
 try {
   importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js");
   importScripts("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js");
@@ -22,37 +77,7 @@ try {
     var n = (payload && payload.notification) || {};
     var judul = d.title || n.title || "Order baru masuk — WIbuyyyy";
     var isi = d.body || n.body || "Cek Admin > Rekapan ya.";
-    /* icon = logo WB full-color buat panel notif; badge = siluet WB
-       transparan buat status bar Android (badge cuma dibaca bentuk/
-       alpha-nya — logo full-color opak tampil jadi kotak putih). */
-    var ikon = "icon-192.png";
-    var ikonStatus = "badge-wb.png";
-    try {
-      ikon = new URL("icon-192.png", self.registration.scope).href;
-      ikonStatus = new URL("badge-wb.png", self.registration.scope).href;
-    } catch (e) {}
-    var badgeJanji = Promise.resolve();
-    try {
-      if (self.navigator && self.navigator.setAppBadge) {
-        /* badge ikon = jumlah chat belum dibaca kalau push chat
-           mengirimnya, selain itu 1 (order/tes) */
-        var jumlahBadge = parseInt(d.badge, 10);
-        badgeJanji = self.navigator
-          .setAppBadge(jumlahBadge > 0 ? jumlahBadge : 1)
-          .catch(function () {});
-      }
-    } catch (e) {}
-    return badgeJanji.then(function () {
-      return self.registration.showNotification(judul, {
-        body: isi,
-        icon: ikon,
-        badge: ikonStatus,
-        tag: d.tag || "wb-order",
-        renotify: true,
-        vibrate: [180, 80, 180],
-        data: { url: d.url || "", kode: d.kode || "" }
-      });
-    });
+    return wbTampilkanNotif(d, judul, isi);
   });
 } catch (e) {
   /* Firebase gagal dimuat (offline saat install): PWA tetap jalan.
@@ -65,20 +90,9 @@ try {
       var j = e.data ? e.data.json() : {};
       d = (j && (j.data || j.notification)) || {};
     } catch (err) {}
-    var ikon = "icon-192.png";
-    var ikonStatus = "badge-wb.png";
-    try {
-      ikon = new URL("icon-192.png", self.registration.scope).href;
-      ikonStatus = new URL("badge-wb.png", self.registration.scope).href;
-    } catch (err) {}
-    e.waitUntil(self.registration.showNotification(
-      d.title || "Order baru masuk — WIbuyyyy", {
-        body: d.body || "Cek Admin > Rekapan ya.",
-        icon: ikon, badge: ikonStatus,
-        tag: d.tag || "wb-order", renotify: true,
-        vibrate: [180, 80, 180],
-        data: { url: d.url || "", kode: d.kode || "" }
-      }));
+    e.waitUntil(wbTampilkanNotif(d,
+      d.title || "Order baru masuk — WIbuyyyy",
+      d.body || "Cek Admin > Rekapan ya."));
   });
 }
 self.addEventListener("notificationclick", function (e) {
@@ -108,7 +122,7 @@ self.addEventListener("notificationclick", function (e) {
   );
 });
 
-var WB_CACHE = "wibuyyyy-store-v16-chat-web";
+var WB_CACHE = "wibuyyyy-store-v17-getar-badge";
 var WB_ASSETS = [
   "./",
   "./index.html",

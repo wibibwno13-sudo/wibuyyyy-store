@@ -78,7 +78,9 @@ admin login di aplikasi Admin WB:
 
 1. **Buyer A** buka web → tombol **Chat Admin** → isi nama + WA A →
    kirim "Halo kak, Netflix ready?" + 1 gambar bukti.
-   HP admin harus bunyi sekali: **"Chat baru — {nama A}"**.
+   HP admin harus bunyi + **getar 3x** sekali: **"Chat baru —
+   {nama A}"**, dan badge ikon Admin WB tampil angka belum dibaca
+   (1). Order baru getarnya 4x lebih panjang.
 2. **Buyer B** (browser/HP lain) → Chat Admin → nama + WA B → kirim
    pesan lain. HP admin bunyi lagi buat B.
 3. Admin buka **Admin > Chat**: A dan B tampil sebagai dua baris
@@ -107,6 +109,7 @@ admin login di aplikasi Admin WB:
 | Chat Admin error "function/relation does not exist" | Patch SQL Chat Web belum di-Run | Langkah 1 |
 | Chat jalan, HP admin tidak bunyi buat pesan chat | Edge Function belum di-deploy ulang versi chat | Langkah 3 (Verify JWT mati, secret sama) |
 | HP admin tidak bunyi sama sekali (order juga) | Token/izin notif | Ikuti PANDUAN-NOTIF-ORDER.md (Izinkan Notif / Buat Token Baru / Tes Push Asli) |
+| Notif chat masuk tapi tidak getar / badge angka ikon Admin WB tidak tampil | Toggle Getar/Badge kategori notifikasi mati, mode senyap nyala, atau zip + Edge Function masih versi lama | Pengaturan HP → Aplikasi → Admin WB/Chrome → Notifikasi → kategori situs ini → nyalakan Getar + Badge ikon aplikasi; upload zip terbaru + deploy ulang Edge Function; detail di PANDUAN-NOTIF-ORDER.md bagian Getar + badge angka |
 | Buyer bilang chatnya hilang | Ganti HP / data browser bersih / chat dihapus admin | Masuk pakai kode chat + WA yang sama; kalau dihapus admin, mulai ruang baru |
 | "Kirimnya pelan-pelan ya kak" | Anti-spam: terlalu banyak pesan beruntun | Tunggu ±1 menit, kirim lagi |
 | "Terlalu sering" saat mulai chat / masuk kode | Batas ruang baru per WA / percobaan kode | Tunggu, atau masuk pakai kode chat (bukan ruang baru) |

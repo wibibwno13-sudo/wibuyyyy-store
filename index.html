@@ -4476,7 +4476,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <p class="tiny" style="margin-top:9px;line-height:1.65">Tes demo cuma contoh tampilan popup + badge di HP ini.</p>
       <div class="set-group" id="notifHpGroup">
         <div class="set-head"><span class="chip">PANEL HP</span><h4>Notif Order HP (Firebase)</h4></div>
-        <p class="small mut" style="line-height:1.65">Order baru dari checkout buyer bunyi di panel notifikasi HP admin + badge angka di ikon aplikasi Admin WB, walau web lagi ditutup. Tap notifnya langsung kebuka panel admin. Tiap HP admin izinkan sendiri-sendiri — semua HP yang terdaftar ikut bunyi.</p>
+        <p class="small mut" style="line-height:1.65">Order baru + chat buyer bunyi <b>dan getar</b> di panel notifikasi HP admin + <b>badge angka chat belum dibaca</b> di ikon aplikasi Admin WB, walau web lagi ditutup. Getar chat 3x, order 4x lebih panjang. Tap notifnya langsung kebuka panel admin (chat langsung ke ruang buyer-nya). Tiap HP admin izinkan sendiri-sendiri — semua HP yang terdaftar ikut bunyi + getar.</p>
         <p class="small" id="notifHpStatus" style="margin-top:10px;line-height:1.65" aria-live="polite">Mengecek status notif HP ini…</p>
         <p class="tiny mut" id="notifHpDiag" style="margin-top:6px;line-height:1.65"></p>
         <div class="adm-actions" style="margin-top:12px">
@@ -4485,6 +4485,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <button type="button" class="btn btn-sm" id="notifMatikanBtn" data-sound="admNotifClear">Matikan Notif di HP Ini</button>
           <button type="button" class="btn btn-sm" id="notifPerbaikiBtn" data-sound="admNotifTes">Buat Token Baru</button>
         </div>
+        <p class="tiny" style="margin-top:9px;line-height:1.65">Notif masuk tapi <b>tidak getar</b> / badge angka tidak tampil: itu toggle per-kategori notifikasi di HP, bukan webnya. Pengaturan HP → Aplikasi → <b>Admin WB</b> (atau <b>Chrome</b> kalau belum pasang aplikasi) → Notifikasi → tap kategori notifikasi situs ini → nyalakan <b>Getar</b> + <b>Badge ikon aplikasi</b>, dan pastikan mode senyap / Jangan Ganggu mati. Habis itu <b>Tes Push Asli</b> lagi — harus bunyi + getar + badge angka.</p>
         <p class="tiny" style="margin-top:9px;line-height:1.65">Kalau Tes Push Asli bilang <b>UNREGISTERED</b>, token lama HP ini sudah mati di Firebase tapi masih nyangkut di cache browser — pencet <b>Buat Token Baru</b>: token lama dibuang total (langganan push diputus + cache Firebase dibersihkan) lalu token baru dibuat + disimpan. Tes Push Asli juga otomatis memperbaikinya sekali + tes ulang. Notif tes/order tampil di panel HP walau web lagi dibuka.</p>
         <div id="notifHpMsg"></div>
         <p class="tiny" style="margin-top:9px;line-height:1.65">Perangkat admin terdaftar:</p>
@@ -10481,6 +10482,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Notif Chat + Order Getar Kuat, Badge Angka Belum Dibaca","Notif push chat buyer kemarin masuk panel HP tapi tidak getar dan badge angka ikon Admin WB tidak tampil. Penyebabnya ketemu: pola getar lama cuma 180ms (tidak kerasa di saku), badge ikon dipasang sebelum notifnya tampil (di Android angkanya ketimpa launcher), badge chat belum dibaca belum nyambung ke ikon aplikasi, dan tiap web dibuka badge ikon langsung dibersihkan walau chatnya belum dibaca. Sekarang: getar chat 3x (350ms) dan order 4x lebih panjang (450ms) biar kebeda tanpa lihat layar — berlaku push background, web lagi dibuka (getar langsung dari halaman), dan jalur cadangan service worker. Badge ikon Admin WB = angka chat belum dibaca dari server (order baru = belum dibaca + 1), dipasang sesudah notif tampil, tidak lagi kehapus cuma karena web dibuka, dan turun sendiri begitu chatnya dibaca di Admin > Chat. Yang perlu dilakukan: upload isi zip terbaru ke GitHub SEMUA file rata root (index.html + sw.js jangan ketinggalan), deploy ulang Edge Function notify-order (paste file terbaru, Verify JWT tetap mati, secret Firebase sama), refresh web admin sekali, lalu Tes Push Asli. Kalau tetap tidak getar, nyalakan toggle Getar + Badge ikon aplikasi di Pengaturan HP > Aplikasi > Admin WB/Chrome > Notifikasi > kategori situs ini (langkahnya ada di kartu Notif Order HP). WB_CONFIG di zip tetap keisi, token tidak perlu diulang."],
  ["Tombol Chat Admin Naik di Atas Bar Menu","Tombol Chat Admin melayang kemarin menutupi menu Jasa Web/Admin di bar bawah HP. Sekarang tombolnya digeser naik di atas bar menu (tidak menutupi menu apa pun) dan tetap besar gampang ditap jempol. Cukup upload isi zip terbaru ke GitHub semua file rata root. WB_CONFIG di zip tetap keisi, tidak ada setting ulang."],
  ["Chat Web Buyer–Admin + Checkout Dua Jalur","Buyer sekarang bisa chat admin langsung dari web (tombol Chat Admin melayang): isi nama + nomor WA sekali, ruang chat khusus buyer itu langsung jadi terkunci kunci rahasia otomatis yang tersimpan di HP-nya — buyer lain tidak bisa membaca ruang itu, dan history tersimpan di Supabase jadi tetap ada walau web ditutup, di-update, atau dibuka lagi sebulan kemudian. Ganti HP / data browser dibersihkan: masuk lagi pakai kode chat (CHT-XXXX-XXXX, tampil di kepala chat) + nomor WA yang sama. Admin membalas dari menu Chat baru (daftar buyer + badge belum dibaca, arsip/blokir/hapus, gambar bukti buyer hanya kelihatan admin); tiap pesan buyer bunyi sekali di panel HP admin lewat Firebase yang sudah ada, tap notifnya langsung membuka ruang buyer itu. Checkout sekarang dua jalur: WhatsApp seperti biasa atau Chat Web — order sama-sama masuk Rekapan, kartu ordernya masuk ruang chat dan admin kirim payment di sana. Anti-spam di server (batas pesan per menit, ruang baru per WA, percobaan kode), buyer menghapus chat hanya menghapus di HP dia (history admin tetap buat bukti order). Yang perlu dilakukan sekali: Run Patch SQL Chat Web di Supabase (Admin > Setting > kartu Database > Salin Patch Chat Web), upload isi zip terbaru ke GitHub semua file rata root, deploy ulang Edge Function notify-order (paste file terbaru, Verify JWT tetap mati, secret Firebase sama — tidak ada setting Firebase baru). WB_CONFIG di zip tetap keisi. Urutan + tes dua buyer: Panduan Chat Web di kartu Database."],
  ["Ikon Notif Status Bar Jadi Logo WB","Notif order yang kemarin tampil kotak putih di status bar Android sekarang tampil siluet WB yang kebaca. Penyebabnya: ikon kecil status bar (badge) memakai logo WB full-color yang opak, padahal Android cuma membaca bentuk/alpha ikon kecil itu — gambar opak penuh jadinya kotak putih. Sekarang ada file badge-wb.png (siluet monogram WB transparan) khusus status bar + ikon kecil di panel, sedangkan ikon besar di panel notifikasi tetap logo WB full-color seperti kemarin. Berlaku buat push background maupun saat web lagi dibuka. Cukup upload isi zip baru ke GitHub SEMUA file rata root (badge-wb.png + sw.js + index.html jangan ketinggalan), refresh web admin sekali, lalu Tes Push Asli — status bar harusnya WB, bukan kotak. WB_CONFIG di zip tetap keisi, token/secret tidak perlu diulang."],
@@ -16504,16 +16506,33 @@ document.addEventListener("click",function(e){
 
 /* ---------------- NOTIF ORDER POPUP + BADGE ---------------- */
 var notifBadge=0, notifTimer=null;
+/* Badge ikon Admin WB = order belum dilihat (lokal) + chat belum
+   dibaca (server, diisi segarkanBadgeAdmin/push chat). Dulu badge
+   ikon cuma ikut order lokal dan syncNotifBadge() saat web dibuka
+   langsung clearAppBadge() — badge chat dari push background
+   hilang sebelum chatnya dibaca. Sekarang badge hanya dibersihkan
+   kalau jumlah chat sudah benar-benar dicek ke server. */
+window.__wbBadgeChat=0; window.__wbBadgeChatDiketahui=false;
+window.wbSyncAppBadge=function(){
+  var total=notifBadge+(window.__wbBadgeChat||0);
+  try{
+    if(total>0&&navigator.setAppBadge)
+      navigator.setAppBadge(total).catch(function(){});
+    else if(total<=0&&window.__wbBadgeChatDiketahui&&navigator.clearAppBadge)
+      navigator.clearAppBadge().catch(function(){});
+  }catch(e){}
+};
+window.wbSetBadgeChat=function(n){
+  window.__wbBadgeChat=Math.max(0,parseInt(n,10)||0);
+  window.__wbBadgeChatDiketahui=true;
+  window.wbSyncAppBadge();
+};
 function syncNotifBadge(){
   ["#navBadgeOperasional","#navBadgePromo"].forEach(function(sel){
     var b=q(sel); if(!b)return;
     b.hidden=notifBadge<=0; b.textContent=notifBadge>0?String(notifBadge):"";
   });
-  /* badge angka di ikon aplikasi (Admin WB) ikut jumlah yang sama */
-  try{
-    if(navigator.setAppBadge&&notifBadge>0)navigator.setAppBadge(notifBadge).catch(function(){});
-    else if(navigator.clearAppBadge)navigator.clearAppBadge().catch(function(){});
-  }catch(e){}
+  window.wbSyncAppBadge();
 }
 window.wbNotifOrderBaru=function(order){
   notifBadge++; syncNotifBadge(); bunyi("notifOrder");
@@ -18543,9 +18562,36 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
         .then(function(hasil){return {token:tokenBaru,hasil:hasil}});
     });
   }
+  /* Pola getar dari payload Edge Function (data.vibrate), cadangan
+     per jenis sama persis kayak sw.js: chat 3 getar, order 4 getar
+     panjang. Pola lama [180,80,180] tidak kerasa di saku. */
+  function polaGetar(d){
+    var mentah=String((d&&d.vibrate)||"").split(","),pola=[];
+    for(var i=0;i<mentah.length&&pola.length<9;i++){
+      var n=parseInt(mentah[i],10);
+      if(isFinite(n)&&n>=0&&n<=1000)pola.push(n);
+    }
+    if(pola.length>=3)return pola;
+    return (d&&d.jenis)==="chat"
+      ?[350,120,350,120,600]:[450,120,450,120,450,120,700];
+  }
   /* Notifikasi sistem dari jalur foreground (web lagi dibuka). */
   function tampilkanDiPanel(d){
     try{
+      var pola=polaGetar(d);
+      /* web lagi di depan: getar langsung dari halaman — getar
+         notifikasi sistem sering tidak jalan saat aplikasi lagi
+         dibuka, ini yang memastikan HP tetap getar. */
+      try{if(navigator.vibrate)navigator.vibrate(pola)}catch(e){}
+      /* badge ikon = angka dari server (chat belum dibaca,
+         order = belum dibaca + 1), bukan selalu 1 */
+      var jumlah=parseInt(d&&d.badge,10);
+      if(!(jumlah>0))jumlah=1;
+      if(d&&d.jenis==="chat"&&typeof window.wbSetBadgeChat==="function")
+        window.wbSetBadgeChat(jumlah);
+      else if(d&&d.kode&&d.kode!=="TES"&&jumlah>1
+              &&typeof window.wbSetBadgeChat==="function")
+        window.wbSetBadgeChat(jumlah-1);
       if(!("serviceWorker" in navigator))return;
       if(typeof Notification==="undefined"||Notification.permission!=="granted")return;
       navigator.serviceWorker.ready.then(function(reg){
@@ -18559,12 +18605,15 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
         }catch(e){}
         return reg.showNotification(d.title||"Notif WIbuyyyy masuk",{
           body:d.body||"",icon:ikon,badge:ikonStatus,
-          tag:d.tag||"wb-order",renotify:true,vibrate:[180,80,180],
+          tag:d.tag||"wb-order",renotify:true,silent:false,vibrate:pola,
           data:{url:d.url||urlAdmin(),kode:d.kode||""}
         });
+      }).then(function(){
+        /* badge sesudah notif tampil, sama kayak sw.js */
+        if(navigator.setAppBadge)
+          return Promise.resolve(navigator.setAppBadge(jumlah))
+            .catch(function(){});
       }).catch(function(){});
-      if(navigator.setAppBadge)
-        Promise.resolve(navigator.setAppBadge(1)).catch(function(){});
     }catch(e){}
   }
   function konteksNotif(){
@@ -18602,7 +18651,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
       try{ekor=localStorage.getItem("wbNotifTokenEkor")||""}catch(e){}
       status("<b>Notif aktif di HP ini</b> — izin menyala"
         +(ekor?", token …"+esc(ekor)+" tersimpan di Supabase":"")
-        +". Order baru bakal bunyi di panel HP + badge ikon Admin WB.");
+        +". Order/chat baru bakal bunyi + getar di panel HP + badge angka belum dibaca di ikon Admin WB.");
     }else if(Notification.permission==="denied"){
       status("<b>Izin notif ditolak (denied) di konteks ini</b> — lagi dibuka dari "+konteksNotif()+". "+langkahIzinDitolak());
     }else{
@@ -19448,12 +19497,16 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
         return s+(r.status!=="arsip"?r.unreadAdmin:0);
       },0);
       badge.hidden=!n; badge.textContent=n>9?"9+":String(n)+" belum dibaca";
+      if(typeof window.wbSetBadgeChat==="function")window.wbSetBadgeChat(n);
       return;
     }
     rpc("wb2_chat_admin_unread",{}).then(function(r){
       var n=Number(r.total)||0;
       badge.hidden=!n;
       badge.textContent=(n>9?"9+":String(n))+" belum dibaca";
+      /* badge angka ikon Admin WB ikut jumlah belum dibaca ini —
+         turun sendiri begitu chat dibaca, bersih kalau sudah 0 */
+      if(typeof window.wbSetBadgeChat==="function")window.wbSetBadgeChat(n);
     }).catch(function(){badge.hidden=true});
   }
   window.wbChatNotifMasuk=function(){

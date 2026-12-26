@@ -20,6 +20,13 @@
 //     dari buyer yang sama menggantikan notif lamanya di panel (tetap
 //     bunyi tiap pesan) biar panel tidak banjir. Tap notif membuka
 //     Admin > Chat langsung ke ruang buyer itu (?admin=1&chat=<room>).
+//   - getar + badge: payload membawa pola getar (chat 3 getar, order
+//     4 getar panjang — pola lama 180ms tidak kerasa di saku) dan
+//     angka badge ikon Admin WB = total chat belum dibaca
+//     (+1 khusus order baru). Service worker yang menampilkan
+//     notifnya memasang getar + badge itu; web yang lagi dibuka
+//     (foreground) memakai pola + angka yang sama. Deploy ulang
+//     file ini biar getar/badge versi baru jalan (secret sama).
 // Secret yang harus diisi Wibi sendiri (Edge Functions > Secrets):
 //   FIREBASE_SERVICE_ACCOUNT = isi file JSON private key dari Firebase
 //   Console > Project settings > Service accounts > Generate new private key.
@@ -263,7 +270,7 @@ Deno.serve(async (req: Request) => {
       }, 403);
     }
     judul = "Tes notif WIbuyyyy berhasil";
-    isi = "Push order sudah nyambung ke HP ini. Order baru bakal bunyi kayak gini.";
+    isi = "Push order sudah nyambung ke HP ini — harusnya bunyi + getar + badge angka di ikon Admin WB. Order/chat baru bakal kayak gini.";
     kodeOrder = "TES";
   } else if (mode === "order") {
     kodeOrder = String(body.kode || "").trim().toUpperCase();
@@ -345,14 +352,6 @@ Deno.serve(async (req: Request) => {
         ? teks.slice(0, 180)
         : "📷 Mengirim gambar (cek Admin > Chat).";
     }
-    const { data: unreadRows } = await admin
-      .from("wb2_chat_rooms")
-      .select("unread_admin")
-      .neq("status", "arsip");
-    badgeChat = (unreadRows || []).reduce(
-      (s: number, r: { unread_admin: number }) => s + (Number(r.unread_admin) || 0),
-      0,
-    );
     klaimChatId = pesanId;
   } else {
     return json({ ok: false, msg: "Mode tidak dikenal." }, 400);
@@ -418,6 +417,29 @@ Deno.serve(async (req: Request) => {
     }
   }
 
+  // Badge ikon Admin WB = total chat belum dibaca di semua ruang
+  // (+1 khusus order baru, biar order tidak menimpa angka chat
+  // jadi 1). Tabel chat belum ada (patch belum Run) = badge 1.
+  try {
+    const { data: unreadRows } = await admin
+      .from("wb2_chat_rooms")
+      .select("unread_admin")
+      .neq("status", "arsip");
+    badgeChat = (unreadRows || []).reduce(
+      (s: number, r: { unread_admin: number }) => s + (Number(r.unread_admin) || 0),
+      0,
+    );
+  } catch {
+    badgeChat = 0;
+  }
+  const jumlahBadge = mode === "order"
+    ? badgeChat + 1
+    : Math.max(badgeChat, 1);
+  // Pola getar: chat 3 getar, order/tes 4 getar lebih panjang.
+  const polaGetar = jenis === "chat"
+    ? "350,120,350,120,600"
+    : "450,120,450,120,450,120,700";
+
   const payload: Record<string, string> = {
     title: judul.slice(0, 120),
     body: isi.slice(0, 300),
@@ -430,11 +452,12 @@ Deno.serve(async (req: Request) => {
       ? "wb-chat-" + roomChat
       : "wb-order-" + kodeOrder,
     waktu: new Date().toISOString(),
+    badge: String(jumlahBadge),
+    vibrate: polaGetar,
   };
   if (jenis === "chat") {
     payload.roomId = roomChat;
     payload.pesanId = String(klaimChatId);
-    if (badgeChat > 0) payload.badge = String(badgeChat);
   }
 
   const hasil = await Promise.all(
