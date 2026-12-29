@@ -6432,7 +6432,7 @@ var KATALOG_ASLI=[
  {kat:"Musik",nama:"Apple Music",desc:"Musik lossless, akun premium 1 bulan.",v:[["1 Bulan",23000]]},
  {kat:"Editing",nama:"Canva Pro",desc:"Member = gabung tim premium. Designer = akses lebih bebas buat desain.",v:[["Member 7 Hari",7000],["Member 1 Bulan",12000],["Designer 1 Bulan",13000]]},
  {kat:"Editing",nama:"CapCut Pro",desc:"Private = akun khusus kamu, semua efek & template kebuka.",v:[["Private 7 Hari",20000],["Private 1 Bulan",40000]]},
- {kat:"Editing",nama:"Meitu VIP+",desc:"Filter & retouch premium buat foto makin cakep.",v:[["7 Hari",25000],["14 Hari",35000]]},
+ {kat:"Editing",nama:"Meitu VIP+",desc:"Private email seller, fullgaransi. Pilih sesuai HP kamu: Andro buat Android, iOS buat iPhone/iPad — varian iOS lebih mahal, jangan salah pilih ya. Dilarang ganti email & password.",v:[["Private Andro 7 Hari",25000],["Private Andro 14 Hari",35000],["Private iOS 7 Hari",30000],["Private iOS 14 Hari",40000]]},
  {kat:"Editing",nama:"Wink",desc:"Perbaiki kualitas foto/video jadi HD, sharing hemat.",v:[["Sharing 7 Hari",20000],["Sharing 14 Hari",30000]]},
  {kat:"Editing",nama:"Remini",desc:"Foto buram jadi jernih pakai AI.",v:[["1 Bulan",20000]]},
  {kat:"Editing",nama:"Alight Motion",desc:"Edit video & animasi premium setahun penuh.",v:[["12 Bulan",30000]]},
@@ -6478,6 +6478,36 @@ function vsOf(p,i){
   if(!p.vs)p.vs=[];
   if(!p.vs[i])p.vs[i]={stok:p.stok||"tanya",estimasi:"±5–15 menit",modal:modalContoh(p.v[i]?p.v[i][1]:0),hm:0,hr:0,jumlah:null};
   return p.vs[i];
+}
+/* Meitu sekarang beda varian Andro vs iOS (harga iOS lebih mahal).
+   Katalog lama di server masih 2 varian "7 Hari"/"14 Hari": pecah jadi
+   Private Andro (harga lama dipertahankan) + Private iOS (+Rp5.000)
+   tiap data katalog dimuat, biar buyer langsung lihat 4 varian tanpa
+   upload ulang katalog. Kalau admin sudah edit sendiri jadi varian
+   Andro/iOS, tidak ditimpa. */
+function terapkanMeituAndroIos(){
+  katalog.forEach(function(p){
+    if(!p||p.nama!=="Meitu VIP+"||!p.v||!p.v.length)return;
+    var sudahPecah=p.v.some(function(v){return /andro|ios/i.test(String(v[0]))});
+    if(sudahPecah)return;
+    var lama=p.v, vsLama=p.vs||[];
+    function varianBaru(idx,label,tambah){
+      var v=lama[idx]||lama[0], out=[label,(+v[1]||0)+tambah];
+      if(v[2])out.push((+v[2])+tambah);
+      return out;
+    }
+    function vsBaru(idx,tambahModal){
+      var s=vsLama[idx]||vsLama[0];
+      var c=s?JSON.parse(JSON.stringify(s))
+        :{stok:"tanya",estimasi:"stok dicek admin sebelum payment",modal:0,hm:0,hr:0,jumlah:null};
+      if(tambahModal)c.modal=(+c.modal||0)+tambahModal;
+      return c;
+    }
+    p.v=[varianBaru(0,"Private Andro 7 Hari",0),varianBaru(1,"Private Andro 14 Hari",0),
+         varianBaru(0,"Private iOS 7 Hari",5000),varianBaru(1,"Private iOS 14 Hari",5000)];
+    p.vs=[vsBaru(0,0),vsBaru(1,0),vsBaru(0,2000),vsBaru(1,2000)];
+    p.desc="Private email seller, fullgaransi. Pilih sesuai HP kamu: Andro buat Android, iOS buat iPhone/iPad — varian iOS lebih mahal, jangan salah pilih ya. Dilarang ganti email & password.";
+  });
 }
 function stokVarian(p,i){var vs=vsOf(p,i);
   if(vs.jumlah!=null&&+vs.jumlah<=0&&vs.stok==="ready")return "habis";
@@ -10463,6 +10493,7 @@ $("#pwBtn").addEventListener("click",function(){
   playSound("admSave");
 });
 var CHANGELOG=[
+ ["Meitu VIP+ Beda Varian Andro vs iOS","Meitu VIP+ sekarang 4 varian private email seller fullgaransi: Private Andro 7 Hari Rp25.000, Private Andro 14 Hari Rp35.000, Private iOS 7 Hari Rp30.000, Private iOS 14 Hari Rp40.000 — iOS lebih mahal dari Andro, deskripsinya ngingetin buyer pilih sesuai HP dan dilarang ganti email & password. Katalog lama di Supabase yang masih 2 varian otomatis dipecah jadi 4 tiap web dimuat (harga Andro ngikut harga lama, iOS +Rp5.000), jadi tidak perlu upload ulang katalog; harga tetap bisa diedit admin seperti biasa. Cukup upload isi zip terbaru ke GitHub semua file rata root. WB_CONFIG tetap keisi, tidak ada setting ulang."],
  ["Push Chat + Order Prioritas Tinggi — TTL Pendek, Langsung Getar","Notif chat kemarin masuk tapi delay, getarnya ikut telat. Sekarang push chat + order dikirim FCM prioritas tinggi (webpush Urgency high, setara prioritas tinggi buat token web/PWA Admin WB) dengan TTL pendek: chat 300 detik, order 600 detik, tes 180 detik — dulu TTL-nya 86400 detik (24 jam) jadi push yang ketahan antrean bisa datang telat beruntun. Chat juga pakai Topic per ruang, pesan yang masih antre digantikan pesan terbaru ruang yang sama biar panel tidak banjir notif basi, badge tetap angka total belum dibaca. Edge Function notify-order juga tidak berurutan lagi: query token + hitung badge + OAuth Google jalan paralel bareng validasi pesan/order, bukan antre 6x bolak-balik server, dan panggilan push dari web buyer pakai keepalive jadi tetap jalan walau tab langsung ditutup habis pencet Kirim. Pola getar tetap chat 3x / order 4x dan langsung mulai begitu notif tampil. Catatan jujur: HP admin offline atau ditahan hemat baterai lebih lama dari TTL = push kedaluwarsa, tidak dikirim telat — chat/order tetap tersimpan di Admin; biar tidak ditahan, Pengaturan HP > Baterai > Admin WB/Chrome pilih Tidak dibatasi. Wajib dua-duanya: upload isi zip terbaru ke GitHub semua file rata root (WB_CONFIG tetap keisi, mode LIVE) + deploy ulang Edge Function notify-order versi terbaru (Verify JWT mati, secret sama, token tidak perlu diulang), lalu Tes Push Asli + chat dari HP lain buat buktiin getar + badge-nya langsung."],
  ["Pasang Ulang Admin WB — Manifest ./ Beres, Tidak 404 Lagi","Aplikasi Admin WB hasil pasang ulang kemarin masih membuka 404 GitHub Pages. Penyebabnya ketemu di isi file manifest-nya sendiri: start_url ../?admin=1 dan scope ../ — itu benar kalau manifest tinggal di folder assets, tapi di GitHub semua file rata di root repo, jadi ../ lari ke root domain yang tidak ada situsnya. Sekarang manifest admin start_url ./?admin=1, scope ./, id aplikasi diganti (pasang=3) biar prompt instal muncul lagi; manifest buyer sekalian dibenerin ke ./ biar aplikasi buyer tidak kena 404 yang sama. Service worker naik versi biar cache manifest lama di HP dibuang. Yang perlu dilakukan: upload isi zip terbaru ke GitHub SEMUA file rata root (manifest-admin.webmanifest + manifest.webmanifest + sw.js + index.html jangan ketinggalan), uninstall ikon Admin WB lama, buka alamat admin (?admin=1) di tab Chrome, refresh sekali, cek kartu Pasang Aplikasi Admin menampilkan start_url /wibuyyyy-store/?admin=1, lalu Pasang Aplikasi Admin dan Izinkan Notif + Tes Push. WB_CONFIG di zip tetap keisi, tidak ada setting ulang."],
  ["Notif Chat + Order Getar Kuat, Badge Angka Belum Dibaca","Notif push chat buyer kemarin masuk panel HP tapi tidak getar dan badge angka ikon Admin WB tidak tampil. Penyebabnya ketemu: pola getar lama cuma 180ms (tidak kerasa di saku), badge ikon dipasang sebelum notifnya tampil (di Android angkanya ketimpa launcher), badge chat belum dibaca belum nyambung ke ikon aplikasi, dan tiap web dibuka badge ikon langsung dibersihkan walau chatnya belum dibaca. Sekarang: getar chat 3x (350ms) dan order 4x lebih panjang (450ms) biar kebeda tanpa lihat layar — berlaku push background, web lagi dibuka (getar langsung dari halaman), dan jalur cadangan service worker. Badge ikon Admin WB = angka chat belum dibaca dari server (order baru = belum dibaca + 1), dipasang sesudah notif tampil, tidak lagi kehapus cuma karena web dibuka, dan turun sendiri begitu chatnya dibaca di Admin > Chat. Yang perlu dilakukan: upload isi zip terbaru ke GitHub SEMUA file rata root (index.html + sw.js jangan ketinggalan), deploy ulang Edge Function notify-order (paste file terbaru, Verify JWT tetap mati, secret Firebase sama), refresh web admin sekali, lalu Tes Push Asli. Kalau tetap tidak getar, nyalakan toggle Getar + Badge ikon aplikasi di Pengaturan HP > Aplikasi > Admin WB/Chrome > Notifikasi > kategori situs ini (langkahnya ada di kartu Notif Order HP). WB_CONFIG di zip tetap keisi, token tidak perlu diulang."],
@@ -15453,6 +15484,7 @@ function muatPublik(){
       katalog.forEach(function(p){
         if(!p.vs)p.vs=p.v.map(function(){return{stok:"tanya",estimasi:"±5–15 menit",modal:0,hm:0,hr:0,jumlah:null}});
       });
+      if(typeof terapkanMeituAndroIos==="function")terapkanMeituAndroIos();
     }
     terapkanSettingPublik(hasil[1]);
     if(!adminUser){
@@ -15602,6 +15634,7 @@ function muatAdmin(){
     var produk=h[0].slice().sort(function(a,b){return (a.sort||0)-(b.sort||0)});
     katalogServer=produk.length>0||h[10].some(function(m){return m.marker==="katalog-bawaan-v1"});
     if(produk.length)gantiIsi(katalog,produk.map(function(r){return r.data}));
+    if(typeof terapkanMeituAndroIos==="function")terapkanMeituAndroIos();
     gantiIsi(orders,h[1].map(function(r){return r.data}));
     gantiIsi(members,h[2].map(function(r){return r.data}));
     gantiIsi(vouchers,h[3].map(function(r){return r.data}));
