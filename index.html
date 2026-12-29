@@ -4720,6 +4720,7 @@ Harga jelas, garansi dibantu sampai beres.
             <button type="button" class="glass-sel" id="prodKat" aria-label="Kategori produk" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Streaming</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
             <div class="kat-chips" role="group" aria-label="Pilihan kategori produk">
               <button type="button" class="kat-chip on" data-kat-chip="Streaming" aria-pressed="true" data-sound="glassSel">Streaming</button>
+              <button type="button" class="kat-chip" data-kat-chip="DRACIN" aria-pressed="false" data-sound="glassSel">DRACIN</button>
               <button type="button" class="kat-chip" data-kat-chip="Musik" aria-pressed="false" data-sound="glassSel">Musik</button>
               <button type="button" class="kat-chip" data-kat-chip="Editing" aria-pressed="false" data-sound="glassSel">Editing</button>
               <button type="button" class="kat-chip" data-kat-chip="AI &amp; Lainnya" aria-pressed="false" data-sound="glassSel">AI &amp; Lainnya</button>
@@ -5772,7 +5773,7 @@ SOUNDS.memberScanFound=[1175,"triangle",.16];SOUNDS.memberGallery=[1047,"sine",.
 SOUNDS.folderAkun=[1047,"triangle",.14];SOUNDS.folderOrder=[1175,"sine",.12];
 SOUNDS.folderKlaim=[587,"triangle",.18];SOUNDS.folderBack=[494,"sine",.14];
 SOUNDS.katSemua=[659,"triangle",.13];SOUNDS.katBest=[1047,"triangle",.17];
-SOUNDS.katStreaming=[740,"sine",.12];SOUNDS.katMusik=[880,"triangle",.14];
+SOUNDS.katStreaming=[740,"sine",.12];SOUNDS.katDracin=[660,"triangle",.12];SOUNDS.katMusik=[880,"triangle",.14];
 SOUNDS.katEditing=[988,"sine",.12];SOUNDS.katAi=[1319,"sine",.15];
 SOUNDS.katFav=[1175,"triangle",.15];
 function hashSuara(nama){var h=0;for(var i=0;i<String(nama).length;i++)h=(h*31+String(nama).charCodeAt(i))>>>0;return h;}
@@ -6310,18 +6311,27 @@ var KATALOG_ASLI=[
  {kat:"AI & Lainnya",nama:"Duolingo Super",desc:"Belajar bahasa tanpa iklan & nyawa tak terbatas.",v:[["1 Bulan",20000]]},
  {kat:"AI & Lainnya",nama:"ExpressVPN",desc:"VPN premium cepat & aman.",v:[["1 Bulan",25000]]},
  {kat:"AI & Lainnya",nama:"HMA VPN",desc:"VPN hemat buat kebutuhan harian.",v:[["1 Bulan",20000]]},
- {kat:"AI & Lainnya",nama:"GetContact Premium",desc:"Lihat siapa yang save nomor kamu. Masa premium + garansi 25–30 hari. Buyer standby: kode dikirim dari WA kamu sendiri, berlaku 3 menit.",v:[["Premium 25–30 Hari",15000]]}
+ {kat:"AI & Lainnya",nama:"GetContact Premium",desc:"Lihat siapa yang save nomor kamu. Masa premium + garansi 25–30 hari. Buyer standby: kode dikirim dari WA kamu sendiri, berlaku 3 menit.",v:[["Premium 25–30 Hari",15000]]},
+ {kat:"DRACIN",nama:"ReelShort",desc:"Drama pendek ReelShort 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",v:[["1 Bulan",25000]]},
+ {kat:"DRACIN",nama:"DramaBox",desc:"Drama pendek DramaBox. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",15000],["1 Bulan",25000]]},
+ {kat:"DRACIN",nama:"NetShort",desc:"Drama pendek NetShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",30000],["1 Bulan",45000]]},
+ {kat:"DRACIN",nama:"DramaWave",desc:"Drama pendek DramaWave varian web 1 bulan — nontonnya lewat browser, bukan aplikasi.",v:[["Web 1 Bulan",60000]]},
+ {kat:"DRACIN",nama:"Melolo",desc:"Drama pendek Melolo 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",v:[["1 Bulan",25000]]},
+ {kat:"DRACIN",nama:"ShortMax",desc:"Drama pendek ShortMax varian web 1 bulan — nontonnya lewat browser, bukan aplikasi.",v:[["Web 1 Bulan",45000]]},
+ {kat:"DRACIN",nama:"Pine",desc:"Drama pendek Pine. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",25000],["1 Bulan",40000]]},
+ {kat:"DRACIN",nama:"MoboReels",desc:"Drama pendek MoboReels. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",25000],["1 Bulan",40000]]},
+ {kat:"DRACIN",nama:"GoodShort",desc:"Drama pendek GoodShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",35000],["1 Bulan",60000]]}
 ];
 var IKON={"Netflix":["N","#e50914"],"Disney+ Hotstar":["D+","#113ccf"],"HBO Max":["HBO","#5822b4"],"Prime Video":["PV","#00a8e1"],
 "WeTV":["We","#ff5a3c"],"iQIYI":["iQ","#00b843"],"Bstation":["B","#fb7299"],"Viu":["V","#e8a812"],"Spotify":["S","#1db954"],
 "YouTube Premium":["YT","#ff0000"],"Apple Music":["AM","#fa2d48"],"Canva Pro":["Ca","#7d2ae8"],"CapCut Pro":["Cc","#2b2f3d"],
 "Meitu VIP+":["Me","#ff5c8a"],"Wink":["Wi","#6c3ce9"],"Remini":["Re","#0e9bb5"],"Alight Motion":["Al","#00bfa6"],
 "ChatGPT Plus":["GPT","#10a37f"],"Gemini Pro":["Ge","#4285f4"],"Zoom Pro":["Z","#2d8cff"],"Duolingo Super":["Du","#58cc02"],
-"ExpressVPN":["Ex","#da3940"],"HMA VPN":["HMA","#1f9d7a"],"GetContact Premium":["GC","#2f6fed"]};
+"ExpressVPN":["Ex","#da3940"],"HMA VPN":["HMA","#1f9d7a"],"GetContact Premium":["GC","#2f6fed"],"ReelShort":["RS","#e84393"],"DramaBox":["DB","#6c3ce9"],"NetShort":["NS","#0e9bb5"],"DramaWave":["DW","#d35400"],"Melolo":["Me","#27ae60"],"ShortMax":["SM","#c0392b"],"Pine":["Pi","#16a085"],"MoboReels":["MR","#8e44ad"],"GoodShort":["GS","#e67e22"]};
 var SINONIM={drakor:"viu wetv iqiyi",anime:"bstation wetv",film:"netflix disney hbo prime","edit foto":"meitu wink remini canva",
 "edit video":"capcut alight wink",musik:"spotify youtube apple",lagu:"spotify apple",ai:"chatgpt gemini",
 desain:"canva",vpn:"expressvpn hma",meeting:"zoom",bahasa:"duolingo",nomor:"getcontact",
-"nonton":"netflix disney hbo prime viu wetv",streaming:"netflix disney hbo prime",premium:"netflix spotify canva",edit:"capcut canva meitu wink alight remini",foto:"meitu remini wink canva",video:"capcut alight wink youtube",chat:"chatgpt gemini",gpt:"chatgpt"};
+dracin:"reelshort dramabox netshort dramawave melolo shortmax pine moboreels goodshort",drama:"reelshort dramabox netshort dramawave melolo shortmax pine moboreels goodshort viu wetv","nonton":"netflix disney hbo prime viu wetv",streaming:"netflix disney hbo prime",premium:"netflix spotify canva",edit:"capcut canva meitu wink alight remini",foto:"meitu remini wink canva",video:"capcut alight wink youtube",chat:"chatgpt gemini",gpt:"chatgpt"};
 var katalog=JSON.parse(JSON.stringify(KATALOG_ASLI));
 /* ID stabil per produk: keranjang/favorit tidak nyasar walau nama diedit
    atau produk lain ditambah/dihapus. best/hidden/stok/ikon bisa diubah admin. */
@@ -6375,6 +6385,30 @@ function terapkanMeituAndroIos(){
          varianBaru(0,"Private iOS 7 Hari",5000),varianBaru(1,"Private iOS 14 Hari",5000)];
     p.vs=[vsBaru(0,0),vsBaru(1,0),vsBaru(0,2000),vsBaru(1,2000)];
     p.desc="Private email seller, fullgaransi. Pilih sesuai HP kamu: Andro buat Android, iOS buat iPhone/iPad — varian iOS lebih mahal, jangan salah pilih ya. Dilarang ganti email & password.";
+  });
+}
+/* Kategori DRACIN (harga Kak Kei, 29 Des): katalog server lama belum
+   punya produk ini, jadi yang belum ada ditambahkan tiap data dimuat.
+   Produk yang sudah ada di server tidak ditimpa (harga/stok editan
+   Admin tetap menang), cuma kategorinya dipastikan DRACIN. */
+var DRACIN_BARU=[
+ ["ReelShort","Drama pendek ReelShort 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",[["1 Bulan",25000]],"RS","#e84393"],
+ ["DramaBox","Drama pendek DramaBox. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",15000],["1 Bulan",25000]],"DB","#6c3ce9"],
+ ["NetShort","Drama pendek NetShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",30000],["1 Bulan",45000]],"NS","#0e9bb5"],
+ ["DramaWave","Drama pendek DramaWave varian web 1 bulan \u2014 nontonnya lewat browser, bukan aplikasi.",[["Web 1 Bulan",60000]],"DW","#d35400"],
+ ["Melolo","Drama pendek Melolo 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",[["1 Bulan",25000]],"Me","#27ae60"],
+ ["ShortMax","Drama pendek ShortMax varian web 1 bulan \u2014 nontonnya lewat browser, bukan aplikasi.",[["Web 1 Bulan",45000]],"SM","#c0392b"],
+ ["Pine","Drama pendek Pine. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",25000],["1 Bulan",40000]],"Pi","#16a085"],
+ ["MoboReels","Drama pendek MoboReels. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",25000],["1 Bulan",40000]],"MR","#8e44ad"],
+ ["GoodShort","Drama pendek GoodShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",35000],["1 Bulan",60000]],"GS","#e67e22"]
+];
+function terapkanDracin(){
+  DRACIN_BARU.forEach(function(d){
+    var ada=katalog.find(function(p){return p&&p.nama===d[0]});
+    if(ada){ada.kat="DRACIN";return;}
+    katalog.push({id:"dracin-"+d[0].toLowerCase(),kat:"DRACIN",nama:d[0],desc:d[1],
+      v:JSON.parse(JSON.stringify(d[2])),ikon:d[3],warna:d[4],best:false,hidden:false,stok:"tanya",
+      vs:d[2].map(function(){return{stok:"tanya",estimasi:"stok dicek admin sebelum payment",modal:0,hm:0,hr:0,jumlah:null}})});
   });
 }
 function stokVarian(p,i){var vs=vsOf(p,i);
@@ -6899,8 +6933,8 @@ function prodCard(p){
     +'<div class="grow"><p class="kat">'+pickEsc(p.kat)+'</p><h3>'+pickEsc(p.nama)+"</h3></div>"
     +'<button class="fav'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" data-sound="fav" aria-label="Favoritkan '+pickEsc(p.nama)+'" aria-pressed="'+(favs[p.id]?"true":"false")+'"><svg class="ic-svg wb-ic" viewBox="0 0 24 24" fill="'+(favs[p.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l6.8 2.4v5.6c0 4.4-2.9 7.4-6.8 9.4-3.9-2-6.8-5-6.8-9.4V5.6z"/><path d="M12 16.2s-3.4-2-3.4-4.3c0-1.1.9-2 2-2 .6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8 1.1 0 2 .9 2 2 0 2.3-3.4 4.3-3.4 4.3z"/></svg></button></div>'
     +'<p class="desc">'+pickEsc(p.desc)+"</p>"
-    +'<div class="row" style="justify-content:space-between;align-items:flex-end">'
-    +hargaHtml+'<span>'+(ringkasStok(p)[0]==="ready"?"":stokBadge(p))+(p.nama==="ChatGPT Plus"?' <span class="badge warn">Tanya Admin — stok belum janji</span>':"")+"</span></div>"
+    +'<div class="row prod-price-row">'
+    +hargaHtml+'<span class="prod-badges">'+(ringkasStok(p)[0]==="ready"?"":stokBadge(p))+(p.nama==="ChatGPT Plus"?' <span class="badge warn">Stok belum janji</span>':"")+"</span></div>"
     +'<div class="row" style="gap:8px;flex-wrap:nowrap">'
     +'<button type="button" class="add-btn var-cta grow" data-var-cta="'+p.id+'" data-sound="varOpen" aria-haspopup="dialog" aria-label="Pilih varian '+pickEsc(p.nama)+'">'
     +(habis?"Stok Habis — Lihat Varian":'Pilih Varian <span class="var-cta-chev" aria-hidden="true">›</span>')+"</button>"
@@ -6993,6 +7027,7 @@ var KAT_FOLDER=[
   {val:"Semua",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',desc:"Semua app premium",sound:"katSemua"},
   {val:"Best Seller",ic:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>',desc:"Paling laris dicari",sound:"katBest"},
   {val:"Streaming",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M10.2 9.3l5 2.7-5 2.7z" fill="currentColor" stroke="none"/></svg>',desc:"Film, series, drakor",sound:"katStreaming"},
+  {val:"DRACIN",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.2 9.3l4.6 2.7-4.6 2.7z" fill="currentColor" stroke="none"/></svg>',desc:"Drama pendek",sound:"katDracin"},
   {val:"Musik",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18.5V6l10-2v11.5"/><circle cx="6.5" cy="18.5" r="2.8"/><circle cx="16.5" cy="15.5" r="2.8"/></svg>',desc:"Dengar tanpa iklan",sound:"katMusik"},
   {val:"Editing",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></svg>',desc:"Edit foto & video",sound:"katEditing"},
   {val:"AI & Lainnya",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',desc:"AI dan app lainnya",sound:"katAi"},
@@ -11214,7 +11249,7 @@ document.addEventListener("click",function(e){
 /* ---------- kelola katalog admin ---------- */
 var editingProdId=null;
 glassSelect($("#prodKat"),
-  ["Streaming","Musik","Editing","AI & Lainnya"].map(function(k){return{value:k,label:k}}),
+  ["Streaming","DRACIN","Musik","Editing","AI & Lainnya"].map(function(k){return{value:k,label:k}}),
   "Streaming",function(){if(typeof syncKatChips==="function")syncKatChips();},
   "Kategori Produk","Kategori yang sama dengan filter di Katalog buyer. Bisa juga klik chip di bawah tombolnya.");
 glassSelect($("#prodStok"),[
@@ -13205,7 +13240,7 @@ function parseCsv(teks){
   return rows;
 }
 function validasiImpor(produkBaru){
-  var errors=[],katSah=["Streaming","Musik","Editing","AI & Lainnya"];
+  var errors=[],katSah=["Streaming","DRACIN","Musik","Editing","AI & Lainnya"];
   if(!produkBaru.length)errors.push("Tidak ada produk yang terbaca dari file.");
   if(produkBaru.length>200)errors.push("Produk kebanyakan: "+produkBaru.length+" (maksimal 200 per impor).");
   var totalVar=produkBaru.reduce(function(s2,p){return s2+p.v.length},0);
@@ -13215,7 +13250,7 @@ function validasiImpor(produkBaru){
     if(!p.nama||p.nama.length<2)errors.push("Produk baris "+(pi+1)+": nama kosong/terlalu pendek.");
     else if(namaSeen[p.nama.toLowerCase()])errors.push("Produk \""+p.nama+"\" dobel.");
     else namaSeen[p.nama.toLowerCase()]=1;
-    if(katSah.indexOf(p.kat)<0)errors.push(p.nama+": kategori \""+p.kat+"\" tidak dikenal (Streaming/Musik/Editing/AI & Lainnya).");
+    if(katSah.indexOf(p.kat)<0)errors.push(p.nama+": kategori \""+p.kat+"\" tidak dikenal (Streaming/DRACIN/Musik/Editing/AI & Lainnya).");
     if(!p.desc||p.desc.length<10)errors.push(p.nama+": deskripsi minimal 10 huruf (jelaskan beda varian).");
     if(!p.v.length)errors.push(p.nama+": minimal 1 varian.");
     var labelSeen={};
@@ -13347,7 +13382,7 @@ function bersihFotoUrl(v){
   return /^(data:image\/(png|jpe?g|gif|webp);|https:\/\/)/i.test(u)?u.replace(/["'<>]/g,""):null;
 }
 function sanitasiKatalogImpor(list){
-  var katSah=["Streaming","Musik","Editing","AI & Lainnya"];
+  var katSah=["Streaming","DRACIN","Musik","Editing","AI & Lainnya"];
   var stokSah=["ready","tanya","habis","preorder"];
   function angka(v,maks){var n=Math.round(+v);return isFinite(n)?Math.max(0,Math.min(maks||100000000,n)):0;}
   return (Array.isArray(list)?list:[]).slice(0,200).map(function(p){
@@ -14732,7 +14767,7 @@ $("#analitikResetBtn").addEventListener("click",function(){
   toastDemo("Analitik balik ke data contoh awal");
 });
 glassSelect($("#posterKat"),
-  ["Semua","Streaming","Musik","Editing","AI & Lainnya"].map(function(k){return{value:k,label:k==="Semua"?"Semua Kategori":k}}),
+  ["Semua","Streaming","DRACIN","Musik","Editing","AI & Lainnya"].map(function(k){return{value:k,label:k==="Semua"?"Semua Kategori":k}}),
   "Semua",function(){posterHalaman=0;renderPoster();},"Kategori Poster","Poster langsung dibuat ulang dari katalog admin.");
 $("#posterJudul").addEventListener("input",renderPoster);
 $("#posterRefreshBtn").addEventListener("click",function(){
@@ -15354,6 +15389,7 @@ function muatPublik(){
         if(!p.vs)p.vs=p.v.map(function(){return{stok:"tanya",estimasi:"±5–15 menit",modal:0,hm:0,hr:0,jumlah:null}});
       });
       if(typeof terapkanMeituAndroIos==="function")terapkanMeituAndroIos();
+      if(typeof terapkanDracin==="function")terapkanDracin();
     }
     terapkanSettingPublik(hasil[1]);
     if(!adminUser){
@@ -15504,6 +15540,7 @@ function muatAdmin(){
     katalogServer=produk.length>0||h[10].some(function(m){return m.marker==="katalog-bawaan-v1"});
     if(produk.length)gantiIsi(katalog,produk.map(function(r){return r.data}));
     if(typeof terapkanMeituAndroIos==="function")terapkanMeituAndroIos();
+    if(typeof terapkanDracin==="function")terapkanDracin();
     gantiIsi(orders,h[1].map(function(r){return r.data}));
     gantiIsi(members,h[2].map(function(r){return r.data}));
     gantiIsi(vouchers,h[3].map(function(r){return r.data}));
@@ -16661,7 +16698,7 @@ window.wbTerapkanPromoMusik=function(promo,musik){
 };
 
 /* ---------------- TESTI: kategori select, filter, buyer moderasi ---------------- */
-var KAT_TESTI=["Streaming","Musik","Editing","AI & Lainnya"]; /* testimoni toko hanya app premium; testimoni jasa web tempatnya di porto WEB-buyyyy */
+var KAT_TESTI=["Streaming","DRACIN","Musik","Editing","AI & Lainnya"]; /* testimoni toko hanya app premium; testimoni jasa web tempatnya di porto WEB-buyyyy */
 try{
   if(typeof glassSelect==="function"){
     if(q("#testiKat"))glassSelect(q("#testiKat"),KAT_TESTI.map(function(k){return{value:k,label:k}}),
@@ -17799,7 +17836,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
   /* Pilihan Kategori/App/Varian: hanya bila script utama belum mengikatnya */
   var katBtn=el("buyerTestiKat"), appBtn=el("buyerTestiAppBtn"), varBtn=el("buyerTestiVarianBtn");
   if(katBtn&&!katBtn._glassBound&&typeof glassSelect==="function"){
-    var KAT=["Streaming","Musik","Editing","AI & Lainnya"];
+    var KAT=["Streaming","DRACIN","Musik","Editing","AI & Lainnya"];
     var JENIS=["Web Order App Premium","Web Usaha/Toko","Web Rekapan","Web POS Kasir","Web Katalog","Lainnya"];
     var LEVEL=["Basic","Standar","Medium","Premium","Deluxe","Bisnis","Sultan/Custom"];
     function produkKat(kat){
@@ -21153,7 +21190,7 @@ function rapikan(){
  });
  qa(".kat-item").forEach(function(b){var ic=b.querySelector(".lh-ic");if(!ic||ic.dataset.wbPresisi)return;
    var v=b.getAttribute("data-kat-folder");
-   ic.innerHTML=v==="Best Seller"?IK.bintang:v==="Streaming"?IK.play:v==="Musik"?IK.musik:
+   ic.innerHTML=v==="Best Seller"?IK.bintang:v==="Streaming"||v==="DRACIN"?IK.play:v==="Musik"?IK.musik:
      v==="Editing"?IK.jasa:v==="AI & Lainnya"?IK.info:v==="Favoritku"?IK.hati:IK.katalog;
    ic.dataset.wbPresisi="1"});
  qa(".gs-chev").forEach(function(c){if(!c.dataset.wbPresisi){c.innerHTML=IK.chevBawah;c.dataset.wbPresisi="1"}});
@@ -21301,7 +21338,7 @@ function fix(){
  qa(".kat-item").forEach(function(b){
    var ic=b.querySelector(".lh-ic");if(!ic||ic.dataset.wbKatFix)return;
    var v=b.getAttribute("data-kat-folder");
-   ic.innerHTML=v==="Best Seller"?IK.star:v==="Streaming"?IK.play:v==="Musik"?IK.musik:
+   ic.innerHTML=v==="Best Seller"?IK.star:v==="Streaming"||v==="DRACIN"?IK.play:v==="Musik"?IK.musik:
      v==="Editing"?IK.edit:v==="AI & Lainnya"?IK.ai:v==="Favoritku"?IK.hati:IK.grid;
    ic.dataset.wbKatFix="1";
  });
@@ -21594,7 +21631,7 @@ var IK={
  voucher:I('<path d="M8.2 9.6h7.6v1.8a1.7 1.7 0 0 0 0 3.4v1.8H8.2v-1.8a1.7 1.7 0 0 0 0-3.4z"/><path d="M13.2 9.8v1.4M13.2 13v1.4"/>')
 };
 var KAT={"Semua":IK.semua,"Best Seller":IK.laris,"Streaming":IK.streaming,"Musik":IK.musik,
- "Editing":IK.edit,"AI & Lainnya":IK.ai,"Favoritku":IK.favorit};
+ "DRACIN":IK.streaming,"Editing":IK.edit,"AI & Lainnya":IK.ai,"Favoritku":IK.favorit};
 var NAV={home:IK.home,katalog:IK.katalog,loyalty:IK.crown,jasa:IK.jasa,admin:IK.admin};
 function pasang(el,svg,key){
   if(!el||el.dataset.wbSkill===key)return;
@@ -23469,7 +23506,7 @@ function pasangLogo(){
     ic.innerHTML='<svg class="logo-produk" viewBox="'+L.vb+'" role="img" aria-label="Logo '+nama+'">'+svg+'</svg>';
     ic.classList.add("logo-asli");
     ic.style.setProperty("background",L.bg,"important");
-    ic.style.setProperty("padding",L.pad+"px","important");
+    ic.style.setProperty("padding","9px","important");
     if(L.c)ic.style.setProperty("color",L.c,"important");
     ic.setAttribute("data-logo-produk",nama);
   });
@@ -23481,3 +23518,73 @@ new MutationObserver(function(){
 }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<style id="wb-katalog-rapi-dracin-29des">
+/* ===== Perbaikan katalog temuan HP Wibi 29 Des malam =====
+   Tombol Pilih Varian: teks putih di maroon (sebelumnya teks maroon
+   di atas maroon, jadi kelihatan kosong). Badge stok membungkus rapi
+   tidak kepotong kartu. Deskripsi utuh tidak terpotong. Logo produk
+   satu ukuran tile, pas tengah. */
+
+/* tombol varian: satu-satunya aksi utama kartu, maroon + teks putih */
+html body .prod .var-cta,html body .pkg-ringkas .var-cta{
+  background:#71182a!important;background-image:none!important;
+  color:#fff!important;border:1px solid #71182a!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;min-height:48px!important;padding:12px 10px!important;
+  font-size:.92rem!important;font-weight:800!important;line-height:1.25!important;
+  white-space:normal!important;text-align:center!important;overflow:visible!important}
+html body .prod .var-cta .var-cta-chev,html body .pkg-ringkas .var-cta .var-cta-chev{
+  color:#fff!important;flex:none!important}
+html body .prod .var-cta:active,html body .pkg-ringkas .var-cta:active{background:#5b1220!important}
+html body .prod [data-share]{
+  flex:none!important;min-width:48px!important;min-height:48px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:5px!important;padding:11px 12px!important;color:#71182a!important;
+  background:#fffdf9!important;border:1px solid #d8b7be!important}
+@media(max-width:560px){
+  html body .prod .var-cta{font-size:.88rem!important;padding:12px 6px!important}
+  html body .prod .share-lbl{display:none!important}
+  html body .prod [data-share]{padding:11px 10px!important}}
+
+/* kartu: susunan rapi, semua isi di dalam batas kartu */
+html body .prod{display:flex!important;flex-direction:column!important;gap:9px!important;
+  overflow:hidden!important;height:100%!important}
+html body .prod-top{display:flex!important;align-items:center!important;gap:11px!important;
+  min-width:0!important}
+html body .prod-top .grow{min-width:0!important}
+html body .prod h3{overflow-wrap:break-word!important;line-height:1.3!important}
+html body .prod .kat{overflow-wrap:break-word!important}
+html body .prod .desc{flex:1 1 auto!important;font-size:.82rem!important;line-height:1.55!important;
+  color:#5d4750!important;overflow-wrap:break-word!important;word-break:normal!important;
+  display:block!important;-webkit-line-clamp:unset!important;max-height:none!important}
+@media(max-width:560px){
+  /* HP: logo di atas, nama+deskripsi selebar kartu (tidak kesempitan
+     padding kanan), favorit tetap di pojok kanan atas sejajar logo */
+  html body .prod-top{flex-direction:column!important;align-items:flex-start!important;
+    gap:8px!important;padding-right:0!important}
+  html body .prod .desc{font-size:.79rem!important}}
+
+/* baris harga + badge stok: membungkus, badge tidak pernah kepotong */
+html body .prod-price-row{display:flex!important;flex-wrap:wrap!important;
+  align-items:flex-end!important;justify-content:space-between!important;
+  gap:7px 10px!important;min-width:0!important}
+html body .prod-price-row .price{min-width:0!important}
+html body .prod-badges{display:flex!important;flex-wrap:wrap!important;gap:5px!important;
+  justify-content:flex-end!important;margin-left:auto!important;max-width:100%!important}
+html body .prod .badge{display:inline-flex!important;align-items:center!important;
+  max-width:100%!important;white-space:normal!important;text-align:center!important;
+  line-height:1.35!important;padding:4px 9px!important;overflow-wrap:break-word!important}
+
+/* logo produk: tile satu ukuran, logo pas tengah, ruang napas sama */
+html body .prod .prod-ic{width:52px!important;height:52px!important;flex:none!important;
+  display:grid!important;place-items:center!important;padding:2px!important;
+  border-radius:14px!important;font-size:16px!important;line-height:1!important;
+  letter-spacing:0!important;text-align:center!important;overflow:hidden!important}
+html body .prod .prod-ic.logo-asli{padding:9px!important}
+html body .prod .prod-ic svg.logo-produk{width:100%!important;height:100%!important;
+  display:block!important;margin:auto!important}
+@media(max-width:560px){
+  html body .prod .prod-ic{width:48px!important;height:48px!important;border-radius:13px!important}
+  html body .prod .prod-ic.logo-asli{padding:8px!important}}
+</style>
