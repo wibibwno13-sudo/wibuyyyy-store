@@ -2840,7 +2840,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
     <div class="toolbar">
       <a class="testi-padlet" id="testiPadletLink" href="https://padlet.com/wibuu810/cek-dulu-s026ihf4zr35t9hvwtfy" target="_blank" rel="noopener" data-sound="sosmed" aria-label="Lihat testimoni app premium di Padlet">
         <span class="tp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg></span>
-        <span class="tp-txt"><b>Bukti buyer di Padlet</b><small>Arsip bukti tambahan, testimoni web tampil setelah izin dan pengecekan</small></span>
+        <span class="tp-txt"><b>Bukti buyer di Padlet</b><small>Arsip bukti tambahan, testimoni app premium tampil setelah izin dan pengecekan</small></span>
         <span class="tp-arrow" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg></span>
       </a>
       <span class="small mut" id="katCount"></span>
@@ -2859,7 +2859,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
 <!-- ================= TESTIMONI ================= -->
 <div class="view" id="view-testimoni">
 <section class="blk" id="allTesti" style="margin-top:22px">
-    <div class="sec-head"><div><h2>Testimoni Buyer</h2><p class="sub">Kata buyer WIbuyyyy, lengkap dengan kategori, app, dan variannya. Testimoni baru dicek Admin dulu sebelum tampil.</p></div></div>
+    <div class="sec-head"><div><h2>Testimoni Buyer</h2><p class="sub">Kata buyer app premium WIbuyyyy, lengkap dengan kategori, app, dan variannya. Testimoni baru dicek Admin dulu sebelum tampil.</p></div></div>
     <div class="row" id="testiFilterChips" role="group" aria-label="Filter kategori testimoni" style="margin-bottom:14px"></div>
     <div class="grid g3" id="kataDinamis"></div>
     <div class="card" style="margin-top:20px">
@@ -2875,9 +2875,6 @@ html body .topbar .top-webbuyyyy:focus-visible{
         <div class="field"><label for="buyerTestiVarianBtn">Varian</label>
           <button type="button" class="glass-sel is-placeholder" id="buyerTestiVarianBtn" aria-label="Pilih varian testimoni" aria-haspopup="listbox" aria-expanded="false" data-sound="glassSel"><span class="gs-label">Pilih varian</span><span class="gs-price" style="display:none"></span><span class="gs-chev" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></button>
           <input id="buyerTestiVarian" placeholder="Ketik manual variannya, contoh: 1P1U 1 Bulan" maxlength="48" hidden style="margin-top:8px"></div>
-        <div class="field span2" id="buyerTestiLinkWrap" hidden><label for="buyerTestiLinkWeb">Link Web (opsional)</label>
-          <input id="buyerTestiLinkWeb" type="url" inputmode="url" placeholder="https://webtokomu.github.io/order" maxlength="200" autocomplete="url" spellcheck="false">
-          <p class="tiny mut" style="margin-top:6px;line-height:1.6">Paste link web yang dibuatkan WIbuyyyy — tampil di testimonimu sebagai tombol Kunjungi Web.</p></div>
         <div class="field span2"><label for="buyerTestiIsi">Isi testimoni *</label><textarea id="buyerTestiIsi" placeholder="Akunnya aman, adminnya fast respon…" maxlength="160"></textarea></div>
         <div class="field"><label for="buyerTestiOrderId">Order ID (opsional)</label>
           <input id="buyerTestiOrderId" placeholder="Contoh: ORD-XXXXXX" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -11013,7 +11010,7 @@ function renderKataBuyer(){
   /* Kata Buyer sudah dihapus dari Beranda (testimoni buyer diarahkan ke
      Padlet dari Katalog); fungsi ini tinggal pengaman biar tidak error. */
   var kd=$("#kataDinamis"); if(!kd)return;
-  var approved=testis.filter(function(t){return t.status==="Approved"});
+  var approved=testis.filter(function(t){return t.status==="Approved"&&t.kategori!=="WEB-buyyyy"&&t.kategori!=="Jasa Web"});
   if(!approved.length){
     kd.innerHTML='<div class="card" style="grid-column:1/-1"><p style="font-weight:800">Testimoni buyer akan tampil di sini</p>'
       +'<p class="small mut" style="margin-top:7px;line-height:1.65">Testimoni buyer yang sudah di-approve admin tampil di sini.</p></div>';
@@ -16664,7 +16661,7 @@ window.wbTerapkanPromoMusik=function(promo,musik){
 };
 
 /* ---------------- TESTI: kategori select, filter, buyer moderasi ---------------- */
-var KAT_TESTI=["Streaming","Musik","Editing","AI & Lainnya","WEB-buyyyy"];
+var KAT_TESTI=["Streaming","Musik","Editing","AI & Lainnya"]; /* testimoni toko hanya app premium; testimoni jasa web tempatnya di porto WEB-buyyyy */
 try{
   if(typeof glassSelect==="function"){
     if(q("#testiKat"))glassSelect(q("#testiKat"),KAT_TESTI.map(function(k){return{value:k,label:k}}),
@@ -16689,7 +16686,10 @@ var renderKataAsli=window.renderKataBuyer;
 window.renderKataBuyer=function(){
   var kd=q("#kataDinamis"); if(!kd)return;
   var approved=(typeof testis!=="undefined"?testis:[]).filter(function(t){
-    return t.status==="Approved"&&(testiFilterKat==="Semua"||t.kategori===testiFilterKat||(testiFilterKat==="WEB-buyyyy"&&t.kategori==="Jasa Web"));
+    /* toko hanya testimoni app premium: kategori jasa web lama
+       (WEB-buyyyy / Jasa Web) tidak ditampilkan di sini */
+    return t.status==="Approved"&&t.kategori!=="WEB-buyyyy"&&t.kategori!=="Jasa Web"
+      &&(testiFilterKat==="Semua"||t.kategori===testiFilterKat);
   });
   if(!approved.length){
     kd.innerHTML='<div class="card" style="grid-column:1/-1"><p style="font-weight:800">Belum ada testimoni '+(testiFilterKat==="Semua"?"":esc2(testiFilterKat)+" ")+'yang tampil</p>'
@@ -17799,7 +17799,7 @@ window.renderTestiFilter(); window.renderKataBuyer(); syncNotifBadge();
   /* Pilihan Kategori/App/Varian: hanya bila script utama belum mengikatnya */
   var katBtn=el("buyerTestiKat"), appBtn=el("buyerTestiAppBtn"), varBtn=el("buyerTestiVarianBtn");
   if(katBtn&&!katBtn._glassBound&&typeof glassSelect==="function"){
-    var KAT=["Streaming","Musik","Editing","AI & Lainnya","WEB-buyyyy"];
+    var KAT=["Streaming","Musik","Editing","AI & Lainnya"];
     var JENIS=["Web Order App Premium","Web Usaha/Toko","Web Rekapan","Web POS Kasir","Web Katalog","Lainnya"];
     var LEVEL=["Basic","Standar","Medium","Premium","Deluxe","Bisnis","Sultan/Custom"];
     function produkKat(kat){
@@ -21176,12 +21176,12 @@ function rapikan(){
  /* testimoni jujur saat kosong */
  var kd=q("#kataDinamis");
  if(kd&&/Belum ada testimoni/.test(kd.textContent)&&!q(".wb-testi-jujur",kd)){
-   kd.innerHTML='<div class="card wb-testi-jujur" style="grid-column:1/-1"><p style="font-weight:800">Testimoni web belum tampil</p>'
+   kd.innerHTML='<div class="card wb-testi-jujur" style="grid-column:1/-1"><p style="font-weight:800">Testimoni app premium belum tampil</p>'
      +'<p class="small mut" style="margin-top:7px;line-height:1.65">Kami tidak mengarang testimoni. Testimoni tampil di sini setelah buyer memberi izin dan isinya dicek. Arsip bukti buyer tambahan ada di Padlet sebagai bukti sekunder.</p>'
      +'<p style="margin-top:12px"><a class="btn btn-sm" href="https://padlet.com/wibuu810/cek-dulu-s026ihf4zr35t9hvwtfy" target="_blank" rel="noopener">Lihat Arsip Bukti di Padlet</a></p></div>';
  }
  var sub=q("#allTesti .sec-head .sub");
- if(sub)sub.textContent="Testimoni tampil setelah izin buyer dan pengecekan. Kalau belum ada yang tampil, kami bilang apa adanya.";
+ if(sub)sub.textContent="Testimoni app premium tampil setelah izin buyer dan pengecekan. Kalau belum ada yang tampil, kami bilang apa adanya.";
  /* voucher contoh tidak pernah tampil publik */
  qa("#voucherList .voucher").forEach(function(v){
    var kodeEl=v.querySelector("code");if(kodeEl&&/^(WB10|WBHEMAT10|HEMAT25K|EXPIRED10)$/.test(kodeEl.textContent.trim()))v.remove();
