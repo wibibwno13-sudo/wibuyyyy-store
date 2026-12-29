@@ -2881,6 +2881,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
     </div>
     <div class="grid g3" id="prodGrid" style="margin-top:16px"></div>
     <div class="empty card" id="prodEmpty" style="display:none;margin-top:16px">
+      <span id="prodEmptyIcon" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3S4 15.5 4 9.6C4 6.6 6.2 4.5 8.9 4.5c1.4 0 2.5.7 3.1 1.7.6-1 1.7-1.7 3.1-1.7 2.7 0 4.9 2.1 4.9 5.1 0 5.9-8 10.7-8 10.7z"/></svg></span>
       <p style="font-weight:800;margin-top:8px" id="prodEmptyTitle">Belum ketemu di katalog ini</p>
       <p class="mut small" style="margin-top:6px;line-height:1.6" id="prodEmptySub">Coba kata kunci lain, reset filter, atau tanya Admin soal ketersediaannya.</p>
     </div>
@@ -4741,7 +4742,7 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
           <div class="field"><label for="setSosTikTok">TikTok</label><input id="setSosTikTok" placeholder="@akun-tiktok tokomu"></div>
           <div class="field"><label for="setSosTelegram">Telegram</label><input id="setSosTelegram" placeholder="@channel-telegram tokomu"></div>
           <div class="field"><label for="setSosWaChannel">WhatsApp Channel</label><input id="setSosWaChannel" placeholder="Link / nama channel WA tokomu"></div>
-          <div class="field"><label for="setAlamatWeb">Alamat web toko (buat link produk penuh)</label><input id="setAlamatWeb" type="url" inputmode="url" placeholder="Contoh: https://tokomu.com"></div>
+          <div class="field"><label for="setAlamatWeb">Alamat web toko (buat link produk penuh)</label><input id="setAlamatWeb" type="url" inputmode="url" value="https://wibibwno13-sudo.github.io/wibuyyyy-store/" placeholder="Contoh: https://tokomu.com"></div>
         </div>
       </div>
 
@@ -5152,12 +5153,11 @@ Terima kasih sudah percaya</div></div>
   <span class="wb-logo wb-logo-bg" role="img" aria-label="Logo WB wibuyyyy" style="width:52px"></span>
   
   <p style="margin-top:12px"><b style="color:var(--gold2)" data-store-name>wibuyyyy store</b></p>
-  <p style="margin-top:4px">App premium dan WEB-buyyyy.</p>
   <p style="margin-top:8px;font-weight:800;color:var(--gold2)">App premium dan WEB-buyyyy</p>
   
   <p style="margin-top:10px">Terima kasih sudah order di WIbuyyyy.<br>Sampai ketemu di order berikutnya.</p>
   <p class="wb-signature" style="margin-top:14px">WIbuyyyy Store</p>
-  <p class="tiny" style="margin-top:8px;font-weight:800;letter-spacing:.08em">by WIbuyyyy</p>
+  <p class="tiny" style="margin-top:8px;font-weight:800;letter-spacing:.02em;word-spacing:.35em">by WIbuyyyy</p>
   <div class="sos-row" id="footerSosmed" aria-label="Kontak toko" style="margin-top:12px"></div>
   <div class="cta-row" style="margin-top:14px">
     <button type="button" class="btn btn-sm" data-info-open="cara" data-sound="infoTab"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg> Info Toko</button>
@@ -6051,7 +6051,12 @@ $("#soundBtn").addEventListener("click",function(){
 });
 /* ---------- toast & loader khas WB ---------- */
 var toastT;
-function toastDemo(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");
+function toastDemo(msg){var t=$("#toast");
+  var vp=document.querySelector("#varPanel");
+  var sheetBuka=!!document.querySelector(".drawer.show,.pick-sheet.show")
+    ||!!(vp&&vp.getClientRects().length);
+  t.classList.toggle("toast-atas",sheetBuka);
+  t.textContent=msg;t.classList.add("show");
   clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2800);}
 function showLoader(text,ms,cb){var l=$("#loader");$("#loaderText").textContent=text;l.classList.add("show");
   setTimeout(function(){l.classList.remove("show");if(cb)cb();},reduced?60:(ms||650));}
@@ -6755,8 +6760,9 @@ window.renderLoyaltyHome=function(){
   var n=m?Math.max(0,Math.min(8,m.stamps)):0;
   var star='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
   box.innerHTML=Array.from({length:8},function(_,i){
-    return '<span class="lh-stamp'+(i<n?" full":"")+'">'
-      +(i<n?'<span class="wb-logo-bg" aria-hidden="true"></span>':star)+"</span>";}).join("");
+    return '<span class="lh-stamp'+(i<n?" full":"")+'" aria-label="Stamp '+(i+1)+(i<n?" terisi":" kosong")+'">'
+      +(i<n?'<span class="wb-logo-bg" aria-hidden="true"></span>':"")
+      +'<span class="stamp-no" aria-hidden="true">'+(i+1)+"</span></span>";}).join("");
   $("#loyaltyHomeCount").textContent=n+" / 8 stamp";
   $("#loyaltyHomeNext").textContent=n>=8
     ?("Penuh! Pilih app gratismu"+(m&&m.tukar8Deadline?" · sisa "+Math.max(0,sisaHari(m.tukar8Deadline))+" hari lagi":""))
@@ -7051,10 +7057,14 @@ function renderKatalog(){
   $("#prodGrid").innerHTML=list.map(prodCard).join("");
   $("#prodEmpty").style.display=list.length?"none":"block";
   if(!list.length){
-    $("#prodEmptyTitle").textContent=favOnly?"Belum ada favoritmu"
+    /* kata kunci pencarian menang: search kosong bukan "belum ada favorit" */
+    $("#prodEmptyTitle").textContent=q?"Belum ketemu di katalog ini"
+      :favOnly?"Belum ada favoritmu"
       :bestOnly?"Belum ada Best Seller":"Belum ketemu di katalog ini";
-    $("#prodEmptySub").textContent=favOnly?"Sentuh di kartu produk buat menyimpannya di Favoritku."
+    $("#prodEmptySub").textContent=q?("Kata kunci \u201c"+q+"\u201d belum ketemu. Coba kata lain, reset filter, atau tanya admin soal ketersediaannya, Kak. PALU GADA \u2014 apa lu mau, gua ada")
+      :favOnly?"Sentuh ikon hati di kartu produk buat menyimpannya di Favoritku."
       :"Coba kata kunci lain, atau tanya admin soal ketersediaannya, Kak. PALU GADA — apa lu mau, gua ada";
+    var pei=$("#prodEmptyIcon"); if(pei)pei.hidden=!(favOnly&&!q);
   }
   $("#katCount").textContent=list.length+" produk ditampilkan";
   var kfs=$("#katFolderStatus");
@@ -7592,8 +7602,8 @@ function renderMemberCard(popLast){
     $("#memberName").textContent="Belum membuka kartu";
     $("#memberBadge").textContent="PUBLIK";
     $("#memberExpiry").textContent="Harga yang tampil sekarang harga publik katalog. Daftar / buka kartumu di atas buat lihat stamp + harga level privatmu.";
-    $("#stamps").innerHTML=Array.from({length:8},function(){
-      return '<span class="stamp" aria-label="Stamp kosong"></span>';}).join("");
+    $("#stamps").innerHTML=Array.from({length:8},function(_,i){
+      return '<span class="stamp" aria-label="Stamp '+(i+1)+' kosong"><span class="stamp-no" aria-hidden="true">'+(i+1)+'</span></span>';}).join("");
     $("#stampBar").style.width="0%";
     $("#stampInfo").innerHTML="Belum ada kartu aktif. Min. belanja <b style='color:var(--gold2)'>Rp20.000</b> (total bayar setelah voucher) = 1 stamp, maks. 1 per transaksi, tidak kelipatan. Kartu member berlaku selamanya, stamp berlaku 8 bulan.";
     $("#tukar4Btn").disabled=true; $("#tukar8Btn").disabled=true;
@@ -7614,8 +7624,9 @@ function renderMemberCard(popLast){
   $("#memberExpiry").textContent="Kartu member berlaku selamanya · WA "+maskWa(m.wa)
     +" · "+teksMasaStamp(m);
   $("#stamps").innerHTML=Array.from({length:8},function(_,i){
-    return '<span class="stamp'+(i<m.stamps?" full":"")+(popLast&&i===m.stamps-1?" pop":"")+'">'
-      +(i<m.stamps?'<span class="wb-logo-bg" aria-hidden="true"></span>':'<svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>')+"</span>";
+    return '<span class="stamp'+(i<m.stamps?" full":"")+(popLast&&i===m.stamps-1?" pop":"")+'" aria-label="Stamp '+(i+1)+(i<m.stamps?" terisi":" kosong")+'">'
+      +(i<m.stamps?'<span class="wb-logo-bg" aria-hidden="true"></span>':"")
+      +'<span class="stamp-no" aria-hidden="true">'+(i+1)+"</span></span>";
   }).join("");
   $("#stampBar").style.width=(m.stamps/8*100)+"%";
   var pending=m.hadiah.filter(function(r){return r.status==="Menunggu Persetujuan"});
@@ -11592,7 +11603,7 @@ function namaToko(){var n=settingVal("setNamaToko").trim()||"WIbuyyyy Store";ret
 function jamToko(){return settingVal("setJam").trim()||"24 jam";}
 function waUtamaDigits(){return waValidDigits(settingVal("setWaUtama"));}
 function waKeduaDigits(){return waValidDigits(settingVal("setWaKedua"));}
-function waDisplay(d){return d.indexOf("62")===0?"0"+d.slice(2):d;}
+function waDisplay(d){var s=d.indexOf("62")===0?"0"+d.slice(2):d;return s.replace(/^(\d{4})(\d{4})(\d+)$/,"$1-$2-$3");}
 function fillTpl(tpl,data){
   data=data||{}; data["{toko}"]=namaToko();
   Object.keys(data).forEach(function(k){tpl=String(tpl).split(k).join(data[k]);});
@@ -13550,7 +13561,9 @@ function renderAudit(){
 var shareAktif=null;
 function alamatWebToko(){
   var a=settingVal("setAlamatWeb").trim().replace(/\/+$/,"");
-  return /^https:\/\/[^\s]+$/.test(a)?a:"";
+  /* buyer tidak boleh menerima link potongan: setting kosong/invalid
+     jatuh ke alamat live toko, bukan peringatan Admin */
+  return /^https:\/\/[^\s]+$/.test(a)?a:"https://wibibwno13-sudo.github.io/wibuyyyy-store";
 }
 function linkProduk(pid,vi){
   var hash="#produk="+pid+"&v="+vi;
@@ -13573,13 +13586,10 @@ function bukaShare(pid,vi){
     +"</div>";
   var teks=""+namaToko()+" — "+p.nama+" "+v[0]+" "+rp(v[1])
     +"\n"+p.desc+"\nStok: "+STOK_LABEL[stokVarian(p,vi)]+" · estimasi "+(vs.estimasi||"-")
-    +"\nLink produk: "+linkProduk(pid,vi)
-    +(alamatWebToko()?"":"\n(isi Alamat Web Toko di Admin → Setting biar link ini jadi URL penuh yang bisa dibagikan)");
+    +"\nLink produk: "+linkProduk(pid,vi);
   shareAktif.teks=teks;
   var sn=$("#shareNote");
-  if(sn)sn.innerHTML=alamatWebToko()
-    ?"Link penuh dari Alamat Web Toko setting admin — buyer klik langsung masuk varian ini."
-    :"Alamat Web Toko belum diisi di Admin → Setting, jadi link masih potongan <b>#produk=…</b>. Isi alamat tokomu (contoh https://tokomu.com) + Simpan, link otomatis jadi URL penuh.";
+  if(sn)sn.innerHTML="Link produknya utuh — yang klik langsung masuk ke varian ini.";
   $("#shareWaLink").href=waTokoLink(teks);
   openDrawer("#shareDrawer");
 }
@@ -17585,10 +17595,10 @@ function tutPosisi(){
   var hole=tutEls[1], card=tutEls[2];
   var r=tutTarget.getBoundingClientRect(), pad=8;
   var vw=window.innerWidth, vh=window.innerHeight;
-  var left=Math.max(6,r.left-pad), top=Math.max(6,r.top-pad);
-  var width=Math.min(r.width+pad*2,vw-12);
-  var height=Math.min(r.height+pad*2,Math.round(vh*0.52));
-  if(top+height>vh-6)top=Math.max(6,vh-6-height);
+  var left=Math.max(6,Math.min(r.left-pad,vw-12));
+  var top=Math.max(6,Math.min(r.top-pad,vh-12));
+  var width=Math.max(24,Math.min(r.right+pad,vw-6)-left);
+  var height=Math.max(24,Math.min(r.bottom+pad,top+Math.round(vh*0.52),vh-6)-top);
   hole.style.left=left+"px"; hole.style.top=top+"px";
   hole.style.width=width+"px"; hole.style.height=height+"px";
   hole.classList.add("on");
@@ -23363,3 +23373,109 @@ new MutationObserver(function(){
 }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+
+<style id="wb-ospek-29des-1631">
+/* ===== Ospek live 7/10 + temuan HP 29 Des 16.31 =====
+   Menu nempel tidak nutup konten, kartu cek/klaim+voucher lega,
+   stamp bernomor, Sultan rata kiri, subtitle sheet utuh,
+   toast minggir dari sheet, tombol WEB-buyyyy presisi tengah. */
+
+/* --- 2. Menu sticky/fixed + safe-area: konten tidak tertutup --- */
+html{
+  scroll-padding-top:calc(84px + env(safe-area-inset-top,0px));
+  scroll-padding-bottom:calc(196px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html body .topbar{padding-top:env(safe-area-inset-top,0px)}
+html body section.blk,html body .card,html body .lh-card,
+html body .need-group .wb-bubble,html body .wb-bubble{
+  scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))!important}
+
+/* --- 3. Kartu Cek & Klaim / Voucher: teks lega, bukan satu kata per baris.
+   Padding kanan zona FAB 188/84px dicabut dari kartu menu. --- */
+html body .lh-item{padding-right:18px!important}
+html body .lh-txt{flex:1 1 auto!important;min-width:0!important}
+html body .lh-name,html body .lh-desc{
+  overflow-wrap:normal!important;word-break:normal!important}
+@media(max-width:700px){
+  html body .lh-item{padding-right:15px!important}
+  html body .lh-menu{grid-template-columns:1fr!important}}
+@media(min-width:701px) and (max-width:1100px){
+  html body .lh-menu{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .lh-menu.home-menu{grid-template-columns:1fr!important}}
+@media(min-width:1101px){
+  html body .lh-menu{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* --- 4. Search/favorit kosong: ikon hati tampil di tengah --- */
+html body #prodEmpty{text-align:center}
+html body #prodEmptyIcon{
+  display:grid;place-items:center;width:54px;height:54px;
+  margin:4px auto 2px;border-radius:50%;
+  background:#f6e7e9;border:1px solid #e3c3ca;color:#71182a}
+html body #prodEmptyIcon[hidden]{display:none!important}
+html body #prodEmptyIcon svg{width:30px;height:30px;display:block}
+
+/* --- 5. Stamp WB Club nomor 1-8 jelas --- */
+html body .lh-stamp,html body .stamp{position:relative!important;overflow:visible!important}
+html body .lh-stamp .stamp-no,html body .stamp .stamp-no{
+  font-weight:900;font-size:1.05rem;line-height:1;color:#71182a}
+html body .lh-stamp.full .stamp-no,html body .stamp.full .stamp-no{
+  position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;
+  display:grid;place-items:center;border-radius:50%;
+  background:#71182a;color:#fff;font-size:.7rem;
+  border:2px solid #fff;box-shadow:0 2px 6px rgba(91,18,32,.35)}
+@media(max-width:420px){
+  html body .lh-stamp.full .stamp-no,html body .stamp.full .stamp-no{
+    width:18px;height:18px;font-size:.62rem;right:-2px;bottom:-2px}
+  html body .lh-stamp .stamp-no,html body .stamp .stamp-no{font-size:.92rem}}
+
+/* --- 7a. Bubble Sultan/Custom rata kiri kayak level lain --- */
+html body .wb-var-opt.lebar{
+  justify-content:flex-start!important;text-align:left!important}
+html body .wb-var-opt.lebar .wb-var-txt{
+  flex:1 1 auto!important;min-width:0!important;text-align:left!important}
+
+/* --- 7b. Subtitle sheet tidak kepotong tombol tutup --- */
+html body #varPanel h3{margin-right:62px!important}
+html body #varPanel .vp-sub{padding-right:62px!important}
+html body #paketSheet .ps-head{align-items:flex-start!important}
+html body #paketSheet .ps-head .grow{min-width:0!important;padding-top:2px}
+html body #paketSheet .ps-kat{
+  line-height:1.5!important;letter-spacing:.05em!important;
+  overflow-wrap:break-word!important}
+html body #paketSheet .pkg-ic,html body #paketSheetClose{flex:none!important}
+html body .drawer .row h3{min-width:0}
+
+/* --- 7c. Spotlight tutorial nempel target, tidak meleset --- */
+html body .tut-hole{transition:opacity .25s ease!important}
+
+/* --- 7d. Toast tidak nutup sheet: sheet terbuka, toast di atas --- */
+html body .toast.toast-atas{
+  top:calc(78px + env(safe-area-inset-top,0px))!important;
+  bottom:auto!important;transform:translate(-50%,-18px)}
+html body .toast.toast-atas.show{transform:translate(-50%,0)}
+
+/* --- Tambahan HP: chips Jenis web rata tengah simetris --- */
+html body .jasa-jenis-chips{
+  display:flex!important;flex-wrap:wrap!important;
+  justify-content:center!important;align-items:center!important;
+  margin-left:auto!important;margin-right:auto!important;
+  padding-left:0!important;padding-right:0!important;text-align:center}
+html body .jasa-jenis-chip{text-align:center!important}
+
+/* --- Koreksi HP: 3 tombol WEB-buyyyy presisi tengah, lebar sama --- */
+html body .jasa-cta{
+  display:grid!important;grid-template-columns:1fr!important;
+  width:min(480px,100%)!important;max-width:480px!important;
+  margin:20px auto 0!important;padding-right:0!important;
+  gap:10px!important;justify-items:stretch!important}
+html body .jasa-cta .btn{
+  width:100%!important;min-height:56px!important;margin:0!important;
+  display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:8px!important;
+  text-align:center!important;white-space:normal!important}
+html body #tutorialJasaBtn{flex:none!important}
+
+/* --- Tambahan HP: judul simulator tidak kepotong tombol chat --- */
+@media(max-width:700px){
+  html body #jasa-paket .beam-in h2{
+    padding-right:80px!important;font-size:1.38rem!important;line-height:1.3!important}}
+</style>
