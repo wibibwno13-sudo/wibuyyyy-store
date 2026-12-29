@@ -129,7 +129,7 @@
   }catch(e){}
 })();
 </script>
-<meta name="theme-color" content="#faf6f0">
+<meta name="theme-color" content="#f9f1e3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3225,7 +3225,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
     </section>
 
   <section class="blk" id="secWarnaAdmin">
-    <div class="sec-head"><div><h2>Warna Tema Toko</h2><p class="sub">Warna bawaan <b>Krem Maroon</b> — latar krem hangat terang, maroon tua satu-satunya warna tombol utama, cream lebih gelap di kartu &amp; badge, border maroon tipis. Mode Ramadhan bisa dinyalakan di bawah tanpa ganti warna. Atur warna tiap menu sendiri-sendiri di <b>Warna Per Menu</b>, atau ganti warna seluruh web lewat <b>Bikin Warna Sendiri</b> di bawah. Lagi dipakai: <b id="warnaAktifNama">Krem Maroon</b>.</p></div></div>
+    <div class="sec-head"><div><h2>Warna Tema Toko</h2><p class="sub">Warna bawaan <b>Krem Maroon</b> — palet dikunci maroon, cream, putih, hitam: latar cream, kartu putih, teks hitam, aksen maroon, dan tombol maroon tulisan serta ikonnya putih. Mode Ramadhan bisa dinyalakan di bawah tanpa ganti warna. Atur warna tiap menu sendiri-sendiri di <b>Warna Per Menu</b>, atau ganti warna seluruh web lewat <b>Bikin Warna Sendiri</b> di bawah. Lagi dipakai: <b id="warnaAktifNama">Krem Maroon</b>.</p></div></div>
     <div class="card">
 
       <div class="warna-per-menu" id="warnaPerMenu">
@@ -21018,7 +21018,7 @@ window.wbTerapkanRamadhan=function(){
     var lbl=q(".ra-lbl",sw);if(lbl)lbl.textContent=on?"Mode Ramadhan nyala":"Mode Ramadhan mati";
   }
   if(st)st.textContent=on
-    ?"Buyer lihat bulan, bintang, lentera, dan sapaan puasa di Beranda. Warna web tetap krem maroon dusty rose."
+    ?"Buyer lihat bulan, bintang, lentera, dan sapaan puasa di Beranda. Warna web tetap maroon, cream, putih, hitam."
     :"Simbol musiman sembunyi. Nyalakan pas Ramadhan, matikan sesudahnya — tanpa rombak warna.";
 };
 var secWarna=q("#secWarnaAdmin");
@@ -24330,4 +24330,260 @@ html body .status.tutup{background:#f7f1e8!important;border-color:#71182a!import
 html body .star-btn,html body .prod .fav{color:#c9ae8d!important}
 html body .star-btn.on,html body .prod .fav.on{color:#71182a!important}
 html body .star-btn.on{background:#f3ece2!important;border-color:#71182a!important}
+</style>
+
+<style id="wb-palet-kunci-30des">
+/* ===== Palet dikunci Wibi (30 Des): maroon, cream, putih, hitam =====
+   Latar cream, kartu putih, teks hitam, aksen maroon.
+   Semua tombol/elemen maroon: tulisan dan ikon putih.
+   Warna brand logo produk tetap apa adanya (tidak disentuh di sini).
+   Sisa cokelat, abu berwarna, pink, hijau, biru, kuning dari lapisan
+   lama diganti hitam, cream, atau maroon di semua view. */
+html[data-theme="maroon"]{
+  --wb-maroon:#71182a;--wb-maroon-dark:#5b1220;
+  --wb-cream:#f9f1e3;--wb-cream-2:#f1e4cf;
+  --wb-white:#ffffff;--wb-black:#111111;
+  --wb-line:rgba(113,24,42,.28);--wb-line-soft:rgba(113,24,42,.16);
+  --wb-muted:rgba(17,17,17,.68);--wb-dim:rgba(17,17,17,.58);
+  --krem:#f9f1e3;--krem-2:#f1e4cf;--bg:#f9f1e3;--body-bg:#f9f1e3;
+  --surface:#ffffff;--surface-2:#f9f1e3;--panel:#ffffff;
+  --navy:#f9f1e3;--navy2:#f9f1e3;--navy3:#ffffff;
+  --solid:#ffffff;--solid2:#f9f1e3;--card:#ffffff;--card2:#ffffff;
+  --ink:#111111;--mut:rgba(17,17,17,.68);--dim:rgba(17,17,17,.58);
+  --bone:#111111;--wb-ink:#111111;--wb-muted:rgba(17,17,17,.68);
+  --maroon:#71182a;--maroon2:#5b1220;--maroon-brand:#71182a;--maroon-cta:#71182a;
+  --primary:#71182a;--accent:#71182a;--glow:#71182a;
+  --acc:#71182a;--acc-rgb:113,24,42;--acc-soft:#71182a;--acc-soft-rgb:113,24,42;
+  --acc-light:#71182a;--acc-pale:#f9f1e3;--acc-mid:#71182a;--acc-dark:#5b1220;
+  --acc-dark-rgb:91,18,32;--acc-border:rgba(113,24,42,.28);--acc-ink:#ffffff;
+  --gold:#71182a;--gold2:#71182a;--gold3:#5b1220;
+  --on-accent:#ffffff;--on-deep:#ffffff;--deep1:#71182a;--deep2:#5b1220;
+  --wb-on-maroon:#ffffff;--wb-on-maroon-mut:#ffffff;
+  --line:rgba(113,24,42,.28);--ok:#71182a;--bad:#5b1220;--rose:#71182a;
+  --dusty:#71182a;--dusty-soft:#f1e4cf;--dusty-line:rgba(113,24,42,.28);--dusty-ink:#5b1220;
+  --silver:#f1e4cf;--silver-soft:#f9f1e3;--silver-line:rgba(113,24,42,.28);
+  --silver-grad:#ffffff;--shadow:0 1px 3px rgba(17,17,17,.08);
+  --sheen:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,0));
+}
+html body{background:#f9f1e3!important;background-image:none!important;color:#111111!important}
+html body::selection{background:#71182a;color:#ffffff}
+html body :focus-visible{outline:3px solid #71182a!important;outline-offset:2px}
+html body a{color:#71182a}
+html body h1,html body h2,html body h3,html body h4,
+html body .sec-head h2,html body .loyalty-home h2,html body .jasa-title,
+html body .hero h1,html body .brand,html body .lh-name,html body .kata-nama,
+html body .prod h3,html body .pkg h3,html body .field label{
+  color:#111111!important;-webkit-text-fill-color:#111111!important;text-shadow:none!important}
+html body .mut,html body .tiny,html body .sub,html body .sec-head .sub,
+html body .hero .tag,html body .hero-note,html body .lh-desc,html body .prod .desc,
+html body .prod .kat,html body .price-from,html body .stat .lbl,html body .kata-meta,
+html body .loyalty-home .lh-sub,html body .stamp-info .si-sub,
+html body .stamp-info .si-note,html body .stamp-rule span,html body .free-app small,
+html body .kat-status,html body #katCount,html body #katFolderStatus,
+html body .empty,html body .empty .mut,html body footer,html body footer p,
+html body footer .mut,html body footer .small,html body .wbchat-jam,
+html body .lh-qr-label,html body .pf-var-unit,html body .pf-total-label{
+  color:rgba(17,17,17,.68)!important;text-shadow:none!important}
+html body .brand span,html body .wb-signature,html body .goldtxt,html body .palu,
+html body .price,html body .po-price,html body .gs-price,html body #pfTotal,
+html body .voucher code,html body .kata-stars,html body .stat .num,
+html body .loyalty-crumb,html body .share-card .sc-kat,
+html body .share-card .sc-price,html body footer b[data-store-name],
+html body footer .wb-signature,html body footer .tiny,html body .fo-tag,
+html body .stamp-info .si-sub b,html body .stamp-info .si-note b,
+html body .kupon-status b,html body .wbchat-kodebar code{
+  color:#71182a!important;-webkit-text-fill-color:#71182a!important;text-shadow:none!important}
+html body .hero .goldtxt,html body .jasa-title .goldtxt{
+  color:#111111!important;-webkit-text-fill-color:#111111!important}
+
+/* latar cream, kartu putih, isi sekunder cream */
+html body .topbar{background:#f9f1e3!important;background-image:none!important;
+  border-bottom:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body .card,html body .beam,html body .beam-in,html body .prod,html body .pkg,
+html body .lh-item,html body .kat-item,html body .lh-card,html body .lh-member-box,
+html body .stamp-card,html body .share-card,html body .kata-card,html body .free-app,
+html body .stat,html body details.faq,html body .drawer,html body .pick-sheet,
+html body #varPanel,html body .wb-login-card,html body .cmd,html body .glass-sel,
+html body .bottomnav,html body .folder-home,html body .promo-plain,
+html body .testi-preview,html body .pick-opt,html body .font-opt,
+html body .warna-opt,html body .wpm-item,html body .check,html body .check-toggle{
+  background:#ffffff!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body .card .card,html body .beam-in .card,html body .drawer .card,
+html body .pick-sheet .card,html body .checkout-box,html body #cartDrawer .checkout-box,
+html body .adm-item,html body .history-row,html body .audit-row,html body .var-row2,
+html body .pay-row,html body .member-detail,html body .list-row,html body .need-group,
+html body .info-tab,html body .adm-rolebar,html body .font-status,
+html body .wb-bukti-box,html body .wb-verify-badge,html body .wb-admin-verify,
+html body .maintenance-bar,html body .draft-bar,html body .hero-proof .hp,
+html body .palu-strip,html body #testiPadletLink,html body .result,
+html body .kupon-status:not(:empty),html body .testi-privacy,html body .demo-note,
+html body .wbchat-kodebar,html body .wbchat-baris.sistem .wbchat-gelembung,
+html body .lh-qr-strip,html body .member-qr-strip,html body .pkg.hot,
+html body .ba-before,html body .pills,html body .progress{
+  background:#f1e4cf!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body .palu-strip span{color:rgba(17,17,17,.68)!important}
+html body .palu-strip b{color:#71182a!important}
+html body .hero-proof .hp svg,html body .lh-ic,html body .kat-item .lh-ic,
+html body #testiPadletLink .tp-ic,html body #testiPadletLink .tp-arrow,
+html body .cmd-ic svg{color:#71182a!important}
+html body .lh-ic,html body .kat-item .lh-ic,html body #testiPadletLink .tp-ic{
+  background:#f1e4cf!important;border:0!important;box-shadow:none!important}
+html body #testiPadletLink .tp-txt b{color:#111111!important}
+html body #testiPadletLink .tp-txt small{color:rgba(17,17,17,.68)!important}
+html body .grab{background:rgba(113,24,42,.35)!important}
+html body .scrim,html body #wbLoginGate{background:rgba(17,17,17,.5)!important}
+html body .sec-head h2::after{background:#71182a!important}
+html body .kata-card{border-top:3px solid #71182a!important}
+html body .kata-wm{background:#f9f1e3!important;border:1px solid rgba(113,24,42,.28)!important;
+  color:#71182a!important;text-shadow:none!important}
+
+/* tombol sekunder: putih/cream, border maroon, tulisan maroon */
+html body .btn,html body .chip,html body .lh-member-tab,html body .icon-btn,
+html body .sos-link,html body .ra-switch,html body .kat-chip,html body .pill,
+html body .stepper button,html body .wbchat-attach,html body .testi-photo-btn{
+  background:#ffffff!important;background-image:none!important;color:#71182a!important;
+  border:1px solid #71182a!important;box-shadow:none!important;text-shadow:none!important}
+html body .icon-btn,html body .sos-link,html body .ra-switch{color:#111111!important;
+  border-color:rgba(113,24,42,.28)!important}
+html body .pill{color:rgba(17,17,17,.68)!important;border-color:transparent!important}
+html body .btn-ghost-link{background:transparent!important;border:0!important;
+  color:#71182a!important;text-decoration:underline;text-underline-offset:4px}
+html body .hero .cta-row .btn-maroon{background:#ffffff!important;color:#71182a!important;
+  border:1px solid #71182a!important}
+html body .btn:hover,html body .chip:hover{background:#f1e4cf!important}
+html body .btn:disabled,html body .add-btn:disabled{background:#f1e4cf!important;
+  color:rgba(17,17,17,.45)!important;border-color:transparent!important}
+
+/* ===== elemen maroon: tulisan dan ikon PUTIH ===== */
+html body .btn-gold,html body .add-btn,html body .btn-maroon,html body .var-cta,
+html body .topbar .top-webbuyyyy,html body .lh-tukar,html body .lh-member-btn,
+html body .lh-scan-btn,html body .pf-add,html body .btn-qr-download,
+html body .bottomnav .nav-btn.on,html body .kat-item.on,html body .kat-chip.on,
+html body .pill.on,html body .info-tab.on,html body .lh-member-tab.on,
+html body button.jasa-jenis-chip.btn-gold,html body button.bidang-chip.btn-gold,
+html body button.filter-chip.btn-gold,html body .chip.on,html body .filter-chip.on,
+html body .jasa-jenis-chip.on,html body .bidang-chip.on,html body .tab.on,
+html body .adm-tab.on,html body .set-tab.on,html body .chip.maroon,
+html body .chip[aria-pressed="true"],html body .btn.on-status,
+html body [role="tab"][aria-selected="true"],html body #chatFab,html body .cart-badge,
+html body .wbchat-badge,html body .wbchat-unread,html body .demo-pill,
+html body .folder-count,html body .badge.ok,html body .gs-chev,html body .pf-check,
+html body .pick-opt.sel .po-check,html body .check:has(input:checked) .check-box,
+html body .star-btn.on,html body .lh-stamp.full,html body .stamp.full,
+html body .ramadhan-salam,html body .ba-after,html body .testi-preview,
+html body .wbchat-baris.saya .wbchat-gelembung,html body .stamp-rule .sr-no,
+html body .info-steps li::before,html body .toast,html body .pill-glide,
+html body .bottomnav .nav-blob,html body .progress i{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important;
+  border-color:#71182a!important;box-shadow:none!important;text-shadow:none!important}
+html body .btn-gold *,html body .add-btn *,html body .btn-maroon *,html body .var-cta *,
+html body .topbar .top-webbuyyyy *,html body .lh-tukar *,html body .lh-member-btn *,
+html body .lh-scan-btn *,html body .pf-add *,html body .bottomnav .nav-btn.on *,
+html body .kat-item.on *,html body .kat-chip.on *,html body .pill.on *,
+html body .info-tab.on *,html body .lh-member-tab.on *,html body .chip.on *,
+html body .filter-chip.on *,html body #chatFab *,
+html body .cart-badge *,html body .badge.ok *,html body .ramadhan-salam *,
+html body .ba-after *,html body .testi-preview *,
+html body .wbchat-baris.saya .wbchat-gelembung *,html body .toast *{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body .btn-gold svg,html body .add-btn svg,html body .btn-maroon svg,
+html body .var-cta svg,html body .topbar .top-webbuyyyy svg,html body #chatFab svg,
+html body .bottomnav .nav-btn.on svg,html body .kat-item.on svg,
+html body .kat-chip.on svg,html body .pill.on svg,html body .info-tab.on svg,
+html body .lh-member-tab.on svg,html body .ramadhan-salam svg,
+html body .star-btn.on svg,html body .gs-chev svg,html body .pf-add svg{
+  color:#ffffff!important}
+html body .btn-gold svg *,html body .add-btn svg *,html body .btn-maroon svg *,
+html body .var-cta svg *,html body #chatFab svg *,
+html body .bottomnav .nav-btn.on svg *,html body .kat-item.on svg *,
+html body .kat-chip.on svg *,html body .info-tab.on svg *,
+html body .lh-member-tab.on svg *,html body .star-btn.on svg *{
+  stroke:#ffffff!important}
+html body .btn-gold:hover,html body .add-btn:hover,html body .btn-maroon:hover,
+html body .var-cta:hover,html body .topbar .top-webbuyyyy:hover,html body #chatFab:hover{
+  background:#5b1220!important;border-color:#5b1220!important;color:#ffffff!important}
+html body .hero .cta-row .btn-maroon:hover{background:#f1e4cf!important;color:#71182a!important}
+html body .kat-item.on .lh-ic{background:transparent!important;border:0!important;color:#ffffff!important}
+html body .kat-item.on .kat-count{background:rgba(255,255,255,.22)!important;color:#ffffff!important}
+html body .cart-badge{border:2px solid #f9f1e3!important}
+html body #chatFab{border:1px solid #5b1220!important}
+html body #chatFab .wbchat-badge{background:#5b1220!important;color:#ffffff!important;
+  border:2px solid #ffffff!important}
+html body .ba-after .ba-lines div{background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.4)!important;color:#ffffff!important}
+html body .ba-before .ba-lines div{background:#ffffff!important;
+  border:1px solid rgba(113,24,42,.28)!important;color:#111111!important}
+html body .ba-line{background:#71182a!important;box-shadow:none!important}
+html body .watermark{color:#ffffff!important;text-shadow:none!important}
+html body .foto-wm{background:rgba(17,17,17,.72)!important;border:1px solid #ffffff!important}
+html body .foto-wm span{color:#ffffff!important;text-shadow:none!important}
+
+/* logo WB di panel maroon tetap putih; panelnya maroon */
+html body .hero .logo-stage,html body #view-jasa>section:first-child .wb-logo{
+  background:#71182a!important;border:1px solid #71182a!important;box-shadow:none!important}
+
+/* badge/chip/voucher: cream, teks hitam atau maroon */
+html body .badge,html body .chip,html body .badge.gold,html body .badge.warn,
+html body .badge.info,html body .kat-count,
+html body .voucher,html body .status{
+  background:#f1e4cf!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.38)!important;box-shadow:none!important}
+html body .badge.gold,html body .kat-count{color:#71182a!important}
+html body .voucher{border:1.5px dashed #71182a!important}
+html body .voucher .tiny{color:rgba(17,17,17,.68)!important}
+html body .result.err{background:#f1e4cf!important;border-color:#71182a!important;color:#5b1220!important}
+html body .pf-done-text,html body .maintenance-bar b{color:#5b1220!important}
+html body .status .dot{background:#71182a!important;box-shadow:none!important;animation:none!important}
+html body .status.tutup{background:#f1e4cf!important;border-color:#71182a!important;color:#5b1220!important}
+html body .status.tutup .dot{background:#111111!important}
+
+/* form: putih, teks hitam, fokus maroon */
+html body input,html body textarea,html body select,html body .lh-member-input,
+html body .pick-hex,html body #kuponInput{
+  background:#ffffff!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.38)!important;box-shadow:none!important}
+html body input::placeholder,html body textarea::placeholder{
+  color:rgba(17,17,17,.5)!important}
+html body input:focus,html body textarea:focus,html body select:focus,
+html body .lh-member-input:focus{
+  border-color:#71182a!important;box-shadow:0 0 0 3px rgba(113,24,42,.18)!important;outline:0!important}
+html body .cmd input{background:transparent!important;border:0!important}
+html body .cmd kbd{background:#f1e4cf!important;border:1px solid rgba(113,24,42,.28)!important;color:#71182a!important}
+
+/* katalog/testimoni/loyalty: sisa warna lama jadi hitam/cream/maroon */
+html body .prod:hover{border-color:#71182a!important}
+html body .prod .fav{background:transparent!important;border:0!important;
+  box-shadow:none!important;color:rgba(17,17,17,.45)!important}
+html body .prod .fav.on{color:#71182a!important;background:transparent!important}
+html body .star-btn{background:#ffffff!important;border:1.5px solid rgba(113,24,42,.38)!important;
+  color:rgba(17,17,17,.45)!important;box-shadow:none!important}
+html body .lh-stamp:not(.full),html body .stamp:not(.full){
+  background:#ffffff!important;border:1.5px dashed rgba(113,24,42,.45)!important;color:transparent!important}
+html body .pick-opt.sel{background:#f1e4cf!important;border-color:#71182a!important}
+html body .pick-opt.sel .po-label{color:#111111!important}
+html body .po-check{border-color:rgba(113,24,42,.45)!important;background:#ffffff!important;color:transparent!important}
+html body .check:has(input:checked){background:#f1e4cf!important;border-color:#71182a!important}
+html body .font-opt.on,html body .font-opt.sel,html body .warna-opt.on,
+html body .warna-opt.sel,html body .free8-opt.on,html body .free8-opt.sel,
+html body .pilih-pill.on{background:#f1e4cf!important;border-color:#71182a!important;color:#111111!important}
+html body .fo-check{color:#71182a!important}
+html body .wbchat-baris.dia .wbchat-gelembung{background:#ffffff!important;
+  border:1px solid rgba(113,24,42,.28)!important;color:#111111!important}
+html body .wbchat-head{background:#ffffff!important;color:#111111!important;
+  border-bottom:1px solid rgba(113,24,42,.28)!important}
+html body .ramadhan-dekor svg,html body .ramadhan-dekor .rd-bulan,
+html body .ramadhan-dekor .rd-lentera{color:#71182a!important}
+html body .ra-switch[aria-checked="true"]{background:#f1e4cf!important;
+  border-color:#71182a!important;color:#5b1220!important}
+html body .ra-switch .ra-track{background:#f1e4cf!important;border:1px solid rgba(113,24,42,.38)!important}
+html body .ra-switch .ra-track::after{background:#ffffff!important;border:1px solid rgba(113,24,42,.38)!important}
+html body .ra-switch[aria-checked="true"] .ra-track{background:#71182a!important;border-color:#71182a!important}
+html body .ra-switch[aria-checked="true"] .ra-track::after{background:#ffffff!important;border-color:#ffffff!important}
+html body .loader .ring{border-color:#f1e4cf!important;border-top-color:#71182a!important}
+html body .bottomnav .nav-btn{color:rgba(17,17,17,.68)!important;background:transparent!important;
+  border:0!important;box-shadow:none!important}
+html body .bottomnav .nav-btn.on{background:#71182a!important;color:#ffffff!important}
 </style>
