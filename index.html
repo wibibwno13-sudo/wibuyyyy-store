@@ -2623,7 +2623,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
 <!-- ================= BERANDA ================= -->
 <div class="view active" id="view-home">
   <div class="hero" id="hero">
-    <button class="logo-stage" id="logoStage" aria-label="Logo WB WIbuyyyy" data-sound="logo">
+    <button class="logo-stage wb-beam" id="logoStage" aria-label="Logo WB WIbuyyyy" data-sound="logo">
       <span class="logo-ring"></span><span class="logo-ring r2"></span>
       <span class="logo-img wb-logo-bg" role="img" aria-label="Logo WB silver mahkota perisai WIbuyyyy"></span>
       <span class="logo-shine"></span>
@@ -2640,6 +2640,13 @@ html body .topbar .top-webbuyyyy:focus-visible{
     </div>
   </div>
 
+
+  <div class="wb-marquee" aria-hidden="true">
+    <div class="wb-mq-track">
+      <div class="wb-mq-group"><span>PALU GADA — apa lu mau, gua ada</span><i></i><span>Best Seller</span><i></i><span>Streaming</span><i></i><span>DRACIN</span><i></i><span>Musik</span><i></i><span>Editing</span><i></i><span>AI &amp; Lainnya</span><i></i></div>
+      <div class="wb-mq-group"><span>PALU GADA — apa lu mau, gua ada</span><i></i><span>Best Seller</span><i></i><span>Streaming</span><i></i><span>DRACIN</span><i></i><span>Musik</span><i></i><span>Editing</span><i></i><span>AI &amp; Lainnya</span><i></i></div>
+    </div>
+  </div>
 
   <section class="blk" id="promoBannerWrap" hidden>
     <div class="beam"><div class="beam-in spotlight" style="text-align:center">
@@ -23588,3 +23595,207 @@ html body .prod .prod-ic svg.logo-produk{width:100%!important;height:100%!import
   html body .prod .prod-ic{width:48px!important;height:48px!important;border-radius:13px!important}
   html body .prod .prod-ic.logo-asli{padding:8px!important}}
 </style>
+
+<style id="wb-motion-anime-magicui-2026">
+/* ===== Motion 29 Des: Anime.js (stagger kartu menu) + pola MagicUI
+   (marquee + border beam), diadaptasi ke krem/maroon/dusty rose/silver.
+   Ringan: cuma transform/opacity + satu angle border; marquee & beam
+   berhenti saat di luar layar, semua diam saat reduced-motion. ===== */
+
+/* --- Marquee (pola MagicUI: track duplikat, fade tepi, pause hover) --- */
+html body .wb-marquee{margin:20px 0 2px;overflow:hidden;border:1px solid #e3c3ca;
+  border-radius:999px;background:#fdf3f4;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+html body .wb-mq-track{display:flex;width:max-content;animation:wbMqMove 34s linear infinite}
+html body .wb-marquee:hover .wb-mq-track,
+html body .wb-marquee.wb-paused .wb-mq-track{animation-play-state:paused}
+html body .wb-mq-group{flex:none;display:flex;align-items:center;white-space:nowrap;
+  padding:10px 0;font-size:.82rem;font-weight:800;letter-spacing:.02em;color:#5b1220}
+html body .wb-mq-group i{flex:none;width:6px;height:6px;border-radius:50%;
+  background:#c48b96;margin:0 18px}
+@keyframes wbMqMove{to{transform:translateX(-50%)}}
+
+/* --- Border beam (pola MagicUI: cahaya jalan mengelilingi border) ---
+   Satu @property angle; browser tanpa @property dapat border statis. */
+@property --wb-beam{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes wbBeamSpin{to{--wb-beam:360deg}}
+html body .hero .logo-stage.wb-beam{
+  border:1.5px solid transparent!important;border-radius:28px;
+  background:linear-gradient(#5b1220,#5b1220) padding-box,
+    conic-gradient(from var(--wb-beam),rgba(201,204,212,.35),#e3c3ca 12%,#fffdf9 18%,
+      rgba(201,204,212,.35) 30%,rgba(201,204,212,.35)) border-box!important;
+  box-shadow:0 10px 26px rgba(91,18,32,.14)!important;
+  animation:wbBeamSpin 7s linear infinite}
+html body #paketBubble.wb-beam{
+  border:1.5px solid transparent!important;
+  background:linear-gradient(#fdf3f4,#fdf3f4) padding-box,
+    conic-gradient(from var(--wb-beam),rgba(227,195,202,.55),#71182a 12%,#c48b96 18%,
+      rgba(227,195,202,.55) 30%,rgba(227,195,202,.55)) border-box!important;
+  animation:wbBeamSpin 7s linear infinite}
+html body .beam{padding:1.5px!important;border:0!important;border-radius:var(--r);
+  background:conic-gradient(from var(--wb-beam),rgba(227,195,202,.55),#71182a 12%,#c48b96 18%,
+    rgba(227,195,202,.55) 30%,rgba(227,195,202,.55))!important;
+  animation:wbBeamSpin 7s linear infinite}
+html body .beam::before{display:none!important}
+html body .wb-beam.wb-paused,html body .beam.wb-paused{animation-play-state:paused}
+
+/* --- Kartu menu: hover halus desktop, entrance diurus Anime.js --- */
+@media(hover:hover) and (pointer:fine){
+  html body #view-home .lh-item,html body #view-loyalty .lh-item,
+  html body #view-katalog .kat-item,html body #view-katalog .prod,
+  html body .wb-bubble{transition:transform .25s ease,border-color .25s ease}
+  html body #view-home .lh-item:hover,html body #view-loyalty .lh-item:hover,
+  html body #view-katalog .kat-item:hover,html body #view-katalog .prod:hover,
+  html body .wb-bubble:hover{transform:translateY(-2px)}
+}
+/* entrance CSS lama dimatikan hanya kalau Anime.js benar-benar termuat,
+   biar tidak dobel; kalau CDN gagal, animasi CSS lama tetap jalan. */
+html.wb-anime-on body #view-home .lh-item,
+html.wb-anime-on body #view-loyalty .lh-item{animation:none}
+
+@media(max-width:560px){
+  html body .wb-marquee{margin-top:16px}
+  html body .wb-mq-group{font-size:.78rem;padding:9px 0}
+  html body .wb-mq-group i{margin:0 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .wb-marquee{-webkit-mask-image:none;mask-image:none;border-radius:18px}
+  html body .wb-mq-track{animation:none!important;width:auto;flex-wrap:wrap;justify-content:center}
+  html body .wb-mq-group{flex-wrap:wrap;justify-content:center;white-space:normal;
+    row-gap:4px;padding:10px 14px;text-align:center}
+  html body .wb-mq-group+.wb-mq-group{display:none}
+  html body .hero .logo-stage.wb-beam,html body #paketBubble.wb-beam,
+  html body .beam{animation:none!important}
+}
+</style>
+<script>
+(function(){
+"use strict";
+/* ===== Anime.js v3.2.2 (MIT) — loader aman, tanpa script asing =====
+   - Versi dipin persis (bukan @latest), cuma 2 sumber resmi yang dikenal:
+     cdnjs (utama) lalu jsDelivr (cadangan), dua-duanya dikunci SRI sha384.
+     File diubah/diutak-atik di CDN = browser menolak menjalankannya,
+     lalu cadangan dicoba. Hash dihitung dari file rilis 3.2.2 itu sendiri.
+   - Tidak ada eval, tidak ada URL dari input buyer, tidak ada script lain.
+   - Gagal semua / reduced-motion / hemat data: tidak ada yang disembunyikan,
+     kartu tampil normal, marquee + border beam CSS tetap jalan.
+   - Animasi cuma transform/opacity, maks 12 kartu per gelombang,
+     sekali per kartu, gaya inline dibersihkan sesudahnya. */
+var SUMBER=[
+  {nama:"cdnjs",url:"https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js",
+   sri:"sha384-/Mc/2ffICYME94wcPOYwoL99IzpbvFsDTty0/5V5t22x2n26tp8JRSsxKjvgZuZs"},
+  {nama:"jsdelivr",url:"https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js",
+   sri:"sha384-oLmuahJgYYR1aWgZwdMQQ2AClE6A2eEwV2x1Z7cbIHehfkkmommQLH3wX1NDEszb"}
+];
+var status={anime:"loading",sumber:null};
+window.__wbMotion=status;
+var kurangGerak=window.matchMedia&&
+  window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+var hematData=!!(navigator.connection&&navigator.connection.saveData);
+
+function animeValid(){
+  return typeof window.anime==="function"&&
+    /^3\.2\./.test(String(window.anime.version||""))&&
+    typeof window.anime.stagger==="function";
+}
+function muat(i){
+  if(i>=SUMBER.length){status.anime="fallback-css";siram();return}
+  var s=document.createElement("script"),beres=false;
+  function lanjut(ok){
+    if(beres)return;beres=true;
+    if(ok&&animeValid()){
+      status.anime="ok";status.sumber=SUMBER[i].nama;
+      document.documentElement.classList.add("wb-anime-on");
+      siram();
+    }else muat(i+1);
+  }
+  s.src=SUMBER[i].url;
+  s.integrity=SUMBER[i].sri;
+  s.crossOrigin="anonymous";
+  s.referrerPolicy="no-referrer";
+  s.async=true;
+  s.onload=function(){lanjut(true)};
+  s.onerror=function(){lanjut(false)};
+  document.head.appendChild(s);
+  setTimeout(function(){lanjut(false)},4000);
+}
+
+/* --- stagger kartu menu saat masuk layar --- */
+var SEL="#view-home .hero-proof .hp,#view-home .home-menu .lh-item,"+
+  "#view-katalog .kat-item,#view-katalog #prodGrid .prod,"+
+  "#view-loyalty .lh-item,#view-testimoni .kata-card,.wb-bubble";
+var antri=[],jadwalSiram=null;
+function siram(){
+  if(jadwalSiram)return;
+  jadwalSiram=requestAnimationFrame(function(){
+    jadwalSiram=null;
+    var kini=Date.now(),siap=[];
+    antri=antri.filter(function(a){
+      if(kini-a.t>1500)return false; /* CDN lambat: jangan flash belakangan */
+      siap.push(a.el);return false;
+    });
+    if(!siap.length||!animeValid()||kurangGerak)return;
+    siap=siap.slice(0,12);
+    window.anime({
+      targets:siap,opacity:[0,1],translateY:[14,0],scale:[.985,1],
+      duration:480,delay:window.anime.stagger(42),easing:"easeOutCubic",
+      complete:function(anim){
+        anim.animatables.forEach(function(a){
+          a.target.style.removeProperty("transform");
+          a.target.style.removeProperty("opacity");
+        });
+      }
+    });
+  });
+}
+var ioKartu=null;
+if("IntersectionObserver" in window&&!kurangGerak){
+  ioKartu=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      ioKartu.unobserve(e.target);
+      antri.push({el:e.target,t:Date.now()});
+    });
+    if(antri.length)siram();
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+}
+function pindai(akar){
+  if(!ioKartu)return;
+  (akar||document).querySelectorAll(SEL).forEach(function(el){
+    if(el.dataset.wbAnim)return;
+    el.dataset.wbAnim="1";ioKartu.observe(el);
+  });
+}
+pindai(document);
+setTimeout(function(){pindai(document)},700);
+setTimeout(function(){pindai(document)},2000);
+/* katalog/testimoni dirender ulang (filter, data live): kartu baru ikut,
+   observer cuma di wadahnya, bukan seluruh halaman. */
+["prodGrid","katFolderGrid","kataDinamis","pkgGrid"].forEach(function(id){
+  var wadah=document.getElementById(id);
+  if(!wadah||!("MutationObserver" in window))return;
+  var t=null;
+  new MutationObserver(function(){
+    clearTimeout(t);t=setTimeout(function(){pindai(document)},120);
+  }).observe(wadah,{childList:true});
+});
+
+/* --- marquee + border beam berhenti saat di luar layar --- */
+var bubble=document.getElementById("paketBubble");
+if(bubble)bubble.classList.add("wb-beam");
+if("IntersectionObserver" in window){
+  var ioDiam=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      e.target.classList.toggle("wb-paused",!e.isIntersecting);
+    });
+  },{threshold:.05});
+  document.querySelectorAll(".wb-marquee,.wb-beam,.beam")
+    .forEach(function(el){ioDiam.observe(el)});
+}
+
+if(kurangGerak)status.anime="reduced-motion";
+else if(hematData)status.anime="save-data";
+else muat(0);
+})();
+</script>
