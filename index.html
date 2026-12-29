@@ -14018,7 +14018,7 @@ var WPM_SLOT_NAMA={bg:"Warna Background",kartu:"Warna Kartu / Bubble",
   teks:"Warna Teks",aksen:"Warna Tombol / Aksen"};
 /* warna dasar tiap tema utama, buat titik awal draft menu yang belum custom */
 var WPM_TEMA_DASAR={
-  maroon:{bg:"#4a000d",kartu:"#dfe4ea",teks:"#2b1626",aksen:"#c8102e"},
+  maroon:{bg:"#f9f1e3",kartu:"#ffffff",teks:"#111111",aksen:"#71182a"},
   purple:{bg:"#2a0647",kartu:"#dfe4ea",teks:"#2a1542",aksen:"#7417b8"},
   blue:{bg:"#02263f",kartu:"#dfe4ea",teks:"#0d2a44",aksen:"#065f9e"},
   neon:{bg:"#141c26",kartu:"#dfe4ea",teks:"#1c2733",aksen:"#4b5a6d"},
@@ -24586,4 +24586,205 @@ html body .loader .ring{border-color:#f1e4cf!important;border-top-color:#71182a!
 html body .bottomnav .nav-btn{color:rgba(17,17,17,.68)!important;background:transparent!important;
   border:0!important;box-shadow:none!important}
 html body .bottomnav .nav-btn.on{background:#71182a!important;color:#ffffff!important}
+</style>
+
+<style id="wb-kontras-maroon-30des">
+/* ===== Cek kontras blok maroon (30 Des, fix terakhir web sendiri) =====
+   Aturan Wibi: palet maroon, cream, putih, hitam. Teks/ikon di atas
+   maroon selalu PUTIH; teks di cream/putih hitam atau maroon.
+   Lapisan ini menambal sisa blok lama yang masih teks gelap di atas
+   maroon atau teks cream/pucat di atas kartu putih. Logo produk
+   tetap warna brand-nya, tidak disentuh. */
+
+/* --- Hero Beranda: latar cream, heading/subtext hitam terbaca --- */
+html body .hero{background:transparent!important;background-image:none!important}
+html body .hero h1,html body .hero .goldtxt,html body #heroTitle,
+html body #heroTitle .w{color:#111111!important;-webkit-text-fill-color:#111111!important;
+  background:none!important;text-shadow:none!important}
+html body .hero .tag,html body .hero-note{color:rgba(17,17,17,.78)!important;text-shadow:none!important}
+html body .hero .wb-signature{color:#71182a!important;text-shadow:none!important}
+html body .hero .status{background:#f1e4cf!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.38)!important}
+html body .hero .status .dot{background:#71182a!important;box-shadow:none!important}
+/* Lihat Katalog: maroon tua solid, tulisan + ikon putih */
+html body .hero .cta-row .btn-gold,html body .hero .cta-row [data-goto="katalog"]{
+  background:#5b1220!important;background-image:none!important;color:#ffffff!important;
+  border:1px solid #5b1220!important;box-shadow:none!important}
+html body .hero .cta-row .btn-gold *,html body .hero .cta-row [data-goto="katalog"] *{
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body .hero .cta-row .btn-gold svg,html body .hero .cta-row [data-goto="katalog"] svg{
+  color:#ffffff!important}
+html body .hero .cta-row .btn-gold svg *,html body .hero .cta-row [data-goto="katalog"] svg *{
+  stroke:#ffffff!important}
+html body .hero .cta-row .btn-gold:hover,html body .hero .cta-row [data-goto="katalog"]:hover{
+  background:#71182a!important;border-color:#71182a!important;color:#ffffff!important}
+/* panel logo hero maroon: logo putih tetap di atasnya */
+html body .hero .logo-stage{background:#71182a!important;border:1px solid #71182a!important}
+
+/* --- Banner promo: kartu putih, judul hitam, isi terbaca --- */
+html body #promoBannerWrap .card,html body #promoBannerWrap .beam-in{
+  background:#ffffff!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body #promoBannerJudul{color:#111111!important;-webkit-text-fill-color:#111111!important}
+html body #promoBannerIsi{color:rgba(17,17,17,.78)!important}
+html body #promoBannerWaktu{color:rgba(17,17,17,.58)!important}
+html body #promoBannerWrap .chip.maroon{background:#71182a!important;color:#ffffff!important;
+  border-color:#71182a!important}
+
+/* --- Popup notif order: blok maroon, semua tulisan putih --- */
+html body .notif-popup{background:#71182a!important;background-image:none!important;
+  color:#ffffff!important;border:1px solid #5b1220!important;box-shadow:none!important}
+html body .notif-popup b,html body .notif-popup p,html body .notif-popup span{
+  color:#ffffff!important}
+html body .notif-popup .btn-gold{background:#ffffff!important;background-image:none!important;
+  color:#71182a!important;border:1px solid #ffffff!important}
+html body .notif-popup .btn-gold *{color:#71182a!important;-webkit-text-fill-color:#71182a!important}
+html body .notif-popup .btn:not(.btn-gold){background:transparent!important;
+  color:#ffffff!important;border:1px solid #ffffff!important}
+
+/* --- Preview font: kartu putih, teks hitam/maroon (bukan gradasi maroon) --- */
+html body .font-stage{background:#ffffff!important;background-image:none!important;
+  color:#111111!important;border:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body .font-stage .pv-kicker{color:#71182a!important}
+html body .font-stage .pv-brand,html body .font-stage .pv-headline,
+html body .font-stage .pv-prod-name{color:#111111!important;-webkit-text-fill-color:#111111!important}
+html body .font-stage .pv-headline .goldtxt{color:#71182a!important;
+  -webkit-text-fill-color:#71182a!important;background:none!important}
+html body .font-stage .pv-palu{background:#f1e4cf!important;color:#5b1220!important;
+  border:1px solid rgba(113,24,42,.38)!important}
+html body .font-stage .pv-prod{background:#f9f1e3!important;background-image:none!important;
+  color:#111111!important;border:1px solid rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body .font-stage .pv-prod-desc,html body .font-stage .pv-small{
+  color:rgba(17,17,17,.68)!important}
+html body .font-stage .pv-price{color:#71182a!important}
+html body .font-stage .pv-prod-ic{background:#71182a!important;background-image:none!important;
+  color:#ffffff!important}
+html body .font-stage .pv-btns .btn-gold{background:#71182a!important;color:#ffffff!important;
+  border-color:#71182a!important}
+html body .font-stage .pv-btns .btn-maroon{background:#ffffff!important;color:#71182a!important;
+  border:1px solid #71182a!important}
+
+/* --- Preview warna Krem Maroon ikut palet kunci --- */
+html body .lt-stage[data-lt="maroon"]{
+  --lt-bg:#f9f1e3;--lt-ink:#111111;--lt-mut:rgba(17,17,17,.68);
+  --lt-acc:#71182a;--lt-acc2:#5b1220;--lt-btn:#71182a;--lt-btn2:#5b1220;
+  --lt-btn-ink:#ffffff;--lt-line:rgba(113,24,42,.38);
+  --lt-card:#ffffff;--lt-price:#71182a;
+  --lt-palu-bg:#f1e4cf;--lt-palu-ink:#5b1220;
+  --lt-maroon-bg:#ffffff;--lt-maroon-ink:#71182a}
+html body .lt-stage[data-lt="maroon"] .pv-prod{background:#ffffff!important;color:#111111!important;
+  border-color:rgba(113,24,42,.28)!important;box-shadow:none!important}
+html body .lt-stage[data-lt="maroon"] .pv-prod-desc,
+html body .lt-stage[data-lt="maroon"] .pv-small{color:rgba(17,17,17,.68)!important}
+html body .lt-stage[data-lt="maroon"] .pv-price{color:#71182a!important}
+html body .lt-stage[data-lt="maroon"] .pv-btns .btn-gold{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important}
+html body .lt-stage[data-lt="maroon"] .pv-btns .btn-maroon{
+  background:#ffffff!important;background-image:none!important;color:#71182a!important;
+  border:1px solid #71182a!important}
+
+/* --- Preview WA/struk: cream/putih, teks hitam --- */
+html body .wa-preview,html body .mini-preview.wa{
+  background:#f9f1e3!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important}
+html body .struk-preview,html body .mini-preview.struk{
+  background:#ffffff!important;background-image:none!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important}
+
+/* --- Loader: latar maroon tua, tulisan + cincin putih --- */
+html body .loader{background:rgba(91,18,32,.94)!important}
+html body .loader p{color:#ffffff!important}
+html body .loader .ring{color:#ffffff!important;border-color:rgba(255,255,255,.35)!important;
+  border-top-color:#ffffff!important}
+html body .loader .ring::before{
+  background:conic-gradient(from 0deg,transparent 0 62%,#ffffff 85%,transparent 100%)!important}
+
+/* --- Switch, centang, bintang: aktif maroon, ikon putih --- */
+html body .switch{background:#f1e4cf!important;background-image:none!important;
+  border:1px solid rgba(113,24,42,.45)!important}
+html body .switch::after{background:#ffffff!important;background-image:none!important;
+  border:1px solid rgba(113,24,42,.45)!important}
+html body .switch.on{background:#71182a!important;border-color:#71182a!important}
+html body .switch.on::after{background:#ffffff!important;background-image:none!important;
+  border-color:#ffffff!important}
+html body .check-toggle.on{background:#f1e4cf!important;background-image:none!important;
+  border:1px solid #71182a!important;color:#111111!important}
+html body .check-toggle.on .box,html body .check:has(input:checked) .check-box{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important;
+  border-color:#71182a!important}
+html body #buyerTestiStars .star-btn{background:#ffffff!important;color:rgba(17,17,17,.45)!important;
+  border:1.5px solid rgba(113,24,42,.38)!important;box-shadow:none!important}
+html body #buyerTestiStars .star-btn.on,html body .star-btn.on{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important;
+  border:1.5px solid #71182a!important;box-shadow:none!important}
+html body #buyerTestiStars .star-btn.on svg,html body .star-btn.on svg{color:#ffffff!important}
+
+/* --- Folder kategori/loyalty: maroon + putih --- */
+html body .folder-visual::before{background:#71182a!important;background-image:none!important}
+html body .folder-visual::after{background:#5b1220!important;background-image:none!important}
+html body .folder-front{background:#71182a!important;background-image:none!important;
+  color:#ffffff!important;box-shadow:none!important}
+html body .folder-front *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body .folder-paper{background:#ffffff!important;background-image:none!important;
+  color:#71182a!important}
+
+/* --- Demo efek: panggung cream, huruf maroon/putih/hitam kontras --- */
+html body .demo-stage{background:#f9f1e3!important;background-image:none!important;
+  color:#111111!important;border:1px solid rgba(113,24,42,.28)!important}
+html body .fall-letter{box-shadow:none!important}
+html body .fall-letter.c1,html body .fall-letter.c5{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important}
+html body .fall-letter.c2{background:#f1e4cf!important;background-image:none!important;
+  color:#111111!important;border:1px solid #71182a!important}
+html body .fall-letter.c3{background:#111111!important;background-image:none!important;
+  color:#ffffff!important}
+html body .fall-letter.c4{background:#ffffff!important;background-image:none!important;
+  color:#71182a!important;border:1px solid #71182a!important}
+
+/* --- Lingkaran nomor/centang/koin: maroon solid, angka putih --- */
+html body .coin,html body .step-n,html body .stamp-rule .sr-no,
+html body .info-steps li::before,html body .font-opt.on .fo-check,
+html body .warna-opt.on .wo-check,html body #varPanel .vp-opt.sel .vp-check,
+html body .pick-opt.sel .po-check,html body .pf-check,html body .gs-chev{
+  background:#71182a!important;background-image:none!important;color:#ffffff!important;
+  border-color:#71182a!important;box-shadow:none!important}
+html body .timeline .tl-step.done{color:#71182a!important}
+html body .timeline .tl-step.done::before{background:#71182a!important;
+  background-image:none!important;border-color:#71182a!important}
+html body .timeline .tl-step.done::after{background:#71182a!important}
+html body .timeline .tl-step.now{color:#111111!important}
+html body .timeline .tl-step.now::before{background:#ffffff!important;
+  border-color:#71182a!important;box-shadow:0 0 0 5px rgba(113,24,42,.18)!important}
+html body .queue-pos,html body .ref-code{background:#f1e4cf!important;
+  background-image:none!important;color:#5b1220!important;
+  border:1px solid rgba(113,24,42,.38)!important}
+html body .queue-pos svg,html body .ref-code svg{color:#71182a!important}
+
+/* --- QR member, share card, tutorial --- */
+html body .lh-qr-code{color:#111111!important}
+html body .lh-qr-text{color:rgba(17,17,17,.68)!important}
+html body .lh-qr-actions button{background:#ffffff!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.38)!important}
+html body .lh-qr-actions button.btn-qr-download{background:#71182a!important;
+  color:#ffffff!important;border-color:#71182a!important}
+html body .share-card .sc-link{background:#f9f1e3!important;color:#111111!important;
+  border:1px solid rgba(113,24,42,.28)!important}
+html body .tut-card{background:#ffffff!important;background-image:none!important;
+  color:#111111!important;border:1px solid rgba(113,24,42,.28)!important}
+html body .tut-card h3,html body .tut-card p{color:#111111!important}
+html body .tut-dots i{background:#f1e4cf!important;border:1px solid rgba(113,24,42,.38)!important}
+html body .tut-dots i.on{background:#71182a!important;border-color:#71182a!important}
+html body .tut-hole{box-shadow:0 0 0 9999px rgba(17,17,17,.62),0 0 0 3px #71182a!important}
+
+/* --- Chat: avatar + bubble sendiri maroon tulisan putih --- */
+html body .wbchat-ava{background:#71182a!important;background-image:none!important;
+  color:#ffffff!important;border-color:#71182a!important}
+html body .wbchat-baris.saya .wbchat-gelembung{background:#71182a!important;
+  background-image:none!important;color:#ffffff!important}
+html body .wbchat-baris.saya .wbchat-gelembung *{color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important}
+html body .wbchat-baris.saya .wbchat-order{background:rgba(255,255,255,.16)!important;
+  border-color:rgba(255,255,255,.45)!important;color:#ffffff!important}
+html body .wbchat-unread,html body #chatFab .wbchat-badge{
+  background:#5b1220!important;color:#ffffff!important;border:2px solid #ffffff!important}
 </style>
