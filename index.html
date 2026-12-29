@@ -4732,8 +4732,8 @@ if(window.LOGO_WB_DATA){["wbFavicon","wbAppleIcon"].forEach(function(id){var l=d
       <div class="set-group">
         <div class="set-head"><span class="chip">2 · KONTAK &amp; SOSMED</span><h4>WhatsApp, Testimoni &amp; Akun Sosmed</h4></div>
         <div class="set-grid">
-          <div class="field"><label for="setWaUtama">WhatsApp utama (order &amp; checkout)</label><input id="setWaUtama" value="0857-1641-0123" inputmode="tel"></div>
-          <div class="field"><label for="setWaKedua">WhatsApp kedua / admin 2</label><input id="setWaKedua" placeholder="Kalau ada admin kedua, isi di sini" inputmode="tel"></div>
+          <div class="field"><label for="setWaUtama">WhatsApp bisnis (order &amp; checkout)</label><input id="setWaUtama" value="0857-1641-0123" inputmode="tel"></div>
+          <div class="field"><label for="setWaKedua">WhatsApp utama / admin 2</label><input id="setWaKedua" value="0812-9048-1898" placeholder="Kalau ada admin kedua, isi di sini" inputmode="tel"></div>
           <div class="field"><label for="setTestiLink">Link testimoni (tombol di Katalog)</label><input id="setTestiLink" type="url" inputmode="url" value="https://padlet.com/wibuu810/cek-dulu-s026ihf4zr35t9hvwtfy" placeholder="Contoh: link Padlet / channel testi tokomu"></div>
           <div class="field"><label for="setSosX">X (Twitter) utama</label><input id="setSosX" value="@kiraapaw"></div>
           <div class="field"><label for="setSosX2">X kedua</label><input id="setSosX2" placeholder="@akun-kedua, kalau ada"></div>
@@ -9179,7 +9179,7 @@ var PAKET=[
  {lvl:"Premium",ringkas:"Semua Medium + pengumuman, S&K, guide tutorial.",beda:"Bedanya dari Medium: pengumuman beranda, halaman S&K garansi, guide tutorial order biar buyer mandiri. Revisi naik jadi 3x.",revisi:"3x",harga:200000,launching:150000,anim:"Animasi premium",suara:"Suara khas tombol utama",hot:1,fitur:["Semua fitur Medium","Pengumuman beranda","Halaman S&K garansi","Guide tutorial order","Revisi minor 3x"]},
  {lvl:"Deluxe",ringkas:"Semua Premium + musik latar & warna tema sendiri.",beda:"Bedanya dari Premium: musik latar, ganti warna tema sendiri dari Admin, dan tutorial lengkap.",revisi:"3x",harga:300000,launching:200000,anim:"Animasi deluxe",suara:"Semua tombol bersuara khas",hot:0,fitur:["Semua fitur Premium","Musik latar","Ganti warna tema sendiri","Tutorial lengkap","Revisi minor 3x"]},
  {lvl:"Bisnis",ringkas:"Semua Deluxe + reseller, monitoring, laporan order.",beda:"Bedanya dari Deluxe: katalog reseller terpisah pakai kode, monitoring per produk, dan laporan order. Konsultasi dulu, belum paket jadi penuh — harga final setelah kebutuhan jelas.",revisi:"3x",harga:450000,launching:300000,anim:"Dashboard bisnis",suara:"Suara khas + kontrol admin",hot:0,konsultasi:1,fitur:["Semua fitur Deluxe","Katalog reseller terpisah pakai kode","Monitoring per produk","Laporan order","Revisi minor 3x"]},
- {lvl:"Sultan / Custom",ringkas:"Semua Bisnis + chat web, push admin, anti-iseng, custom.",beda:"Bedanya dari Bisnis: chat web buyer–admin, notifikasi push ke HP admin, anti order iseng, dan fitur custom sesuai kebutuhan. Konsultasi dulu, harga final setelah kebutuhan jelas. Guide Hidup itu add-on terpisah, tidak termasuk Sultan.",revisi:"sesuai kesepakatan",harga:600000,launching:400000,mulai:1,anim:"Efek khusus dibuatkan",suara:"Sesuai kebutuhan",hot:0,konsultasi:1,fitur:["Semua fitur Bisnis","Chat web buyer–admin","Notifikasi push ke HP admin","Anti order iseng","Fitur custom sesuai kebutuhan","Guide Hidup: add-on terpisah, tidak termasuk Sultan"]}
+ {lvl:"Sultan / Custom",ringkas:"Semua Bisnis + chat web, push admin, anti-iseng, custom.",beda:"Bedanya dari Bisnis: chat web buyer–admin, notifikasi push ke HP admin, anti order iseng, dan fitur custom sesuai kebutuhan. Konsultasi dulu, harga final setelah kebutuhan jelas. Guide Hidup itu add-on terpisah, tidak termasuk Sultan.",revisi:"sesuai kebutuhan",harga:600000,launching:400000,mulai:1,anim:"Efek khusus dibuatkan",suara:"Sesuai kebutuhan",hot:0,konsultasi:1,fitur:["Semua fitur Bisnis","Chat web buyer–admin","Notifikasi push ke HP admin","Anti order iseng","Fitur custom sesuai kebutuhan","Guide Hidup: add-on terpisah, tidak termasuk Sultan"]}
 ];
 var jenisAktif=JENIS[0];
 /* jenis web satu kontrol saja: chips di atas (jasa-jenis-chips).
@@ -11683,7 +11683,9 @@ function handleBersih(v){
 function urlAman(v){v=String(v||"").trim();return /^https?:\/\/[^\s]+$/i.test(v)?v:"";}
 function renderFooter(){
   var links=[];
-  links.push({label:"WhatsApp "+waDisplay(waUtamaDigits()),href:"https://wa.me/"+waUtamaDigits(),sound:"wa"});
+  links.push({label:"WA Bisnis "+waDisplay(waUtamaDigits()),href:"https://wa.me/"+waUtamaDigits(),sound:"wa"});
+  var waUtama2=waKeduaDigits()||"6281290481898";
+  links.push({label:"WA Utama "+waDisplay(waUtama2),href:"https://wa.me/"+waUtama2,sound:"wa"});
   var x=handleBersih(settingVal("setSosX"));
   if(x)links.push({label:"X @"+x,href:"https://x.com/"+encodeURIComponent(x),sound:"sosmed"});
   var tpLink=$("#testiPadletLink");
@@ -11835,7 +11837,7 @@ function applyAllSettings(){
     : esc(toko));
   $$("[data-store-name]").forEach(function(el){el.textContent=toko});
   document.title=toko;
-  $("#homeWording").textContent=fillTpl(wordingVal("setWordingHome",""),{}).replace(/jasa web order( seller)?/gi,"WEB-buyyyy");
+  $("#homeWording").textContent=fillTpl(wordingVal("setWordingHome",""),{}).replace(/jasa web order( seller)?/gi,"WEB-buyyyy").replace(/harga kesepakatan/gi,"harga jelas");
   var loyalty=settingOn("Loyalty stamp"), voucher=settingOn("Voucher & kupon"),
       klaim=settingOn("Klaim garansi online"), maint=settingOn("Mode maintenance");
   $("#loyaltyDaftarCard").hidden=!loyalty;
@@ -23196,5 +23198,168 @@ new MutationObserver(function(){
     enhanceKataStars(); updateStarNote(); jadwalCekFab();
   },180);
 }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="wb-temuan-hp-29des-1602">
+/* ===== Temuan HP Wibi 29 Des 16.02-16.09 =====
+   Logo tengah presisi, nomor stamp kontras, perisai ikon lebih
+   gede (glyph jelas, tidak tabrakan), tombol Pilih Varian utuh,
+   Musik simple di tengah, bintang pas tengah perisai. */
+
+/* --- 1. Logo WB hero + WEB-buyyyy presisi tengah --- */
+html body .hero .logo-stage{
+  display:block!important;margin-left:auto!important;margin-right:auto!important;
+  padding:14px 18px!important;transform:none!important}
+html body .hero .logo-stage .logo-img{
+  display:block!important;width:100%!important;margin:0 auto!important;
+  background-position:center center!important;transform:none!important;
+  animation:none!important}
+html body .hero .logo-ring,html body .hero .logo-shine{display:none!important}
+html body #view-jasa>section:first-child .wb-logo{
+  display:block!important;margin-left:auto!important;margin-right:auto!important;
+  background-position:center center!important;transform:none!important;
+  animation:none!important}
+html body footer>.wb-logo{background-position:center center!important}
+
+/* --- 2. Nomor 1/4/8 stamp: putih tegas di lingkaran maroon --- */
+html body .stamp-rule .sr-no{
+  color:#fff!important;background:#71182a!important;
+  border:2px solid #c48b96!important;font-size:1.45rem!important;
+  font-weight:900!important;text-shadow:none!important;
+  box-shadow:0 4px 10px rgba(91,18,32,.22)!important}
+
+/* --- 3. Semua ikon perisai lebih gede, glyph jelas ---
+   Perisai digambar ulang lebih lebar oleh script di bawah
+   (x 3,4-20,6 dari viewBox 24); wadah render ikut dibesarkan. */
+html body .bottomnav .nav-btn .ic{width:40px!important;height:38px!important}
+html body .bottomnav .nav-btn .ic svg{width:36px!important;height:36px!important}
+html body .bottomnav .nav-btn{padding:6px 2px 5px!important}
+html body .icon-btn{width:52px!important;height:52px!important}
+html body .icon-btn svg{width:36px!important;height:36px!important}
+html body #chatFab svg{width:34px!important;height:34px!important}
+html body .lh-ic{width:54px!important;height:54px!important}
+html body .lh-ic svg{width:36px!important;height:36px!important}
+html body .lh-chev svg{width:26px!important;height:26px!important}
+html body .hero-proof .hp svg{width:36px!important;height:36px!important;flex:none!important}
+html body .wb-bubble-ic{width:48px!important;height:48px!important}
+html body .wb-bubble-ic svg{width:35px!important;height:35px!important}
+html body .pkg-ic svg{width:38px!important;height:38px!important}
+html body .prod .fav{width:46px!important;height:46px!important}
+html body .prod .fav svg{width:32px!important;height:32px!important}
+html body .btn .wb-ic,html body .btn-ghost-link .wb-ic{
+  width:27px!important;height:27px!important;vertical-align:-7px!important}
+html body .sos-link svg{width:25px!important;height:25px!important}
+html body .cmd-ic svg{width:29px!important;height:29px!important}
+html body .gs-chev svg{width:25px!important;height:25px!important}
+html body .tp-ic svg{width:30px!important;height:30px!important}
+html body .hp-mock .wb-ic{width:32px!important;height:32px!important}
+html body #musikHomeWrap .btn svg{width:27px!important;height:27px!important}
+
+/* --- 4. Tombol Pilih Varian utuh, tidak kepotong ---
+   Padding kanan 84px zona FAB di kartu katalog dicabut (FAB
+   sudah minggir sendiri); tombol varian flex penuh, teks
+   satu baris utuh, tombol bagikan menyusut jadi ikon. */
+@media(max-width:1100px){
+  html body .prod{padding-right:15px!important}
+}
+html body .prod .var-cta{
+  flex:1 1 auto!important;min-width:0!important;width:auto!important;
+  white-space:nowrap!important;overflow:visible!important;
+  text-overflow:clip!important;padding:12px 8px!important;
+  font-size:.92rem!important;text-align:center!important}
+html body .prod [data-share]{flex:none!important;padding:11px 12px!important}
+@media(max-width:560px){
+  html body .prod .share-lbl{display:none!important}
+  html body .prod .var-cta{font-size:.88rem!important}
+}
+
+/* --- 5. Musik WIbuyyyy simple, posisi tengah --- */
+html body #musikHomeWrap .card{
+  max-width:520px!important;margin-left:auto!important;margin-right:auto!important;
+  text-align:center!important;padding:20px 18px!important}
+html body #musikHomeWrap .row{
+  flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:10px!important;text-align:center!important}
+html body #musikHomeWrap .wb-logo{
+  display:block!important;margin:0 auto!important;
+  background-position:center center!important}
+html body #musikHomeWrap .grow{text-align:center!important}
+html body #musikHomeWrap .adm-actions{
+  display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;
+  align-items:center!important;gap:8px!important;margin-top:14px!important}
+html body #musikHomeWrap .adm-actions .btn{
+  display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;gap:6px!important;white-space:nowrap!important}
+html body #musikPlayBtn{padding:12px 20px!important;font-size:.98rem!important}
+html body #musikHomeWrap .tiny{text-align:center!important}
+@media(max-width:560px){
+  html body #musikPrevBtn,html body #musikNextBtn{
+    width:52px!important;height:52px!important;padding:0!important;
+    border-radius:50%!important;font-size:0!important;gap:0!important}
+  html body #musikPrevBtn svg,html body #musikNextBtn svg{
+    width:30px!important;height:30px!important}
+  html body #musikPlayBtn{padding:13px 22px!important;flex:none!important;width:auto!important;min-width:158px!important}
+}
+
+/* --- 6. Bintang testimoni pas tengah perisai --- */
+html body .star-row{padding-right:0!important}
+html body .star-btn{display:grid!important;place-items:center!important}
+html body .star-btn svg{
+  width:44px!important;height:44px!important;display:block!important;
+  margin:0 auto!important}
+html body .kata-stars svg,html body #testiPreviewStars svg{
+  width:27px!important;height:27px!important}
+</style>
+<script>
+(function(){
+"use strict";
+/* Perisai lebih gede di SELURUH web: setiap svg yang punya path
+   perisai lama (x 5-19 / 5,2-18,8) digambar ulang jadi perisai
+   lebar x 3,4-20,6, glyph di dalamnya diskala 1,12 dari pusat
+   optik (12, 12,2) biar jelas dan tidak tabrakan sama garis
+   perisai. Bintang digeser sedikit ke atas biar pas tengah
+   bidang perisai. Observer menjaga ikon yang dirender belakangan
+   (katalog, paket, testimoni, chat, Admin). */
+var PERISAI_BESAR="M12 1.6l8.6 3v6.8c0 5.4-3.7 9.1-8.6 11.5C7.1 20.5 3.4 16.8 3.4 11.4V4.6z";
+var LAMA=["M12 2.8l7 2.5","M12 3.2l6.8 2.4","M12 3l7 2.6"];
+function besarkan(svg){
+  if(!svg||svg.dataset.wbPerisaiBesar)return;
+  var anak=Array.prototype.slice.call(svg.children),perisai=null;
+  anak.forEach(function(el){
+    var d=el.getAttribute&&el.getAttribute("d")||"";
+    if(!perisai&&LAMA.some(function(p){return d.indexOf(p)===0}))perisai=el;
+  });
+  if(!perisai)return;
+  svg.dataset.wbPerisaiBesar="1";
+  perisai.setAttribute("d",PERISAI_BESAR);
+  if(perisai.getAttribute("stroke")&&perisai.getAttribute("stroke")!=="none")
+    perisai.setAttribute("stroke-width","1.9");
+  var bintang=svg.closest&&svg.closest(".star-btn,.kata-stars,#testiPreviewStars,.tp-ic");
+  var tf=bintang
+    ?"translate(12 11.3) scale(1.2) translate(-12 -12.2)"
+    :"translate(12 12.2) scale(1.12) translate(-12 -12.2)";
+  anak.forEach(function(el){
+    if(el===perisai)return;
+    var lama=el.getAttribute("transform");
+    el.setAttribute("transform",tf+(lama?" "+lama:""));
+  });
+}
+function sapu(root){
+  (root||document).querySelectorAll("svg").forEach(besarkan);
+}
+/* copy publik: frasa internal tidak boleh tampil, termasuk
+   wording beranda yang datang dari server sesudah load */
+function bersihkanWording(){
+  var el=document.getElementById("homeWording");
+  if(el&&/harga kesepakatan/i.test(el.textContent))
+    el.textContent=el.textContent.replace(/harga kesepakatan/gi,"harga jelas");
+}
+sapu(document);bersihkanWording();
+var t=null;
+new MutationObserver(function(){
+  clearTimeout(t);
+  t=setTimeout(function(){sapu(document);bersihkanWording()},120);
+}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
