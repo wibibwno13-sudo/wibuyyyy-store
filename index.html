@@ -2978,20 +2978,15 @@ html body .topbar .top-webbuyyyy:focus-visible{
     </button>
     <p class="wb-signature">PALU GADA, apa lu mau, gua ada</p>
     <h1 id="heroTitle" aria-label="App premium">App premium</h1>
-    <p class="tag" id="homeWording">Streaming, DRACIN, musik, edit foto &amp; video, AI &amp; lainnya. Nggak ketemu? Tanya admin, dicek dulu stoknya.</p>
+    <p class="tag" id="homeWording">Streaming, DRACIN, musik, edit foto &amp; video, AI &amp; lainnya. Nggak ketemu? Tanya admin aja.</p>
     <div class="cta-row home-cta-awal">
       <button class="btn btn-ghost-link" id="tutorialBtn" data-sound="tutorialBuka">Tutorial Order</button>
       <button class="btn btn-ghost-link" id="pwaInstallBtnDepan" data-sound="pwaInstallDepan"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg> Pasang Aplikasi</button>
     </div>
     <div><span class="status" id="storeStatusWrap"><span class="dot" id="storeDot"></span><span id="storeStatus">Buka, order via WhatsApp 24 jam</span></span></div>
-    <form class="home-cari" id="homeCariForm" role="search">
-      <label class="home-cari-label" for="homeSearchInput">Cari produk</label>
-      <div class="home-cari-row">
-        <input id="homeSearchInput" type="search" placeholder="Cari: netflix, drakor, edit foto…" aria-label="Cari produk">
-        <button type="submit" class="btn btn-gold" data-sound="cta">Cari</button>
-      </div>
+    <div class="home-cari">
       <button type="button" class="btn btn-gold home-lihat-katalog" data-goto="katalog" data-sound="cta">Lihat Katalog</button>
-    </form>
+    </div>
   </div>
 
   <section class="blk home-kat" aria-label="Kategori produk">
@@ -3008,7 +3003,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
 
   <section class="blk home-laris" aria-label="Produk paling laris">
     <div class="sec-head"><div><h2>Produk Paling Laris</h2>
-    <p class="sub">Harga mulai tampil di kartu. Stok tanya admin dulu sebelum bayar.</p></div></div>
+    <p class="sub">Harga mulai tampil di kartu.</p></div></div>
     <div class="grid g3" id="bestGrid"></div>
   </section>
 
@@ -3024,7 +3019,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
       <div class="adm-actions" style="margin-top:12px">
         <button type="button" class="btn btn-gold btn-sm" id="musikPlayBtn" data-sound="musikPlay"><svg class="ic-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg> Putar Musik</button>
       </div>
-      <p class="tiny" style="margin-top:9px;line-height:1.6">Musik hanya bunyi kalau kamu pencet Putar Musik. Pindah app otomatis jeda.</p>
+      <p class="tiny" style="margin-top:9px;line-height:1.6">Musik otomatis muter pas tap pertama di mana aja. Pindah app otomatis jeda, balik lanjut lagi.</p>
     </div>
   </section>
 
@@ -3045,7 +3040,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
 <div class="view" id="view-katalog">
   <section class="blk" style="margin-top:22px">
     <div class="sec-head kat-head"><div><h2>Katalog App Premium</h2>
-    <p class="sub">Pilih app yang kamu butuh. Beda tiap varian dijelaskan di kartunya, baca dulu sebelum pilih. Stok tanya admin dulu sebelum bayar.</p>
+    <p class="sub">Pilih app yang kamu butuh. Beda tiap varian dijelaskan di kartunya, baca dulu sebelum pilih.</p>
     <div id="levelHargaInfo"></div></div></div>
     <div class="cmd">
       <span class="cmd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
@@ -4735,7 +4730,7 @@ html body .topbar .top-webbuyyyy:focus-visible{
 
   <section class="blk" id="secMusikAdmin">
     <div class="card"><h3 style="font-family:inherit;font-weight:800">Musik — Playlist Owner</h3>
-      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Lagu bawaan web <b>Koyo Jogja Istimewa — Ndarboy Genk</b> potongan <b>1 menit 30 detik</b> sudah terpasang permanen nempel di web: refresh tidak hilang, bunyi hanya kalau tombol Putar Musik dipencet, jeda pas pindah app. Owner bisa tambah lagu lewat <b>link audio</b> (tersimpan permanen di server) atau <b>upload file</b> dari HP (sesi ini saja).</p>
+      <p class="small mut" style="margin:7px 0 4px;line-height:1.65">Lagu bawaan web <b>Koyo Jogja Istimewa — Ndarboy Genk</b> potongan <b>1 menit 30 detik</b> sudah terpasang permanen nempel di web: refresh tidak hilang, bunyi otomatis pas tap pertama di mana aja, jeda pas pindah app. Owner bisa tambah lagu lewat <b>link audio</b> (tersimpan permanen di server) atau <b>upload file</b> dari HP (sesi ini saja).</p>
       <div class="form-grid" style="margin-top:12px">
         <div class="field"><label for="musikJudulInput">Judul lagu</label><input id="musikJudulInput" placeholder="Contoh: Lofi WIbuyyyy" maxlength="60"></div>
         <div class="field"><label for="musikLinkInput">Link audio (https, mp3/ogg/m4a)</label><input id="musikLinkInput" type="url" inputmode="url" placeholder="https://…/lagu.mp3" maxlength="300"></div>
@@ -5755,7 +5750,8 @@ Terima kasih sudah percaya</div></div>
   }
   function estimasiOf(p,i){
     var vs=p.vs&&p.vs[i];
-    return (vs&&vs.estimasi)||"±5–15 menit";
+    var e=String((vs&&vs.estimasi)||"").trim();
+    return (!e||/stok|tanya|pre-?order/i.test(e))?"±5–15 menit":e;
   }
   function hargaOf(p,i){
     try{
@@ -5803,12 +5799,12 @@ Terima kasih sudah percaya</div></div>
       b.setAttribute("aria-pressed",on?"true":"false");
     });
     el.querySelector("#vpVariant").textContent=p.nama+" — "+v[0];
+    var estVp=estimasiOf(p,vi);
     el.querySelector("#vpUnit").textContent=
       (hl.hemat>0?"Harga "+hl.level+" "+rpF(hl.final)+" · publik "+rpF(hl.publik)
         :rpF(v[1])+" per item")
-      +" · "+(STOK_LABEL[st]||st)+" · estimasi "+estimasiOf(p,vi)
-      +(st==="tanya"?" · checkout diberi catatan konfirmasi stok":"")
-      +(maks<10&&!habis?" · maks tambah "+maks+" (keranjang/stok)":"");
+      +(habis?" · Habis":estVp?" · estimasi "+estVp:"")
+      +(maks<10&&!habis?" · maks tambah "+maks:"");
     el.querySelector("#vpQty").textContent=state.qty;
     el.querySelector("#vpMinus").disabled=state.qty<=1||habis||maks<1;
     el.querySelector("#vpPlus").disabled=state.qty>=maks||habis;
@@ -5839,9 +5835,9 @@ Terima kasih sudah percaya</div></div>
       lvl=" Kamu lagi membuka kartu level "+window.levelBuyerAktif()+", harga level tampil berlabel.";}catch(e){}
     var opts=p.v.map(function(v,i){
       var st=stokOf(p,i), habis=st==="habis", hl=hargaOf(p,i);
-      var note=(STOK_LABEL[st]||st)+" · estimasi "+estimasiOf(p,i)
-        +(st==="tanya"?" · checkout diberi catatan konfirmasi stok":"")
-        +(habis?" · tidak bisa masuk keranjang":"");
+      var estOpt=estimasiOf(p,i);
+      var note=habis?"Habis · tidak bisa masuk keranjang"
+        :estOpt?"estimasi "+estOpt:"";
       var harga=hl.hemat>0
         ?esc(rpF(hl.final))+" ("+esc(hl.level)+")<small>publik "+esc(rpF(hl.publik))+"</small>"
         :esc(rpF(v[1]))+((v[2]&&v[2]>v[1])?"<small>coret "+esc(rpF(v[2]))+"</small>":"");
@@ -5860,7 +5856,7 @@ Terima kasih sudah percaya</div></div>
     el.innerHTML=
       '<button type="button" class="vp-close" id="vpClose" aria-label="Tutup pilihan varian">✕</button>'
       +'<h3 id="vpTitle">'+esc(p.nama)+'</h3>'
-      +'<p class="vp-sub">'+esc(p.desc||"")+' Garansi dibantu sampai beres.'+esc(lvl)+'</p>'
+      +'<p class="vp-sub">'+esc(window.bersihDescStok?window.bersihDescStok(p.desc||""):(p.desc||""))+' Garansi dibantu sampai beres.'+esc(lvl)+'</p>'
       +'<div class="vp-list" role="group" aria-label="Pilihan varian '+esc(p.nama)+'">'+opts+'</div>'
       +'<div class="vp-foot">'
       +'<div id="vpMain">'
@@ -6404,10 +6400,11 @@ function syncPickFoot(){
   var maks=maksTambahSheet(c);
   if(c.qty>Math.max(1,maks))c.qty=Math.max(1,maks);
   $("#pfVariant").textContent=p.nama+" — "+v[0];
+  var estPf=estimasiPublik(vs.estimasi);
   $("#pfUnit").textContent=(hl.hemat>0
       ?"Harga "+hl.level+" "+rp(hl.final)+" · publik "+rp(hl.publik)
-      :rp(v[1])+" per item")+" · "+STOK_LABEL[st]+" · estimasi "+(vs.estimasi||"±5–15 menit")
-      +(maks<10&&!habis?" · maks tambah "+maks+" (keranjang/stok)":"");
+      :rp(v[1])+" per item")+(habis?" · Habis":estPf?" · estimasi "+estPf:"")
+      +(maks<10&&!habis?" · maks tambah "+maks:"");
   $("#pfQty").textContent=c.qty;
   $("#pfMinus").disabled=c.qty<=1||habis||maks<1;
   $("#pfPlus").disabled=c.qty>=maks||habis;
@@ -6677,18 +6674,18 @@ var KATALOG_ASLI=[
  {kat:"Editing",nama:"Wink",desc:"Perbaiki kualitas foto/video jadi HD, sharing hemat.",v:[["Sharing 7 Hari",20000],["Sharing 14 Hari",30000]]},
  {kat:"Editing",nama:"Remini",desc:"Foto buram jadi jernih pakai AI.",v:[["1 Bulan",20000]]},
  {kat:"Editing",nama:"Alight Motion",desc:"Edit video & animasi premium setahun penuh.",v:[["12 Bulan",30000]]},
- {kat:"AI & Lainnya",nama:"ChatGPT Plus",desc:"Sharing Plus 1 bulan, akses model AI premium. Stok tanya admin dulu — belum janji ready, jangan bayar sebelum stok dikonfirmasi.",v:[["Sharing 1 Bulan",45000]]},
+ {kat:"AI & Lainnya",nama:"ChatGPT Plus",desc:"Sharing Plus 1 bulan, akses model AI premium.",v:[["Sharing 1 Bulan",45000]]},
  {kat:"AI & Lainnya",nama:"Gemini Pro",desc:"AI Google Pro 3 bulan, cocok buat kerja & belajar.",v:[["3 Bulan",55000]]},
  {kat:"AI & Lainnya",nama:"Zoom Pro",desc:"Meeting tanpa batas 40 menit, 1 bulan.",v:[["Pro 1 Bulan",75000]]},
  {kat:"AI & Lainnya",nama:"Duolingo Super",desc:"Belajar bahasa tanpa iklan & nyawa tak terbatas.",v:[["1 Bulan",20000]]},
  {kat:"AI & Lainnya",nama:"ExpressVPN",desc:"VPN premium cepat & aman.",v:[["1 Bulan",25000]]},
  {kat:"AI & Lainnya",nama:"HMA VPN",desc:"VPN hemat buat kebutuhan harian.",v:[["1 Bulan",20000]]},
  {kat:"AI & Lainnya",nama:"GetContact Premium",desc:"Lihat siapa yang save nomor kamu. Masa premium + garansi 25–30 hari. Buyer standby: kode dikirim dari WA kamu sendiri, berlaku 3 menit.",v:[["Premium 25–30 Hari",15000]]},
- {kat:"DRACIN",nama:"ReelShort",desc:"Drama pendek ReelShort 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",v:[["1 Bulan",25000]]},
+ {kat:"DRACIN",nama:"ReelShort",desc:"Drama pendek ReelShort 1 bulan.",v:[["1 Bulan",25000]]},
  {kat:"DRACIN",nama:"DramaBox",desc:"Drama pendek DramaBox. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",15000],["1 Bulan",25000]]},
  {kat:"DRACIN",nama:"NetShort",desc:"Drama pendek NetShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",30000],["1 Bulan",45000]]},
  {kat:"DRACIN",nama:"DramaWave",desc:"Drama pendek DramaWave varian web 1 bulan — nontonnya lewat browser, bukan aplikasi.",v:[["Web 1 Bulan",60000]]},
- {kat:"DRACIN",nama:"Melolo",desc:"Drama pendek Melolo 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",v:[["1 Bulan",25000]]},
+ {kat:"DRACIN",nama:"Melolo",desc:"Drama pendek Melolo 1 bulan.",v:[["1 Bulan",25000]]},
  {kat:"DRACIN",nama:"ShortMax",desc:"Drama pendek ShortMax varian web 1 bulan — nontonnya lewat browser, bukan aplikasi.",v:[["Web 1 Bulan",45000]]},
  {kat:"DRACIN",nama:"Pine",desc:"Drama pendek Pine. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",25000],["1 Bulan",40000]]},
  {kat:"DRACIN",nama:"MoboReels",desc:"Drama pendek MoboReels. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",v:[["7 Hari",25000],["1 Bulan",40000]]},
@@ -6764,11 +6761,11 @@ function terapkanMeituAndroIos(){
    Produk yang sudah ada di server tidak ditimpa (harga/stok editan
    Admin tetap menang), cuma kategorinya dipastikan DRACIN. */
 var DRACIN_BARU=[
- ["ReelShort","Drama pendek ReelShort 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",[["1 Bulan",25000]],"RS","#e84393"],
+ ["ReelShort","Drama pendek ReelShort 1 bulan.",[["1 Bulan",25000]],"RS","#e84393"],
  ["DramaBox","Drama pendek DramaBox. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",15000],["1 Bulan",25000]],"DB","#6c3ce9"],
  ["NetShort","Drama pendek NetShort. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",30000],["1 Bulan",45000]],"NS","#0e9bb5"],
  ["DramaWave","Drama pendek DramaWave varian web 1 bulan \u2014 nontonnya lewat browser, bukan aplikasi.",[["Web 1 Bulan",60000]],"DW","#d35400"],
- ["Melolo","Drama pendek Melolo 1 bulan. Stok tanya admin dulu, jangan bayar sebelum stok dikonfirmasi.",[["1 Bulan",25000]],"Me","#27ae60"],
+ ["Melolo","Drama pendek Melolo 1 bulan.",[["1 Bulan",25000]],"Me","#27ae60"],
  ["ShortMax","Drama pendek ShortMax varian web 1 bulan \u2014 nontonnya lewat browser, bukan aplikasi.",[["Web 1 Bulan",45000]],"SM","#c0392b"],
  ["Pine","Drama pendek Pine. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",25000],["1 Bulan",40000]],"Pi","#16a085"],
  ["MoboReels","Drama pendek MoboReels. 7 hari buat coba-coba, 1 bulan lebih hemat per harinya.",[["7 Hari",25000],["1 Bulan",40000]],"MR","#8e44ad"],
@@ -6777,11 +6774,30 @@ var DRACIN_BARU=[
 function terapkanDracin(){
   DRACIN_BARU.forEach(function(d){
     var ada=katalog.find(function(p){return p&&p.nama===d[0]});
-    if(ada){ada.kat="DRACIN";return;}
+    if(ada){ada.kat="DRACIN";ada.desc=bersihDescStok(ada.desc);return;}
     katalog.push({id:"dracin-"+d[0].toLowerCase(),kat:"DRACIN",nama:d[0],desc:d[1],
       v:JSON.parse(JSON.stringify(d[2])),ikon:d[3],warna:d[4],best:false,hidden:false,stok:"tanya",
       vs:d[2].map(function(){return{stok:"tanya",estimasi:"stok dicek admin sebelum payment",modal:0,hm:0,hr:0,jumlah:null}})});
   });
+}
+/* Deskripsi buyer bersih dari tulisan stok: kalimat soal stok/
+   pre-order dibuang dari deskripsi mana pun yang dimuat (seed,
+   server, impor), biar label lama tidak balik lagi ke kartu.
+   Status stok internal Admin tetap utuh, cuma tidak ditampilkan. */
+function bersihDescStok(desc){
+  var t=String(desc||"").trim(); if(!t)return t;
+  var bersih=t.split(/[.!?]\s+/).filter(function(kal){
+    return !/stok|pre-?order/i.test(kal);
+  }).join(". ").replace(/\s+/g," ").trim();
+  if(bersih&&!/[.!?]$/.test(bersih))bersih+=".";
+  return bersih;
+}
+function estimasiPublik(est){
+  var e=String(est||"").trim();
+  return (!e||/stok|tanya|pre-?order/i.test(e))?"±5–15 menit":e;
+}
+function bersihkanDescKatalog(){
+  katalog.forEach(function(p){if(p)p.desc=bersihDescStok(p.desc);});
 }
 function stokVarian(p,i){var vs=vsOf(p,i);
   if(vs.jumlah!=null&&+vs.jumlah<=0&&vs.stok==="ready")return "habis";
@@ -7307,7 +7323,7 @@ function prodCard(p){
     +'<button class="fav'+(favs[p.id]?" on":"")+'" data-fav="'+p.id+'" data-sound="fav" aria-label="Favoritkan '+pickEsc(p.nama)+'" aria-pressed="'+(favs[p.id]?"true":"false")+'"><svg class="ic-svg wb-ic" viewBox="0 0 24 24" fill="'+(favs[p.id]?"currentColor":"none")+'" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l6.8 2.4v5.6c0 4.4-2.9 7.4-6.8 9.4-3.9-2-6.8-5-6.8-9.4V5.6z"/><path d="M12 16.2s-3.4-2-3.4-4.3c0-1.1.9-2 2-2 .6 0 1.1.3 1.4.8.3-.5.8-.8 1.4-.8 1.1 0 2 .9 2 2 0 2.3-3.4 4.3-3.4 4.3z"/></svg></button></div>'
     +'<p class="desc">'+pickEsc(p.desc)+"</p>"
     +'<div class="row prod-price-row">'
-    +hargaHtml+'<span class="prod-badges">'+(["ready","tanya"].indexOf(ringkasStok(p)[0])>-1?"":stokBadge(p))+(p.nama==="ChatGPT Plus"?' <span class="badge warn">Stok belum janji</span>':"")+"</span></div>"
+    +hargaHtml+'<span class="prod-badges">'+(habis?stokBadge(p):"")+"</span></div>"
     +'<div class="row" style="gap:8px;flex-wrap:nowrap">'
     +'<button type="button" class="add-btn var-cta grow" data-var-cta="'+p.id+'" data-sound="varOpen" aria-haspopup="dialog" aria-label="Pilih varian '+pickEsc(p.nama)+'">'
     +(habis?"Stok Habis — Lihat Varian":'Pilih Varian <span class="var-cta-chev" aria-hidden="true">›</span>')+"</button>"
@@ -7479,14 +7495,14 @@ function openVariantSheetAsli(pid,trigger,viPaksa){
   var lvl=levelBuyerAktif();
   openPicker({
     title:p.nama,
-    sub:p.desc+" Garansi dibantu sampai beres."
+    sub:bersihDescStok(p.desc)+" Garansi dibantu sampai beres."
       +(lvl!=="Biasa"?" Kamu lagi membuka kartu level "+lvl+", harga level tampil berlabel.":""),
     options:p.v.map(function(v,i){
       var hl=hargaLevelInfo(p,i), vs=vsOf(p,i), st=stokVarian(p,i);
+      var estVar=estimasiPublik(vs.estimasi);
       return{value:i,label:v[0],disabled:st==="habis",
-        note:STOK_LABEL[st]+" · estimasi "+(vs.estimasi||"±5–15 menit")
-          +(st==="tanya"?" · checkout diberi catatan konfirmasi stok":"")
-          +(st==="habis"?" · tidak bisa masuk keranjang":""),
+        note:st==="habis"?"Habis · tidak bisa masuk keranjang"
+          :estVar?"estimasi "+estVar:"",
         price:(hl.hemat>0?rp(hl.final)+" ("+hl.level+") · publik "+rp(hl.publik)
           :rp(v[1])+((v[2]&&v[2]>v[1])?" · coret "+rp(v[2]):""))};
     }),
@@ -8514,7 +8530,7 @@ function updateCartUI(){
       return '<div class="cart-item"><span class="prod-ic" style="width:42px;height:42px;background:'+pickEsc(ic[1])+'">'+pickEsc(ic[0])+"</span>"
       +'<div class="grow"><p style="font-weight:800">'+pickEsc(c.nama)+'</p><p class="tiny">'+pickEsc(c.varian)+" · "+rp(c.harga)
       +((c.hargaPublik&&c.hargaPublik>c.harga)?' <span style="text-decoration:line-through">'+rp(c.hargaPublik)+"</span> · harga "+pickEsc(c.level||""):"")
-      +(c.tanyaStok?' · <b style="color:var(--gold2)">'+(c.stok==="preorder"?"Pre-order":"Tanya Admin")+" · estimasi "+pickEsc(c.estimasi||"")+"</b>":"")
+      +(c.tanyaStok&&estimasiPublik(c.estimasi)?' · estimasi '+pickEsc(estimasiPublik(c.estimasi)):"")
       +(c.renewalKode?' · <b style="color:var(--gold2)"><svg class="ic-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 3.5V8h-4.5"/></svg> renewal akun '+pickEsc(c.renewalKode)+"</b>":"")
       +(c.hargaBerubah?' · <b style="color:var(--bad)">harga berubah jadi '+rp(c.hargaPublikTerbaru)+" — setujui di bawah</b>":"")
       +"</p></div>"
@@ -12164,7 +12180,8 @@ function applyAllSettings(){
     : esc(toko));
   $$("[data-store-name]").forEach(function(el){el.textContent=toko});
   document.title=toko;
-  $("#homeWording").textContent=fillTpl(wordingVal("setWordingHome",""),{}).replace(/Pilih app atau bikin web tokomu\.?/gi,"Pilih app premium yang kamu butuh.").replace(/jasa web order( seller)?/gi,"app premium").replace(/WEB-buyyyy/g,"app premium").replace(/harga kesepakatan/gi,"harga jelas");
+  $("#homeWording").textContent=fillTpl(wordingVal("setWordingHome",""),{}).replace(/Pilih app atau bikin web tokomu\.?/gi,"Pilih app premium yang kamu butuh.").replace(/jasa web order( seller)?/gi,"app premium").replace(/WEB-buyyyy/g,"app premium").replace(/harga kesepakatan/gi,"harga jelas")
+    .replace(/Nggak ketemu\? Tanya admin, dicek dulu stoknya\.?/gi,"Nggak ketemu? Tanya admin aja.");
   var loyalty=settingOn("Loyalty stamp"), voucher=settingOn("Voucher & kupon"),
       klaim=settingOn("Klaim garansi online"), maint=settingOn("Mode maintenance");
   $("#loyaltyDaftarCard").hidden=!loyalty;
@@ -13520,7 +13537,7 @@ function renderPoster(){
     y+=LH;barisKe++;
     b.baris.forEach(function(r){
       ctx.font="600 "+fsBaris+"px "+fBody;ctx.fillStyle=t.ink;
-      var label="• "+r.label+" — "+STOK_LABEL[r.stok];
+      var label="• "+r.label+(r.stok==="habis"?" — Habis":"");
       ctx.fillText(label,x0+26,y+fsBaris*.8,colW-250);
       ctx.textAlign="right";
       if(r.coret>r.harga){
@@ -13775,7 +13792,7 @@ function sanitasiKatalogImpor(list){
     });
     if(!variants.length)variants=[["Varian",0]];
     return{id:bersihTeksImpor(p.id,60),nama:bersihTeksImpor(p.nama,80)||"Produk",
-      kat:katSah.indexOf(p.kat)>-1?p.kat:"Streaming",desc:bersihTeksImpor(p.desc,500),
+      kat:katSah.indexOf(p.kat)>-1?p.kat:"Streaming",desc:bersihDescStok(bersihTeksImpor(p.desc,500)),
       ikon:bersihTeksImpor(p.ikon,4),warna:/^#[0-9a-f]{6}$/i.test(p.warna||"")?p.warna:"#8a1830",
       best:!!p.best,hidden:!!p.hidden,
       v:variants,
@@ -13894,14 +13911,15 @@ function bukaShare(pid,vi){
   $("#sharePreview").innerHTML='<div class="share-card">'
     +'<p class="sc-kat">'+esc(p.kat)+" · "+esc(namaToko())+"</p>"
     +"<h4>"+esc(p.nama)+" — "+esc(v[0])+"</h4>"
-    +'<p class="small" style="line-height:1.65;color:var(--mut)">'+esc(p.desc)+"</p>"
+    +'<p class="small" style="line-height:1.65;color:var(--mut)">'+esc(bersihDescStok(p.desc))+"</p>"
     +'<p class="sc-price">'+rp(v[1])
-    +'<span class="small" style="color:var(--mut);font-weight:600"> · '+STOK_LABEL[stokVarian(p,vi)]
-    +" · estimasi "+esc(vs.estimasi||"-")+"</span></p>"
+    +(estimasiPublik(vs.estimasi)?'<span class="small" style="color:var(--mut);font-weight:600"> · estimasi '
+    +esc(estimasiPublik(vs.estimasi))+"</span>":"")+"</p>"
     +'<p class="sc-link">'+esc(namaToko())+" — "+esc(p.nama)+" "+esc(v[0])+"\n"+linkProduk(pid,vi)+"</p>"
     +"</div>";
   var teks=""+namaToko()+" — "+p.nama+" "+v[0]+" "+rp(v[1])
-    +"\n"+p.desc+"\nStok: "+STOK_LABEL[stokVarian(p,vi)]+" · estimasi "+(vs.estimasi||"-")
+    +"\n"+bersihDescStok(p.desc)
+    +(estimasiPublik(vs.estimasi)?"\nEstimasi: "+estimasiPublik(vs.estimasi):"")
     +"\nLink produk: "+linkProduk(pid,vi);
   shareAktif.teks=teks;
   var sn=$("#shareNote");
@@ -15764,6 +15782,7 @@ function muatPublik(){
     if(kat.length){
       katalogServer=true;
       gantiIsi(katalog,kat);
+      bersihkanDescKatalog();
       katalog.forEach(function(p){
         if(!p.vs)p.vs=p.v.map(function(){return{stok:"tanya",estimasi:"±5–15 menit",modal:0,hm:0,hr:0,jumlah:null}});
       });
@@ -15917,7 +15936,7 @@ function muatAdmin(){
   ]).then(function(h){
     var produk=h[0].slice().sort(function(a,b){return (a.sort||0)-(b.sort||0)});
     katalogServer=produk.length>0||h[10].some(function(m){return m.marker==="katalog-bawaan-v1"});
-    if(produk.length)gantiIsi(katalog,produk.map(function(r){return r.data}));
+    if(produk.length){gantiIsi(katalog,produk.map(function(r){return r.data}));bersihkanDescKatalog();}
     if(typeof terapkanMeituAndroIos==="function")terapkanMeituAndroIos();
     if(typeof terapkanDracin==="function")terapkanDracin();
     gantiIsi(orders,h[1].map(function(r){return r.data}));
@@ -16971,7 +16990,7 @@ function musikPutar(idx,tanpaToast){
   var list=window.WB_MUSIK||[]; if(!list.length)return;
   musikIdx=((idx%list.length)+list.length)%list.length;
   var tr=list[musikIdx];
-  musikJedaManual=false; musikJedaOtomatis=false;
+  musikJedaManual=false; musikJedaOtomatis=false; musikSudahTap=true;
   var audio=musikSiapkan();
   /* src hanya diganti kalau lagunya beda: lanjut pas balik dari app
      lain tetap dari posisi terakhir, tidak ngulang dari awal.
@@ -17009,10 +17028,22 @@ function musikToggle(){
   }
   musikPutar(musikIdx);
 }
-/* tap pertama di mana saja di web: musik langsung bunyi (aturan browser:
-   audio baru boleh bunyi setelah sentuhan pertama, tidak bisa autoplay
-   dari refresh). Tap di tombol musik sendiri dilewati biar tidak dobel. */
-/* musik hanya bunyi kalau buyer sendiri pencet Putar Musik */
+/* Tap pertama di mana saja di web: musik langsung bunyi (aturan
+   browser: audio baru boleh bunyi setelah sentuhan pertama, tidak
+   bisa autoplay dari refresh). Tap di tombol speaker dilewati:
+   speaker mati = musik tetap diam, speaker dinyalakan lagi = musik
+   mulai/lanjut. Tap di tombol musik sendiri dilewati biar tidak
+   dobel dengan musikToggle. Sesudah dijeda manual pakai tombol
+   Jeda Musik, tap biasa tidak menyalakan lagi. */
+function musikTapPertama(e){
+  if(!e.isTrusted||musikSudahTap||musikJedaManual)return;
+  var t=e.target;
+  if(t.closest&&t.closest("#soundBtn,#musikPlayBtn,#musikAdminPlayBtn,[data-musik-putar],#musikNextBtn,#musikAdminNextBtn,#musikPrevBtn,#musikAdminPrevBtn"))return;
+  if(typeof soundOn!=="undefined"&&!soundOn)return;
+  musikSudahTap=true;
+  musikPutar(musikIdx,true);
+}
+document.addEventListener("click",musikTapPertama);
 /* pindah app / tab / ke WA: musik JEDA. Balik ke web: LANJUT sendiri
    dari posisi terakhir — kecuali memang dijeda manual pakai tombol. */
 function musikJedaKarenaPindah(){
@@ -17041,6 +17072,9 @@ if(soundBtnMusik)soundBtnMusik.addEventListener("click",function(){
   setTimeout(function(){
     if(typeof soundOn!=="undefined"&&!soundOn){
       if(musikAudio&&!musikAudio.paused){musikJedaOtomatis=true;musikAudio.pause();window.renderMusikAdmin();}
+    }else if(!musikSudahTap&&!musikJedaManual){
+      /* speaker dinyalakan sebelum tap pertama lain: musik mulai */
+      musikSudahTap=true; musikPutar(musikIdx,true);
     }else musikLanjutBalik();
   },0);
 });
@@ -21630,12 +21664,6 @@ function rapikan(){
  var vl=q("#voucherList");
  if(vl&&!vl.children.length&&!/Belum ada voucher/.test(vl.textContent))
    vl.innerHTML='<p class="small mut">Belum ada voucher buat kartumu. Voucher muncul dari tukar stamp, promo, atau giveaway yang memang aktif.</p>';
- /* fallback stok belum terverifikasi */
- if(!document.body.classList.contains("wb-live")){
-   qa("#prodGrid .badge,.pick-sheet .badge").forEach(function(b){
-     if(/^(Ready|Stok ready|Sebagian ready)( · \d+)?$/.test(b.textContent.trim()))b.textContent="Tanya Admin";
-   });
- }
  /* WEB-buyyyy publik bersih dari catatan internal */
  qa("#view-jasa .card,#view-jasa section,#view-jasa .beam").forEach(function(el){
    if(/Pasang Aplikasi Admin|manifest-admin|upload isi zip|start_url/i.test(el.textContent||""))el.remove();
@@ -24574,7 +24602,7 @@ function rapikanDash(teks){
 }
 function copyPlain(){
   var tag=q("#homeWording");
-  var tagBaru="Streaming, DRACIN, musik, edit foto & video, AI & lainnya. Nggak ketemu? Tanya admin, dicek dulu stoknya.";
+  var tagBaru="Streaming, DRACIN, musik, edit foto & video, AI & lainnya. Nggak ketemu? Tanya admin aja.";
   if(tag&&tag.textContent!==tagBaru)tag.textContent=tagBaru;
   var note=q(".hero-note");
   var noteBaru="Cek dulu beda variannya, baru pilih. Kalau ada kendala garansi dibantu sampai beres, akun diganti, paling lama 1 sampai 3 hari.";
@@ -25332,14 +25360,6 @@ function keKatalog(){
   var nav=q('.bottomnav .nav-btn[data-view="katalog"]');
   if(nav)nav.click();
 }
-var form=q("#homeCariForm");
-if(form)form.addEventListener("submit",function(e){
-  e.preventDefault();
-  var cari=q("#searchInput"),awal=q("#homeSearchInput");
-  if(cari&&awal){cari.value=awal.value;
-    cari.dispatchEvent(new Event("input",{bubbles:true}));}
-  keKatalog();
-});
 qa("[data-home-kat]").forEach(function(b){
   b.addEventListener("click",function(){
     keKatalog();
@@ -25524,15 +25544,26 @@ if(drawer&&navChat){
     navChat.setAttribute("aria-expanded",drawer.classList.contains("show")?"true":"false");
   }).observe(drawer,{attributes:true,attributeFilter:["class"]});
 }
-/* 3. Pengaman: label stok tanya admin tidak boleh muncul lagi di
-   kartu produk dari jalur render mana pun. Stok habis/pre-order
-   tetap tampil karena itu info yang buyer butuh. */
+/* 3. Pengaman: label stok tanya admin / stok belum janji /
+   pre-order tidak boleh muncul lagi di kartu produk dari jalur
+   render mana pun, dan kalimat stok di deskripsi kartu dibuang.
+   Stok habis tetap tampil karena itu info yang buyer butuh. */
 var lagiBersih=false;
 function bersihkanLabelStok(){
   if(lagiBersih)return;lagiBersih=true;
+  var labelBuang={"Stok: tanya admin":1,"Tanya admin / PO":1,
+    "Tanya Admin":1,"Pre-order":1,"Stok belum janji":1};
   document.querySelectorAll(".prod .badge").forEach(function(b){
-    var t=(b.textContent||"").trim();
-    if(t==="Stok: tanya admin"||t==="Tanya admin / PO")b.remove();
+    if(labelBuang[(b.textContent||"").trim()])b.remove();
+  });
+  document.querySelectorAll(".prod .desc,#homeWording").forEach(function(el){
+    var t=el.textContent||"";
+    if(!/stok|pre-?order/i.test(t))return;
+    var bersih=t.split(/[.!?]\s+/).filter(function(kal){
+      return !/stok|pre-?order/i.test(kal);
+    }).join(". ").replace(/\s+/g," ").trim();
+    if(bersih&&!/[.!?]$/.test(bersih))bersih+=".";
+    if(bersih!==t)el.textContent=bersih;
   });
   lagiBersih=false;
 }
