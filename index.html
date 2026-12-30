@@ -8321,9 +8321,9 @@ function gambarQrPlaceholder(){
   $$("[data-member-qr]").forEach(function(canvas){
     var ctx=canvas.getContext("2d");
     ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle="rgba(16,28,71,.28)"; ctx.lineWidth=4; ctx.setLineDash([12,10]);
+    ctx.strokeStyle="rgba(91,18,32,.35)"; ctx.lineWidth=4; ctx.setLineDash([12,10]);
     ctx.strokeRect(18,18,canvas.width-36,canvas.height-36); ctx.setLineDash([]);
-    ctx.fillStyle="#101c47"; ctx.textAlign="center";
+    ctx.fillStyle="#5b1220"; ctx.textAlign="center";
     ctx.font="800 25px 'Nunito',sans-serif";
     ctx.fillText("QR MEMBER",canvas.width/2,canvas.height/2-10);
     ctx.font="600 19px 'Nunito',sans-serif";
@@ -8338,7 +8338,7 @@ function drawMemberQr(kode){
     var drawn=scale*(size+quiet*2), offset=Math.floor((canvas.width-drawn)/2);
     var ctx=canvas.getContext("2d");
     ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle="#101c47";
+    ctx.fillStyle="#111111";
     for(var y=0;y<size;y++)for(var x=0;x<size;x++){
       if(modules[y][x])ctx.fillRect(offset+(x+quiet)*scale,offset+(y+quiet)*scale,scale,scale);
     }
@@ -9272,24 +9272,31 @@ document.addEventListener("click",function(e){
   var canvas=document.createElement("canvas");
   canvas.width=900; canvas.height=1120;
   var ctx=canvas.getContext("2d");
-  var g=ctx.createLinearGradient(0,0,900,1120);
-  g.addColorStop(0,"#16235c"); g.addColorStop(.55,"#101c47"); g.addColorStop(1,"#4a0d1e");
-  ctx.fillStyle=g; ctx.fillRect(0,0,900,1120);
-  ctx.strokeStyle="rgba(243,217,139,.85)"; ctx.lineWidth=6; ctx.strokeRect(26,26,848,1068);
-  ctx.textAlign="center"; ctx.fillStyle="#f3d98b";
+  /* kartu QR member: tema toko maroon cream putih hitam saja */
+  ctx.fillStyle="#f9f1e3"; ctx.fillRect(0,0,900,1120);
+  ctx.strokeStyle="#71182a"; ctx.lineWidth=6; ctx.strokeRect(26,26,848,1068);
+  ctx.strokeStyle="rgba(113,24,42,.35)"; ctx.lineWidth=2; ctx.strokeRect(44,44,812,1032);
+  ctx.textAlign="center"; ctx.fillStyle="#5b1220";
   ctx.font="800 54px 'Fredoka',sans-serif";
   ctx.fillText("wibuyyyy store",450,125);
-  ctx.font="700 28px 'Nunito',sans-serif"; ctx.fillStyle="#b9bed6";
+  ctx.font="800 28px 'Nunito',sans-serif"; ctx.fillStyle="#111111";
   ctx.fillText("QR MEMBER LOYALTY",450,178);
   ctx.fillStyle="#ffffff";
   ctx.fillRect(150,220,600,600);
+  ctx.strokeStyle="rgba(91,18,32,.25)"; ctx.lineWidth=2; ctx.strokeRect(150,220,600,600);
   ctx.drawImage(src,165,235,570,570);
-  ctx.fillStyle="#f6f1e3"; ctx.font="800 42px 'Nunito',sans-serif";
-  ctx.fillText(m.nama.replace(/\s*\(contoh\)\s*$/i,""),450,900);
-  ctx.fillStyle="#f3d98b"; ctx.font="800 40px ui-monospace,monospace";
-  ctx.fillText(m.kode,450,960);
-  ctx.fillStyle="#b9bed6"; ctx.font="600 27px 'Nunito',sans-serif";
-  ctx.fillText("Kartu berlaku selamanya · "+m.stamps+" dari 8 stamp",450,1025);
+  var namaKartu=m.nama.replace(/\s*\(contoh\)\s*$/i,"");
+  var ukuranNama=42;
+  ctx.fillStyle="#111111";
+  do{ctx.font="800 "+ukuranNama+"px 'Nunito',sans-serif";ukuranNama-=2;}
+  while(ctx.measureText(namaKartu).width>780&&ukuranNama>=24);
+  ctx.fillText(namaKartu,450,900);
+  ctx.fillStyle="#71182a"; ctx.font="800 42px ui-monospace,monospace";
+  ctx.fillText(m.kode,450,958);
+  ctx.fillStyle="#111111"; ctx.font="700 27px 'Nunito',sans-serif";
+  ctx.fillText("Kartu berlaku selamanya · "+m.stamps+" dari 8 stamp",450,1014);
+  ctx.fillStyle="#5b1220"; ctx.font="800 25px 'Nunito',sans-serif";
+  ctx.fillText("4 stamp = voucher 10% · 8 stamp = gratis app pilihanmu",450,1058);
   if(typeof unduhCanvas==="function")unduhCanvas(canvas,"qr-member-"+m.kode+".png");
   else{
     var a=document.createElement("a");
@@ -16232,13 +16239,14 @@ tangkap("kuponBtn",function(){
   });
 });
 /* Error backend mentah (nama fungsi/tabel/kode PostgREST) tidak pernah
-   ditampilkan ke buyer. Pesan syarat voucher dari server yang memang
-   bahasa manusia tetap diteruskan apa adanya. */
+   ditampilkan ke buyer. Yang diteruskan hanya pesan syarat voucher yang
+   memang bahasa manusia dari server; sisanya diganti kalimat aman. */
 function pesanVoucherManusiawi(msg){
   var m=String(msg||"").trim();
-  if(!m||/wb2_|pgrst|postgrest|function|schema|relation|column|permission|syntax|jwt|fetch|network|failed to|undefined|null/i.test(m))
-    return "Keranjangmu aman dan tidak berubah. Lanjut checkout saja, nanti admin cek vouchernya di WhatsApp 0857-1641-0123.";
-  return m;
+  if(/tidak ditemukan|nonaktif|baru berlaku|sudah expired|kuota voucher|butuh min\. belanja|khusus member|sekali pakai per member|sudah pernah memakai|lagi direservasi|belum menghasilkan diskon|kepakai/i.test(m)
+    &&!/wb2_|pgrst|postgrest|function|schema|relation|column|permission|syntax|jwt|constraint|violates|does not exist/i.test(m))
+    return m;
+  return "Keranjangmu aman dan tidak berubah. Admin bisa bantu cek vouchernya di WhatsApp 0857-1641-0123.";
 }
 function tampilkanStatusVoucher(){
   var s=el("kuponStatus");
@@ -16342,7 +16350,13 @@ tangkap("checkoutBtn",function(){
     jadwalSync(600);
   }).catch(function(err){
     btn.disabled=false;
-    checkoutError(err.message,null);
+    var pesan=String((err&&err.message)||"").trim();
+    /* error teknis/voucher mentah dari server tidak ditampilkan ke buyer;
+       pesan manusia dari server (stok, harga) tetap diteruskan */
+    if(/voucher/i.test(pesan))pesan=pesanVoucherManusiawi(pesan);
+    else if(!pesan||/wb2_|pgrst|postgrest|function|schema|relation|column|permission|syntax|jwt|fetch|network|failed|constraint|violates|does not exist|row-level|duplicate key|invalid input|undefined|null/i.test(pesan))
+      pesan="Checkout belum bisa diproses dari web sekarang. Keranjangmu aman, lanjut order lewat WhatsApp 0857-1641-0123 ya, nanti admin bantu cek sekalian vouchernya.";
+    checkoutError(pesan,null);
   });
 });
 
